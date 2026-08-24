@@ -33,6 +33,7 @@ export const mainNavigation = [
 
 const supportNavigation = [
   { id: "notices", label: "공지사항", href: "/notices" },
+  { id: "ads", label: "광고센터", href: "/ads" },
   { id: "terms", label: "이용약관", href: "/terms" },
   { id: "privacy", label: "개인정보처리방침", href: "/privacy" },
 ] as const satisfies readonly NavigationItem[];
