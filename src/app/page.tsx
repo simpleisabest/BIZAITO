@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { PromotionSlot } from "@/components/promotion-slot";
 import { Card, Container } from "@/components/ui";
 
 const services = [
@@ -99,6 +100,15 @@ export default function Home() {
                 </Card>
               </li>
             ))}
+            <li className="min-w-0">
+              <PromotionSlot
+                active
+                description="BIZAITO의 새로운 서비스와 비즈니스 기회를 소개합니다."
+                label="PROMOTION"
+                sponsored
+                title="BIZAITO Spotlight"
+              />
+            </li>
           </ul>
         </Container>
       </section>
