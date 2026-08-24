@@ -1,0 +1,16 @@
+{
+  "project": "BIZAITO",
+  "domain": "bizaito.com",
+  "tagline": "From AI to Business",
+  "files": [
+    "README.md",
+    "PROJECT_PLAN.md",
+    "ACADEMY_SPEC.md",
+    "DATABASE_SCHEMA.md",
+    "SEO_GEO_AEO.md",
+    "NEWS_AUTOMATION.md",
+    "COMPLIANCE_CHECKLIST.md",
+    "MVP_ROADMAP.md",
+    "CODEX_MASTER_PROMPT.md"
+  ]
+}
