@@ -1,0 +1,78 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useRef, useState } from "react";
+
+import { mainNavigation } from "@/config/navigation";
+
+function isCurrentPath(pathname: string, href: string) {
+  return href === "/" ? pathname === href : pathname.startsWith(`${href}/`) || pathname === href;
+}
+
+export function MobileNavigation() {
+  const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  function closeMenu() {
+    setIsOpen(false);
+  }
+
+  return (
+    <div
+      className="md:hidden"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && isOpen) {
+          closeMenu();
+          triggerRef.current?.focus();
+        }
+      }}
+    >
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls="mobile-navigation-menu"
+        aria-label={isOpen ? "메뉴 닫기" : "메뉴 열기"}
+        onClick={() => setIsOpen((current) => !current)}
+        className="inline-flex size-11 items-center justify-center rounded-lg border border-border-strong bg-surface text-foreground hover:bg-surface-subtle"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
+          {isOpen ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+        </svg>
+      </button>
+
+      {isOpen ? (
+        <nav
+          id="mobile-navigation-menu"
+          aria-label="모바일 주요 메뉴"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border bg-surface shadow-md"
+        >
+          <ul className="mx-auto grid w-full max-w-6xl gap-1 px-4 py-4 sm:px-6">
+            {mainNavigation.map((item) => {
+              const isCurrent = isCurrentPath(pathname, item.href);
+
+              return (
+                <li key={item.id}>
+                  <Link
+                    href={item.href}
+                    aria-current={isCurrent ? "page" : undefined}
+                    onClick={closeMenu}
+                    className={`block rounded-lg px-3 py-3 text-sm font-semibold ${
+                      isCurrent
+                        ? "bg-primary-soft text-primary"
+                        : "text-text-secondary hover:bg-surface-subtle hover:text-foreground"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      ) : null}
+    </div>
+  );
+}
