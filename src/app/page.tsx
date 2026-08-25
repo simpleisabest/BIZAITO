@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { HeroEcosystemVisual } from "@/components/home/hero-ecosystem-visual";
 import { PromotionSlot } from "@/components/promotion-slot";
 import { Card, Container } from "@/components/ui";
 
@@ -16,44 +17,48 @@ export default function Home() {
     <div className="min-w-0 flex-1 bg-background text-foreground">
       <section className="overflow-hidden bg-surface">
         <Container className="py-16 sm:py-20 lg:py-24">
-          <div className="max-w-4xl">
-            <p className="text-sm font-bold tracking-[0.18em] text-primary sm:text-base">
+          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(22rem,0.92fr)] lg:gap-14">
+            <div className="min-w-0">
+              <p className="text-sm font-bold tracking-[0.18em] text-primary sm:text-base">
               AI BUSINESS PLATFORM
-            </p>
+              </p>
 
-            <h1 className="mt-5 text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl">
-              AI를 비즈니스로,
-              <br />
-              <span className="bg-brand-gradient bg-clip-text text-transparent">
-                가능성을 현실로.
-              </span>
-            </h1>
+              <h1 className="mt-5 text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl">
+                AI를 비즈니스로,
+                <br />
+                <span className="bg-brand-gradient bg-clip-text text-transparent">
+                  가능성을 현실로.
+                </span>
+              </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-7 text-text-secondary sm:text-lg sm:leading-8">
-              AI 전문가, 도구, 뉴스, 교육과 프로젝트를
-              <br className="hidden sm:block" /> 하나의 플랫폼에서 연결합니다.
-              <br />
-              배우고, 찾고, 연결하고, 비즈니스로 성장하세요.
-            </p>
+              <p className="mt-6 max-w-2xl text-base leading-7 text-text-secondary sm:text-lg sm:leading-8">
+                AI 전문가, 도구, 뉴스, 교육과 프로젝트를
+                <br className="hidden sm:block" /> 하나의 플랫폼에서 연결합니다.
+                <br />
+                배우고, 찾고, 연결하고, 비즈니스로 성장하세요.
+              </p>
 
-            <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <a
-                href="#services"
-                className="inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-primary px-6 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover sm:w-auto"
-              >
-                BIZAITO 시작하기
-              </a>
-              <a
-                href="#service-list"
-                className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-border-strong bg-surface px-6 py-3 text-base font-semibold text-foreground transition-colors hover:bg-surface-subtle sm:w-auto"
-              >
-                서비스 둘러보기
-              </a>
+              <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                <a
+                  href="#services"
+                  className="interactive-button inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-primary px-6 py-3 text-base font-semibold text-white shadow-sm hover:bg-primary-hover sm:w-auto"
+                >
+                  BIZAITO 시작하기
+                </a>
+                <a
+                  href="#service-list"
+                  className="interactive-button inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-border-strong bg-surface px-6 py-3 text-base font-semibold text-foreground hover:bg-surface-subtle sm:w-auto"
+                >
+                  서비스 둘러보기
+                </a>
+              </div>
+
+              <p className="mt-10 text-sm font-semibold tracking-wide text-text-muted">
+                From AI to Business
+              </p>
             </div>
 
-            <p className="mt-10 text-sm font-semibold tracking-wide text-text-muted">
-              From AI to Business
-            </p>
+            <HeroEcosystemVisual />
           </div>
         </Container>
       </section>
@@ -79,7 +84,7 @@ export default function Home() {
           >
             {services.map((service) => (
               <li key={service.name} className="min-w-0">
-                <Card className="flex h-full min-w-0 flex-col">
+                <Card className="flex h-full min-w-0 flex-col" hoverable>
                   <div className="flex items-center justify-between gap-4">
                     <h3 className="text-lg font-bold tracking-wide text-foreground">
                       {service.name}

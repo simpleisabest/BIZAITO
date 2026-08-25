@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { Footer, Header } from "@/components/layout";
+import { ChatbotLauncher } from "@/components/chat/chatbot-launcher";
+import { GlobalSearch } from "@/components/search/global-search";
+import { isActiveMember } from "@/lib/auth/member-status";
 
 import "./globals.css";
 
@@ -25,7 +28,9 @@ export const metadata: Metadata = {
   applicationName: "BIZAITO",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const member = await isActiveMember();
+
   return (
     <html
       lang="ko"
@@ -33,8 +38,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <Header />
+        <GlobalSearch />
         <main className="flex flex-1 flex-col">{children}</main>
         <Footer />
+        <ChatbotLauncher isMember={member} />
       </body>
     </html>
   );

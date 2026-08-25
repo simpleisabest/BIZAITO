@@ -29,7 +29,7 @@ export function ServicePageShell({
             {description}
           </p>
 
-          <Card className="mt-8 sm:mt-10">
+          <Card className="mt-8 sm:mt-10" hoverable>
             <p className="inline-flex rounded-full bg-primary-soft px-3 py-1 text-sm font-semibold text-primary">
               서비스 준비 중
             </p>
@@ -40,7 +40,7 @@ export function ServicePageShell({
 
           <Link
             href="/"
-            className="mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-border-strong bg-surface px-5 py-3 text-base font-semibold text-foreground transition-colors hover:bg-surface-subtle sm:w-auto"
+            className="interactive-button mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-border-strong bg-surface px-5 py-3 text-base font-semibold text-foreground hover:bg-surface-subtle sm:w-auto"
           >
             HOME으로 돌아가기
           </Link>

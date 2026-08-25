@@ -22,7 +22,7 @@ export function Card({
 }: CardProps) {
   return (
     <article
-      className={`rounded-xl border border-border bg-surface shadow-sm ${cardPadding[padding]} ${hoverable ? "transition-shadow hover:shadow-md" : ""} ${className}`}
+      className={`rounded-xl border border-border bg-surface shadow-sm ${cardPadding[padding]} ${hoverable ? "interactive-card" : ""} ${className}`}
       {...props}
     />
   );

@@ -95,6 +95,142 @@
   background-image: var(--brand-gradient);
 }
 
+.interactive-card {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.interactive-button {
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    opacity 200ms ease;
+}
+
+.interactive-icon {
+  transition:
+    transform 200ms ease,
+    filter 200ms ease;
+}
+
+.living-ai-character {
+  transform-origin: 50% 70%;
+  animation: living-ai-idle 9s ease-in-out infinite;
+  transition: transform 220ms ease, filter 220ms ease;
+}
+
+.chatbot-launcher {
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, calc(env(safe-area-inset-bottom) + 1rem));
+}
+
+@media (min-width: 40rem) {
+  .chatbot-launcher {
+    right: 1.5rem;
+    bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 1rem));
+  }
+}
+
+@media (min-width: 64rem) {
+  .chatbot-launcher {
+    right: max(2rem, calc((100vw - 72rem) / 2 + 2rem));
+  }
+}
+
+.living-ai-character__eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 90ms ease;
+}
+
+.living-ai-character__mouth {
+  transition: opacity 180ms ease;
+}
+
+.living-ai-character__mouth--smile,
+.living-ai-character__signal {
+  opacity: 0;
+}
+
+.living-ai-character[data-expression="blink"] .living-ai-character__eyes {
+  transform: scaleY(0.12);
+}
+
+.living-ai-character[data-expression="smile"] .living-ai-character__mouth--calm,
+.living-ai-character[data-expression="celebrate"] .living-ai-character__mouth--calm {
+  opacity: 0;
+}
+
+.living-ai-character[data-expression="smile"] .living-ai-character__mouth--smile,
+.living-ai-character[data-expression="celebrate"] .living-ai-character__mouth--smile {
+  opacity: 1;
+}
+
+.living-ai-character[data-expression="celebrate"] {
+  animation: living-ai-celebrate 240ms ease-out 1;
+}
+
+.living-ai-character[data-expression="notice"] .living-ai-character__signal {
+  opacity: 1;
+}
+
+@keyframes living-ai-idle {
+  0%, 64%, 100% { transform: translateY(0) scale(1); }
+  72% { transform: translateY(-1.5px) scale(1.008); }
+  82% { transform: translateY(0) scale(1.003); }
+}
+
+@keyframes living-ai-celebrate {
+  0% { transform: translateY(0) scale(1); }
+  55% { transform: translateY(-3px) scale(1.025); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .interactive-card:hover {
+    transform: translateY(-3px) scale(1.005);
+    border-color: color-mix(in srgb, var(--brand-primary) 22%, var(--border));
+    box-shadow:
+      0 14px 30px rgb(15 23 42 / 0.1),
+      0 0 22px rgb(37 99 235 / 0.045);
+  }
+
+  .interactive-button:not(:disabled):hover {
+    transform: translateY(-2px) scale(1.005);
+    box-shadow: 0 8px 18px rgb(15 23 42 / 0.12);
+  }
+
+  .interactive-icon:hover,
+  .group:hover .interactive-icon {
+    transform: translateY(-1px) scale(1.03);
+    filter: drop-shadow(0 4px 8px rgb(37 99 235 / 0.12));
+  }
+
+  .chatbot-launcher:hover {
+    transform: translateY(-3px) scale(1.008) rotate(0.6deg);
+    box-shadow:
+      0 16px 34px rgb(37 99 235 / 0.3),
+      0 0 22px rgb(109 74 255 / 0.12);
+  }
+
+  .chatbot-launcher:hover .living-ai-character__mouth--calm {
+    opacity: 0;
+  }
+
+  .chatbot-launcher:hover .living-ai-character__mouth--smile {
+    opacity: 1;
+  }
+}
+
+.interactive-button:not(:disabled):active {
+  transform: translateY(0) scale(0.99);
+}
+
 * {
   box-sizing: border-box;
   border-color: var(--border);
@@ -132,5 +268,26 @@ body {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .interactive-card,
+  .interactive-card:hover,
+  .interactive-button,
+  .interactive-button:hover,
+  .interactive-button:active,
+  .interactive-icon,
+  .interactive-icon:hover,
+  .group:hover .interactive-icon {
+    transform: none !important;
+    filter: none !important;
+  }
+
+
+  .living-ai-character,
+  .living-ai-character[data-expression],
+  .chatbot-launcher:hover {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
   }
 }

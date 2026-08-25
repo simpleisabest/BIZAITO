@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 
 import { Container } from "@/components/ui";
 
@@ -11,6 +12,8 @@ export type HeaderProps = {
 };
 
 export function Header({ actions }: HeaderProps) {
+  const isGuest = actions === undefined;
+
   return (
     <header className="relative z-20 border-b border-border bg-surface">
       <Container className="flex min-h-16 items-center gap-4 py-2">
@@ -18,13 +21,36 @@ export function Header({ actions }: HeaderProps) {
         <div className="hidden flex-1 md:block">
           <DesktopNavigation />
         </div>
-        <div className="ml-auto hidden shrink-0 items-center gap-2 md:flex">
-          {actions}
+        <div
+          className={`ml-auto shrink-0 items-center gap-2 ${isGuest ? "hidden md:flex" : "flex"}`}
+        >
+          {actions ?? <GuestAuthActions />}
         </div>
-        <div className="ml-auto md:hidden">
-          <MobileNavigation />
+        <div className={isGuest ? "ml-auto md:ml-0" : "md:hidden"}>
+          <MobileNavigation actions={isGuest ? <GuestAuthActions mobile /> : undefined} />
         </div>
       </Container>
     </header>
+  );
+}
+
+function GuestAuthActions({ mobile = false }: { mobile?: boolean }) {
+  const widthClassName = mobile ? "flex-1" : "";
+
+  return (
+    <>
+      <Link
+        href="/login"
+        className={`interactive-button inline-flex min-h-10 items-center justify-center rounded-lg border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-foreground hover:bg-primary-soft hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${widthClassName}`}
+      >
+        로그인
+      </Link>
+      <Link
+        href="/signup"
+        className={`interactive-button inline-flex min-h-10 items-center justify-center rounded-lg border border-primary bg-primary px-4 py-2 text-sm font-semibold text-white hover:border-primary-hover hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${widthClassName}`}
+      >
+        회원가입
+      </Link>
+    </>
   );
 }
