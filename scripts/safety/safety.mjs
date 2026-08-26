@@ -103,18 +103,25 @@ function stable() {
   if (!check.ok) return { ok: false, error: 'Quality gate failed; stable checkpoint was not created.' };
   const snap = snapshot();
   if (!snap.ok) return { ok: false, error: 'Database backup failed; stable checkpoint was not created.', snapshot: snap };
-  const status = gitStatus();
+  const status = gitStatus().trim();
   if (status) {
     const add = git(['add', '-A']);
     if (add.status !== 0) return { ok: false, error: 'Git staging failed.' };
     const commit = git(['commit', '-m', 'checkpoint: automated stable checkpoint']);
     if (commit.status !== 0) return { ok: false, error: 'Git commit failed.' };
-    const tag = `checkpoint-stable-${stamp.slice(0, 8)}`;
+    const tag = `checkpoint-stable-${stamp}`;
     const tagResult = git(['tag', tag]);
     if (tagResult.status !== 0) return { ok: false, error: `Tag creation failed for ${tag}.` };
-    return { ok: true, commit: git(['rev-parse', 'HEAD']).stdout.trim(), tag, snapshot: snap.path };
+    const stablePath = path.join(backupRoot, 'stable', tag);
+    ensure(stablePath);
+    write(path.join(stablePath, 'manifest.json'), JSON.stringify({ createdAt: now.toISOString(), commit: git(['rev-parse', 'HEAD']).stdout.trim(), tag, workingSnapshot: snap.path, databaseBackup: snap.db.path, quality: 'PASS', secretValuesStored: false }, null, 2));
+    return { ok: true, commit: git(['rev-parse', 'HEAD']).stdout.trim(), tag, snapshot: snap.path, stableManifest: stablePath };
   }
-  return { ok: true, commit: git(['rev-parse', 'HEAD']).stdout.trim(), tag: 'none (clean tree)', snapshot: snap.path };
+  const tag = (git(['tag', '--list', 'checkpoint-stable-*']).stdout || '').trim().split(/\r?\n/).filter(Boolean).sort().pop() || 'none';
+  const stablePath = path.join(backupRoot, 'stable', tag);
+  ensure(stablePath);
+  write(path.join(stablePath, 'manifest.json'), JSON.stringify({ createdAt: now.toISOString(), commit: git(['rev-parse', 'HEAD']).stdout.trim(), tag, workingSnapshot: snap.path, databaseBackup: snap.db.path, quality: 'PASS', secretValuesStored: false }, null, 2));
+  return { ok: true, commit: git(['rev-parse', 'HEAD']).stdout.trim(), tag, snapshot: snap.path, stableManifest: stablePath };
 }
 
 function list() {
@@ -129,7 +136,8 @@ function status() {
   const latest = (scope) => { const dir = path.join(backupRoot, scope); return fs.existsSync(dir) ? (fs.readdirSync(dir).sort().reverse()[0] || 'none') : 'none'; };
   console.log('BIZAITO SAFETY STATUS');
   console.log(`Last Working Snapshot: ${latest('working')}`);
-  console.log(`Last Stable Checkpoint: ${latest('stable')}`);
+  const stableTags = (git(['tag', '--list', 'checkpoint-stable-*']).stdout || '').trim().split(/\r?\n/).filter(Boolean).sort().reverse();
+  console.log(`Last Stable Checkpoint: ${stableTags[0] || latest('stable')}`);
   console.log(`Last DB Backup: ${latest('database')}`);
   console.log(`Git Status: ${gitStatus() ? 'CHANGED' : 'CLEAN'}`);
   console.log(`Recovery Readiness: ${gitStatus() ? 'REVIEW REQUIRED' : 'READY'}`);
