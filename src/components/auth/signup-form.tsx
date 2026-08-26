@@ -8,7 +8,7 @@ import { getSafeNextPath } from "@/lib/auth/safe-redirect";
 import { createClient } from "@/lib/supabase/client";
 
 const inputClassName =
-  "mt-2 min-h-12 w-full rounded-lg border border-border-strong bg-surface px-4 py-3 text-base text-foreground shadow-sm outline-none placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary-soft";
+  "mt-2 min-h-12 w-full rounded-[var(--radius-control)] border border-border-strong bg-surface px-4 py-2.5 text-sm font-normal text-foreground shadow-sm outline-none placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary-soft";
 
 type SignupFormProps = {
   nextPath?: string;
@@ -84,7 +84,7 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
   }
 
   return (
-    <form className="space-y-5" onSubmit={handleSubmit}>
+    <form className="signup-form space-y-4" onSubmit={handleSubmit}>
       <div>
         <label htmlFor="signup-email" className="text-sm font-semibold text-foreground">
           이메일
@@ -105,7 +105,7 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
         />
         <p
           aria-live="polite"
-          className={`mt-2 text-sm ${hasEmail && !isEmailValid ? "text-error" : "text-text-muted"}`}
+          className={`mt-1.5 text-xs leading-5 ${hasEmail && !isEmailValid ? "text-error" : "text-text-muted"}`}
           id="signup-email-help"
         >
           {hasEmail && !isEmailValid
@@ -146,7 +146,7 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
         <p
           id="signup-password-help"
           aria-live="polite"
-          className={`mt-2 text-sm ${password.length > 0 && !isLongEnough ? "text-error" : "text-text-muted"}`}
+          className={`mt-1.5 text-xs leading-5 ${password.length > 0 && !isLongEnough ? "text-error" : "text-text-muted"}`}
         >
           {password.length > 0 && !isLongEnough
             ? "비밀번호를 8자 이상 입력해 주세요."
@@ -178,7 +178,7 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
         <p
           id="signup-password-confirmation-help"
           aria-live="polite"
-          className={`mt-2 text-sm ${
+          className={`mt-1.5 text-xs leading-5 ${
             hasConfirmation
               ? passwordsMatch
                 ? "text-success"
@@ -204,7 +204,7 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
 
       <p
         aria-live="polite"
-        className={`min-h-6 text-sm leading-6 ${isError ? "text-error" : "text-success"}`}
+          className={`min-h-5 text-xs leading-5 ${isError ? "text-error" : "text-success"}`}
       >
         {statusMessage}
       </p>

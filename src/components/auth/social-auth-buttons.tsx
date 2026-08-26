@@ -15,7 +15,7 @@ const socialProviders: ReadonlyArray<{
 }> = [
   {
     id: "google",
-    label: "Continue with Google",
+    label: "Google로 계속하기",
     className:
       "border-[#d2d5da] bg-white text-[#1F1F1F] hover:border-[#b7c8ee] hover:bg-[#F8FAFF] hover:shadow-[0_8px_20px_rgba(66,133,244,0.14)] focus-visible:ring-[#0B57D0]",
   },
@@ -33,7 +33,7 @@ const socialProviders: ReadonlyArray<{
   },
   {
     id: "apple",
-    label: "Continue with Apple",
+    label: "Apple로 계속하기",
     className:
       "border-black bg-black text-white hover:bg-[#1f1f1f] hover:shadow-[0_9px_22px_rgba(15,23,42,0.2)] focus-visible:ring-black",
   },
