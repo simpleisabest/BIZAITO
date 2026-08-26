@@ -21,11 +21,12 @@ export default async function SignupPage({ searchParams }: SignupPageProps) {
 
   return (
     <AuthPageShell
+      compact
       description="하나의 계정으로 BIZAITO의 서비스를 시작하세요."
       eyebrow="JOIN BIZAITO"
       title="회원가입"
     >
-      <SocialAuthButtons nextPath={nextPath} />
+      <SocialAuthButtons nextPath={nextPath} compact />
 
       <SignupForm nextPath={nextPath} />
 

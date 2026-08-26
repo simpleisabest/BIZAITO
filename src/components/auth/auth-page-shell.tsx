@@ -7,6 +7,7 @@ type AuthPageShellProps = {
   description: string;
   eyebrow: string;
   title: string;
+  compact?: boolean;
 };
 
 export function AuthPageShell({
@@ -14,9 +15,10 @@ export function AuthPageShell({
   description,
   eyebrow,
   title,
+  compact = false,
 }: AuthPageShellProps) {
   return (
-    <section className="auth-page-shell flex flex-1 items-start bg-background py-5 sm:items-center sm:py-16 lg:py-20">
+    <section className={`auth-page-shell flex flex-1 bg-background ${compact ? "auth-page-shell--signup items-start py-4 sm:py-8 lg:py-10" : "items-start py-5 sm:items-center sm:py-16 lg:py-20"}`}>
       <Container>
         <div className="mx-auto w-full max-w-md">
           <div className="text-center">
@@ -31,7 +33,7 @@ export function AuthPageShell({
             </p>
           </div>
 
-          <Card className="auth-page-card mt-5 p-4 sm:mt-8 sm:p-8" padding="none">
+          <Card className={`auth-page-card ${compact ? "mt-4 p-3 sm:mt-6 sm:p-6" : "mt-5 p-4 sm:mt-8 sm:p-8"}`} padding="none">
             {children}
           </Card>
         </div>
