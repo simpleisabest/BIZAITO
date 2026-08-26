@@ -11,7 +11,13 @@
     "check:type": "tsc --noEmit",
     "check:lint": "eslint",
     "check:build": "next build",
-    "check:diff": "git diff --check"
+    "check:diff": "git diff --check",
+    "backup:snapshot": "node scripts/safety/safety.mjs backup:snapshot",
+    "backup:db": "node scripts/safety/safety.mjs backup:db",
+    "safety:check": "node scripts/safety/safety.mjs safety:check",
+    "checkpoint:stable": "node scripts/safety/safety.mjs checkpoint:stable",
+    "checkpoint:list": "node scripts/safety/safety.mjs checkpoint:list",
+    "recovery:status": "node scripts/safety/safety.mjs recovery:status"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.4",
