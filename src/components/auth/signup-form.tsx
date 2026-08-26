@@ -124,7 +124,7 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
             aria-controls="signup-password signup-password-confirmation"
             aria-pressed={showPassword}
             onClick={() => setShowPassword((current) => !current)}
-            className="min-h-11 rounded-md px-2 text-sm font-semibold text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="min-h-10 rounded-[var(--radius-button)] px-2 text-sm font-semibold text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             {showPassword ? "숨기기" : "표시"}
           </button>

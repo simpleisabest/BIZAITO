@@ -19,8 +19,8 @@ export function AuthPageShell({
 }: AuthPageShellProps) {
   return (
     <section className={`auth-page-shell flex flex-1 bg-background ${compact ? "auth-page-shell--signup items-start py-4 sm:py-8 lg:py-10" : "items-start py-5 sm:items-center sm:py-16 lg:py-20"}`}>
-      <Container>
-        <div className="mx-auto w-full max-w-md">
+      <Container className="min-w-0">
+        <div className="auth-page-content mx-auto min-w-0 w-full max-w-md">
           <div className="text-center">
             <p className="text-[13px] font-semibold leading-[18px] tracking-[0.14em] text-primary">
               {eyebrow}
