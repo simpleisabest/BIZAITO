@@ -30,10 +30,10 @@ export default async function SignupPage({ searchParams }: SignupPageProps) {
 
       <SignupForm nextPath={nextPath} />
 
-      <p className="mt-6 border-t border-border pt-6 text-center text-sm text-text-secondary">
+      <p className="mt-4 border-t border-border pt-4 text-center text-sm text-text-secondary sm:mt-5 sm:pt-5">
         이미 계정이 있으신가요?{" "}
         <Link
-          className="font-semibold text-primary hover:text-primary-hover"
+          className="inline-flex min-h-10 items-center rounded-[var(--radius-button)] px-3 font-semibold text-primary hover:bg-primary-soft hover:text-primary-hover"
           href={nextPath === "/" ? "/login" : `/login?next=${encodeURIComponent(nextPath)}`}
         >
           로그인

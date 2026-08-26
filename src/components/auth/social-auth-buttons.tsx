@@ -93,7 +93,7 @@ export function SocialAuthButtons({ nextPath = "/", compact = false }: SocialAut
       <h2 id="social-auth-title" className="sr-only">
         소셜 계정으로 계속하기
       </h2>
-      <div className={`relative overflow-hidden rounded-2xl border border-primary/10 bg-gradient-to-br from-primary-soft/80 via-white to-[#fff7ed] shadow-[0_12px_32px_rgba(37,99,235,0.08)] ${compact ? "signup-social-card p-3 sm:p-4" : "p-4 sm:p-5"}`}>
+      <div className={`relative overflow-hidden rounded-2xl border border-primary/10 bg-gradient-to-br from-primary-soft/80 via-white to-[#fff7ed] shadow-[0_12px_32px_rgba(37,99,235,0.08)] ${compact ? "signup-social-card py-3 sm:py-4" : "p-4 sm:p-5"}`}>
         <span
           aria-hidden="true"
           className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-primary via-secondary to-[#f97316] opacity-70"
@@ -111,7 +111,7 @@ export function SocialAuthButtons({ nextPath = "/", compact = false }: SocialAut
           className="absolute -bottom-16 left-1/3 size-32 rounded-full bg-[#f97316]/10 blur-3xl"
         />
 
-        <div className={`relative flex items-center justify-between gap-3 ${compact ? "mb-3" : "mb-4"}`}>
+        <div className={`relative flex items-center justify-between gap-3 px-3 sm:px-4 ${compact ? "mb-3" : "mb-4"}`}>
           <p className="text-xs font-bold tracking-[0.16em] text-primary">간편 회원가입</p>
           <span className="flex items-center gap-1.5" aria-hidden="true">
             <span className="size-1.5 rounded-full bg-primary" />
@@ -128,7 +128,7 @@ export function SocialAuthButtons({ nextPath = "/", compact = false }: SocialAut
               aria-label={provider.label}
               disabled={pendingProvider !== undefined}
               onClick={() => handleProvider(provider.id)}
-              className={`relative flex w-full touch-manipulation items-center justify-center border px-12 font-semibold shadow-sm transition-[transform,box-shadow,background-color,border-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${compact ? "min-h-11 rounded-[14px] py-2 text-sm" : "min-h-12 rounded-xl py-3 text-[16px]"} ${provider.className}`}
+              className={`relative flex w-full touch-manipulation items-center justify-center border px-12 font-semibold shadow-sm transition-[transform,box-shadow,background-color,border-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${compact ? "-mx-px w-[calc(100%+2px)] min-h-11 rounded-[var(--radius-button)] py-2 text-sm" : "min-h-12 rounded-[var(--radius-button)] py-3 text-[16px]"} ${provider.className}`}
             >
               <span
                 aria-hidden="true"
@@ -142,7 +142,7 @@ export function SocialAuthButtons({ nextPath = "/", compact = false }: SocialAut
             </button>
           ))}
         </div>
-        <p aria-live="polite" className="relative mt-3 text-sm text-error">
+        <p aria-live="polite" className="relative mt-3 px-3 text-sm text-error sm:px-4">
           {errorMessage}
         </p>
       </div>

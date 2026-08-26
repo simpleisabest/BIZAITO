@@ -194,7 +194,7 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
         </p>
       </div>
 
-      <p className="rounded-lg bg-surface-subtle px-4 py-3 text-sm leading-6 text-text-secondary">
+      <p className="rounded-[var(--radius-card)] bg-surface-subtle px-4 py-3 text-sm leading-6 text-text-secondary">
         이메일 확인 후 BIZAITO 필수약관 동의 단계로 이동합니다.
       </p>
 
