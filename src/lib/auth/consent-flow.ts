@@ -1,6 +1,8 @@
 export const socialSignupProviders = ["google", "kakao", "naver", "apple"] as const;
+export const signupProviders = ["email", ...socialSignupProviders] as const;
 
 export type SocialSignupProvider = (typeof socialSignupProviders)[number];
+export type SignupProvider = (typeof signupProviders)[number];
 
 export type ConsentFlowState =
   | "AUTH_REQUIRED"
@@ -42,4 +44,8 @@ export function resolveConsentFlowState({
 
 export function isSocialSignupProvider(value: string | undefined): value is SocialSignupProvider {
   return socialSignupProviders.some((provider) => provider === value);
+}
+
+export function isSignupProvider(value: string | undefined): value is SignupProvider {
+  return signupProviders.some((provider) => provider === value);
 }

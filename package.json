@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check": "node scripts/check.mjs",
+    "check:type": "tsc --noEmit",
+    "check:lint": "eslint",
+    "check:build": "next build",
+    "check:diff": "git diff --check"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.4",

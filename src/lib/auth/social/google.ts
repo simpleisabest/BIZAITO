@@ -1,16 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+import { startSocialOAuth } from "./providers";
+
 export const googleOAuthScopes = "openid email profile";
 
-export async function startGoogleOAuth(
-  supabase: SupabaseClient,
-  redirectTo: string,
-) {
-  return supabase.auth.signInWithOAuth({
-    provider: "google",
-    options: {
-      redirectTo,
-      scopes: googleOAuthScopes,
-    },
-  });
+export function startGoogleOAuth(supabase: SupabaseClient, redirectTo: string) {
+  return startSocialOAuth(supabase, "google", redirectTo);
 }

@@ -8,6 +8,22 @@ BIZAITO는 단기 데모나 정해진 30일 안에 끝내는 연습용 프로젝
 
 이 문서에서 정한 기술, 데이터, 권한, 보안과 모듈 경계는 이후 기능 확장의 기준으로 사용한다. 강의 진행 중 요구사항이 변경되면 구현과 문서를 함께 갱신한다.
 
+이용약관, 개인정보 고지·동의, 역할별 계약, 문서 버전과 동의 증빙은 `docs/project-reference/TERMS_PRIVACY_CONSENT_SYSTEM.md`를 공식 요구사항으로 따른다. 확정되지 않은 법률 문안은 `LEGAL REVIEW REQUIRED`로 관리한다.
+
+Email 및 Social 가입은 `docs/project-reference/AUTH_LEGAL_SECURITY_GATE.md`에 따라 Provider 인증과 BIZAITO Account 활성화를 분리한다. 공통 Consent Gate, 안전한 Account Linking, 탈퇴·Disconnect, Audit와 Release Gate가 검증되기 전 OAuth 성공을 가입 완료로 처리하지 않는다.
+
+Auth와 Onboarding은 `3-Second Signup → Instant Access → Progressive Profile → Progressive Trust → Verification when needed → Strong Transaction Security` 방향을 따른다. 이는 시간 보장이 아니라 내부 UX 목표이며, 가입정보는 최소화하되 중요한 권한·계약·결제·정산의 검증은 사용 시점에 강화한다.
+
+회원 유입과 Referral은 `docs/project-reference/MEMBER_GROWTH_ENGINE.md`를, 가입 이후의 개인화, 기회 발견, 행동, 성과와 재방문 순환은 `docs/project-reference/MEMBER_ENGAGEMENT_ENGINE.md`를 공식 확장 요구사항으로 따른다. 동의 기반 Event Tracking, Audience, Funnel, Retargeting과 AI Exit Analysis는 `docs/project-reference/AUDIENCE_ANALYTICS_ENGINE.md`를 따른다. 각 Engine은 독립적인 책임을 유지하면서 신규 회원 유입과 회원 가치 축적이 다시 추천 및 신규 유입으로 이어지는 하나의 순환 구조로 연결한다.
+
+BIZAITO 완성 및 실제 운영 안정화 이후의 별도 사업 확장은 `docs/project-reference/AI_BUSINESS_WEBSITE_SERVICE.md`를 따른다. 이 사업은 고객별 독립 프로젝트와 환경을 전제로 하며 BIZAITO Production 소스를 고객 사이트에 복제하거나 현재 LESSON 개발 범위에 Website Builder를 추가하지 않는다.
+
+Website Service 이후의 AI Business Automation, Vertical SaaS, White-label과 SaaS Creator Economy 후보는 `docs/project-reference/BUSINESS_AUTOMATION_BACKLOG.md`에서 Product Requirements와 분리해 관리한다. 실제 Paid Pilot과 반복 수요가 검증되기 전 현재 BIZAITO 코드나 LESSON 범위에 추가하지 않는다.
+
+향후 결제·거래·취소·환불·구독·정산은 `docs/project-reference/PAYMENT_TRANSACTION_ARCHITECTURE.md`를 공식 아키텍처로 따른다. PortOne V2를 결제 연동 경계로, 토스페이먼츠를 최초 PG 후보로 검토하되 핵심 Order·Transaction·Settlement 규칙은 특정 Provider에 종속시키지 않는다.
+
+모든 신규 Product와 UI/UX 판단은 `docs/project-reference/AI_UX_80_20_PRINCIPLE.md`의 “80%는 익숙하게, 20%는 BIZAITO답게 차별화한다”는 상위 원칙을 따른다. 차별화는 장식이 아니라 AI Personalization, Automation, Business Connection과 Action Recommendation에서 만들며 이 원칙만으로 현재 화면을 전면 재개발하지 않는다.
+
 ---
 
 ## 최종 MVP 출시 성공 기준
@@ -302,6 +318,12 @@ BIZAITO 확장
 
 ### 4.2 USERS
 
+비밀번호 기반 가입은 최소 8자를 요구하되 대문자나 특수문자를 필수로 강제하지 않는다. 영문 소문자와 숫자 조합을 허용하며 사용자가 대문자, 특수문자와 기타 허용 문자를 포함하는 것도 제한하지 않는다. 향후 취약·유출 비밀번호 차단을 별도 보안 정책으로 검토하고, 소셜 로그인은 비밀번호 입력이 없는 주요 가입 경로로 유지한다.
+
+소셜 인증은 Google, Kakao, Naver, Apple을 목표 Provider로 하며 이메일 회원과 별도 회원 체계를 만들지 않고 동일한 Supabase Auth 사용자와 BIZAITO 프로필에 연결한다. Provider가 같은 이메일을 반환했다는 이유만으로 계정을 자동 병합하지 않으며, 기존 세션 재인증과 Provider 소유권 확인을 거치는 별도 Account Linking 정책을 적용한다. Apple의 이메일 가리기로 발급된 relay email은 임의 변경하거나 다른 계정과 합치지 않고 Apple provider identity와 함께 보존한다.
+
+소셜 신규 가입도 `소셜 인증 → BIZAITO 필수 약관 동의 → 필요한 회원정보 확인 → 가입 완료 → Onboarding` 순서를 따른다. 선택적 마케팅 동의는 필수 약관과 분리한다. 실제 연동 단계에서는 `auth/social/google`, `auth/social/kakao`, `auth/social/naver`, `auth/social/apple`의 Provider별 adapter와 설정을 분리하고, 한 Provider 장애가 이메일 인증이나 다른 Provider에 전파되지 않게 한다. 현재 설치된 Supabase Auth SDK는 Google, Kakao, Apple Provider를 직접 표현하지만 Naver는 기본 Provider에 포함하지 않으므로 별도 OAuth/OIDC 연동 방식을 공식 문서와 보안 정책 검토 후 확정한다.
+
 - 이메일 회원가입과 인증
 - 로그인, 로그아웃과 비밀번호 재설정
 - 사용자 프로필 생성과 수정
@@ -493,6 +515,8 @@ open / matched      → cancelled
 
 핵심 구조는 데이터 설계에 남기지만 실제 구현 시점은 후반 강의의 진행 상태와 MVP 완성도에 따라 판단한다. LESSON 18의 기본 성공 기준에 결제 구현을 강제하지 않는다.
 
+결제 구현은 PG-neutral Payment Service를 먼저 정의한 뒤 PortOne V2 Sandbox, 토스페이먼츠 Test, 서버 검증·Webhook·대사, 취소·환불, ADMIN, 세무문서, 정산, Subscription 순으로 진행한다. 실제 지원범위와 계약조건을 최신 공식 자료로 확인하고 Production 계약·심사 Gate를 통과하기 전에는 실제 결제를 활성화하지 않는다.
+
 ### CONNECT와 COMMUNITY / FEED
 
 - 사용자와 전문가 팔로우
@@ -511,11 +535,14 @@ open / matched      → cancelled
 
 ### ADS
 
-- 광고 상품
+- 광고상품 Ladder: Entry `Ticker Ads`, Standard `Promotion Card`, Premium `Featured Sponsored`, 후속 `Self-Service Ads Platform`
+- Ticker Ads는 짧은 문구와 승인된 Landing URL을 사용하는 저가 Entry 상품 후보로 두며 광고가 없을 때 숨김 또는 BIZAITO 자체 Promotion을 사용한다.
 - 캠페인과 소재
 - 노출 위치
 - 노출과 클릭 기록
 - 과금과 광고주 관리
+- 승인·게시 상태, URL 안전성, 심사·중지와 Referral 회계를 분리한다.
+- 상세 기준은 `docs/project-reference/ADS_MONETIZATION.md`를 따른다.
 
 ### 고급 AI 기능
 
@@ -525,6 +552,34 @@ open / matched      → cancelled
 - 프로젝트 요구사항 자동 정리
 - 프로젝트와 전문가 매칭 보조
 - 사용자용 AI 비즈니스 어시스턴트
+
+### MEMBER ENGAGEMENT ENGINE
+
+- 회원 유입을 가입에서 끝내지 않고 개인화, 기회 발견, 행동, 성과, 기록, 관계, 거래와 재방문으로 연결한다.
+- 로그인 회원의 개인화 시작점인 **TODAY — 오늘의 BIZAITO**와 개인 활동·자산 허브인 **MY BIZAITO**를 후속 Phase로 설계한다.
+- NEWS, TOOLS, PRO, ACADEMY, PROJECTS와 향후 MARKET을 Opportunity Engine 및 Cross-Link Engine으로 연결한다.
+- 저장, 팔로우, 알림, Mission, 설명 가능한 AI Business Score, People Connection과 AI Business Copilot은 독립 모듈로 단계적으로 구현한다.
+- 체류시간은 보조 지표로만 사용하고 재방문, 유의미한 행동, 저장, 팔로우, 학습, 프로젝트, 콘텐츠와 거래 전환을 핵심 KPI 후보로 둔다.
+- 상세 범위, 안전 원칙, 단계별 구현 순서와 LESSON 07 경계는 `docs/project-reference/MEMBER_ENGAGEMENT_ENGINE.md`를 따른다.
+
+### MEMBER GROWTH ENGINE과 Referral
+
+- 회원별 비식별 Referral Link, Social Share, 목적별 Landing, 가입·이메일 인증 후 원래 Context 복귀와 Attribution을 하나의 Growth Loop로 설계한다.
+- 콘텐츠 공유는 HOME으로 일괄 이동시키지 않고 PRO, TOOLS, NEWS, ACADEMY, PROJECTS와 향후 MARKET의 관련 Landing 및 다음 행동으로 연결한다.
+- Referral 기능과 경제적 Reward는 분리하며 초기에는 공유, 유입과 가입 전환 측정을 우선한다.
+- Reward를 도입할 경우 추천자와 피추천인 모두에게 투명한 혜택을 제공하는 Double-sided Referral을 기본으로 하고, 경제적 보상은 직접추천 1단계에만 귀속한다.
+- Credit, Point, 할인, 광고 Credit과 Activity Badge는 서로 다른 회계·세무·환불·유효기간·표시 정책을 검토한 뒤 확정한다.
+- Referral URL, Attribution Window, 보상 조건과 소셜 API는 구현 전 Route·개인정보·법률·세무·광고표시·플랫폼 정책 검토 후 확정한다.
+- 상세 요구사항과 Phase 계획은 `docs/project-reference/MEMBER_GROWTH_ENGINE.md`를 따른다.
+
+### AUDIENCE / FUNNEL ANALYTICS ENGINE
+
+- BIZAITO first-party Event Taxonomy를 중심으로 Traffic, Acquisition, Funnel, Drop-off, Retention, Referral, Campaign, Conversion과 Revenue 분석 기반을 설계한다.
+- Essential, Analytics, Personalization, Advertising 목적을 분리하고 Consent Gate를 통과하지 않은 비필수 tracker와 외부 Pixel은 실행하지 않는다.
+- Audience와 Retargeting은 회원 상태 변화에 따른 제외·이동 규칙과 최소 정보 전달을 기본으로 한다.
+- AI Exit Analysis는 관측 사실, 이상징후, 추정 원인, 신뢰수준과 검증 방법을 구분하며 자동 수정하지 않는다.
+- 실제 Event 수집, DB, Pixel, 광고 계정, Retargeting과 ADMIN Dashboard는 승인된 후속 Phase에서 구현한다.
+- 상세 데이터 계약, 보안·보존 원칙과 Phase 계획은 `docs/project-reference/AUDIENCE_ANALYTICS_ENGINE.md`를 따른다.
 
 ---
 
@@ -863,6 +918,16 @@ MVP에서 반드시 생성하는 테이블이 아니라 후반 강의에서 구�
 - 비밀번호 재설정
 - 인증 콜백과 안전한 리디렉션
 - 인증 오류와 중복 가입 처리
+- Google, Kakao, Naver, Apple 소셜 인증과 안전한 Account Linking. Provider 자격증명과 Callback 정책이 확정되기 전에는 공통 UI와 연결 경계만 준비하며 인증 성공을 모사하지 않는다.
+- 가입 입력은 짧게 유지하고, 관심분야·찾는 것·제공 가능한 것·전문분야와 역량은 가입 후 별도 Onboarding으로 확장할 수 있게 한다.
+- Social First와 최소 Email 가입을 유지하고, 이름·전화번호·회사·직업·사업·PRO·정산정보를 초기 가입조건으로 추가하지 않는다.
+- 가입 직후에는 빈 Dashboard 대신 현재 실제 제공되는 TOOLS, ACADEMY, PRO 또는 PROJECTS 탐색을 첫 행동으로 제안하며 긴 설문은 강제하지 않는다.
+- Progressive Trust Level 1~5에 따라 Profile, 본인확인, PRO/판매자 검증, 계약·결제·정산 보안을 필요한 시점에 단계적으로 적용한다.
+- Social Consent Gate는 Provider Callback 검증과 기존 Account 확인 뒤, Account 활성화 직전에 필수동의만 받는다. 현재 Version에 이미 동의한 기존 회원과 안전한 Provider Link에는 불필요하게 반복 표시하지 않는다.
+- 이 LESSON에서는 Engagement Engine의 데이터 모델이나 TODAY, Opportunity, Mission, Business Score, Copilot, MY BIZAITO 전체를 구현하지 않는다.
+- Referral Link, Social Share API, Attribution, Campaign, Reward와 Referral Dashboard도 이 LESSON에서 구현하지 않는다.
+- Event Tracking, Consent UI, Pixel/Tag, Audience, Funnel, Retargeting과 AI Exit Analysis도 이 LESSON에서 구현하지 않는다.
+- 회원가입 UI는 필수·선택 동의, 전체 동의 편의 기능과 상세보기 확장성을 제공하되 최종 법률문안, Consent DB, 역할별 계약과 전자 고지는 후속 Phase로 넘긴다.
 
 완료 기준: 신규 사용자가 가입부터 재로그인까지 완료할 수 있다.
 
@@ -1139,6 +1204,9 @@ Supabase
 - 기능마다 대상 사용자, 해결 문제와 성공 지표를 먼저 정의한다.
 - 각 LESSON은 사용자가 실제로 끝까지 수행할 수 있는 흐름을 만든다.
 - 승인되지 않은 부가 기능으로 핵심 강의 목표를 흐리지 않는다.
+- Header, Navigation, Auth, Search, Form, Dashboard와 Checkout은 익숙한 Pattern을 우선하고 BIZAITO 차별화는 실제 업무 감소와 서비스 연결에서 검증한다.
+- AI 결과는 관측 사실, 시스템 계산, AI 추천과 AI 추론을 구분하고 중요한 행동에는 사용자 확인과 통제권을 유지한다.
+- 신규 기능은 이해 가능성, 업무 감소, AI 필요성, 서비스 연결, 재방문 가치와 사업가치를 묻는 Differentiation Test를 통과해야 한다.
 
 ### 모듈 경계
 
@@ -1147,6 +1215,11 @@ Supabase
 - 외부 API와 서비스는 전용 연결 계층을 통해 사용한다.
 - 검증된 공통 코드만 shared 또는 lib로 이동한다.
 - MARKET, BILLING과 PROJECTS의 상태와 책임을 섞지 않는다.
+- Engagement 기능은 `today`, `opportunity`, `recommendations`, `missions`, `saved-items`, `follows`, `notifications`, `business-score`, `dashboard`, `copilot` 경계로 분리하고 하나의 거대한 파일이나 서비스로 결합하지 않는다.
+- Growth Engine은 유입·가입·신규 회원 획득을, Engagement Engine은 개인화·행동·성과·관계·재방문을 주 책임으로 하되, 추천과 신규 유입으로 이어지는 순환 지점은 명시적인 인터페이스로 연결한다.
+- Referral 구현은 `referral`, `social-share`, `landing`, `attribution`, `campaign`, `reward`, `referral-analytics`, `abuse-detection` 경계로 분리하고 경제적 Reward가 기본 Referral과 Attribution을 오염시키지 않게 한다.
+- 분석 기능은 `analytics`, `events`, `tracking`, `consent`, `attribution`, `audiences`, `retargeting`, `funnels`, `reports`, `experiments` 경계로 분리하며 페이지에 외부 Pixel 코드를 직접 배치하지 않는다.
+- 공식 문서는 `documents`, `document-versions`, `consents`, `contracts`, `delivery-records`, `document-admin` 경계로 분리하며 문안과 버전을 페이지 코드에 하드코딩하지 않는다.
 
 ### 데이터와 변경 관리
 

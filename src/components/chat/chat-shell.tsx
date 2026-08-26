@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { PaperDialog } from "@/components/ui";
 
 type ChatShellProps = {
   onClose: () => void;
@@ -8,33 +8,13 @@ type ChatShellProps = {
 };
 
 export function ChatShell({ onClose, open }: ChatShellProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-
-    if (!dialog) {
-      return;
-    }
-
-    if (open && !dialog.open) {
-      dialog.showModal();
-    } else if (!open && dialog.open) {
-      dialog.close();
-    }
-  }, [open]);
-
   return (
-    <dialog
+    <PaperDialog
       aria-labelledby="chat-shell-title"
-      className="m-auto w-[calc(100%_-_2rem)] max-w-md rounded-2xl border border-primary/15 bg-surface p-0 text-foreground shadow-lg backdrop:bg-slate-950/45"
-      onCancel={onClose}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) {
-          onClose();
-        }
-      }}
-      ref={dialogRef}
+      mobileSheet
+      onRequestClose={onClose}
+      open={open}
+      size="medium"
     >
       <div className="p-6 sm:p-7">
         <div className="flex items-start justify-between gap-4">
@@ -48,6 +28,6 @@ export function ChatShell({ onClose, open }: ChatShellProps) {
           AI Business Copilot 연결을 준비하고 있습니다. 현재는 실제 대화나 AI 답변을 제공하지 않습니다.
         </p>
       </div>
-    </dialog>
+    </PaperDialog>
   );
 }

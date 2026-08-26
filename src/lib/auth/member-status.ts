@@ -1,5 +1,6 @@
 import "server-only";
 
+import { getStoredConsentState } from "@/lib/auth/consent-store";
 import { createClient } from "@/lib/supabase/server";
 
 export async function isActiveMember() {
@@ -11,13 +12,13 @@ export async function isActiveMember() {
       return false;
     }
 
-    const { data: profile, error: profileError } = await supabase
-      .from("profiles")
-      .select("account_status")
-      .eq("id", data.user.id)
-      .maybeSingle();
-
-    return !profileError && profile?.account_status === "active";
+    const consentState = await getStoredConsentState(supabase);
+    return (
+      consentState.data?.accountStatus === "active" &&
+      consentState.data.configurationReady &&
+      consentState.data.requiredConsentCurrent &&
+      !consentState.data.reconsentRequired
+    );
   } catch {
     return false;
   }

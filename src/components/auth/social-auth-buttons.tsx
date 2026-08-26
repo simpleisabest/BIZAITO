@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
-import { startGoogleOAuth } from "@/lib/auth/social/google";
+import type { SocialSignupProvider } from "@/lib/auth/consent-flow";
+import { startSocialOAuth } from "@/lib/auth/social/providers";
 import { createClient } from "@/lib/supabase/client";
 
-type SocialProvider = "apple" | "google" | "kakao" | "naver";
+type SocialProvider = SocialSignupProvider;
 
 const socialProviders: ReadonlyArray<{
   id: SocialProvider;
@@ -38,36 +39,51 @@ const socialProviders: ReadonlyArray<{
   },
 ];
 
-export function SocialAuthButtons() {
+type SocialAuthButtonsProps = {
+  nextPath?: string;
+};
+
+export function SocialAuthButtons({ nextPath = "/" }: SocialAuthButtonsProps) {
+  const requestLock = useRef(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [pendingProvider, setPendingProvider] = useState<SocialProvider>();
 
   async function handleProvider(provider: SocialProvider) {
-    if (provider === "google") {
-      setErrorMessage("");
-      setPendingProvider(provider);
-
-      try {
-        const supabase = createClient();
-        const redirectTo = new URL("/auth/callback", window.location.origin);
-        redirectTo.searchParams.set("next", "/");
-
-        const { error } = await startGoogleOAuth(supabase, redirectTo.toString());
-
-        if (error) {
-          setErrorMessage("Google 로그인을 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.");
-          setPendingProvider(undefined);
-        }
-      } catch {
-        setErrorMessage("Google 로그인 설정이 아직 완료되지 않았습니다.");
-        setPendingProvider(undefined);
-      }
-
+    if (requestLock.current) {
       return;
     }
 
-    if (process.env.NODE_ENV === "development") {
-      console.info(`[BIZAITO] ${provider} 소셜 인증은 아직 연결되지 않았습니다.`);
+    requestLock.current = true;
+    setErrorMessage("");
+    setPendingProvider(provider);
+
+    try {
+      const supabase = createClient();
+      const redirectTo = new URL("/auth/callback", window.location.origin);
+      redirectTo.searchParams.set("provider", provider);
+      redirectTo.searchParams.set("next", nextPath);
+
+      const { error } = await startSocialOAuth(supabase, provider, redirectTo.toString());
+
+      if (error) {
+        setErrorMessage(
+          provider === "google"
+            ? "현재 Google 로그인을 시작할 수 없습니다. 이메일로 계속하거나 잠시 후 다시 시도해 주세요."
+            : `${socialProviders.find((item) => item.id === provider)?.label ?? provider} 로그인을 시작하지 못했습니다. Provider 설정을 확인해 주세요.`,
+        );
+        requestLock.current = false;
+        setPendingProvider(undefined);
+      }
+    } catch {
+      requestLock.current = false;
+      const providerLabel =
+        provider === "google"
+          ? "Google"
+          : socialProviders.find((item) => item.id === provider)?.label ?? provider;
+      setErrorMessage(
+        `현재 ${providerLabel} 로그인을 사용할 수 없습니다. 이메일로 계속하거나 잠시 후 다시 시도해 주세요.`,
+      );
+      setPendingProvider(undefined);
     }
   }
 
@@ -108,7 +124,6 @@ export function SocialAuthButtons() {
             <button
               key={provider.id}
               type="button"
-              aria-disabled={provider.id === "google" ? undefined : "true"}
               aria-label={provider.label}
               disabled={pendingProvider !== undefined}
               onClick={() => handleProvider(provider.id)}
@@ -121,7 +136,7 @@ export function SocialAuthButtons() {
                 <SocialBrandIcon provider={provider.id} />
               </span>
               <span className="whitespace-nowrap">
-                {pendingProvider === provider.id ? "Google로 이동 중..." : provider.label}
+                {pendingProvider === provider.id ? `${provider.label}로 이동 중...` : provider.label}
               </span>
             </button>
           ))}

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 
+import { TickerAds, type TickerAd } from "@/components/ads/ticker-ads";
 import { Card } from "@/components/ui";
 
 export type PromotionSlotProps = {
@@ -14,6 +15,8 @@ export type PromotionSlotProps = {
   active: boolean;
   sponsored: boolean;
   status?: string;
+  tickerAds?: readonly TickerAd[];
+  tickerFallback?: TickerAd;
 };
 
 export function PromotionSlot({
@@ -25,6 +28,8 @@ export function PromotionSlot({
   active,
   sponsored,
   status = "Coming Soon",
+  tickerAds = [],
+  tickerFallback,
 }: PromotionSlotProps) {
   if (!active) {
     return null;
@@ -36,6 +41,7 @@ export function PromotionSlot({
       className="flex h-full min-w-0 flex-col overflow-hidden border-secondary/20 bg-gradient-to-br from-surface via-surface to-secondary-soft/60"
       data-sponsored={sponsored || undefined}
       padding="sm"
+      hoverable
     >
       {image ? <div className="mb-4 overflow-hidden rounded-lg">{image}</div> : null}
 
@@ -50,9 +56,13 @@ export function PromotionSlot({
         {description}
       </p>
 
-      <p className="mt-3 border-t border-border pt-2 text-xs font-medium text-text-muted">
-        {sponsored ? "Sponsored / 광고 영역으로 확장 예정" : "프로모션 영역으로 확장 예정"}
-      </p>
+      {sponsored ? (
+        <TickerAds ads={tickerAds} fallback={tickerFallback} />
+      ) : (
+        <p className="mt-3 border-t border-border pt-2 text-xs font-medium text-text-muted">
+          프로모션 영역으로 확장 예정
+        </p>
+      )}
 
       {href ? (
         <Link

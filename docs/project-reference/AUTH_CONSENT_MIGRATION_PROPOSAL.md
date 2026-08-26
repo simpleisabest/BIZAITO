@@ -1,5 +1,29 @@
 # AUTH / CONSENT DATA MIGRATION PROPOSAL
 
+## 2026-08-25 Shared Signup Consent 보완안
+
+상세 SQL 후보는 `supabase/proposals/20260825190000_create_versioned_consent_engine.sql`에 작성했다. 이 파일은 **PROPOSAL / LOCAL VALIDATION ONLY**이며 자동 migration 대상이 아니고 Production에 적용하지 않았다.
+
+영향 범위:
+
+- `profiles.account_status`에 `consent_pending` 추가
+- `legal_documents`, `consent_records` 추가
+- 본인 Consent 조회 RLS와 Published 문서 조회 RLS 추가
+- Provider Identity 검증, Pending 초기화, Consent 상태 판정, 원자적 활성화 RPC 추가
+- 과거 동의는 갱신하지 않고 문서 Version별 Evidence를 추가
+- 이용약관, 가입 개인정보 필수동의와 향후 이메일/SMS 광고성 정보 선택동의를 문서 유형별로 분리
+- 선택동의 철회 시 기존 Evidence를 삭제하지 않고 `withdrawn_at`을 남긴 뒤 향후 재동의 Evidence를 추가할 수 있는 구조
+
+필수 선행조건:
+
+1. 최종 이용약관/개인정보 문서와 Version의 법률 승인
+2. Published 문서 등록 권한과 운영 절차 확정
+3. Local DB에서 RLS/RPC 및 rollback 검증
+4. 기존 `active` Profile의 Legacy Consent 전환 정책 확정
+5. Production 백업·점검창·관측·rollback 승인
+
+Rollback은 신규 RPC 권한 회수 및 함수 제거, Policy 제거, 신규 Table 제거, `profiles_account_status_check` 원복 순서로 별도 검증 SQL을 준비해야 한다. 적용 전에는 기존 `active` 회원의 상태 전환과 Backfill 영향을 확인한다. Consent Evidence가 생성된 뒤에는 감사기록 보존 의무를 검토하지 않고 단순 삭제해서는 안 된다.
+
 ## 상태
 
 `PROPOSAL ONLY — NOT APPROVED / NOT EXECUTED`
@@ -24,6 +48,7 @@ Provider Identity는 Supabase `auth.identities`를 원본으로 우선 사용한
 - 문서의 `(document_type, version)` 고유성
 - 한 Consent Evidence의 문서 Version 외래키
 - 사용자 본인 조회와 선택 동의 변경 범위 제한
+- Client 직접 insert/update/delete는 허용하지 않고 검증된 `security definer` RPC만 쓰기 허용
 - Published 문서와 과거 Consent의 수정·삭제 제한
 - ADMIN 작성, Legal 승인과 Publish 권한 분리
 - Security Audit append-only와 최소 관리자 접근

@@ -4,6 +4,7 @@ export type NavigationItem = Readonly<{
   id: string;
   label: string;
   href: NavigationHref;
+  emphasis?: "primary";
 }>;
 
 export type FooterNavigationGroup = Readonly<{
@@ -13,22 +14,27 @@ export type FooterNavigationGroup = Readonly<{
 
 export const publicServiceNavigation = {
   home: { id: "home", label: "HOME", href: "/" },
+  data: { id: "data", label: "DATA", href: "/data" },
   pro: { id: "pro", label: "PRO", href: "/pro" },
   tools: { id: "tools", label: "TOOLS", href: "/tools" },
   news: { id: "news", label: "NEWS", href: "/news" },
   academy: { id: "academy", label: "ACADEMY", href: "/academy" },
   projects: { id: "projects", label: "PROJECTS", href: "/projects" },
+  market: { id: "market", label: "MARKET", href: "/market" },
+  aiSales: { id: "ai-sales", label: "AI SALES", href: "/ai-sales", emphasis: "primary" },
 } as const satisfies Record<string, NavigationItem>;
 
 export type PublicServiceId = keyof typeof publicServiceNavigation;
 
 export const mainNavigation = [
-  publicServiceNavigation.home,
-  publicServiceNavigation.pro,
+  publicServiceNavigation.data,
   publicServiceNavigation.tools,
-  publicServiceNavigation.news,
+  publicServiceNavigation.pro,
   publicServiceNavigation.academy,
   publicServiceNavigation.projects,
+  publicServiceNavigation.market,
+  publicServiceNavigation.news,
+  publicServiceNavigation.aiSales,
 ] as const satisfies readonly NavigationItem[];
 
 const supportNavigation = [

@@ -1,38 +1,90 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
+import { FormEvent, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui";
+import { getSafeNextPath } from "@/lib/auth/safe-redirect";
+import { createClient } from "@/lib/supabase/client";
 
 const inputClassName =
   "mt-2 min-h-12 w-full rounded-lg border border-border-strong bg-surface px-4 py-3 text-base text-foreground shadow-sm outline-none placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary-soft";
 
-export function SignupForm() {
+type SignupFormProps = {
+  nextPath?: string;
+};
+
+export function SignupForm({ nextPath = "/" }: SignupFormProps) {
+  const router = useRouter();
+  const submitLock = useRef(false);
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirmation, setPasswordConfirmation] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [acceptedTerms, setAcceptedTerms] = useState(false);
-  const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
-  const [emailMarketing, setEmailMarketing] = useState(false);
-  const [smsMarketing, setSmsMarketing] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [statusMessage, setStatusMessage] = useState("");
+  const [isError, setIsError] = useState(false);
 
+  const normalizedEmail = email.trim();
+  const hasEmail = normalizedEmail.length > 0;
+  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail);
   const isLongEnough = password.length >= 8;
   const hasConfirmation = passwordConfirmation.length > 0;
   const passwordsMatch = hasConfirmation && password === passwordConfirmation;
-  const allConsentsAccepted =
-    acceptedTerms && acceptedPrivacy && emailMarketing && smsMarketing;
-  const canContinue = isLongEnough && passwordsMatch && acceptedTerms && acceptedPrivacy;
+  const canContinue =
+    isEmailValid && isLongEnough && passwordsMatch && !isSubmitting;
 
-  function setAllConsents(checked: boolean) {
-    setAcceptedTerms(checked);
-    setAcceptedPrivacy(checked);
-    setEmailMarketing(checked);
-    setSmsMarketing(checked);
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (!canContinue || submitLock.current) {
+      return;
+    }
+
+    submitLock.current = true;
+    setIsSubmitting(true);
+    setIsError(false);
+    setStatusMessage("");
+
+    try {
+      const supabase = createClient();
+      const safeNextPath = getSafeNextPath(nextPath);
+      const confirmUrl = new URL("/auth/confirm", window.location.origin);
+      confirmUrl.searchParams.set("next", safeNextPath);
+      const { data, error } = await supabase.auth.signUp({
+        email: normalizedEmail,
+        password,
+        options: { emailRedirectTo: confirmUrl.toString() },
+      });
+
+      if (error) {
+        setIsError(true);
+        setStatusMessage(getSafeSignupError(error));
+        setIsSubmitting(false);
+        return;
+      }
+
+      if (data.session) {
+        router.push(
+          `/signup/consent?provider=email&next=${encodeURIComponent(safeNextPath)}`,
+        );
+        return;
+      }
+
+      setStatusMessage(
+        "입력한 이메일로 확인 링크를 보냈습니다. 이메일 확인 후 필수동의를 완료해 주세요.",
+      );
+    } catch {
+      setIsError(true);
+      setStatusMessage("회원가입을 시작하지 못했습니다. 네트워크 상태를 확인하고 다시 시도해 주세요.");
+    } finally {
+      submitLock.current = false;
+      setIsSubmitting(false);
+    }
   }
 
   return (
-    <form className="space-y-5">
+    <form className="space-y-5" onSubmit={handleSubmit}>
       <div>
         <label htmlFor="signup-email" className="text-sm font-semibold text-foreground">
           이메일
@@ -42,10 +94,24 @@ export function SignupForm() {
           name="email"
           type="email"
           autoComplete="email"
+          inputMode="email"
           placeholder="name@example.com"
           required
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          aria-describedby="signup-email-help"
+          aria-invalid={hasEmail && !isEmailValid}
           className={inputClassName}
         />
+        <p
+          aria-live="polite"
+          className={`mt-2 text-sm ${hasEmail && !isEmailValid ? "text-error" : "text-text-muted"}`}
+          id="signup-email-help"
+        >
+          {hasEmail && !isEmailValid
+            ? "올바른 이메일 주소를 입력해 주세요."
+            : "가입과 이메일 확인에 사용할 주소를 입력해 주세요."}
+        </p>
       </div>
 
       <div>
@@ -58,7 +124,7 @@ export function SignupForm() {
             aria-controls="signup-password signup-password-confirmation"
             aria-pressed={showPassword}
             onClick={() => setShowPassword((current) => !current)}
-            className="text-sm font-semibold text-primary hover:text-primary-hover"
+            className="min-h-11 rounded-md px-2 text-sm font-semibold text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             {showPassword ? "숨기기" : "표시"}
           </button>
@@ -128,100 +194,40 @@ export function SignupForm() {
         </p>
       </div>
 
-      <fieldset className="rounded-lg border border-border bg-surface-subtle p-4">
-        <legend className="px-1 text-sm font-semibold text-foreground">약관 및 동의</legend>
-        <label className="flex cursor-pointer items-center gap-3 border-b border-border pb-3 text-sm font-semibold text-foreground">
-          <input
-            type="checkbox"
-            name="allConsents"
-            checked={allConsentsAccepted}
-            onChange={(event) => setAllConsents(event.target.checked)}
-            className="size-4 shrink-0 accent-primary"
-          />
-          전체 동의
-        </label>
+      <p className="rounded-lg bg-surface-subtle px-4 py-3 text-sm leading-6 text-text-secondary">
+        이메일 확인 후 BIZAITO 필수약관 동의 단계로 이동합니다.
+      </p>
 
-        <div className="mt-3 space-y-3">
-          <ConsentItem
-            checked={acceptedTerms}
-            href="/legal#terms"
-            label="[필수] BIZAITO(비자이토) 이용약관 동의"
-            name="requiredTerms"
-            onChange={setAcceptedTerms}
-            required
-          />
-          <ConsentItem
-            checked={acceptedPrivacy}
-            href="/legal#privacy-consent"
-            label="[필수] 개인정보 수집·이용 관련 고지 확인"
-            name="requiredPrivacy"
-            onChange={setAcceptedPrivacy}
-            required
-          />
-          <div className="border-t border-border pt-3">
-            <p className="mb-3 text-xs font-bold tracking-wide text-text-muted">
-              선택 광고성 정보 수신
-            </p>
-            <div className="space-y-3">
-              <ConsentItem
-                checked={emailMarketing}
-                href="/legal#marketing-email"
-                label="[선택] 이메일 광고성 정보 수신 동의"
-                name="emailMarketing"
-                onChange={setEmailMarketing}
-              />
-              <ConsentItem
-                checked={smsMarketing}
-                href="/legal#marketing-sms"
-                label="[선택] SMS 광고성 정보 수신 동의"
-                name="smsMarketing"
-                onChange={setSmsMarketing}
-              />
-            </div>
-          </div>
-        </div>
-      </fieldset>
-
-      <Button type="button" size="lg" className="w-full" disabled={!canContinue}>
-        회원가입
+      <Button type="submit" size="lg" className="w-full" disabled={!canContinue}>
+        {isSubmitting ? "회원가입 처리 중..." : "회원가입"}
       </Button>
+
+      <p
+        aria-live="polite"
+        className={`min-h-6 text-sm leading-6 ${isError ? "text-error" : "text-success"}`}
+      >
+        {statusMessage}
+      </p>
     </form>
   );
 }
 
-type ConsentItemProps = {
-  checked: boolean;
-  href: string;
-  label: string;
-  name: string;
-  onChange: (checked: boolean) => void;
-  required?: boolean;
-};
+function getSafeSignupError(error: { code?: string; message: string; status?: number }) {
+  if (error.status === 429) {
+    return "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.";
+  }
 
-function ConsentItem({
-  checked,
-  href,
-  label,
-  name,
-  onChange,
-  required = false,
-}: ConsentItemProps) {
-  return (
-    <div className="flex items-start justify-between gap-3 text-sm leading-6">
-      <label className="flex cursor-pointer items-start gap-3 text-text-secondary">
-        <input
-          type="checkbox"
-          name={name}
-          required={required}
-          checked={checked}
-          onChange={(event) => onChange(event.target.checked)}
-          className="mt-1 size-4 shrink-0 accent-primary"
-        />
-        <span>{label}</span>
-      </label>
-      <Link href={href} className="shrink-0 font-semibold text-primary hover:text-primary-hover">
-        보기
-      </Link>
-    </div>
-  );
+  if (error.code === "weak_password") {
+    return "비밀번호가 보안 요구사항을 충족하지 않습니다. 더 안전한 비밀번호를 사용해 주세요.";
+  }
+
+  if (error.code === "email_address_invalid") {
+    return "올바른 이메일 주소를 입력해 주세요.";
+  }
+
+  if (error.code === "signup_disabled") {
+    return "현재 이메일 회원가입을 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.";
+  }
+
+  return "회원가입을 완료하지 못했습니다. 입력 내용을 확인하거나 잠시 후 다시 시도해 주세요.";
 }

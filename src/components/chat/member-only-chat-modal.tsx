@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 
+import { PaperDialog } from "@/components/ui";
 import { dispatchProductEvent } from "@/lib/analytics/client-events";
 
 type MemberOnlyChatModalProps = {
@@ -11,35 +13,23 @@ type MemberOnlyChatModalProps = {
 };
 
 export function MemberOnlyChatModal({ onClose, open }: MemberOnlyChatModalProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const pathname = usePathname();
+  const returnQuery = `?next=${encodeURIComponent(pathname)}`;
 
   useEffect(() => {
-    const dialog = dialogRef.current;
-
-    if (!dialog) {
-      return;
-    }
-
-    if (open && !dialog.open) {
-      dialog.showModal();
+    if (open) {
       dispatchProductEvent("signup_modal_view", { source: "chatbot" });
-    } else if (!open && dialog.open) {
-      dialog.close();
     }
   }, [open]);
 
   return (
-    <dialog
+    <PaperDialog
       aria-labelledby="member-chat-title"
       aria-describedby="member-chat-description"
-      className="m-auto w-[calc(100%_-_2rem)] max-w-md rounded-2xl border border-primary/15 bg-surface p-0 text-foreground shadow-lg backdrop:bg-slate-950/45"
-      onCancel={onClose}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) {
-          onClose();
-        }
-      }}
-      ref={dialogRef}
+      mobileSheet
+      onRequestClose={onClose}
+      open={open}
+      size="medium"
     >
       <div className="relative overflow-hidden p-6 sm:p-7">
         <div aria-hidden="true" className="absolute -right-12 -top-12 size-32 rounded-full bg-secondary/10 blur-3xl" />
@@ -64,14 +54,14 @@ export function MemberOnlyChatModal({ onClose, open }: MemberOnlyChatModalProps)
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <Link
               className="interactive-button flex min-h-12 items-center justify-center rounded-lg bg-primary px-5 font-bold text-white hover:bg-primary-hover"
-              href="/signup"
+              href={`/signup${returnQuery}`}
               onClick={() => dispatchProductEvent("signup_click", { source: "chatbot" })}
             >
               3초 회원가입
             </Link>
             <Link
               className="interactive-button flex min-h-12 items-center justify-center rounded-lg border border-border-strong bg-white px-5 font-bold text-foreground hover:bg-primary-soft"
-              href="/login"
+              href={`/login${returnQuery}`}
             >
               로그인
             </Link>
@@ -79,6 +69,6 @@ export function MemberOnlyChatModal({ onClose, open }: MemberOnlyChatModalProps)
           <p className="mt-4 text-center text-xs text-text-muted">회원가입은 무료입니다.</p>
         </div>
       </div>
-    </dialog>
+    </PaperDialog>
   );
 }

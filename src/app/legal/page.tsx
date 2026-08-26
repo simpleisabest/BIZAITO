@@ -28,15 +28,33 @@ const legalSections = [
   },
   {
     id: "marketing-email",
-    title: "이메일 광고성 정보 수신 동의 안내",
+    title: "[선택] 이메일 광고성 정보 수신 동의",
     description:
-      "광고성 정보의 내용, 발송 채널, 선택 여부와 철회 방법을 안내하며 동의하지 않아도 일반 회원가입을 제한하지 않습니다.",
+      "BIZAITO의 서비스, 콘텐츠, 혜택 및 이벤트에 관한 광고성 정보를 이메일로 받는 데 동의하는 선택 문서입니다.",
+    details: [
+      ["수신 목적", "BIZAITO 서비스, 콘텐츠, 혜택 및 이벤트 관련 광고성 정보 안내"],
+      ["수신 채널", "이메일"],
+      ["정보의 성격", "서비스 소식, 콘텐츠 추천, 혜택, 프로모션 및 이벤트 안내"],
+      ["선택 여부", "선택사항이며 동의하지 않아도 회원가입과 기본 서비스 이용이 가능합니다."],
+      ["동의 철회", "동의 후에도 철회할 수 있습니다. 실제 철회 화면과 연락처는 운영정책 확정 후 안내합니다."],
+      ["시행일", "2026-08-26 (LOCAL TEST)"],
+      ["문서 Version", "local-test-2026-08-26"],
+    ],
   },
   {
     id: "marketing-sms",
-    title: "SMS 광고성 정보 수신 동의 안내",
+    title: "[선택] SMS 광고성 정보 수신 동의",
     description:
-      "SMS 기반 광고성 정보의 내용, 선택 여부와 철회 방법을 안내하며 이메일 수신 동의와 독립적으로 관리할 예정입니다.",
+      "BIZAITO의 서비스, 콘텐츠, 혜택 및 이벤트에 관한 광고성 정보를 SMS로 받는 데 동의하는 선택 문서입니다.",
+    details: [
+      ["수신 목적", "BIZAITO 서비스, 콘텐츠, 혜택 및 이벤트 관련 광고성 정보 안내"],
+      ["수신 채널", "SMS"],
+      ["정보의 성격", "서비스 소식, 콘텐츠 추천, 혜택, 프로모션 및 이벤트 안내"],
+      ["선택 여부", "선택사항이며 동의하지 않아도 회원가입과 기본 서비스 이용이 가능합니다."],
+      ["동의 철회", "동의 후에도 철회할 수 있습니다. 실제 철회 화면과 연락처는 운영정책 확정 후 안내합니다."],
+      ["시행일", "2026-08-26 (LOCAL TEST)"],
+      ["문서 Version", "local-test-2026-08-26"],
+    ],
   },
 ] as const;
 
@@ -79,6 +97,16 @@ export default function LegalCenterPage() {
                 <p className="mt-3 text-sm leading-7 text-text-secondary sm:text-base">
                   {section.description}
                 </p>
+                {"details" in section ? (
+                  <dl className="mt-5 divide-y divide-border rounded-xl border border-border bg-surface-subtle px-4">
+                    {section.details.map(([label, value]) => (
+                      <div className="grid gap-1 py-3 sm:grid-cols-[8rem_1fr] sm:gap-4" key={label}>
+                        <dt className="text-sm font-bold text-foreground">{label}</dt>
+                        <dd className="text-sm leading-6 text-text-secondary">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
               </Card>
             ))}
           </div>

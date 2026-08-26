@@ -12,6 +12,18 @@ const services = [
   { name: "PROJECTS", description: "AI 전문가와 실제 프로젝트를 연결합니다.", href: "/projects", cta: "프로젝트 보기" },
 ] as const;
 
+const tickerAds = [] as const;
+
+const tickerFallback = {
+  id: "bizaito-house-promotion",
+  advertiser: "BIZAITO",
+  title: "BIZAITO 서비스 둘러보기",
+  shortText: "AI 비즈니스 기회와 서비스를 한곳에서 확인하세요",
+  targetUrl: "#services",
+  status: "ACTIVE",
+  housePromotion: true,
+} as const;
+
 export default function Home() {
   return (
     <div className="min-w-0 flex-1 bg-background text-foreground">
@@ -112,6 +124,8 @@ export default function Home() {
                 label="PROMOTION"
                 sponsored
                 title="BIZAITO Spotlight"
+                tickerAds={tickerAds}
+                tickerFallback={tickerFallback}
               />
             </li>
           </ul>

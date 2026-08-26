@@ -2,28 +2,39 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AuthPageShell } from "@/components/auth/auth-page-shell";
-import { SocialAuthButtons } from "@/components/auth/social-auth-buttons";
 import { SignupForm } from "@/components/auth/signup-form";
+import { SocialAuthButtons } from "@/components/auth/social-auth-buttons";
+import { getSafeNextPath } from "@/lib/auth/safe-redirect";
 
 export const metadata: Metadata = {
   title: "회원가입",
   description: "BIZAITO 계정 회원가입 화면",
 };
 
-export default function SignupPage() {
+type SignupPageProps = {
+  searchParams: Promise<{ next?: string }>;
+};
+
+export default async function SignupPage({ searchParams }: SignupPageProps) {
+  const { next } = await searchParams;
+  const nextPath = getSafeNextPath(next);
+
   return (
     <AuthPageShell
+      description="하나의 계정으로 BIZAITO의 서비스를 시작하세요."
       eyebrow="JOIN BIZAITO"
       title="회원가입"
-      description="하나의 계정으로 BIZAITO의 서비스를 시작하세요."
     >
-      <SocialAuthButtons />
+      <SocialAuthButtons nextPath={nextPath} />
 
-      <SignupForm />
+      <SignupForm nextPath={nextPath} />
 
       <p className="mt-6 border-t border-border pt-6 text-center text-sm text-text-secondary">
         이미 계정이 있으신가요?{" "}
-        <Link href="/login" className="font-semibold text-primary hover:text-primary-hover">
+        <Link
+          className="font-semibold text-primary hover:text-primary-hover"
+          href={nextPath === "/" ? "/login" : `/login?next=${encodeURIComponent(nextPath)}`}
+        >
           로그인
         </Link>
       </p>

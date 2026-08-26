@@ -25,7 +25,7 @@ export function MobileNavigation({ actions }: MobileNavigationProps) {
 
   return (
     <div
-      className="md:hidden"
+      className="lg:hidden"
       onKeyDown={(event) => {
         if (event.key === "Escape" && isOpen) {
           closeMenu();
@@ -69,8 +69,10 @@ export function MobileNavigation({ actions }: MobileNavigationProps) {
                     href={item.href}
                     aria-current={isCurrent ? "page" : undefined}
                     onClick={closeMenu}
-                    className={`block rounded-lg px-3 py-3 text-sm font-semibold ${
-                      isCurrent
+                    className={`interactive-button block rounded-lg px-3 py-3 text-sm font-semibold ${
+                      "emphasis" in item && item.emphasis === "primary"
+                        ? "bg-brand-gradient text-white shadow-sm"
+                        : isCurrent
                         ? "bg-primary-soft text-primary"
                         : "text-text-secondary hover:bg-surface-subtle hover:text-foreground"
                     }`}

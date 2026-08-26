@@ -22,10 +22,10 @@ export function SearchResults({ hasSearched, onResultClick, query, results }: Se
       {results.length > 0 ? (
         <ul className="divide-y divide-border" aria-label="통합검색 결과">
           {results.map((item) => (
-            <li key={item.href}>
+            <li key={item.url}>
               <Link
                 className="group flex min-h-16 items-center gap-3 px-4 py-3 hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
-                href={item.href}
+                href={item.url}
                 onClick={() => onResultClick(item)}
               >
                 <span className="rounded-md bg-primary-soft px-2 py-1 text-xs font-bold text-primary">

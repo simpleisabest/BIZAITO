@@ -33,6 +33,15 @@ export function ChatbotLauncher({ isMember }: ChatbotLauncherProps) {
     }
   }, []);
 
+  useEffect(() => {
+    function handleExternalOpen() {
+      handleOpen();
+    }
+
+    window.addEventListener("bizaito:open-chatbot", handleExternalOpen);
+    return () => window.removeEventListener("bizaito:open-chatbot", handleExternalOpen);
+  });
+
   function handleOpen() {
     dispatchProductEvent("chatbot_click", { member: isMember });
     if (isMember) {
