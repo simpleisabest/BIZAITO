@@ -1,0 +1,11 @@
+{
+  "expectedProjectRef": "hluhlcfrikryaqzmoqat",
+  "environment": "production",
+  "backupRoot": "C:\\BIZAITO_BACKUP",
+  "schemas": ["public", "storage"],
+  "minimumSchemaBytes": 1024,
+  "verifiedBackupMaxAgeMinutes": 60,
+  "dataBackup": { "enabled": false, "requiresExplicitApproval": true },
+  "retention": { "daily": 7, "weekly": 4, "monthly": 12, "preApply": "never-delete", "manual": "never-delete" },
+  "safeApply": { "requireExplicitApprovalToken": true, "requireSinglePendingMigration": true, "requireCleanBackupVerification": true }
+}

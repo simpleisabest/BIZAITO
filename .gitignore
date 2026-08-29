@@ -43,3 +43,6 @@ next-env.d.ts
 
 # local recovery artifacts (may contain development data; never commit)
 /.codex/checkpoints/
+
+# BIZAITO database backups (schema dumps, data, manifests, and logs)
+/backups/

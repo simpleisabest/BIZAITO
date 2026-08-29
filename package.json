@@ -18,7 +18,16 @@
     "safety:check": "node scripts/safety/safety.mjs safety:check",
     "checkpoint:stable": "node scripts/safety/safety.mjs checkpoint:stable",
     "checkpoint:list": "node scripts/safety/safety.mjs checkpoint:list",
-    "recovery:status": "node scripts/safety/safety.mjs recovery:status"
+    "recovery:status": "node scripts/safety/safety.mjs recovery:status",
+    "db:preflight": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/database-safety/preflight.ps1",
+    "db:backup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/database-safety/backup.ps1",
+    "db:verify-backup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/database-safety/verify-backup.ps1",
+    "db:safe-apply": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/database-safety/safe-apply.ps1",
+    "db:postcheck": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/database-safety/postcheck.ps1",
+    "db:backup-status": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/database-safety/backup-status.ps1",
+    "db:retention": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/database-safety/retention.ps1",
+    "db:scheduled-backup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/database-safety/scheduled-backup.ps1",
+    "db:end-of-day-backup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/database-safety/end-of-day-backup.ps1"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.4",
