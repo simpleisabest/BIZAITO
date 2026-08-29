@@ -12,6 +12,7 @@
     "check:lint": "eslint",
     "check:build": "next build",
     "check:diff": "git diff --check",
+    "test:auth-consent": "node --experimental-strip-types --test scripts/test-auth-consent.mjs",
     "backup:snapshot": "node scripts/safety/safety.mjs backup:snapshot",
     "backup:db": "node scripts/safety/safety.mjs backup:db",
     "safety:check": "node scripts/safety/safety.mjs safety:check",
