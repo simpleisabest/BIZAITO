@@ -44,3 +44,15 @@ search_queries, zero_result_queries, click_events, conversions, page_views
 
 ## Compliance
 consent_logs, admin_logs, moderation_logs, deletion_requests
+
+## Administrator Authorization (ADMIN-00)
+
+- `roles`, `user_roles`: existing assignment model; no existing `admin` is
+  automatically promoted to `super_admin`.
+- `permissions`, `role_permissions`: extensible role-to-permission mapping.
+- `admin_audit_logs`: append-only administrator security evidence. Application
+  roles have no direct INSERT, UPDATE, or DELETE privilege.
+- `has_admin_permission()`, `get_current_admin_context()`: active-account,
+  authenticated server authorization primitives.
+- `bootstrap_super_admin()`: service-role-only, explicit UUID, first-assignment
+  bootstrap. It is not a client or general role-management API.

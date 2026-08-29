@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { Footer, Header } from "@/components/layout";
+import { RouteAwareShell } from "@/components/layout/route-aware-shell";
 import { ChatbotLauncher } from "@/components/chat/chatbot-launcher";
 import { GlobalSearch } from "@/components/search/global-search";
 import { getCurrentMemberAccess } from "@/lib/auth/member-access";
@@ -41,11 +42,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        <Header initialIsAuthenticated={isAuthenticated} />
-        <GlobalSearch />
-        <main className="flex min-w-0 w-full flex-1 flex-col">{children}</main>
-        <Footer />
-        <ChatbotLauncher isMember={isActiveMember} />
+        <RouteAwareShell
+          header={<Header initialIsAuthenticated={isAuthenticated} />}
+          search={<GlobalSearch />}
+          footer={<Footer />}
+          assistant={<ChatbotLauncher isMember={isActiveMember} />}
+        >
+          {children}
+        </RouteAwareShell>
       </body>
     </html>
   );
