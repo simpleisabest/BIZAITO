@@ -19,7 +19,13 @@ export const metadata: Metadata = {
 };
 
 type SocialConsentPageProps = {
-  searchParams: Promise<{ next?: string; provider?: string }>;
+  searchParams: Promise<{
+    next?: string;
+    provider?: string;
+    requiredAccepted?: string;
+    emailAdvertising?: string;
+    smsAdvertising?: string;
+  }>;
 };
 
 export default async function SocialConsentPage({ searchParams }: SocialConsentPageProps) {
@@ -67,6 +73,11 @@ export default async function SocialConsentPage({ searchParams }: SocialConsentP
     >
       <SocialConsentGate
         configurationReady={configurationReady}
+        initialSelections={{
+          requiredAccepted: params.requiredAccepted === "1",
+          emailAdvertisingAccepted: params.emailAdvertising === "1",
+          smsAdvertisingAccepted: params.smsAdvertising === "1",
+        }}
         nextPath={nextPath}
         optionalDocuments={optionalDocuments}
         provider={provider}

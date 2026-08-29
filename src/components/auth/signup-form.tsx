@@ -1,9 +1,13 @@
 "use client";
 
 import { FormEvent, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui";
+import { ConsentSection, type SignupConsentValues } from "@/components/auth/consent-section";
+import { prepareAuthenticatedMember } from "@/lib/auth/consent-store";
+import { getConsentGatePath } from "@/lib/auth/post-auth-redirect";
 import { getSafeNextPath } from "@/lib/auth/safe-redirect";
 import { createClient } from "@/lib/supabase/client";
 
@@ -24,6 +28,12 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
   const [isError, setIsError] = useState(false);
+  const [signupErrorCode, setSignupErrorCode] = useState<string | undefined>();
+  const [consent, setConsent] = useState<SignupConsentValues>({
+    requiredAccepted: false,
+    emailAdvertisingAccepted: false,
+    smsAdvertisingAccepted: false,
+  });
 
   const normalizedEmail = email.trim();
   const hasEmail = normalizedEmail.length > 0;
@@ -32,7 +42,7 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
   const hasConfirmation = passwordConfirmation.length > 0;
   const passwordsMatch = hasConfirmation && password === passwordConfirmation;
   const canContinue =
-    isEmailValid && isLongEnough && passwordsMatch && !isSubmitting;
+    isEmailValid && isLongEnough && passwordsMatch && consent.requiredAccepted && !isSubmitting;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -45,12 +55,16 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
     setIsSubmitting(true);
     setIsError(false);
     setStatusMessage("");
+    setSignupErrorCode(undefined);
 
     try {
       const supabase = createClient();
       const safeNextPath = getSafeNextPath(nextPath);
       const confirmUrl = new URL("/auth/confirm", window.location.origin);
       confirmUrl.searchParams.set("next", safeNextPath);
+      if (consent.requiredAccepted) confirmUrl.searchParams.set("requiredAccepted", "1");
+      if (consent.emailAdvertisingAccepted) confirmUrl.searchParams.set("emailAdvertising", "1");
+      if (consent.smsAdvertisingAccepted) confirmUrl.searchParams.set("smsAdvertising", "1");
       const { data, error } = await supabase.auth.signUp({
         email: normalizedEmail,
         password,
@@ -59,14 +73,54 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
 
       if (error) {
         setIsError(true);
+        setSignupErrorCode(error.code);
         setStatusMessage(getSafeSignupError(error));
         setIsSubmitting(false);
         return;
       }
 
-      if (data.session) {
+      // Supabase may mask an existing email as a successful signup response
+      // with an empty identities array. Stop before login/consent in that case.
+      const existingAccount = Boolean(data.user && data.user.identities?.length === 0);
+      if (existingAccount) {
+        setIsError(true);
+        setSignupErrorCode("user_already_exists");
+        setStatusMessage("이미 가입된 이메일입니다. 로그인해 주세요.");
+        return;
+      }
+
+      let sessionCreated = Boolean(data.session);
+
+      if (!sessionCreated && data.user) {
+        const { data: loginData, error: loginError } = await supabase.auth.signInWithPassword({
+          email: normalizedEmail,
+          password,
+        });
+
+        if (!loginError && loginData.session) {
+          sessionCreated = true;
+        }
+      }
+
+      if (sessionCreated) {
+        const decision = await prepareAuthenticatedMember(supabase, "email");
+        if (decision.status === "configuration_error") {
+          await supabase.auth.signOut({ scope: "local" });
+          setIsError(true);
+          setStatusMessage("필수동의 상태를 확인할 수 없어 회원가입을 완료하지 않았습니다.");
+          return;
+        }
+        if (decision.status === "restricted") {
+          await supabase.auth.signOut({ scope: "local" });
+          setIsError(true);
+          setStatusMessage("현재 계정 상태에서는 회원가입을 완료할 수 없습니다.");
+          return;
+        }
+
         router.push(
-          `/signup/consent?provider=email&next=${encodeURIComponent(safeNextPath)}`,
+          decision.status === "active"
+            ? safeNextPath
+            : getConsentGatePath("email", safeNextPath, consent),
         );
         return;
       }
@@ -76,6 +130,7 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
       );
     } catch {
       setIsError(true);
+      setSignupErrorCode(undefined);
       setStatusMessage("회원가입을 시작하지 못했습니다. 네트워크 상태를 확인하고 다시 시도해 주세요.");
     } finally {
       submitLock.current = false;
@@ -194,9 +249,11 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
         </p>
       </div>
 
-      <p className="rounded-[var(--radius-card)] bg-surface-subtle px-4 py-3 text-sm leading-6 text-text-secondary">
+      <p className="hidden">
         이메일 확인 후 BIZAITO 필수약관 동의 단계로 이동합니다.
       </p>
+
+      <ConsentSection onChange={setConsent} />
 
       <Button type="submit" size="lg" className="w-full" disabled={!canContinue}>
         {isSubmitting ? "회원가입 처리 중..." : "회원가입"}
@@ -204,17 +261,29 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
 
       <p
         aria-live="polite"
-          className={`min-h-5 text-xs leading-5 ${isError ? "text-error" : "text-success"}`}
+          className={`min-h-5 text-center text-xs leading-5 ${isError ? "text-error" : "text-success"}`}
       >
-        {statusMessage}
+        {statusMessage && <span className="block whitespace-pre-line">{statusMessage}</span>}
+        {signupErrorCode === "user_already_exists" ? (
+          <Link
+            className="mt-2 inline-flex min-h-10 items-center rounded-[var(--radius-button)] px-3 font-semibold text-primary hover:bg-primary-soft"
+            href="/login"
+          >
+            로그인
+          </Link>
+        ) : null}
       </p>
     </form>
   );
 }
 
 function getSafeSignupError(error: { code?: string; message: string; status?: number }) {
+  if (error.code === "user_already_exists") {
+    return "이미 가입된 이메일입니다. 로그인해 주세요.";
+  }
+
   if (error.status === 429) {
-    return "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.";
+    return "요청이 많아 처리하지 못했습니다.\n다시 시도해 주세요.";
   }
 
   if (error.code === "weak_password") {

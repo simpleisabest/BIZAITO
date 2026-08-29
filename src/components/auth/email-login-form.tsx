@@ -1,10 +1,12 @@
 "use client";
 
 import { FormEvent, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui";
-import { beginSignup, getStoredConsentState } from "@/lib/auth/consent-store";
+import { prepareAuthenticatedMember } from "@/lib/auth/consent-store";
+import { getConsentGatePath } from "@/lib/auth/post-auth-redirect";
 import { getSafeNextPath } from "@/lib/auth/safe-redirect";
 import { createClient } from "@/lib/supabase/client";
 
@@ -39,29 +41,30 @@ export function EmailLoginForm({ nextPath = "/" }: { nextPath?: string }) {
         return;
       }
 
-      const { error: beginError } = await beginSignup(supabase, "email");
-      const consentState = await getStoredConsentState(supabase);
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (!sessionData.session) {
+        setErrorMessage("로그인하지 못했습니다. 세션을 확인한 뒤 다시 시도해 주세요.");
+        return;
+      }
 
-      if (beginError || consentState.error || !consentState.data?.configurationReady) {
+      const decision = await prepareAuthenticatedMember(supabase, "email");
+      if (decision.status === "configuration_error") {
         await supabase.auth.signOut({ scope: "local" });
         setErrorMessage("필수동의 상태를 확인할 수 없어 로그인하지 않았습니다.");
         return;
       }
+      if (decision.status === "restricted") {
+        await supabase.auth.signOut({ scope: "local" });
+        setErrorMessage("현재 계정 상태에서는 로그인할 수 없습니다.");
+        return;
+      }
 
       const safeNextPath = getSafeNextPath(nextPath);
-      const state = consentState.data;
-
-      if (
-        state.accountStatus === "active" &&
-        state.requiredConsentCurrent &&
-        !state.reconsentRequired
-      ) {
-        router.push(safeNextPath);
-      } else {
-        router.push(
-          `/signup/consent?provider=email&next=${encodeURIComponent(safeNextPath)}`,
-        );
-      }
+      router.push(
+        decision.status === "active"
+          ? safeNextPath
+          : getConsentGatePath("email", safeNextPath),
+      );
     } catch {
       setErrorMessage("로그인하지 못했습니다. 네트워크 상태를 확인하고 다시 시도해 주세요.");
     } finally {
@@ -91,12 +94,9 @@ export function EmailLoginForm({ nextPath = "/" }: { nextPath?: string }) {
       </div>
 
       <div>
-        <div className="flex items-center justify-between gap-4">
-          <label htmlFor="login-password" className="text-sm font-semibold text-foreground">
-            비밀번호
-          </label>
-          <span className="text-xs font-medium text-text-muted">비밀번호 재설정 준비 중</span>
-        </div>
+        <label htmlFor="login-password" className="text-sm font-semibold text-foreground">
+          비밀번호
+        </label>
         <input
           id="login-password"
           name="password"
@@ -117,6 +117,22 @@ export function EmailLoginForm({ nextPath = "/" }: { nextPath?: string }) {
       <p aria-live="polite" className="min-h-6 text-sm leading-6 text-error">
         {errorMessage}
       </p>
+
+      <nav
+        aria-label="계정 찾기"
+        className="flex min-h-10 items-center justify-center gap-3 border-t border-border pt-4 text-sm"
+      >
+        <Link className="font-semibold text-text-secondary hover:text-primary" href="/auth/find-id">
+          아이디 찾기
+        </Link>
+        <span aria-hidden="true" className="text-border-strong">|</span>
+        <Link
+          className="font-semibold text-text-secondary hover:text-primary"
+          href="/auth/forgot-password"
+        >
+          비밀번호 찾기
+        </Link>
+      </nav>
     </form>
   );
 }

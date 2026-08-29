@@ -1,6 +1,10 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 
 import type { SignupProvider } from "@/lib/auth/consent-flow";
+import {
+  evaluateMemberConsentState,
+  type MemberConsentDecision,
+} from "@/lib/auth/consent-decision";
 import { hasProviderIdentity } from "@/lib/auth/social/providers";
 
 export type StoredConsentState = Readonly<{
@@ -38,6 +42,27 @@ export async function beginSignup(
   provider: SignupProvider,
 ) {
   return supabase.rpc("begin_signup", { signup_provider_value: provider });
+}
+
+export async function prepareAuthenticatedMember(
+  supabase: SupabaseClient,
+  provider: SignupProvider,
+): Promise<MemberConsentDecision> {
+  const { error: beginError } = await beginSignup(supabase, provider);
+  if (beginError) return { status: "configuration_error" };
+
+  return getMemberConsentDecision(supabase);
+}
+
+export async function getMemberConsentDecision(
+  supabase: SupabaseClient,
+): Promise<MemberConsentDecision> {
+  const consentState = await getStoredConsentState(supabase);
+  if (consentState.error || !consentState.data?.configurationReady) {
+    return { status: "configuration_error" };
+  }
+
+  return evaluateMemberConsentState(consentState.data);
 }
 
 export async function getStoredConsentState(

@@ -15,6 +15,11 @@ import { socialProviderConfig } from "@/lib/auth/social/providers";
 
 type SocialConsentGateProps = {
   configurationReady: boolean;
+  initialSelections?: Readonly<{
+    requiredAccepted?: boolean;
+    emailAdvertisingAccepted?: boolean;
+    smsAdvertisingAccepted?: boolean;
+  }>;
   nextPath: string;
   optionalDocuments: OptionalConsentDocuments;
   provider?: SignupProvider;
@@ -24,14 +29,19 @@ const initialState: ConsentActionState = { message: "" };
 
 export function SocialConsentGate({
   configurationReady,
+  initialSelections,
   nextPath,
   optionalDocuments,
   provider,
 }: SocialConsentGateProps) {
-  const [acceptedTerms, setAcceptedTerms] = useState(false);
-  const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
-  const [acceptedEmailAdvertising, setAcceptedEmailAdvertising] = useState(false);
-  const [acceptedSmsAdvertising, setAcceptedSmsAdvertising] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState(initialSelections?.requiredAccepted ?? false);
+  const [acceptedPrivacy, setAcceptedPrivacy] = useState(initialSelections?.requiredAccepted ?? false);
+  const [acceptedEmailAdvertising, setAcceptedEmailAdvertising] = useState(
+    initialSelections?.emailAdvertisingAccepted ?? false,
+  );
+  const [acceptedSmsAdvertising, setAcceptedSmsAdvertising] = useState(
+    initialSelections?.smsAdvertisingAccepted ?? false,
+  );
   const [validationMessage, setValidationMessage] = useState("");
   const [state, formAction, isPending] = useActionState(
     acceptRequiredSocialConsents,
@@ -42,7 +52,8 @@ export function SocialConsentGate({
     allRequiredAccepted &&
     (!optionalDocuments.emailAdvertisingPath || acceptedEmailAdvertising) &&
     (!optionalDocuments.smsAdvertisingPath || acceptedSmsAdvertising);
-  const canSubmit = Boolean(provider) && configurationReady && !isPending;
+  const canSubmit =
+    Boolean(provider) && configurationReady && allRequiredAccepted && !isPending;
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     if (!allRequiredAccepted) {

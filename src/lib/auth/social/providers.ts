@@ -46,6 +46,13 @@ export async function startSocialOAuth(
   provider: SocialSignupProvider,
   redirectTo: string,
 ) {
+  if (provider === "naver" && typeof window !== "undefined") {
+    const url = new URL("/auth/naver/start", window.location.origin);
+    url.searchParams.set("next", redirectTo ? new URL(redirectTo).searchParams.get("next") ?? "/" : "/");
+    window.location.assign(url.toString());
+    return { data: { provider: "naver" }, error: null };
+  }
+
   const config: SocialProviderConfig = socialProviderConfig[provider];
 
   return supabase.auth.signInWithOAuth({

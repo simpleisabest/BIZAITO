@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 };
 
 const safeErrorMessages: Record<string, string> = {
+  account_restricted: "현재 계정 상태에서는 BIZAITO 회원 기능을 이용할 수 없습니다.",
   cancelled: "소셜 로그인이 취소되었습니다. 원할 때 다시 시도할 수 있습니다.",
   configuration: "소셜 로그인 설정을 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.",
   consent_storage_required:

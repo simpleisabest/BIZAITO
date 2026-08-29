@@ -25,11 +25,11 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
       eyebrow="WELCOME BACK"
       title="로그인"
     >
-      <SocialAuthButtons nextPath={nextPath} />
+      <SocialAuthButtons nextPath={nextPath} title="간편 로그인" />
 
       <EmailLoginForm nextPath={nextPath} />
 
-      <p className="mt-6 border-t border-border pt-6 text-center text-sm text-text-secondary">
+      <p className="auth-account-switch mt-5 border-t border-border pt-5 pb-1 text-center text-sm text-text-secondary">
         아직 계정이 없으신가요?{" "}
         <Link
           className="font-semibold text-primary hover:text-primary-hover"

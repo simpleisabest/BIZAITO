@@ -2,13 +2,22 @@ import "server-only";
 
 import { redirect } from "next/navigation";
 
+import { getCurrentMemberAccess } from "@/lib/auth/member-access";
+import { getConsentGatePath } from "@/lib/auth/post-auth-redirect";
 import { createClient } from "@/lib/supabase/server";
 
-export async function requireMemberSession() {
+export async function requireMemberSession(nextPath = "/my") {
+  const access = await getCurrentMemberAccess();
+  if (access.status === "unauthenticated") redirect(`/login?next=${encodeURIComponent(nextPath)}`);
+  if (access.status === "configuration_error") redirect("/auth/error?reason=consent_storage_required");
+  if (access.status === "restricted") redirect("/auth/error?reason=account_restricted");
+  if (access.status === "consent_required") {
+    if (!access.provider) redirect("/auth/error?reason=provider_mismatch");
+    redirect(getConsentGatePath(access.provider, nextPath));
+  }
+
   const supabase = await createClient();
-  const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user) redirect("/login?next=%2Fmy");
-  return { supabase, user: data.user };
+  return { supabase, user: access.user };
 }
 
 export async function getMemberCenterSnapshot() {

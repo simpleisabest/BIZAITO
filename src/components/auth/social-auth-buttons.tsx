@@ -39,12 +39,18 @@ const socialProviders: ReadonlyArray<{
   },
 ];
 
+// Global-first surface: regional provider definitions remain preserved for
+// future Korea-specific entry points, but this shared auth surface exposes
+// Google only. Email auth is rendered by the existing form alongside it.
+const visibleSocialProviders = socialProviders.filter(({ id }) => id === "google");
+
 type SocialAuthButtonsProps = {
   nextPath?: string;
   compact?: boolean;
+  title?: string;
 };
 
-export function SocialAuthButtons({ nextPath = "/", compact = false }: SocialAuthButtonsProps) {
+export function SocialAuthButtons({ nextPath = "/", title = "간편 회원가입" }: SocialAuthButtonsProps) {
   const requestLock = useRef(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [pendingProvider, setPendingProvider] = useState<SocialProvider>();
@@ -59,6 +65,13 @@ export function SocialAuthButtons({ nextPath = "/", compact = false }: SocialAut
     setPendingProvider(provider);
 
     try {
+      if (provider === "naver") {
+        const naverStart = new URL("/auth/naver/start", window.location.origin);
+        naverStart.searchParams.set("next", nextPath);
+        window.location.assign(naverStart.toString());
+        return;
+      }
+
       const supabase = createClient();
       const redirectTo = new URL("/auth/callback", window.location.origin);
       redirectTo.searchParams.set("provider", provider);
@@ -93,7 +106,7 @@ export function SocialAuthButtons({ nextPath = "/", compact = false }: SocialAut
       <h2 id="social-auth-title" className="sr-only">
         소셜 계정으로 계속하기
       </h2>
-      <div className={`relative overflow-hidden rounded-2xl border border-primary/10 bg-gradient-to-br from-primary-soft/80 via-white to-[#fff7ed] shadow-[0_12px_32px_rgba(37,99,235,0.08)] ${compact ? "signup-social-card py-3 sm:py-4" : "p-4 sm:p-5"}`}>
+      <div className="relative overflow-hidden rounded-2xl border border-primary/10 bg-gradient-to-br from-primary-soft/80 via-white to-[#fff7ed] p-3 shadow-[0_12px_32px_rgba(37,99,235,0.08)] sm:p-4">
         <span
           aria-hidden="true"
           className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-primary via-secondary to-[#f97316] opacity-70"
@@ -111,8 +124,8 @@ export function SocialAuthButtons({ nextPath = "/", compact = false }: SocialAut
           className="absolute -bottom-16 left-1/3 size-32 rounded-full bg-[#f97316]/10 blur-3xl"
         />
 
-        <div className={`relative flex items-center justify-between gap-3 px-3 sm:px-4 ${compact ? "mb-3" : "mb-4"}`}>
-          <p className="text-xs font-bold tracking-[0.16em] text-primary">간편 회원가입</p>
+        <div className="relative flex items-center justify-between gap-3 px-3 sm:px-4 mb-3">
+          <p className="text-xs font-bold tracking-[0.16em] text-primary">{title}</p>
           <span className="flex items-center gap-1.5" aria-hidden="true">
             <span className="size-1.5 rounded-full bg-primary" />
             <span className="size-1.5 rounded-full bg-secondary" />
@@ -120,15 +133,15 @@ export function SocialAuthButtons({ nextPath = "/", compact = false }: SocialAut
           </span>
         </div>
 
-        <div className={`relative ${compact ? "space-y-2" : "space-y-3"}`}>
-          {socialProviders.map((provider) => (
+        <div className="relative space-y-2">
+          {visibleSocialProviders.map((provider) => (
             <button
               key={provider.id}
               type="button"
               aria-label={provider.label}
               disabled={pendingProvider !== undefined}
               onClick={() => handleProvider(provider.id)}
-              className={`relative flex w-full touch-manipulation items-center justify-center border px-12 font-semibold shadow-sm transition-[transform,box-shadow,background-color,border-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${compact ? "-mx-px w-[calc(100%+2px)] min-h-11 rounded-[var(--radius-button)] py-2 text-sm" : "min-h-12 rounded-[var(--radius-button)] py-3 text-[16px]"} ${provider.className}`}
+              className={`relative flex min-h-11 w-full touch-manipulation items-center justify-center border px-12 py-2 text-sm font-semibold rounded-[var(--radius-button)] shadow-sm transition-[transform,box-shadow,background-color,border-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${provider.className}`}
             >
               <span
                 aria-hidden="true"
@@ -146,7 +159,7 @@ export function SocialAuthButtons({ nextPath = "/", compact = false }: SocialAut
           {errorMessage}
         </p>
       </div>
-      <div className={`${compact ? "my-4 gap-2" : "my-6 gap-3"} flex items-center`} aria-hidden="true">
+      <div className="my-4 flex items-center gap-2" aria-hidden="true">
         <span className="h-px flex-1 bg-border" />
         <span className="shrink-0 text-xs font-medium text-text-muted">
           또는 이메일로 계속하기

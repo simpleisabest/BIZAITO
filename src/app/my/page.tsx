@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 
-import { MemberDashboardGate, MyDashboard } from "@/components/my";
+import { MyDashboard } from "@/components/my";
 import { Container } from "@/components/ui";
-import { isActiveMember } from "@/lib/auth/member-status";
-import { getMemberCenterSnapshot } from "@/lib/member/member-center";
+import { getMemberCenterSnapshot, requireMemberSession } from "@/lib/member/member-center";
 import { getSalesDashboardData } from "@/lib/sales/activity";
 
 export const metadata: Metadata = {
@@ -15,15 +14,13 @@ export const metadata: Metadata = {
 
 export default async function MyPage() {
   await connection();
-  const member = await isActiveMember();
-  const dashboardData = member
-    ? await Promise.all([getMemberCenterSnapshot(), getSalesDashboardData()])
-    : null;
+  await requireMemberSession("/my");
+  const dashboardData = await Promise.all([getMemberCenterSnapshot(), getSalesDashboardData()]);
 
   return (
     <div className="bg-[linear-gradient(180deg,#f7f9ff_0%,#ffffff_32%)] py-10 sm:py-14">
       <Container>
-        {dashboardData ? <MyDashboard {...dashboardData[0]} sales={dashboardData[1]} /> : <MemberDashboardGate />}
+        <MyDashboard {...dashboardData[0]} sales={dashboardData[1]} />
       </Container>
     </div>
   );

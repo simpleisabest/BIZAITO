@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Link from "next/link";
 
 import { Footer, Header } from "@/components/layout";
 import { ChatbotLauncher } from "@/components/chat/chatbot-launcher";
 import { GlobalSearch } from "@/components/search/global-search";
-import { isActiveMember } from "@/lib/auth/member-status";
+import { getCurrentMemberAccess } from "@/lib/auth/member-access";
 
 import "./globals.css";
 
@@ -30,7 +29,11 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const member = await isActiveMember();
+  const memberAccess = await getCurrentMemberAccess().catch(
+    () => ({ status: "unauthenticated" as const }),
+  );
+  const isAuthenticated = memberAccess.status !== "unauthenticated";
+  const isActiveMember = memberAccess.status === "active";
 
   return (
     <html
@@ -38,20 +41,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        <Header
-          actions={member ? (
-            <Link
-              className="interactive-button inline-flex min-h-10 items-center justify-center rounded-lg border border-primary bg-primary px-2 py-2 text-xs font-semibold text-white hover:border-primary-hover hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:px-4 sm:text-sm"
-              href="/my"
-            >
-              MY BIZAITO
-            </Link>
-          ) : undefined}
-        />
+        <Header initialIsAuthenticated={isAuthenticated} />
         <GlobalSearch />
         <main className="flex min-w-0 w-full flex-1 flex-col">{children}</main>
         <Footer />
-        <ChatbotLauncher isMember={member} />
+        <ChatbotLauncher isMember={isActiveMember} />
       </body>
     </html>
   );

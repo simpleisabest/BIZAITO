@@ -5,10 +5,10 @@ import {
   type SocialSignupProvider,
 } from "@/lib/auth/consent-flow";
 import {
-  beginSignup,
-  getStoredConsentState,
+  prepareAuthenticatedMember,
   verifyProviderIdentity,
 } from "@/lib/auth/consent-store";
+import { getConsentGatePath } from "@/lib/auth/post-auth-redirect";
 import { getSafeNextPath } from "@/lib/auth/safe-redirect";
 import { socialProviderConfig } from "@/lib/auth/social/providers";
 import { recordMemberActivity } from "@/lib/member/activity";
@@ -24,6 +24,11 @@ export async function GET(request: Request) {
     requestUrl.searchParams.get("error") ?? requestUrl.searchParams.get("error_code");
 
   if (oauthError) {
+    logAuthDiagnostic("provider_error", {
+      provider: explicitProvider ?? providerParam ?? "unknown",
+      error: oauthError,
+      errorDescription: requestUrl.searchParams.get("error_description"),
+    });
     return redirectToAuthError(appOrigin, oauthError === "access_denied" ? "cancelled" : "provider");
   }
 
@@ -45,12 +50,24 @@ export async function GET(request: Request) {
     const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
 
     if (exchangeError) {
+      logAuthDiagnostic("exchange_error", {
+        provider: explicitProvider ?? providerParam ?? "unknown",
+        code: exchangeError.code,
+        message: exchangeError.message,
+        status: exchangeError.status,
+      });
       return redirectToAuthError(appOrigin, "exchange_failed");
     }
 
     const { data, error: userError } = await supabase.auth.getUser();
 
     if (userError || !data.user) {
+      logAuthDiagnostic("user_verification_error", {
+        provider: explicitProvider ?? providerParam ?? "unknown",
+        code: userError?.code,
+        message: userError?.message,
+        status: userError?.status,
+      });
       await supabase.auth.signOut();
       return redirectToAuthError(appOrigin, "verification_failed");
     }
@@ -74,30 +91,36 @@ export async function GET(request: Request) {
       // Activity logging must not block a successful authentication callback.
     }
 
-    const { error: beginError } = await beginSignup(supabase, requestedProvider);
-    const consentState = await getStoredConsentState(supabase);
-
-    if (beginError || consentState.error || !consentState.data?.configurationReady) {
+    const decision = await prepareAuthenticatedMember(supabase, requestedProvider);
+    if (decision.status === "configuration_error") {
       await supabase.auth.signOut();
       return redirectToAuthError(appOrigin, "consent_storage_required");
     }
-
-    const state = consentState.data;
-    const canEnterService =
-      state.accountStatus === "active" &&
-      state.requiredConsentCurrent &&
-      !state.reconsentRequired;
-
-    if (canEnterService) {
+    if (decision.status === "restricted") {
+      await supabase.auth.signOut();
+      return redirectToAuthError(appOrigin, "account_restricted");
+    }
+    if (decision.status === "active") {
       return NextResponse.redirect(new URL(nextPath, appOrigin));
     }
 
-    const consentUrl = new URL("/signup/consent", appOrigin);
-    consentUrl.searchParams.set("provider", requestedProvider);
-    consentUrl.searchParams.set("next", nextPath);
-    return NextResponse.redirect(consentUrl);
+    return NextResponse.redirect(
+      new URL(getConsentGatePath(requestedProvider, nextPath), appOrigin),
+    );
   } catch {
+    logAuthDiagnostic("callback_configuration_error", {
+      provider: explicitProvider ?? providerParam ?? "unknown",
+    });
     return redirectToAuthError(appOrigin, "configuration");
+  }
+}
+
+function logAuthDiagnostic(event: string, details: Record<string, unknown>) {
+  if (process.env.NODE_ENV === "development") {
+    // Next's dev logger can serialize a second object argument as `{}`. Emit
+    // a bounded JSON string so OAuth error fields remain inspectable without
+    // ever logging authorization codes, tokens, or secrets.
+    console.warn(`[auth/callback] ${event} ${JSON.stringify(details)}`);
   }
 }
 
