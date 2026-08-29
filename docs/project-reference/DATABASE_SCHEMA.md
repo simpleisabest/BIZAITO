@@ -30,6 +30,9 @@ companies, company_claims, company_verifications, suppliers, company_products, r
 ## Products
 products, product_categories, specifications, product_suppliers
 
+## DATA Pipeline
+data_sources, data_raw_records, data_records
+
 ## Ads
 advertisers, campaigns, placements, creatives, impressions, clicks
 

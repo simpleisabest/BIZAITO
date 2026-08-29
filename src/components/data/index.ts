@@ -5,3 +5,5 @@ export * from "./data-opportunity-teaser";
 export * from "./data-value-gate";
 export * from "./quick-discovery";
 export * from "./lead-card-foundation";
+export * from "./data-category-grid";
+export * from "./dataset-card";
