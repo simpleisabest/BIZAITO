@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { headers } from "next/headers";
 
 import { Footer, Header } from "@/components/layout";
 import { RouteAwareShell } from "@/components/layout/route-aware-shell";
@@ -20,6 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://bizaito.com"),
   title: {
     default: "BIZAITO | AI를 비즈니스로",
     template: "%s | BIZAITO",
@@ -27,12 +29,20 @@ export const metadata: Metadata = {
   description:
     "AI 전문가, AI 도구, 뉴스, 교육과 프로젝트를 연결하는 AI 비즈니스 플랫폼 BIZAITO",
   applicationName: "BIZAITO",
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: "BIZAITO", title: "BIZAITO | AI Business Platform", description: "BIZAITO AI Business Platform" },
+  twitter: { card: "summary_large_image", title: "BIZAITO | AI Business Platform", description: "BIZAITO AI Business Platform" },
+  icons: { icon: "/icons/bizaito-favicon.svg" },
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const memberAccess = await getCurrentMemberAccess().catch(
-    () => ({ status: "unauthenticated" as const }),
-  );
+  const isLocalAdminPreview =
+    (await headers()).get("x-bizaito-local-admin-preview") === "1";
+  const memberAccess = isLocalAdminPreview
+    ? { status: "unauthenticated" as const }
+    : await getCurrentMemberAccess().catch(
+        () => ({ status: "unauthenticated" as const }),
+      );
   const isAuthenticated = memberAccess.status !== "unauthenticated";
   const isActiveMember = memberAccess.status === "active";
 

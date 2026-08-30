@@ -8,14 +8,14 @@ export function Logo() {
       aria-label="BIZAITO 홈"
       className="inline-flex shrink-0 rounded-md"
     >
-      <span className="relative block h-10 w-32 overflow-hidden sm:w-44">
+      <span className="relative block h-14 w-[clamp(7.5rem,34vw,12rem)] max-w-full">
         <Image
-          src="/bizaito-logo.png"
+          src="/bizaito-logo-transparent.png"
           alt="BIZAITO"
           width={1536}
           height={1024}
-          loading="eager"
-          className="absolute -left-4 -top-8 h-auto w-[170px] max-w-none object-contain sm:-left-6 sm:-top-10 sm:w-[216px]"
+          priority
+          className="size-full object-contain"
         />
       </span>
     </Link>

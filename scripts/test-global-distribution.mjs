@@ -1,0 +1,4 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import {channels,distributionRegistry,allPublishingDisabled,canDistribute} from '../src/lib/distribution/registry.ts';
+test('all required channels are registered',()=>{for(const c of ['NAVER_BLOG','TISTORY','GOOGLE_BLOGGER','MEDIUM','THREADS','INSTAGRAM','FACEBOOK_PAGE','LINKEDIN','X','BLUESKY','MASTODON','YOUTUBE','YOUTUBE_SHORTS','TIKTOK','INSTAGRAM_REELS','FACEBOOK_REELS','PINTEREST','TELEGRAM','DISCORD'])assert.ok(channels.includes(c));assert.equal(distributionRegistry.length,20);});
+test('connection truthfulness and publish lockdown',()=>{assert.equal(allPublishingDisabled(),true);assert.equal(canDistribute('NAVER_BLOG'),false);assert.ok(distributionRegistry.every(c=>c.status!=='CONNECTED'));});
+test('capability and deprecation metadata exist',()=>distributionRegistry.forEach(c=>{assert.ok(c.capabilities.TEXT);assert.ok(c.adapterVersion);assert.ok('deprecationStatus' in c);}));

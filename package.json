@@ -14,6 +14,9 @@
     "check:diff": "git diff --check",
     "test:auth-consent": "node --experimental-strip-types --test scripts/test-auth-consent.mjs",
     "test:admin-authorization": "node --experimental-strip-types --test scripts/test-admin-authorization.mjs",
+    "test:admin-preview": "node --experimental-strip-types --test scripts/test-admin-preview.mjs",
+    "test:center-tenant": "node --experimental-strip-types --test scripts/test-center-tenant.mjs",
+    "test:content-engine": "node --experimental-strip-types --test scripts/test-content-engine.mjs",
     "backup:snapshot": "node scripts/safety/safety.mjs backup:snapshot",
     "backup:db": "node scripts/safety/safety.mjs backup:db",
     "safety:check": "node scripts/safety/safety.mjs safety:check",
@@ -29,6 +32,10 @@
     "db:retention": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/database-safety/retention.ps1",
     "db:scheduled-backup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/database-safety/scheduled-backup.ps1",
     "db:end-of-day-backup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/database-safety/end-of-day-backup.ps1"
+    ,"db:audit": "node scripts/supabase/deploy-pipeline.mjs audit --dry-run"
+    ,"db:status": "node scripts/supabase/deploy-pipeline.mjs status --dry-run"
+    ,"db:deploy:test": "node scripts/supabase/deploy-pipeline.mjs deploy:test --dry-run"
+    ,"db:deploy:production": "node scripts/supabase/deploy-pipeline.mjs deploy:production --dry-run"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.4",

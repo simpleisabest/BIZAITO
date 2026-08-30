@@ -115,5 +115,5 @@ test("admin UI does not introduce service-role or raw database controls", async 
 
   assert.doesNotMatch(source, /SUPABASE_SERVICE_ROLE_KEY|createAdminClient|service_role/i);
   assert.doesNotMatch(source, /sql editor|execute\s+sql|raw\s+db\s+browser/i);
-  assert.match(source, /Not connected/i);
+  assert.match(source, /Not connected|연결 안 됨/i);
 });

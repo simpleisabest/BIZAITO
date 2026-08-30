@@ -9,6 +9,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "not_available" }, { status: 404 });
   }
 
+  if (!isLoopbackRequest(request)) {
+    return NextResponse.json({ ok: false, error: "not_available" }, { status: 404 });
+  }
+
   const requestOrigin = request.headers.get("origin");
   const expectedOrigin = getExpectedOrigin(request);
   if (requestOrigin && requestOrigin !== expectedOrigin) {
@@ -77,4 +81,13 @@ export async function POST(request: Request) {
 function getExpectedOrigin(request: Request) {
   const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
   return configuredSiteUrl ? new URL(configuredSiteUrl).origin : new URL(request.url).origin;
+}
+
+function isLoopbackRequest(request: Request) {
+  try {
+    const hostname = new URL(request.url).hostname.toLowerCase();
+    return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]";
+  } catch {
+    return false;
+  }
 }

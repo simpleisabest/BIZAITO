@@ -12,6 +12,12 @@ const services = [
   { name: "PROJECTS", description: "AI 전문가와 실제 프로젝트를 연결합니다.", href: "/projects", cta: "프로젝트 보기" },
 ] as const;
 
+const challengeEntries = [
+  { label: "센터장", href: "/challenge-preview/center-manager", tone: "bg-[#edf2ff] text-[#315dff]" },
+  { label: "강사", href: "/challenge-preview/instructor", tone: "bg-[#f4efff] text-[#7a42e8]" },
+  { label: "기자단", href: "/challenge-preview/journalist", tone: "bg-[#fff2e8] text-[#ff7a18]" },
+] as const;
+
 const tickerAds = [] as const;
 
 const tickerFallback = {
@@ -24,7 +30,7 @@ const tickerFallback = {
   housePromotion: true,
 } as const;
 
-export default function Home() {
+function Home() {
   return (
     <div className="min-w-0 flex-1 bg-background text-foreground">
       <section className="overflow-hidden bg-surface">
@@ -80,6 +86,26 @@ export default function Home() {
         className="scroll-mt-6 border-t border-border bg-background py-14 sm:py-16 lg:py-20"
       >
         <Container>
+          <section aria-labelledby="challenge-title" className="mb-14 sm:mb-16">
+            <h2 id="challenge-title" className="text-center text-2xl font-bold tracking-tight sm:text-3xl">
+              지금 도전하세요
+            </h2>
+            <div className="mx-auto mt-7 grid max-w-4xl gap-3 sm:grid-cols-3">
+              {challengeEntries.map((entry) => (
+                <Link
+                  key={entry.label}
+                  href={entry.href}
+                  className="group flex min-h-24 items-center justify-center rounded-2xl border border-border bg-surface p-5 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                >
+                  <span className={`grid size-10 place-items-center rounded-xl text-sm font-black ${entry.tone}`} aria-hidden="true">
+                    {entry.label.slice(0, 1)}
+                  </span>
+                  <span className="ml-3 text-base font-bold text-foreground">{entry.label}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+
           <div className="max-w-2xl">
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
               BIZAITO에서 무엇을 할 수 있나요?
@@ -134,3 +160,5 @@ export default function Home() {
     </div>
   );
 }
+
+export default Home;

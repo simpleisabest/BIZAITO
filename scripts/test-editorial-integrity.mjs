@@ -1,0 +1,5 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import {detectCommercialSignals,commercialRiskScore,disclosureMismatch,publicDisclosureLabel,canAutoPublishCommercial} from '../src/lib/news/editorial-integrity.ts';
+test('disclosure types and labels are explicit',()=>{assert.equal(publicDisclosureLabel('SPONSORED'),'광고·협찬');assert.equal(publicDisclosureLabel('PRESS_RELEASE'),'보도자료');assert.equal(publicDisclosureLabel('EDITORIAL'),null);});
+test('signals are advisory and deterministic',()=>{assert.ok(detectCommercialSignals('가격 할인 구매하기').length>0);assert.equal(commercialRiskScore('평범한 분석'),0);});
+test('mismatch requires human review',()=>{assert.equal(disclosureMismatch({declaredContentType:'EDITORIAL',compensationReceived:false,commercialRelationship:false},'가격 할인 구매하기 전화번호 문의'),true);assert.equal(canAutoPublishCommercial(),false);});
+test('honest sponsorship is not mismatch',()=>assert.equal(disclosureMismatch({declaredContentType:'SPONSORED',compensationReceived:true,commercialRelationship:true},'광고 협찬'),false));

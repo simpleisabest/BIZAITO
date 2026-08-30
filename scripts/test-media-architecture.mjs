@@ -1,0 +1,5 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import {validateVideoLink,canMemberAccessVideo,mediaTypes} from '../src/lib/media/architecture.ts';
+test('text and image hosted, video link only',()=>{assert.ok(mediaTypes.includes('TEXT'));assert.ok(mediaTypes.includes('IMAGE'));assert.ok(mediaTypes.includes('VIDEO_LINK'));});
+test('provider and unsafe URL validation',()=>{assert.equal(validateVideoLink('YOUTUBE','https://youtu.be/abc'),true);assert.equal(validateVideoLink('YOUTUBE','javascript:alert(1)'),false);assert.equal(validateVideoLink('YOUTUBE','http://youtube.com/a'),false);assert.equal(validateVideoLink('TIKTOK','https://youtube.com/a'),false);});
+test('member tenant isolation',()=>{assert.equal(canMemberAccessVideo('a','a'),true);assert.equal(canMemberAccessVideo('a','b'),false);});
+test('no proxy or binary storage symbols',()=>assert.doesNotMatch(fs.readFileSync('src/lib/media/architecture.ts','utf8'),/fetch\(|stream|transcod|upload/i));

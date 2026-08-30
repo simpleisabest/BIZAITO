@@ -56,3 +56,18 @@ consent_logs, admin_logs, moderation_logs, deletion_requests
   authenticated server authorization primitives.
 - `bootstrap_super_admin()`: service-role-only, explicit UUID, first-assignment
   bootstrap. It is not a client or general role-management API.
+
+## Center Multi-Tenancy (CENTER-00)
+
+- `centers`: Physical, Digital, or Partner tenant root with a controlled
+  Pending, Active, Suspended, or Closed lifecycle.
+- `center_memberships`: multi-center manager/staff assignments; no direct
+  authenticated mutation privilege.
+- `center_membership_permissions`: per-membership `center.*` permission grants.
+- `center_role_permissions`: center-scoped manager/staff baseline permissions,
+  isolated from global administrator role mappings.
+- `get_current_center_context()`, `get_accessible_centers()`: authenticated,
+  server-derived tenant context; client center identifiers are locators only.
+- `has_center_permission()`: active-account and active-membership RLS predicate.
+- Active centers must retain an active manager. CENTER-00 is a local migration
+  proposal and has not been applied to the Remote database.

@@ -1,0 +1,7 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { createScheduledGenesis } from '../src/lib/news/genesis.ts'; import { runGenesisCollection, fixtureSource } from '../src/lib/news/genesis-collection-service.ts';
+const before=new Date('2026-08-31T23:59:59+09:00'); const after=new Date('2026-09-01T00:01:00+09:00');
+test('too early blocks every mode',()=>assert.equal(runGenesisCollection({mode:'LIVE',now:before,record:createScheduledGenesis('g',before.toISOString())}).status,'TOO_EARLY'));
+test('dry run uses fixture orchestration without external fetch or official mutation',()=>{const r=runGenesisCollection({mode:'DRY_RUN',now:after,record:createScheduledGenesis('g',before.toISOString())});assert.equal(r.status,'DRY_RUN_COMPLETE');assert.equal(r.isDryRun,true);assert.equal(r.externalFetch,false);assert.match(r.genesisId,/dry-run/);});
+test('live path requires active terms-approved source',()=>{const record=createScheduledGenesis('g',before.toISOString());assert.equal(runGenesisCollection({mode:'LIVE',now:after,record}).status,'GENESIS_SOURCE_NOT_READY');assert.equal(runGenesisCollection({mode:'LIVE',now:after,record,source:fixtureSource}).status,'GENESIS_SOURCE_NOT_READY');});
+test('completed genesis is idempotent',()=>{const record={...createScheduledGenesis('g',before.toISOString()),status:'COMPLETED'};assert.equal(runGenesisCollection({mode:'DRY_RUN',now:after,record}).status,'ALREADY_COMPLETED');});

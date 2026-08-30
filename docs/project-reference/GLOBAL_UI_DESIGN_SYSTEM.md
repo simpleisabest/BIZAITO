@@ -25,3 +25,9 @@
 
 Auth, Provider, DB, Referral, Profile 비즈니스 로직은 UI 토큰 변경과 분리합니다.
 새 컴포넌트는 기존 Button/Card/Form/Paper Motion을 재사용합니다.
+## BIZAITO Notification Mark
+
+- Full Logo: website, Admin, and major brand surfaces.
+- Orange A: notification, PWA, and compact digital identity.
+- Official Orange: `#FF7A00`.
+- Android notification icon: monochrome Orange A silhouette variant; OS tinting may apply.

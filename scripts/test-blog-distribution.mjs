@@ -1,0 +1,5 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import {isDistributionEligible,buildSourceFooter,buildShareUrl,transformBlog,naverBlogAdapter} from '../src/lib/distribution/blog.ts';
+test('only approved published articles are eligible',()=>{assert.equal(isDistributionEligible({contentStatus:'PUBLISHED',workflowStatus:'ORIGINAL_PUBLISHED'}),true);assert.equal(isDistributionEligible({contentStatus:'DRAFT',workflowStatus:'REPORTER_DRAFT'}),false);});
+test('source footer and canonical share URL are deterministic',()=>{const f=buildSourceFooter('https://example.test/ko/news/a');assert.match(f,/출처: BIZAITO NEWS/);assert.match(buildShareUrl('https://example.test/a','제목'),/share\.naver\.com/);});
+test('transform preserves source and avoids invented facts',()=>{const out=transformBlog({title:'t',summary:'s',body:'b',canonicalUrl:'https://example.test/a',keywords:['a']});assert.match(out.body,/출처: BIZAITO NEWS/);assert.equal(out.keywords.length,1);});
+test('Naver auto publish remains disabled',()=>{assert.equal(naverBlogAdapter.autoPublish,false);assert.equal(naverBlogAdapter.mode,'SHARE_ONLY');});

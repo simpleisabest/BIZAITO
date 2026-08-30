@@ -10,6 +10,7 @@ import { createClient } from "@/lib/supabase/client";
 import { DesktopNavigation } from "./desktop-navigation";
 import { Logo } from "./logo";
 import { MobileNavigation } from "./mobile-navigation";
+import { LanguageSelector } from "./language-selector";
 
 export type HeaderProps = {
   initialIsAuthenticated: boolean;
@@ -42,7 +43,7 @@ export function Header({ initialIsAuthenticated }: HeaderProps) {
 
   return (
     <header className="relative z-20 border-b border-border bg-surface">
-      <Container className="flex min-h-16 min-w-0 items-center gap-2 py-2 sm:gap-4">
+      <Container className="flex min-h-16 min-w-0 items-center gap-1.5 py-1.5 sm:gap-4 sm:py-2">
         <Logo />
         <div className="hidden flex-1 lg:block">
           <DesktopNavigation />
@@ -50,6 +51,7 @@ export function Header({ initialIsAuthenticated }: HeaderProps) {
         <div
           className={`ml-auto shrink-0 items-center gap-2 ${isGuest ? "hidden lg:flex" : "flex"}`}
         >
+          <LanguageSelector pathname={pathname} />
           {actions ?? <GuestAuthActions />}
         </div>
         <div className={isGuest ? "ml-auto lg:ml-0" : "lg:hidden"}>

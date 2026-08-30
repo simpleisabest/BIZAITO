@@ -21,7 +21,8 @@ export const publicServiceNavigation = {
   academy: { id: "academy", label: "ACADEMY", href: "/academy" },
   projects: { id: "projects", label: "PROJECTS", href: "/projects" },
   market: { id: "market", label: "MARKET", href: "/market" },
-  aiSales: { id: "ai-sales", label: "AI SALES", href: "/ai-sales", emphasis: "primary" },
+  aiSales: { id: "ai-sales", label: "AI SALES", href: "/ai-sales" },
+  physicalAi: { id: "physical-ai", label: "PHYSICAL AI", href: "/physical-ai" },
 } as const satisfies Record<string, NavigationItem>;
 
 export type PublicServiceId = keyof typeof publicServiceNavigation;
@@ -35,6 +36,7 @@ export const mainNavigation = [
   publicServiceNavigation.market,
   publicServiceNavigation.news,
   publicServiceNavigation.aiSales,
+  publicServiceNavigation.physicalAi,
 ] as const satisfies readonly NavigationItem[];
 
 const supportNavigation = [

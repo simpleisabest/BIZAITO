@@ -1,37 +1,36 @@
-import { AdminBusinessOverview } from "@/components/admin/admin-business-overview";
-import { AdminCampaignCard } from "@/components/admin/admin-campaign-card";
+import { AdminAiActionSummary } from "@/components/admin/admin-ai-action-summary";
+import { AdminAiAgent } from "@/components/admin/admin-ai-agent";
+import { AdminBusinessPerformance } from "@/components/admin/admin-business-performance";
 import { AdminCenterOverview } from "@/components/admin/admin-center-overview";
-import { AdminIcon } from "@/components/admin/admin-icon";
+import { AdminExecutiveBrief } from "@/components/admin/admin-executive-brief";
+import { AdminGrowthPipeline } from "@/components/admin/admin-growth-pipeline";
 import { AdminKpiCard } from "@/components/admin/admin-kpi-card";
-import { AdminRecentActivity } from "@/components/admin/admin-recent-activity";
-import { AdminStatusBadge } from "@/components/admin/admin-status-badge";
+import { AdminRecentActivity, type AdminActivity } from "@/components/admin/admin-recent-activity";
 import { AdminSystemHealth } from "@/components/admin/admin-system-health";
 
 const kpis = [
-  { label: "Total Members", icon: "members", supportingText: "Member metrics require a reviewed aggregate query." },
-  { label: "Active Members", icon: "members", supportingText: "Account-state aggregation is not connected." },
-  { label: "Centers", icon: "centers", supportingText: "Center domain schema is not available." },
-  { label: "Revenue", icon: "payments", supportingText: "Finance reporting is not connected." },
-  { label: "DATA Records", icon: "data", supportingText: "Pipeline metrics are not connected." },
-  { label: "Active Campaigns", icon: "campaigns", supportingText: "Campaign execution is not implemented." },
-  { label: "Review Queue", icon: "moderation", supportingText: "Moderation backend is not connected." },
-  { label: "Security Alerts", icon: "security", supportingText: "Security event stream is not connected." },
+  { label: "전체 회원", value: "128,540명", icon: "members", trend: "전월 대비 +8.4%", supportingText: "데모 회원 집계", status: "데모", tone: "demo", iconTone: "lavender" },
+  { label: "활성 회원", value: "48,265명", icon: "members", trend: "전월 대비 +7.1%", supportingText: "데모 활성 회원", status: "데모", tone: "demo", iconTone: "blue" },
+  { label: "운영 센터", value: "36개", icon: "centers", trend: "전월 대비 +2개", supportingText: "센터 DB 조회 없음", status: "데모", tone: "demo", iconTone: "mint" },
+  { label: "매출 · 최근 30일", value: "1억 2,500만원", icon: "payments", trend: "전월 대비 +12.6%", supportingText: "데모 총매출", status: "데모", tone: "demo", iconTone: "orange" },
+  { label: "AI 실행 업무", value: "24건", icon: "campaigns", trend: "진행률 72%", supportingText: "AI 런타임 미연결", status: "데모", tone: "demo", iconTone: "indigo" },
 ] as const;
 
-export default function AdminPage() {
-  return (
-    <div className="mx-auto w-full max-w-[1600px]">
-      <section aria-labelledby="command-center-title" className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white px-5 py-6 shadow-[0_1px_2px_rgba(15,23,42,.03)] sm:px-7 sm:py-7 xl:px-9">
-        <div className="absolute inset-y-0 right-0 hidden w-1/3 bg-[radial-gradient(circle_at_center,rgba(109,74,255,.1),transparent_65%)] lg:block" />
-        <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-          <div><div className="flex flex-wrap items-center gap-2"><span className="text-[10px] font-bold uppercase tracking-[0.16em] text-blue-600">Enterprise operations</span><AdminStatusBadge label="Foundation" tone="demo" /></div><h2 id="command-center-title" className="mt-3 text-2xl font-bold tracking-[-0.035em] text-slate-950 sm:text-3xl">BIZAITO Control Center</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">Monitor, manage and grow the entire BIZAITO ecosystem.</p></div>
-          <div className="flex flex-wrap gap-2"><button type="button" disabled className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-500 disabled:cursor-not-allowed"><span>Last 30 days</span><AdminIcon name="chevron" className="size-3 rotate-180" /></button><button type="button" disabled title="No live data connection" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 text-xs font-semibold text-slate-400 disabled:cursor-not-allowed"><AdminIcon name="refresh" className="size-4" />Refresh</button><button type="button" disabled title="Operational actions are not connected" className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-slate-950 px-4 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-55"><AdminIcon name="sparkles" className="size-4" />Quick action</button></div>
-        </div>
-      </section>
-      <section aria-labelledby="kpi-title" className="mt-6"><div className="mb-3 flex items-center justify-between"><h2 id="kpi-title" className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Executive signals</h2><p className="text-[11px] text-slate-400">No production metrics connected</p></div><div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{kpis.map((kpi) => <AdminKpiCard key={kpi.label} {...kpi} />)}</div></section>
-      <div className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]"><AdminBusinessOverview /><AdminSystemHealth /></div>
-      <div className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(20rem,.85fr)]"><AdminRecentActivity /><AdminCampaignCard /></div>
-      <div className="mt-6"><AdminCenterOverview /></div>
-    </div>
-  );
+const demoActivities: readonly AdminActivity[] = [
+  { id: "demo-1", time: "10분 전", actor: "본사 AI 에이전트", action: "센터 성과 리포트 생성", resource: "성과 분석", center: "대전센터", status: "데모 완료" },
+  { id: "demo-2", time: "25분 전", actor: "회원 분석 AI", action: "비활성 회원 분석 완료", resource: "회원 성장", center: null, status: "데모 완료" },
+  { id: "demo-3", time: "1시간 전", actor: "캠페인 AI", action: "캠페인 최적화 실행", resource: "캠페인", center: "강남센터", status: "관찰 중" },
+  { id: "demo-4", time: "2시간 전", actor: "재무 감시 AI", action: "정산 이상 탐지 알림", resource: "정산", center: "송도센터", status: "승인 필요" },
+];
+
+export function AdminDashboardPresentation() {
+  return <div className="mx-auto w-full max-w-[1680px]">
+    <AdminExecutiveBrief />
+    <section aria-labelledby="kpi-title" className="mt-6"><div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h2 id="kpi-title" className="text-xs font-bold tracking-[0.12em] text-slate-600">핵심 KPI</h2><p className="text-[11px] font-semibold text-blue-600">데모 데이터 · 운영 DB 미연결</p></div><div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">{kpis.map((kpi) => <AdminKpiCard key={kpi.label} {...kpi} />)}</div></section>
+    <div className="mt-6 grid grid-cols-1 gap-5 xl:grid-cols-24"><div className="xl:col-span-12"><AdminCenterOverview /></div><div className="xl:col-span-6"><AdminAiAgent /></div><div className="xl:col-span-6"><AdminGrowthPipeline /></div></div>
+    <div className="mt-6 grid grid-cols-1 gap-5 xl:grid-cols-24"><div className="xl:col-span-14"><AdminBusinessPerformance /></div><div className="xl:col-span-10"><AdminAiActionSummary /></div></div>
+    <div className="mt-6 grid grid-cols-1 gap-5 xl:grid-cols-24"><div className="xl:col-span-8"><AdminSystemHealth /></div><div className="xl:col-span-16"><AdminRecentActivity activities={demoActivities} demo /></div></div>
+  </div>;
 }
+
+export default function AdminPage() { return <AdminDashboardPresentation />; }

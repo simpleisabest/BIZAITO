@@ -1,0 +1,19 @@
+import { AdminIcon } from "@/components/admin/admin-icon";
+import { AdminStatusBadge } from "@/components/admin/admin-status-badge";
+
+const signals = [
+  { label: "자동 처리 완료", text: "12건의 업무가 자동 처리되었습니다.", icon: "refresh" as const, tone: "bg-emerald-100 text-emerald-600", value: "12" },
+  { label: "관찰 필요", text: "7건의 지표가 주의 관찰 대상입니다.", icon: "data" as const, tone: "bg-orange-100 text-orange-600", value: "7" },
+  { label: "승인 필요", text: "3건의 업무가 승인 대기 중입니다.", icon: "security" as const, tone: "bg-rose-100 text-rose-600", value: "3" },
+] as const;
+
+export function AdminExecutiveBrief() {
+  return <section aria-labelledby="ai-executive-brief-title" className="relative mt-5 overflow-hidden rounded-[1.75rem] border border-violet-100 bg-white shadow-[0_18px_50px_rgba(90,70,200,.10)]">
+    <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 via-violet-500 to-orange-400" />
+    <div className="grid lg:grid-cols-[15rem_minmax(0,1fr)_15rem]">
+      <header className="relative overflow-hidden border-b border-violet-100 bg-gradient-to-br from-violet-50 via-white to-orange-50/50 p-6 lg:border-b-0 lg:border-r"><div className="absolute -right-10 -top-10 size-28 rounded-full bg-violet-200/30 blur-2xl" /><span className="relative grid size-12 place-items-center rounded-2xl bg-white text-violet-600 shadow-[0_8px_24px_rgba(124,58,237,.16)]"><AdminIcon name="sparkles" className="size-6" /></span><p className="relative mt-5 text-[10px] font-black tracking-[.14em] text-violet-600">AI EXECUTIVE BRIEF</p><h2 id="ai-executive-brief-title" className="relative mt-2 text-2xl font-black tracking-[-.03em] text-slate-950">AI 경영 브리핑</h2><p className="relative mt-2 break-keep text-xs leading-5 text-slate-500">오늘의 주요 경영 변화를 AI가 요약했습니다.</p><div className="relative mt-4"><AdminStatusBadge label="데모 데이터" tone="demo" /></div></header>
+      <ol className="grid gap-3 p-5 sm:grid-cols-3 sm:p-6" aria-label="오늘의 데모 경영 변화">{signals.map((signal) => <li key={signal.label} className="rounded-2xl border border-slate-100 bg-slate-50/55 p-4"><div className="flex items-center justify-between"><span className={`grid size-10 place-items-center rounded-full ${signal.tone}`}><AdminIcon name={signal.icon} className="size-4" /></span><strong className="text-2xl font-black tracking-tight text-slate-900">{signal.value}</strong></div><p className="mt-4 text-xs font-black text-slate-800">{signal.label}</p><p className="mt-1 break-keep text-[11px] leading-5 text-slate-500">{signal.text}</p></li>)}</ol>
+      <aside className="flex flex-col items-center justify-center border-t border-violet-100 bg-gradient-to-br from-[#f7f2ff] to-[#fff7f0] p-5 lg:border-l lg:border-t-0" aria-label="AI 에이전트 데모 비주얼"><div className="relative grid size-28 place-items-center"><span className="absolute inset-1 rounded-full bg-gradient-to-br from-violet-300/40 via-fuchsia-200/30 to-orange-200/50 blur-xl" /><div className="relative grid size-20 place-items-center rounded-[1.6rem] border border-white bg-white shadow-[0_14px_30px_rgba(109,74,255,.18)]"><div className="flex gap-3"><span className="size-2.5 rounded-full bg-blue-500" /><span className="size-2.5 rounded-full bg-fuchsia-500" /></div><span className="mt-1 h-1.5 w-8 rounded-full bg-gradient-to-r from-violet-500 to-orange-400" /></div><span className="absolute right-0 top-2 size-4 rounded-full bg-orange-300 ring-4 ring-white" /><span className="absolute bottom-2 left-0 size-3 rounded-full bg-blue-300 ring-4 ring-white" /></div><p className="mt-2 text-xs font-black text-violet-700">BIZAITO AI AGENT</p><button type="button" disabled className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-500 px-4 text-xs font-bold text-white shadow-lg shadow-violet-200 disabled:cursor-not-allowed">AI 운영 보기 <AdminIcon name="arrow" className="size-4" /></button></aside>
+    </div>
+  </section>;
+}

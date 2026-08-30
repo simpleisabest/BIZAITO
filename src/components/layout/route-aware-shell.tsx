@@ -19,9 +19,18 @@ export function RouteAwareShell({
   assistant,
 }: RouteAwareShellProps) {
   const pathname = usePathname();
-  const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isProtectedAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isLocalAdminPreview = pathname === "/admin-preview" || pathname.startsWith("/admin-preview/");
+  const isCenterPreview = pathname === "/center-preview" || pathname.startsWith("/center-preview/");
+  const isAdminLoginPreview = pathname === "/admin-login-preview" || pathname.startsWith("/admin-login-preview/");
+  const isAdminRoute = isProtectedAdminRoute || isLocalAdminPreview || isCenterPreview || isAdminLoginPreview;
+  const isMemberWorkspace = pathname === "/my" || pathname.startsWith("/my/");
 
   if (isAdminRoute) {
+    return <>{children}</>;
+  }
+
+  if (isMemberWorkspace) {
     return <>{children}</>;
   }
 

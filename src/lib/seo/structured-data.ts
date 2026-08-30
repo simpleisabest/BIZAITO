@@ -1,0 +1,7 @@
+import type { NewsArticleContract } from "./contracts.ts";
+
+export function organizationSchema(siteUrl: string) { return { "@context": "https://schema.org", "@type": "Organization", name: "BIZAITO", url: siteUrl, logo: `${siteUrl}/bizaito-logo-transparent.png` }; }
+export function websiteSchema(siteUrl: string) { return { "@context": "https://schema.org", "@type": "WebSite", name: "BIZAITO", url: siteUrl, potentialAction: { "@type": "SearchAction", target: `${siteUrl}/search?q={search_term_string}`, "query-input": "required name=search_term_string" } }; }
+export function breadcrumbSchema(items: readonly { name: string; url: string }[]) { return { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, item: item.url })) }; }
+export function newsArticleSchema(article: NewsArticleContract) { return { "@context": "https://schema.org", "@type": "NewsArticle", headline: article.headline, description: article.summary, datePublished: article.publishedAt ?? undefined, dateModified: article.updatedAt ?? article.publishedAt ?? undefined, author: { "@type": "Person", name: article.author }, ...(article.reviewer ? { reviewedBy: { "@type": "Person", name: article.reviewer } } : {}), mainEntityOfPage: article.canonicalUrl, ...(article.featuredImage ? { image: [article.featuredImage] } : {}) }; }
+export function jsonLd(value: unknown) { return JSON.stringify(value).replaceAll("<", "\\u003c"); }
