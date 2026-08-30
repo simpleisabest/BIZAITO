@@ -1,0 +1,62 @@
+name: BIZAITO Safe CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bizaito-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Quality and safety gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.23.0
+          run_install: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: TypeScript
+        run: pnpm run check:type
+
+      - name: Lint
+        run: pnpm run check:lint
+
+      - name: Build
+        run: pnpm run check:build
+
+      - name: Diff hygiene
+        run: git diff --check
+
+      - name: Supabase migration static audit
+        run: pnpm run db:audit
+
+      - name: Guard against committed secret files
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-files | grep -E '(^|/)(\.env($|\.)|.*\.pem$|.*\.key$|.*\.age$|.*\.zip$|.*dump.*\.sql$)' | grep -vE '(^|/)\.env\.example$'; then
+            echo 'Blocked: a secret/backup/dump-like file is tracked.'
+            exit 1
+          fi
