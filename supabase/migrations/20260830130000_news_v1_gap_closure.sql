@@ -48,10 +48,10 @@ begin
   if article_row.author_profile_id <> auth.uid() or article_row.article_version <> expected_version then raise exception 'submission denied'; end if;
   -- Existing reporters.verification_status contract is pending/verified/suspended/revoked.
   -- Article workflow APPROVED is intentionally a separate domain.
-  select * into reporter_row from public.reporters where id = article_row.reporter_id and profile_id = auth.uid() and verification_status = 'verified';
-  if reporter_row.id is null then raise exception 'submission denied'; end if;
-  if not exists (select 1 from public.news_article_disclosures d where d.article_id = article_id_value and d.reporter_id = auth.uid()) then raise exception 'disclosure required'; end if;
-  if not exists (select 1 from public.news_clean_reporter_attestations a where a.article_id = article_id_value and a.reporter_id = auth.uid() and a.article_version = expected_version and a.status = 'VALID' and a.accepted) then raise exception 'attestation required'; end if;
+  select * into reporter_row from public.reporters where profile_id = auth.uid() and verification_status = 'verified';
+  if reporter_row.id is null or article_row.reporter_id is distinct from reporter_row.id then raise exception 'submission denied'; end if;
+  if not exists (select 1 from public.news_article_disclosures d where d.article_id = article_id_value and d.reporter_id = reporter_row.id) then raise exception 'disclosure required'; end if;
+  if not exists (select 1 from public.news_clean_reporter_attestations a where a.article_id = article_id_value and a.reporter_id = reporter_row.id and a.article_version = expected_version and a.status = 'VALID' and a.accepted) then raise exception 'attestation required'; end if;
   update public.news_articles set workflow_status = 'SOURCE_CHECK', updated_at = now() where id = article_id_value and workflow_status = 'REPORTER_DRAFT';
   if not found then raise exception 'invalid workflow state'; end if;
   insert into public.news_audit_events(event_type, actor_id, actor_role, object_type, object_id, cause, previous_status, new_status, evidence, policy_version)
