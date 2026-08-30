@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import { headers } from "next/headers";
 
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
   icons: { icon: "/icons/bizaito-favicon.svg" },
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
   const isLocalAdminPreview =
     (await headers()).get("x-bizaito-local-admin-preview") === "1";
   const memberAccess = isLocalAdminPreview
