@@ -119,8 +119,15 @@ function Test-SchemaDumpContent {
   if ($content -notmatch [regex]::Escape($Schema)) { throw "$Schema schema marker is missing from dump." }
 }
 
+function Protect-BizaitoBackupDataFile {
+  param([Parameter(Mandatory)][string]$Path)
+  $result = Invoke-SafeExternal -FilePath 'cipher.exe' -Arguments @('/e','/a',$Path)
+  if ($result.ExitCode -ne 0) { throw "EFS protection failed: $Path" }
+  return $Path
+}
+
 function New-BizaitoBackup {
-  param([ValidateSet('pre-apply','manual','daily','weekly','monthly')][string]$Tier='manual',[string]$Reason='manual backup',[string]$TargetMigration='',[switch]$IncludeStorage)
+  param([ValidateSet('pre-apply','manual','daily','weekly','monthly')][string]$Tier='manual',[string]$Reason='manual backup',[string]$TargetMigration='',[switch]$IncludeStorage,[switch]$IncludeData)
   $config = Get-BizaitoConfig
   $preflight = Invoke-BizaitoPreflight
   $backupRoot = Get-BizaitoBackupRoot $config
@@ -129,12 +136,19 @@ function New-BizaitoBackup {
   $backupId = "$stamp-$Tier"
   $schemaDirectory = Join-Path $backupRoot ("database\schema\$Tier\$backupId")
   $storageDirectory = Join-Path $backupRoot ("database\storage\$Tier\$backupId")
+  $dataDirectory = Join-Path $backupRoot ("database\data\$Tier\$backupId")
   New-Item -ItemType Directory -Force -Path $schemaDirectory | Out-Null
   $historyPath = Join-Path $backupRoot "migration-history\$backupId.json"
   Set-Content -LiteralPath $historyPath -Value $preflight.migrationHistory -Encoding UTF8
   $historyEvidence = Get-FileEvidence -Path $historyPath -MinimumBytes 2
-  $schemas = @('public')
+  $schemas = @($config.schemas | Where-Object { $_ -ne 'storage' })
+  if ($schemas -notcontains 'public') { $schemas = @('public') + $schemas }
   if ($IncludeStorage -or $config.schemas -contains 'storage') { $schemas += 'storage' }
+  if ($IncludeData) {
+    if (-not [bool]$config.dataBackup.enabled) { throw 'Data backup is disabled by configuration.' }
+    $schemas += 'auth'
+    New-Item -ItemType Directory -Force -Path $dataDirectory | Out-Null
+  }
   $files = @()
   try {
     foreach ($schema in ($schemas | Select-Object -Unique)) {
@@ -148,11 +162,22 @@ function New-BizaitoBackup {
       Test-SchemaDumpContent -Path $dumpPath -Schema $schema
       $files += Get-FileEvidence -Path $dumpPath -MinimumBytes ([int64]$config.minimumSchemaBytes)
     }
+    if ($IncludeData) {
+      foreach ($schema in @('public','auth')) {
+        $dataPath = Join-Path $dataDirectory "$schema-data.sql"
+        Invoke-SafeExternal -FilePath (Get-SupabaseCli) -Arguments @('db','dump','--linked','--schema',$schema,'--data-only','--file',$dataPath) | Out-Null
+        $protectedPath = Protect-BizaitoBackupDataFile -Path $dataPath
+        $evidence = Get-FileEvidence -Path $protectedPath -MinimumBytes 1
+        $evidence['kind'] = 'encrypted-data'
+        $evidence['schema'] = $schema
+        $files += $evidence
+      }
+    }
     $files += $historyEvidence
     $checksumPath = Join-Path $backupRoot "checksums\$backupId.sha256.json"
     Save-JsonFile -Path $checksumPath -Value ([ordered]@{ backupId=$backupId; algorithm='SHA256'; generatedAt=(Get-Date).ToUniversalTime().ToString('o'); files=$files })
     $checksumEvidence = Get-FileEvidence -Path $checksumPath -MinimumBytes 2
-    $manifest = [ordered]@{ version=1; backupId=$backupId; timestamp=$preflight.checkedAt; projectRef=$preflight.projectRef; environment=$preflight.environment; supabaseCliVersion=$preflight.supabaseCliVersion; gitBranch=$preflight.git.branch; gitCommit=$preflight.git.commit; gitDirty=$preflight.git.dirty; gitStatus=$preflight.git.status; backupType=$Tier; reason=$Reason; targetMigration=$TargetMigration; files=$files; migrationHistorySnapshot=$historyEvidence.path; containsData=$false; containsSecrets=$false; verificationStatus='VERIFIED'; verifiedAt=(Get-Date).ToUniversalTime().ToString('o') }
+    $manifest = [ordered]@{ version=2; backupId=$backupId; timestamp=$preflight.checkedAt; projectRef=$preflight.projectRef; environment=$preflight.environment; supabaseCliVersion=$preflight.supabaseCliVersion; gitBranch=$preflight.git.branch; gitCommit=$preflight.git.commit; gitDirty=$preflight.git.dirty; gitStatus=$preflight.git.status; backupType=$Tier; reason=$Reason; targetMigration=$TargetMigration; files=$files; migrationHistorySnapshot=$historyEvidence.path; containsData=[bool]$IncludeData; containsSensitiveAuthData=[bool]$IncludeData; dataEncryption=if($IncludeData){'windows-efs-current-user'}else{$null}; containsSecrets=$false; verificationStatus='VERIFIED'; verifiedAt=(Get-Date).ToUniversalTime().ToString('o') }
     $manifest['checksumFile'] = $checksumEvidence
     $manifestPath = Join-Path $backupRoot "manifests\$backupId.json"
     Save-JsonFile -Path $manifestPath -Value $manifest

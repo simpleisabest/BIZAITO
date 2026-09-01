@@ -1,11 +1,11 @@
 {
-  "expectedProjectRef": "hluhlcfrikryaqzmoqat",
-  "environment": "production",
+  "expectedProjectRef": "gzmaxvukpgxkarenrdjy",
+  "environment": "test",
   "backupRoot": "C:\\BIZAITO_BACKUP",
-  "schemas": ["public", "storage"],
+  "schemas": ["public", "private", "storage"],
   "minimumSchemaBytes": 1024,
   "verifiedBackupMaxAgeMinutes": 60,
-  "dataBackup": { "enabled": false, "requiresExplicitApproval": true },
+  "dataBackup": { "enabled": true, "requiresExplicitApproval": true, "encryption": "windows-efs-current-user" },
   "retention": { "daily": 7, "weekly": 4, "monthly": 12, "preApply": "never-delete", "manual": "never-delete" },
   "safeApply": { "requireExplicitApprovalToken": true, "requireSinglePendingMigration": true, "requireCleanBackupVerification": true }
 }

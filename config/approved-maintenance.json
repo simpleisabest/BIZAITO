@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "approved": [
+    {
+      "migration": "20260901154500_cleanup_p1_synthetic_event.sql",
+      "sha256": "571ecdcd1fb600df2f3e6e11ea61950dfe800fd4e815a5b34168aa3b5b02fd65",
+      "environment": "test",
+      "projectRef": "gzmaxvukpgxkarenrdjy",
+      "operation": "exact-pk-delete",
+      "maxAffectedRows": 1,
+      "reason": "P1 synthetic security-test cleanup",
+      "approvedAt": "2026-09-01",
+      "requires": ["precondition-count-one", "transaction-local-protection", "append-only-restore"]
+    }
+  ]
+}

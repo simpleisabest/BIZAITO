@@ -46,6 +46,7 @@ next-env.d.ts
 
 # generated local deployment manifests and transient automation output
 /artifacts/
+/.tmp/
 
 # BIZAITO database backups (schema dumps, data, manifests, and logs)
 /backups/
