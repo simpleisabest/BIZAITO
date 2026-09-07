@@ -37,12 +37,17 @@ test("preview presentation imports no Supabase or authorization helper", async (
   assert.doesNotMatch(source, /supabase|requireAdminAccess|requirePermission|service[_-]?role/i);
 });
 
+test("preview page exposes one semantic page heading", async () => {
+  const page = await read("src/app/admin-preview/page.tsx");
+  assert.match(page, /<h1[^>]*>BIZAITO 관리자 대시보드 로컬 Preview<\/h1>/);
+});
+
 test("existing admin guards remain intact", async () => {
   const [layout, campaigns] = await Promise.all([
     read("src/app/admin/layout.tsx"),
     read("src/app/admin/campaigns/page.tsx"),
   ]);
-  assert.match(layout, /await requireAdminAccess\(\)/);
+  assert.match(layout, /await requireAdminShellAccess\(\)/);
   assert.match(campaigns, /await requirePermission\("data\.read"\)/);
 });
 

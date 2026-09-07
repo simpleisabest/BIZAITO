@@ -51,12 +51,12 @@ export function ConsentSection({ onChange }: ConsentSectionProps) {
 
 function ConsentRow({ checked, emphasized = false, href, label, onChange }: { checked: boolean; emphasized?: boolean; href?: string; label: string; onChange: (checked: boolean) => void }) {
   return (
-    <div className="flex min-h-10 items-center justify-between gap-2 text-sm">
-      <label className={`flex min-w-0 items-center gap-2 ${emphasized ? "font-semibold text-foreground" : "text-text-secondary"}`}>
-        <input checked={checked} className="size-4 shrink-0 accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" onChange={(event) => onChange(event.target.checked)} type="checkbox" />
+    <div className="flex min-h-11 items-center justify-between gap-2 text-sm">
+      <label className={`flex min-h-11 min-w-0 items-center gap-2 ${emphasized ? "font-semibold text-foreground" : "text-text-secondary"}`}>
+        <input checked={checked} className="size-5 shrink-0 accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" onChange={(event) => onChange(event.target.checked)} type="checkbox" />
         <span className="min-w-0 break-keep">{label}</span>
       </label>
-      {href ? <Link className="min-h-10 shrink-0 px-1 text-xs font-semibold text-primary" href={href} target="_blank">보기</Link> : null}
+      {href ? <Link className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center px-3 text-xs font-semibold text-primary" href={href} target="_blank">보기</Link> : null}
     </div>
   );
 }

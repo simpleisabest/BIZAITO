@@ -2,7 +2,6 @@
 
 import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui";
 import { ConsentSection, type SignupConsentValues } from "@/components/auth/consent-section";
@@ -19,7 +18,6 @@ type SignupFormProps = {
 };
 
 export function SignupForm({ nextPath = "/" }: SignupFormProps) {
-  const router = useRouter();
   const submitLock = useRef(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -89,20 +87,20 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
         return;
       }
 
-      let sessionCreated = Boolean(data.session);
+      let session = data.session;
 
-      if (!sessionCreated && data.user) {
+      if (!session && data.user) {
         const { data: loginData, error: loginError } = await supabase.auth.signInWithPassword({
           email: normalizedEmail,
           password,
         });
 
         if (!loginError && loginData.session) {
-          sessionCreated = true;
+          session = loginData.session;
         }
       }
 
-      if (sessionCreated) {
+      if (session) {
         const decision = await prepareAuthenticatedMember(supabase, "email");
         if (decision.status === "configuration_error") {
           await supabase.auth.signOut({ scope: "local" });
@@ -117,7 +115,7 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
           return;
         }
 
-        router.push(
+        window.location.assign(
           decision.status === "active"
             ? safeNextPath
             : getConsentGatePath("email", safeNextPath, consent),
@@ -179,7 +177,7 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
             aria-controls="signup-password signup-password-confirmation"
             aria-pressed={showPassword}
             onClick={() => setShowPassword((current) => !current)}
-            className="min-h-10 rounded-[var(--radius-button)] px-2 text-sm font-semibold text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="min-h-11 min-w-11 rounded-[var(--radius-button)] px-3 text-sm font-semibold text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             {showPassword ? "숨기기" : "표시"}
           </button>
@@ -266,7 +264,7 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
         {statusMessage && <span className="block whitespace-pre-line">{statusMessage}</span>}
         {signupErrorCode === "user_already_exists" ? (
           <Link
-            className="mt-2 inline-flex min-h-10 items-center rounded-[var(--radius-button)] px-3 font-semibold text-primary hover:bg-primary-soft"
+            className="mt-2 inline-flex min-h-11 items-center rounded-[var(--radius-button)] px-3 font-semibold text-primary hover:bg-primary-soft"
             href="/login"
           >
             로그인

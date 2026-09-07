@@ -12,16 +12,23 @@
   --accent-foreground: #b64b00;
   --accent-soft: #fff2e8;
   --brand-gradient: linear-gradient(135deg, #315dff 0%, #7a42e8 68%, #ff7a18 120%);
+  /* Official three-color HTML wordmark: BIZ / AI / TO. */
+  --bizaito-biz: var(--brand-primary);
+  --bizaito-ai: var(--brand-secondary);
+  --bizaito-to: var(--accent);
+  --bizaito-biz-on-dark: color-mix(in srgb, var(--brand-primary) 42%, white);
+  --bizaito-ai-on-dark: color-mix(in srgb, var(--brand-secondary) 52%, white);
+  --bizaito-to-on-dark: color-mix(in srgb, var(--accent) 72%, white);
 
   /* Neutral surfaces keep every BIZAITO service visually consistent. */
-  --background: #f7f9fc;
+  --background: #fafafa;
   --surface: #ffffff;
-  --surface-subtle: #f1f5f9;
-  --foreground: #18243a;
-  --text-secondary: #697386;
-  --text-muted: #8290a8;
-  --border: #e6eaf0;
-  --border-strong: #d5dce7;
+  --surface-subtle: #f5f5f5;
+  --foreground: #171717;
+  --text-secondary: #525252;
+  --text-muted: #737373;
+  --border: #e5e5e5;
+  --border-strong: #d4d4d4;
 
   /* Semantic colors are reserved for status and feedback. */
   --success: #15803d;
@@ -30,6 +37,8 @@
   --warning-soft: #fffbeb;
   --error: #dc2626;
   --error-soft: #fef2f2;
+  --info: #1d4ed8;
+  --info-soft: #eff6ff;
 
   /* Shape and elevation tokens. */
   --radius-sm: 0.375rem;
@@ -37,16 +46,16 @@
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
   --radius-full: 9999px;
-  --radius-button: 9999px;
-  --radius-control: 9999px;
+  --radius-button: 0.75rem;
+  --radius-control: 0.75rem;
   --radius-pill: 9999px;
-  --radius-card: 1.125rem;
-  --control-sm: 2.25rem;
-  --control-md: 2.625rem;
-  --control-lg: 2.75rem;
-  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
-  --shadow-md: 0 8px 24px rgb(15 23 42 / 0.08);
-  --shadow-lg: 0 20px 48px rgb(15 23 42 / 0.12);
+  --radius-card: 1rem;
+  --control-sm: 2.75rem;
+  --control-md: 2.75rem;
+  --control-lg: 3rem;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04);
+  --shadow-md: 0 6px 18px rgb(0 0 0 / 0.06);
+  --shadow-lg: 0 16px 36px rgb(0 0 0 / 0.09);
 
   /* BIZAITO Paper Motion: shared dialog timing, easing and depth. */
   --motion-fast: 150ms;
@@ -55,7 +64,7 @@
   --ease-paper-open: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-paper-close: cubic-bezier(0.4, 0, 1, 1);
   --modal-depth: 0 1px 0 rgb(255 255 255 / 0.92) inset;
-  --modal-shadow: 0 28px 72px rgb(15 23 42 / 0.2), 0 8px 24px rgb(37 99 235 / 0.08);
+  --modal-shadow: 0 20px 48px rgb(0 0 0 / 0.14);
 
   /* Spacing follows a 4px base unit. */
   --space-1: 0.25rem;
@@ -66,8 +75,13 @@
   --space-8: 2rem;
   --space-12: 3rem;
   --space-16: 4rem;
+  --space-section: clamp(3rem, 6vw, 5rem);
+  --space-card: clamp(1rem, 2vw, 1.5rem);
+  --space-form: 1rem;
+  --font-heading-weight: 600;
+  --font-heading-line-height: 1.2;
 
-  --focus-ring: #315dff;
+  --focus-ring: #404040;
   --focus-ring-offset: #ffffff;
 
   /* Soft mobile UI tokens. */
@@ -78,7 +92,7 @@
   --font-xs: .75rem;
   --font-sm: .8125rem;
   --font-md: .9375rem;
-  --soft-shadow: 0 4px 14px rgb(15 23 42 / .06);
+  --soft-shadow: 0 1px 2px rgb(0 0 0 / .04);
 }
 
 @theme inline {
@@ -105,6 +119,8 @@
   --color-warning-soft: var(--warning-soft);
   --color-error: var(--error);
   --color-error-soft: var(--error-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --radius-sm: var(--radius-sm);
@@ -248,22 +264,20 @@ textarea {
 
 @media (hover: hover) and (pointer: fine) {
   .interactive-card:hover {
-    transform: translateY(-3px) scale(1.005);
-    border-color: color-mix(in srgb, var(--brand-primary) 22%, var(--border));
-    box-shadow:
-      0 14px 30px rgb(15 23 42 / 0.1),
-      0 0 22px rgb(37 99 235 / 0.045);
+    transform: translateY(-1px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-sm);
   }
 
   .interactive-button:not(:disabled):hover {
-    transform: translateY(-2px) scale(1.005);
-    box-shadow: 0 8px 18px rgb(15 23 42 / 0.12);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
   }
 
   .interactive-icon:hover,
   .group:hover .interactive-icon {
     transform: translateY(-1px) scale(1.03);
-    filter: drop-shadow(0 4px 8px rgb(37 99 235 / 0.12));
+    filter: none;
   }
 
   .chatbot-launcher:hover {
@@ -282,6 +296,28 @@ textarea {
   }
 }
 
+/* Phase 4 support surfaces: member purpose first, decorative color second. */
+.phase4-support .font-black {
+  font-weight: 600;
+}
+
+.phase4-support :is(.text-violet-600, .text-violet-700) {
+  color: #525252;
+}
+
+.phase4-support :is(.bg-violet-50, .bg-orange-500) {
+  background-color: #171717;
+  color: #fff;
+}
+
+.phase4-support :is(.border-violet-100, .border-violet-200) {
+  border-color: #e5e5e5;
+}
+
+.phase4-support :is(a, button) {
+  min-height: 2.75rem;
+}
+
 .interactive-button:not(:disabled):active {
   transform: translateY(0) scale(0.99);
 }
@@ -290,7 +326,7 @@ textarea {
   button.min-h-12, a.min-h-12 { min-height: var(--button-md-height); }
   button.min-h-11, a.min-h-11 { min-height: var(--button-sm-height); }
   .global-search-control { min-height: 2.75rem !important; height: 2.75rem; border-radius: var(--radius-pill); box-shadow: var(--soft-shadow); }
-  .global-search-submit { min-height: 2.25rem !important; height: 2.25rem; padding-inline: .75rem !important; border-radius: var(--radius-pill); font-size: var(--font-sm); }
+  .global-search-submit { min-height: 2.75rem !important; height: 2.75rem; padding-inline: .75rem !important; border-radius: var(--radius-pill); font-size: var(--font-sm); }
   .chatbot-launcher { width: 3rem !important; height: 3rem !important; border-radius: 1rem !important; }
   .paper-dialog { border-radius: 1rem; }
   .interactive-button[class*="min-h-12"],
@@ -305,7 +341,22 @@ textarea {
 }
 
 .global-search-control { min-height: 2.75rem; height: 2.75rem; border-radius: var(--radius-pill); }
-.global-search-submit { min-height: 2.375rem; height: 2.375rem; border-radius: var(--radius-pill); }
+.global-search-submit { min-height: 2.75rem; height: 2.75rem; border-radius: var(--radius-pill); }
+
+/* Interactive controls must retain a 44px touch target at every breakpoint. */
+button.min-h-10,
+a.min-h-10,
+button.size-10,
+button.size-8 {
+  min-height: var(--control-md);
+  min-width: var(--control-md);
+}
+
+button.size-10,
+button.size-8 {
+  height: var(--control-md);
+  width: var(--control-md);
+}
 
 @media (max-width: 47.999rem) {
   .global-search-control,
@@ -336,11 +387,9 @@ textarea {
 .paper-dialog {
   max-height: min(88dvh, 56rem);
   overflow: auto;
-  border-color: color-mix(in srgb, var(--brand-primary) 14%, var(--border));
+  border-color: var(--border);
   border-radius: 1.25rem;
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.98), rgb(255 255 255 / 1)),
-    var(--surface);
+  background: var(--surface);
   box-shadow: var(--modal-depth), 0 8px 24px rgb(15 23 42 / 0.06);
   opacity: 0;
   transform: perspective(1200px) translateY(12px) scale(0.97) rotateX(-1.2deg);
@@ -543,6 +592,115 @@ body {
     transform: none;
     transition: none;
   }
+}
+
+/* Issue #4: Phase 3 uses a quiet, monochrome-first presentation. Status colors
+   remain available for verified, warning, error, preview and financial gates. */
+:where(.center-preview-page, .phase3-center-admin, .phase3-financial, .lock-in-dashboard, .phase3-news) {
+  color: #171717;
+}
+
+:where(.center-preview-page, .phase3-center-admin, .phase3-financial, .lock-in-dashboard, .phase3-news) [class*="bg-gradient"],
+:where(.center-preview-page, .phase3-center-admin, .phase3-financial, .lock-in-dashboard, .phase3-news) [class*="radial-gradient"],
+:where(.center-preview-page, .phase3-center-admin, .phase3-financial, .lock-in-dashboard, .phase3-news) [class*="linear-gradient"] {
+  background-image: none !important;
+  background-color: #fff !important;
+}
+
+:where(.center-preview-page, .phase3-center-admin, .phase3-financial, .lock-in-dashboard, .phase3-news) [class*="shadow"] {
+  box-shadow: none !important;
+}
+
+:where(.center-preview-page, .phase3-center-admin, .phase3-financial, .lock-in-dashboard, .phase3-news) .font-black {
+  font-weight: 600 !important;
+}
+
+:where(.center-preview-page, .phase3-center-admin, .phase3-financial, .lock-in-dashboard, .phase3-news) :is(
+  [class*="bg-violet"], [class*="bg-blue"], [class*="bg-indigo"],
+  [class*="bg-purple"], [class*="bg-fuchsia"], [class*="bg-pink"],
+  [class*="bg-orange"], [class*="bg-teal"], [class*="bg-cyan"]
+) {
+  background-color: #f5f5f5 !important;
+}
+
+:where(.center-preview-page, .phase3-center-admin, .phase3-financial, .lock-in-dashboard, .phase3-news) :is(
+  [class*="text-violet"], [class*="text-blue"], [class*="text-indigo"],
+  [class*="text-purple"], [class*="text-fuchsia"], [class*="text-pink"],
+  [class*="text-orange"], [class*="text-teal"], [class*="text-cyan"]
+) {
+  color: #525252 !important;
+}
+
+:where(.center-preview-page, .phase3-center-admin, .phase3-financial, .lock-in-dashboard, .phase3-news) :is(
+  [class*="border-violet"], [class*="border-blue"], [class*="border-indigo"],
+  [class*="border-purple"], [class*="border-fuchsia"], [class*="border-pink"],
+  [class*="border-orange"], [class*="border-teal"], [class*="border-cyan"]
+) {
+  border-color: #e5e5e5 !important;
+}
+
+:where(.center-preview-page, .phase3-center-admin, .phase3-financial, .lock-in-dashboard, .phase3-news) :is(button, a)[class*="text-white"]:is(
+  [class*="bg-violet"], [class*="bg-blue"], [class*="bg-indigo"],
+  [class*="bg-purple"], [class*="bg-fuchsia"], [class*="bg-pink"],
+  [class*="bg-orange"], [class*="bg-teal"], [class*="bg-cyan"],
+  [class*="bg-gradient"]
+) {
+  background-color: #171717 !important;
+  color: #fff !important;
+}
+
+:where(.phase3-financial, .lock-in-dashboard, .phase3-news) :is(button, a) {
+  min-height: 44px;
+}
+
+@media (max-width: 390px) {
+  :where(.center-preview-page, .phase3-center-admin, .phase3-financial, .lock-in-dashboard, .phase3-news) {
+    overflow-wrap: anywhere;
+  }
+
+  :where(.phase3-financial, .lock-in-dashboard, .phase3-news) form {
+    min-width: 0;
+  }
+}
+
+/* Phase 4 public discovery migration: neutral surfaces, restrained type, and
+   semantic amber/emerald states preserved by omission. */
+:where(.phase4-data, .phase4-tools) [class*="bg-gradient"],
+:where(.phase4-data, .phase4-tools) [class*="radial-gradient"],
+:where(.phase4-data, .phase4-tools) [class*="linear-gradient"] {
+  background-image: none !important;
+  background-color: #fff !important;
+}
+
+:where(.phase4-data, .phase4-tools) [class*="shadow"] { box-shadow: none !important; }
+:where(.phase4-data, .phase4-tools) .font-black { font-weight: 600 !important; }
+:where(.phase4-data, .phase4-tools) :is([class*="bg-violet"], [class*="bg-blue"], [class*="bg-purple"], [class*="bg-orange"], [class*="bg-cyan"]) { background-color: #f5f5f5 !important; }
+:where(.phase4-data, .phase4-tools) :is([class*="text-violet"], [class*="text-blue"], [class*="text-purple"], [class*="text-orange"], [class*="text-cyan"]) { color: #525252 !important; }
+:where(.phase4-data, .phase4-tools) :is([class*="border-violet"], [class*="border-blue"], [class*="border-purple"], [class*="border-orange"], [class*="border-cyan"]) { border-color: #e5e5e5 !important; }
+:where(.phase4-data, .phase4-tools) :is(button, a)[class*="text-white"] { background-color: #171717 !important; color: #fff !important; }
+
+/* Conversion actions retain an accessible touch target at compact breakpoints. */
+.global-conversion-sticky a,
+.global-conversion-sticky button,
+section[aria-labelledby="global-conversion-title"] a,
+[data-bizaito-news-context-cta] a {
+  min-height: 2.75rem;
+}
+
+.organization-page a,
+.organization-page button,
+.organization-page input:not([type="checkbox"]):not([type="radio"]),
+.organization-page select {
+  min-height: 2.75rem;
+}
+
+body:has(button[aria-controls="mobile-navigation-menu"][aria-expanded="true"]) .global-conversion-sticky {
+  display: none;
+}
+
+.lock-in-dashboard a,
+nav[aria-label="회원 모바일 주요 메뉴"] a {
+  min-height: 2.75rem;
 }
 
 /* CENTER-01 responsive control surface */

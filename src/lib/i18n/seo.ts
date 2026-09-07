@@ -1,8 +1,9 @@
 import type { Locale } from "./config.ts";
 import { localeLanguageTag } from "./config.ts";
+import { SITE_URL_FALLBACK } from "@/config/seo-indexability";
 
 export function localizedMetadata(input: Readonly<{ locale: Locale; title: string; description: string; canonicalPath: string; siteUrl?: string }>) {
-  const siteUrl = input.siteUrl ?? "https://bizaito.com";
+  const siteUrl = input.siteUrl ?? SITE_URL_FALLBACK;
   return { title: input.title, description: input.description, alternates: { canonical: `${siteUrl}${input.canonicalPath}`, languages: { [localeLanguageTag(input.locale)]: `${siteUrl}${input.canonicalPath}` } }, openGraph: { locale: input.locale, title: input.title, description: input.description, url: `${siteUrl}${input.canonicalPath}` } } as const;
 }
 

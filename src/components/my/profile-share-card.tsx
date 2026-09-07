@@ -4,12 +4,12 @@ import { PaperDialog } from "@/components/ui/paper-dialog";
 import { createProfileShareMessage } from "@/lib/share/profile-share";
 
 export function ProfileShareCard({ displayName, bio, username, referralCode }: { displayName: string; bio: string | null; username: string | null; referralCode: string | null }) {
-  const [message, setMessage] = useState("");
+  const [, setMessage] = useState("");
   const [previewType, setPreviewType] = useState<"PROFILE_SHARE" | "REFERRAL_SHARE" | null>(null);
   const publicSlug = username ?? referralCode;
   if (!publicSlug) return <section className="rounded-2xl border border-dashed border-border p-5"><h2 className="font-bold">프로필 공유</h2><p className="mt-2 text-sm text-text-secondary">공개 프로필 주소를 준비하는 중입니다.</p></section>;
-  const profileUrl = `https://bizaito.com/p/${publicSlug}`;
-  const referralUrl = referralCode ? `https://bizaito.com/r/${referralCode}` : null;
+  const profileUrl = `https://www.bizaito.com/p/${publicSlug}`;
+  const referralUrl = referralCode ? `https://www.bizaito.com/r/${referralCode}` : null;
   const previewData = previewType ? createProfileShareMessage({ displayName, bio, publicProfileUrl: profileUrl, referralUrl, shareType: previewType }) : null;
   async function copy(url: string) { try { await navigator.clipboard.writeText(url); setMessage("링크가 복사되었습니다."); } catch { setMessage("복사하지 못했습니다."); } }
   async function share(type: "PROFILE_SHARE" | "REFERRAL_SHARE") { const data = createProfileShareMessage({ displayName, bio, publicProfileUrl: profileUrl, referralUrl, shareType: type }); try { if (navigator.share) await navigator.share(data); else await navigator.clipboard.writeText(`${data.text}\n\n프로필 보기: ${data.url}`); setMessage("공유 준비가 완료되었습니다."); } catch (error) { if (error instanceof DOMException && error.name === "AbortError") return; setMessage("공유하지 못했습니다. 링크 복사를 이용해 주세요."); } }

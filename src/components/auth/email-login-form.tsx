@@ -2,7 +2,6 @@
 
 import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui";
 import { prepareAuthenticatedMember } from "@/lib/auth/consent-store";
@@ -14,7 +13,6 @@ const inputClassName =
   "mt-2 min-h-12 w-full rounded-lg border border-border-strong bg-surface px-4 py-3 text-base text-foreground shadow-sm outline-none placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary-soft";
 
 export function EmailLoginForm({ nextPath = "/" }: { nextPath?: string }) {
-  const router = useRouter();
   const submitLock = useRef(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -34,15 +32,15 @@ export function EmailLoginForm({ nextPath = "/" }: { nextPath?: string }) {
 
     try {
       const supabase = createClient();
-      const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+      const { data: loginData, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
 
       if (error) {
         setErrorMessage(getSafeLoginError(error));
         return;
       }
 
-      const { data: sessionData } = await supabase.auth.getSession();
-      if (!sessionData.session) {
+      const session = loginData.session ?? (await supabase.auth.getSession()).data.session;
+      if (!session) {
         setErrorMessage("로그인하지 못했습니다. 세션을 확인한 뒤 다시 시도해 주세요.");
         return;
       }
@@ -60,7 +58,7 @@ export function EmailLoginForm({ nextPath = "/" }: { nextPath?: string }) {
       }
 
       const safeNextPath = getSafeNextPath(nextPath);
-      router.push(
+      window.location.assign(
         decision.status === "active"
           ? safeNextPath
           : getConsentGatePath("email", safeNextPath),
@@ -122,12 +120,12 @@ export function EmailLoginForm({ nextPath = "/" }: { nextPath?: string }) {
         aria-label="계정 찾기"
         className="flex min-h-10 items-center justify-center gap-3 border-t border-border pt-4 text-sm"
       >
-        <Link className="font-semibold text-text-secondary hover:text-primary" href="/auth/find-id">
+        <Link className="inline-flex min-h-11 items-center font-semibold text-text-secondary hover:text-primary" href="/auth/find-id">
           아이디 찾기
         </Link>
         <span aria-hidden="true" className="text-border-strong">|</span>
         <Link
-          className="font-semibold text-text-secondary hover:text-primary"
+          className="inline-flex min-h-11 items-center font-semibold text-text-secondary hover:text-primary"
           href="/auth/forgot-password"
         >
           비밀번호 찾기
