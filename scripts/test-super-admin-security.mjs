@@ -11,7 +11,8 @@ test("production admin content has a server authorization boundary", async () =>
     read("src/lib/admin/access-policy.ts"),
   ]);
 
-  assert.match(layout, /await requireAdminAccess\(\)/);
+  assert.match(layout, /await requireAdminShellAccess\(\)/);
+  assert.match(authorization, /getDirectPermissionContext\("content\.moderate"\)/);
   assert.match(authorization, /supabase\.auth\.getUser\(\)/);
   assert.match(authorization, /rpc\("get_current_admin_context"\)/);
   assert.match(authorization, /if \(!context\) notFound\(\)/);
@@ -28,8 +29,11 @@ test("preview isolation cannot be enabled by a client-supplied header", async ()
   ]);
 
   assert.match(proxy, /requestHeaders\.delete\("x-bizaito-local-admin-preview"\)/);
-  assert.match(proxy, /pathname === "\/admin-preview"/);
-  assert.match(proxy, /pathname === "\/center-preview"/);
+  assert.match(proxy, /internalPreviewPrefixes/);
+  assert.match(proxy, /"\/admin-preview"/);
+  assert.match(proxy, /"\/center-preview"/);
+  assert.match(proxy, /process\.env\.NODE_ENV !== "development"/);
+  assert.match(proxy, /status:\s*404/);
   assert.match(rootLayout, /get\("x-bizaito-local-admin-preview"\) === "1"/);
   assert.match(previewLayout, /process\.env\.NODE_ENV !== "development"/);
   assert.match(centerLayout, /process\.env\.NODE_ENV !== "development"/);

@@ -1,0 +1,5 @@
+import test from "node:test";import assert from "node:assert/strict";import fs from "node:fs";const shell=fs.readFileSync("src/components/automation/automation-frontend-shell.tsx","utf8");const page=fs.readFileSync("src/app/my/automation/page.tsx","utf8");
+test("member automation route keeps authenticated boundary",()=>{assert.match(page,/requireMemberSession\("\/my\/automation"\)/);assert.match(page,/robots:\{index:false,follow:false\}/)});
+test("shell exposes one shared workflow",()=>{for(const stage of ["목표","입력","미리보기","승인","실행","결과","다음 행동"])assert.match(shell,new RegExp(stage));assert.match(shell,/내부 Agent를 조립하지 않아도 됩니다/)});
+test("status and explicit approval boundaries are visible",()=>{for(const status of ["준비 중","초안 생성 완료","검토 필요","예약됨","실행 중","완료","실패","다시 시도"])assert.match(shell,new RegExp(status));for(const boundary of ["결제","정산","수익분배","권한","대량발송","Remote DB","Production"])assert.match(shell,new RegExp(boundary))});
+test("preview has no execution backend",()=>{assert.match(shell,/실행 Backend가 연결되지 않은/);assert.doesNotMatch(shell,/fetch\(|supabase|server action|use server/i)});

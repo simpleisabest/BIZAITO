@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { reviewProductCandidate } from "../src/lib/growth/product-principles.ts";
+const good={solvesProblem:true,improvesGrowth:true,createsUsefulData:true,connectsOutcome:true,connectsSellerOs:true,hasNextAction:true,naturalLanguageEntry:true,helpConnected:true,preservesUserChoice:true,honestClaims:true,dataPurposeDefined:true,highRiskAi:false,humanVerification:false};
+test("founder philosophy is established as an operating standard",()=>{const philosophy=readFileSync(new URL("../docs/project-reference/FOUNDER_PHILOSOPHY.md",import.meta.url),"utf8");const agents=readFileSync(new URL("../AGENTS.md",import.meta.url),"utf8");for(const phrase of ["바다는 샛강을 마다하지 않는다","AI를 파는 것이 아니라","PEOPLE + DATA + AI + ACTION + BUSINESS","Non-negotiable review boundary"])assert.match(philosophy,new RegExp(phrase.replace(/[+]/g,"\\+")));assert.match(agents,/Founder Philosophy product gate/);});
+test("useful honest features pass the five-question gate",()=>{const result=reviewProductCandidate(good);assert.equal(result.status,"P1");assert.deepEqual(result.blockers,[]);});
+test("scores never override honesty, autonomy, privacy or high-risk verification",()=>{for(const change of [{honestClaims:false},{preservesUserChoice:false},{dataPurposeDefined:false},{highRiskAi:true,humanVerification:false}])assert.equal(reviewProductCandidate({...good,...change}).status,"BLOCKED");});
+test("a feature without a real problem or next action is blocked",()=>{const result=reviewProductCandidate({...good,solvesProblem:false,hasNextAction:false});assert.deepEqual(result.blockers,["NO_REAL_CUSTOMER_PROBLEM","NO_NEXT_ACTION"]);});
+test("review template covers people, action, DATA, lifecycle, trust and help",()=>{const template=readFileSync(new URL("../docs/project-reference/PRODUCT_REVIEW_TEMPLATE.md",import.meta.url),"utf8");for(const term of ["작은 판매자","다음 행동","보유기간","재구매","Dark Pattern","HELP → AI HELP → Q&A Knowledge"])assert.match(template,new RegExp(term));});

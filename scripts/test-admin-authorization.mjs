@@ -98,7 +98,7 @@ test("admin pages preserve server authorization boundaries", async () => {
   const campaignPage = await readFile(new URL("../src/app/admin/campaigns/page.tsx", import.meta.url), "utf8");
   const shell = await readFile(new URL("../src/components/layout/route-aware-shell.tsx", import.meta.url), "utf8");
 
-  assert.match(layout, /await requireAdminAccess\(\)/);
+  assert.match(layout, /await requireAdminShellAccess\(\)/);
   assert.match(campaignPage, /await requirePermission\("data\.read"\)/);
   assert.match(shell, /pathname === "\/admin" \|\| pathname\.startsWith\("\/admin\/"\)/);
   assert.match(shell, /if \(isAdminRoute\)/);

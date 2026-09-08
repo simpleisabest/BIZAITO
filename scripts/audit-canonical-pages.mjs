@@ -1,0 +1,41 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const root = path.resolve("src/app");
+const outJson = path.resolve("docs/reports/CANONICAL_PAGE_INVENTORY_20260908.json");
+const outMd = path.resolve("docs/reports/CANONICAL_PAGE_INVENTORY_20260908.md");
+const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)]);
+const files = walk(root);
+const pages = files.filter((file) => /[\\/]page\.(?:tsx|ts|jsx|js)$/.test(file)).sort();
+const handlers = files.filter((file) => /[\\/]route\.(?:tsx|ts|jsx|js)$/.test(file)).sort();
+const routeFor = (file) => { const value = path.relative(root, path.dirname(file)).replaceAll("\\", "/"); return value ? `/${value}` : "/"; };
+const redirectOnly = (source) => source.length < 500 && /export default[^]*?\{\s*redirect\([^)]+\);?\s*\}/.test(source) && !/<[A-Za-z]/.test(source);
+const category = (route, source) => {
+  if (redirectOnly(source)) return "REDIRECT_ALIAS";
+  if (/^\/(?:admin|admin-preview|admin-login-preview)(?:\/|$)/.test(route) || /\/center\/admin(?:\/|$)/.test(route)) return "ADMIN_PAGE";
+  if (/^\/(?:login|signup|auth|join)(?:\/|$)/.test(route)) return "AUTH_SYSTEM_PAGE";
+  if (/\[[^\]]+\]/.test(route)) return "DYNAMIC_PAGE";
+  return "PAGE";
+};
+const designDecision = (route, pageCategory) => {
+  if (pageCategory === "REDIRECT_ALIAS") return "MERGE";
+  if (route === "/") return "KEEP";
+  if (/^\/my(?:\/|$)/.test(route)) return "SIMPLIFY";
+  if (/\/(?:community)(?:\/|$)/.test(route)) return "REDESIGN";
+  if (/^\/market(?:\/|$)/.test(route) || /\/news(?:\/|$)/.test(route)) return "SIMPLIFY";
+  if (pageCategory === "ADMIN_PAGE" || pageCategory === "AUTH_SYSTEM_PAGE") return "KEEP";
+  return "KEEP";
+};
+const rows = pages.map((file) => { const source = fs.readFileSync(file, "utf8"); const route = routeFor(file); const pageCategory = category(route, source); return { route, category: pageCategory, dynamic: /\[[^\]]+\]/.test(route), designDecision: designDecision(route, pageCategory), source: path.relative(process.cwd(), file).replaceAll("\\", "/") }; });
+const counts = Object.fromEntries(["PAGE", "DYNAMIC_PAGE", "AUTH_SYSTEM_PAGE", "ADMIN_PAGE", "REDIRECT_ALIAS"].map((name) => [name, rows.filter((row) => row.category === name).length]));
+const manifestPath = path.resolve(".next/server/app-paths-manifest.json");
+const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, "utf8")) : {};
+const manifestKeys = Object.keys(manifest);
+const generatedSystem = ["/_global-error/page", "/_not-found/page", "/favicon.ico/route", "/robots.txt/route", "/sitemap.xml/route"].filter((key) => key in manifest);
+const designCounts = Object.fromEntries(["KEEP", "SIMPLIFY", "MERGE", "REMOVE", "REDESIGN"].map((name) => [name, rows.filter((row) => row.designDecision === name).length]));
+const payload = { generatedAt: new Date().toISOString(), pageSources: pages.length, canonicalPages: pages.length - counts.REDIRECT_ALIAS, redirectAliases: counts.REDIRECT_ALIAS, explicitRouteHandlers: handlers.length, buildManifestEntries: manifestKeys.length, buildGenerationUnits: pages.length + generatedSystem.length, generatedSystem, counts, designCounts, rows };
+fs.mkdirSync(path.dirname(outJson), { recursive: true });
+fs.writeFileSync(outJson, `${JSON.stringify(payload, null, 2)}\n`);
+const lines = ["# Canonical Page Inventory — 2026-09-08", "", "> Canonical Page는 redirect-only alias를 제외한 사용자 화면 source definition이다. Dynamic route는 실제 데이터 인스턴스 수가 아니라 route pattern 1개로 계산한다. Design 판정은 정적 1차 감사이며 rendered 검증 완료를 의미하지 않는다.", "", "## Exact counts", "", `- Page source files: **${payload.pageSources}**`, `- Canonical pages: **${payload.canonicalPages}**`, `- Redirect/Alias pages: **${payload.redirectAliases}**`, `- Explicit route handlers: **${payload.explicitRouteHandlers}**`, `- Build manifest entries: **${payload.buildManifestEntries}**`, `- Build generation units: **${payload.buildGenerationUnits} = ${payload.pageSources} page sources + ${generatedSystem.length} framework/metadata routes**`, "", "| Classification | Count |", "|---|---:|", ...Object.entries(counts).map(([name, count]) => `| ${name} | ${count} |`), "", "## 119 vs 124", "", `Next build의 124 generation units는 119 page source에 ${generatedSystem.map((item) => `\`${item.replace(/\/(?:page|route)$/, "")}\``).join(", ")} 다섯 항목을 더한 수다. 11 explicit route handlers는 server endpoint이며 이 page-generation 수에 포함되지 않는다.`, "", "## Static design audit", "", ...Object.entries(designCounts).map(([name, count]) => `- ${name}: **${count}**`), "", "## Inventory", "", "| Route | Classification | Dynamic | Design | Source |", "|---|---|---:|---|---|", ...rows.map((row) => `| \`${row.route}\` | ${row.category} | ${row.dynamic ? "YES" : "NO"} | ${row.designDecision} | \`${row.source}\` |`), ""];
+fs.writeFileSync(outMd, lines.join("\n"));
+console.log(JSON.stringify({ ...payload, rows: undefined }, null, 2));

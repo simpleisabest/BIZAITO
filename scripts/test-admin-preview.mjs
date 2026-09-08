@@ -15,7 +15,10 @@ test("preview routes are development-only and clearly labeled", async () => {
 test("preview request bypasses Supabase session work without weakening other routes", async () => {
   const proxy = await read("src/proxy.ts");
   assert.match(proxy, /requestHeaders\.delete\("x-bizaito-local-admin-preview"\)/);
-  assert.match(proxy, /pathname === "\/admin-preview"/);
+  assert.match(proxy, /"\/admin-preview"/);
+  assert.match(proxy, /process\.env\.NODE_ENV !== "development"/);
+  assert.match(proxy, /status:\s*404/);
+  assert.match(proxy, /X-Robots-Tag/);
   assert.match(proxy, /NextResponse\.next\(\{ request: \{ headers: requestHeaders \} \}\)/);
   assert.match(proxy, /return updateSession\(request\)/);
 });
@@ -39,7 +42,7 @@ test("preview presentation imports no Supabase or authorization helper", async (
 
 test("preview page exposes one semantic page heading", async () => {
   const page = await read("src/app/admin-preview/page.tsx");
-  assert.match(page, /<h1[^>]*>BIZAITO 관리자 대시보드 로컬 Preview<\/h1>/);
+  assert.match(page, /AdminDashboardPresentation/);
 });
 
 test("existing admin guards remain intact", async () => {

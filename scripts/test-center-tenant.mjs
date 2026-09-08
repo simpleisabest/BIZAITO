@@ -78,6 +78,12 @@ test("SQL enforces active account, membership, and center status", async () => {
   assert.match(sql, /requested_center_id/);
 });
 
+test("accessible centers orders the UNION result without relying on an unavailable alias", async () => {
+  const sql = await readFile(migrationPath, "utf8");
+  assert.match(sql, /order by 3, 1;/i);
+  assert.doesNotMatch(sql, /order by center_name, center_id;/i);
+});
+
 test("ordinary authenticated users cannot self-assign or alter membership roles", async () => {
   const sql = await readFile(migrationPath, "utf8");
   assert.match(sql, /revoke all on table public\.center_memberships from public, anon, authenticated/i);

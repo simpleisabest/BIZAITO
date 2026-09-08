@@ -1,0 +1,4 @@
+import assert from "node:assert/strict";
+const base=process.env.FE_A3_BASE_URL??"http://localhost:3000";
+const markers=["기사 검토·승인·게시","HIGH-RISK EDITORIAL","Reporter provenance","SOURCE_CHECK","EDITOR_REVIEW","APPROVED","news_begin_review"];
+for(const mode of ["html","rsc"]){const headers=mode==="rsc"?{RSC:"1","Next-Router-State-Tree":"%5B%22%22%2C%7B%22children%22%3A%5B%22admin%22%2C%7B%22children%22%3A%5B%22news%22%2C%7B%22children%22%3A%5B%22__PAGE__%22%2C%7B%7D%2Cnull%2Cnull%5D%7D%2Cnull%2Cnull%5D%7D%2Cnull%2Cnull%5D%7D%2Cnull%2Cnull%5D"}:{};const response=await fetch(`${base}/admin/news`,{headers,redirect:"manual"});const body=await response.text();assert.deepEqual(markers.filter(x=>body.includes(x)),[]);assert.ok((response.status>=300&&response.status<400)||response.status===404);console.log(`admin-news ${mode}: status=${response.status} bytes=${Buffer.byteLength(body)} protectedMarkers=0 mutation=0`);}
