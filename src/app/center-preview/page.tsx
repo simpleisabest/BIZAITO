@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { BizaitoWordmark } from "@/components/brand/bizaito-wordmark";
 
 import { AdminIcon } from "@/components/admin/admin-icon";
 import { AdminStatusBadge } from "@/components/admin/admin-status-badge";
@@ -37,7 +37,7 @@ function PanelTitle({ eyebrow, title, action }: { eyebrow: string; title: string
 export default function CenterPreviewPage() {
   return <main className="center-preview-page min-h-dvh bg-[#f5f7fb] text-slate-950">
     <div className="mx-auto w-full max-w-6xl px-3 pb-10 pt-3 sm:px-6 sm:pt-5 lg:px-8">
-      <header className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-3 py-2.5 shadow-[0_6px_20px_rgba(15,23,42,.04)] sm:px-5"><Link href="/center-preview" aria-label="BIZAITO 센터 홈" className="flex min-h-11 items-center"><Image src="/bizaito-logo-transparent.png" alt="BIZAITO" width={1301} height={479} priority className="h-10 w-28 object-contain sm:h-11 sm:w-36" /></Link><div className="flex items-center gap-2"><button type="button" disabled className="grid size-11 place-items-center rounded-xl border border-orange-100 bg-orange-50 text-orange-500 disabled:cursor-not-allowed" aria-label="알림센터"><AdminIcon name="bell" className="size-5" /></button><div className="hidden text-right sm:block"><p className="text-xs font-black text-slate-800">송도센터장</p><p className="text-[10px] text-slate-400">Partner Center</p></div><span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-xs font-black text-white" aria-label="송도센터장 프로필">SJ</span></div></header>
+      <header className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-3 py-2.5 shadow-[0_6px_20px_rgba(15,23,42,.04)] sm:px-5"><Link href="/center-preview" aria-label="BIZAITO 센터 홈" className="flex min-h-11 items-center"><BizaitoWordmark size="lg" variant="compact" /></Link><div className="flex items-center gap-2"><button type="button" disabled className="grid size-11 place-items-center rounded-xl border border-orange-100 bg-orange-50 text-orange-500 disabled:cursor-not-allowed" aria-label="알림센터"><AdminIcon name="bell" className="size-5" /></button><div className="hidden text-right sm:block"><p className="text-xs font-black text-slate-800">송도센터장</p><p className="text-[10px] text-slate-400">Partner Center</p></div><span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-xs font-black text-white" aria-label="송도센터장 프로필">SJ</span></div></header>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500"><p>2026년 8월 30일 일요일 · 송도센터</p><AdminStatusBadge label="DEMO DATA ONLY" tone="demo" /></div>
 

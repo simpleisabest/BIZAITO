@@ -30,7 +30,7 @@ export default function AdminPreviewLayout({
       centerLabel="로컬 미리보기 · 데이터베이스 미연결"
       routeBase="/admin-preview"
     >
-      <div role="status" className="mb-5 rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 text-center text-xs font-bold tracking-[0.14em] text-violet-800">
+      <div role="status" className="mb-5 rounded-xl border border-neutral-300 bg-white px-4 py-3 text-center text-xs font-semibold tracking-[0.14em] text-neutral-700">
         로컬 UI 미리보기 · 데모 데이터
       </div>
       {children}

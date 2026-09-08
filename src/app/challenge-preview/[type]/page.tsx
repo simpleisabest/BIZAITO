@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const entries = {
   "center-manager": "센터장",
-  instructor: "강사",
+  instructor: "Consultant",
   journalist: "기자단",
 } as const;
 
