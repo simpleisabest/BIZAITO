@@ -1,0 +1,8 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { QnaSearch } from "@/components/qna/qna-search";
+import { normalizeLocale } from "@/lib/i18n/config";
+
+export const metadata:Metadata={title:"Q&A Center",description:"BIZAITO 사용 문제와 검증된 해결방법을 찾는 Q&A Center"};
+export default async function QnaPage({params,searchParams}:{params:Promise<{locale:string}>;searchParams:Promise<{category?:string}>}){const locale=normalizeLocale((await params).locale);if(!locale)notFound();const category=(await searchParams).category??"";return <main className="min-w-0 bg-slate-50"><section className="border-b border-slate-200 bg-white"><div className="mx-auto max-w-6xl px-4 py-14 text-center sm:px-6 sm:py-20"><p className="text-xs font-black tracking-[.18em] text-violet-700">BIZAITO Q&amp;A CENTER</p><h1 className="mt-3 text-4xl font-black sm:text-5xl">궁금한 것이 있으신가요?</h1><p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-600">BIZAITO 사용 중 발생하는 문제와 해결방법을 빠르게 찾아보세요.</p><div className="mt-8"><QnaSearch initialCategory={category}/></div><Link href={`/${locale}/qna/ask`} className="mt-8 inline-flex min-h-12 items-center rounded-xl bg-orange-500 px-7 font-black text-white">질문하기</Link></div></section><section className="mx-auto max-w-6xl px-4 py-10 sm:px-6"><div className="grid gap-4 md:grid-cols-3">{[["많이 찾는 질문","반복되는 문제를 해결된 답변부터 확인합니다."],["최근 해결된 질문","현재 버전에서 검증된 해결방법을 우선합니다."],["공식 Q&A","BIZAITO가 확인한 공식 답변을 구분합니다."]].map(([title,body])=><article key={title} className="rounded-2xl border border-slate-200 bg-white p-5"><h2 className="font-black">{title}</h2><p className="mt-2 text-sm leading-6 text-slate-600">{body}</p></article>)}</div></section></main>}
