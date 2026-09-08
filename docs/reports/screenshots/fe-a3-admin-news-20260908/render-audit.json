@@ -1,0 +1,458 @@
+[
+  {
+    "route": "/admin-preview/news-moderation",
+    "viewport": "1440",
+    "requested": {
+      "width": 1440,
+      "height": 900
+    },
+    "finalPath": "/admin-preview/news-moderation",
+    "title": "Local Admin UI Preview | BIZAITO",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "clientWidth": 1425,
+    "scrollWidth": 1425,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "긴 기사 제목·근거·Disclosure 검토 화면"
+    ],
+    "h2": [
+      "기업 관리",
+      "경영 현황",
+      "회원 · 센터 관리",
+      "데이터 · 캠페인",
+      "운영 관리",
+      "AI 운영",
+      "성장 관리",
+      "비즈니스 관리",
+      "거버넌스",
+      "시스템",
+      "Editorial Queue Provider를 사용하지 않습니다",
+      "TEST-ONLY 장문 기사 제목 — 실제 기사·작성자·출처가 아닙니다"
+    ],
+    "buttonCount": 6,
+    "linkCount": 5,
+    "cardCount": 1,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 44
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 64,
+        "height": 24
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "본문으로 건너뛰기",
+      "width": 139,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/admin-preview/news-moderation",
+    "viewport": "1024",
+    "requested": {
+      "width": 1024,
+      "height": 900
+    },
+    "finalPath": "/admin-preview/news-moderation",
+    "title": "Local Admin UI Preview | BIZAITO",
+    "innerWidth": 1024,
+    "innerHeight": 900,
+    "clientWidth": 1009,
+    "scrollWidth": 1009,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "긴 기사 제목·근거·Disclosure 검토 화면"
+    ],
+    "h2": [
+      "기업 관리",
+      "경영 현황",
+      "회원 · 센터 관리",
+      "데이터 · 캠페인",
+      "운영 관리",
+      "AI 운영",
+      "성장 관리",
+      "비즈니스 관리",
+      "거버넌스",
+      "시스템",
+      "Editorial Queue Provider를 사용하지 않습니다",
+      "TEST-ONLY 장문 기사 제목 — 실제 기사·작성자·출처가 아닙니다"
+    ],
+    "buttonCount": 6,
+    "linkCount": 5,
+    "cardCount": 1,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 44
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 64,
+        "height": 24
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "본문으로 건너뛰기",
+      "width": 139,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/admin-preview/news-moderation",
+    "viewport": "768",
+    "requested": {
+      "width": 768,
+      "height": 900
+    },
+    "finalPath": "/admin-preview/news-moderation",
+    "title": "Local Admin UI Preview | BIZAITO",
+    "innerWidth": 768,
+    "innerHeight": 900,
+    "clientWidth": 753,
+    "scrollWidth": 753,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "긴 기사 제목·근거·Disclosure 검토 화면"
+    ],
+    "h2": [
+      "기업 관리",
+      "경영 현황",
+      "회원 · 센터 관리",
+      "데이터 · 캠페인",
+      "운영 관리",
+      "AI 운영",
+      "성장 관리",
+      "비즈니스 관리",
+      "거버넌스",
+      "시스템",
+      "Editorial Queue Provider를 사용하지 않습니다",
+      "TEST-ONLY 장문 기사 제목 — 실제 기사·작성자·출처가 아닙니다"
+    ],
+    "buttonCount": 7,
+    "linkCount": 5,
+    "cardCount": 1,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 44
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 64,
+        "height": 24
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "본문으로 건너뛰기",
+      "width": 139,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/admin-preview/news-moderation",
+    "viewport": "430",
+    "requested": {
+      "width": 430,
+      "height": 844
+    },
+    "finalPath": "/admin-preview/news-moderation",
+    "title": "Local Admin UI Preview | BIZAITO",
+    "innerWidth": 430,
+    "innerHeight": 844,
+    "clientWidth": 430,
+    "scrollWidth": 430,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "긴 기사 제목·근거·Disclosure 검토 화면"
+    ],
+    "h2": [
+      "기업 관리",
+      "경영 현황",
+      "회원 · 센터 관리",
+      "데이터 · 캠페인",
+      "운영 관리",
+      "AI 운영",
+      "성장 관리",
+      "비즈니스 관리",
+      "거버넌스",
+      "시스템",
+      "Editorial Queue Provider를 사용하지 않습니다",
+      "TEST-ONLY 장문 기사 제목 — 실제 기사·작성자·출처가 아닙니다"
+    ],
+    "buttonCount": 5,
+    "linkCount": 5,
+    "cardCount": 1,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 44
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 64,
+        "height": 24
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "본문으로 건너뛰기",
+      "width": 139,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/admin-preview/news-moderation",
+    "viewport": "390",
+    "requested": {
+      "width": 390,
+      "height": 844
+    },
+    "finalPath": "/admin-preview/news-moderation",
+    "title": "Local Admin UI Preview | BIZAITO",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "긴 기사 제목·근거·Disclosure 검토 화면"
+    ],
+    "h2": [
+      "기업 관리",
+      "경영 현황",
+      "회원 · 센터 관리",
+      "데이터 · 캠페인",
+      "운영 관리",
+      "AI 운영",
+      "성장 관리",
+      "비즈니스 관리",
+      "거버넌스",
+      "시스템",
+      "Editorial Queue Provider를 사용하지 않습니다",
+      "TEST-ONLY 장문 기사 제목 — 실제 기사·작성자·출처가 아닙니다"
+    ],
+    "buttonCount": 5,
+    "linkCount": 5,
+    "cardCount": 1,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 44
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 64,
+        "height": 24
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "본문으로 건너뛰기",
+      "width": 139,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/admin-preview/news-moderation",
+    "viewport": "375",
+    "requested": {
+      "width": 375,
+      "height": 812
+    },
+    "finalPath": "/admin-preview/news-moderation",
+    "title": "Local Admin UI Preview | BIZAITO",
+    "innerWidth": 375,
+    "innerHeight": 812,
+    "clientWidth": 375,
+    "scrollWidth": 375,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "긴 기사 제목·근거·Disclosure 검토 화면"
+    ],
+    "h2": [
+      "기업 관리",
+      "경영 현황",
+      "회원 · 센터 관리",
+      "데이터 · 캠페인",
+      "운영 관리",
+      "AI 운영",
+      "성장 관리",
+      "비즈니스 관리",
+      "거버넌스",
+      "시스템",
+      "Editorial Queue Provider를 사용하지 않습니다",
+      "TEST-ONLY 장문 기사 제목 — 실제 기사·작성자·출처가 아닙니다"
+    ],
+    "buttonCount": 5,
+    "linkCount": 5,
+    "cardCount": 1,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 44
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 64,
+        "height": 24
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "본문으로 건너뛰기",
+      "width": 139,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/admin-preview/news-moderation",
+    "viewport": "360",
+    "requested": {
+      "width": 360,
+      "height": 800
+    },
+    "finalPath": "/admin-preview/news-moderation",
+    "title": "Local Admin UI Preview | BIZAITO",
+    "innerWidth": 360,
+    "innerHeight": 800,
+    "clientWidth": 360,
+    "scrollWidth": 360,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "긴 기사 제목·근거·Disclosure 검토 화면"
+    ],
+    "h2": [
+      "기업 관리",
+      "경영 현황",
+      "회원 · 센터 관리",
+      "데이터 · 캠페인",
+      "운영 관리",
+      "AI 운영",
+      "성장 관리",
+      "비즈니스 관리",
+      "거버넌스",
+      "시스템",
+      "Editorial Queue Provider를 사용하지 않습니다",
+      "TEST-ONLY 장문 기사 제목 — 실제 기사·작성자·출처가 아닙니다"
+    ],
+    "buttonCount": 5,
+    "linkCount": 5,
+    "cardCount": 1,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 44
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 64,
+        "height": 24
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "본문으로 건너뛰기",
+      "width": 139,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/admin-preview/news-moderation",
+    "viewport": "320",
+    "requested": {
+      "width": 320,
+      "height": 700
+    },
+    "finalPath": "/admin-preview/news-moderation",
+    "title": "Local Admin UI Preview | BIZAITO",
+    "innerWidth": 320,
+    "innerHeight": 700,
+    "clientWidth": 320,
+    "scrollWidth": 320,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "긴 기사 제목·근거·Disclosure 검토 화면"
+    ],
+    "h2": [
+      "기업 관리",
+      "경영 현황",
+      "회원 · 센터 관리",
+      "데이터 · 캠페인",
+      "운영 관리",
+      "AI 운영",
+      "성장 관리",
+      "비즈니스 관리",
+      "거버넌스",
+      "시스템",
+      "Editorial Queue Provider를 사용하지 않습니다",
+      "TEST-ONLY 장문 기사 제목 — 실제 기사·작성자·출처가 아닙니다"
+    ],
+    "buttonCount": 5,
+    "linkCount": 5,
+    "cardCount": 1,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 44
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 64,
+        "height": 24
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "본문으로 건너뛰기",
+      "width": 139,
+      "height": 44
+    },
+    "consoleErrors": []
+  }
+]

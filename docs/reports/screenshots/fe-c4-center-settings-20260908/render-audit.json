@@ -1,0 +1,306 @@
+[
+  {
+    "route": "/center-preview/admin/settings",
+    "viewport": "1440",
+    "requested": {
+      "width": 1440,
+      "height": 900
+    },
+    "finalPath": "/center-preview/admin/settings",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "clientWidth": 1425,
+    "scrollWidth": 1425,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "센터 설정 상태를 확인하세요"
+    ],
+    "h2": [
+      "현재 확인 가능한 정보",
+      "아직 확인할 수 없는 설정",
+      "설정 변경은 아직 사용할 수 없습니다",
+      "민감정보는 표시하지 않습니다"
+    ],
+    "buttonCount": 1,
+    "linkCount": 12,
+    "cardCount": 3,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO CENTER",
+      "width": 149,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/settings",
+    "viewport": "1024",
+    "requested": {
+      "width": 1024,
+      "height": 900
+    },
+    "finalPath": "/center-preview/admin/settings",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 1024,
+    "innerHeight": 900,
+    "clientWidth": 1009,
+    "scrollWidth": 1009,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "센터 설정 상태를 확인하세요"
+    ],
+    "h2": [
+      "현재 확인 가능한 정보",
+      "아직 확인할 수 없는 설정",
+      "설정 변경은 아직 사용할 수 없습니다",
+      "민감정보는 표시하지 않습니다"
+    ],
+    "buttonCount": 1,
+    "linkCount": 12,
+    "cardCount": 3,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO CENTER",
+      "width": 149,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/settings",
+    "viewport": "768",
+    "requested": {
+      "width": 768,
+      "height": 900
+    },
+    "finalPath": "/center-preview/admin/settings",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 768,
+    "innerHeight": 900,
+    "clientWidth": 753,
+    "scrollWidth": 753,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "센터 설정 상태를 확인하세요"
+    ],
+    "h2": [
+      "현재 확인 가능한 정보",
+      "아직 확인할 수 없는 설정",
+      "설정 변경은 아직 사용할 수 없습니다",
+      "민감정보는 표시하지 않습니다"
+    ],
+    "buttonCount": 1,
+    "linkCount": 11,
+    "cardCount": 3,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/settings",
+    "viewport": "430",
+    "requested": {
+      "width": 430,
+      "height": 844
+    },
+    "finalPath": "/center-preview/admin/settings",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 430,
+    "innerHeight": 844,
+    "clientWidth": 430,
+    "scrollWidth": 430,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "센터 설정 상태를 확인하세요"
+    ],
+    "h2": [
+      "현재 확인 가능한 정보",
+      "아직 확인할 수 없는 설정",
+      "설정 변경은 아직 사용할 수 없습니다",
+      "민감정보는 표시하지 않습니다"
+    ],
+    "buttonCount": 1,
+    "linkCount": 11,
+    "cardCount": 3,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/settings",
+    "viewport": "390",
+    "requested": {
+      "width": 390,
+      "height": 844
+    },
+    "finalPath": "/center-preview/admin/settings",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "센터 설정 상태를 확인하세요"
+    ],
+    "h2": [
+      "현재 확인 가능한 정보",
+      "아직 확인할 수 없는 설정",
+      "설정 변경은 아직 사용할 수 없습니다",
+      "민감정보는 표시하지 않습니다"
+    ],
+    "buttonCount": 1,
+    "linkCount": 11,
+    "cardCount": 3,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/settings",
+    "viewport": "375",
+    "requested": {
+      "width": 375,
+      "height": 812
+    },
+    "finalPath": "/center-preview/admin/settings",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 375,
+    "innerHeight": 812,
+    "clientWidth": 375,
+    "scrollWidth": 375,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "센터 설정 상태를 확인하세요"
+    ],
+    "h2": [
+      "현재 확인 가능한 정보",
+      "아직 확인할 수 없는 설정",
+      "설정 변경은 아직 사용할 수 없습니다",
+      "민감정보는 표시하지 않습니다"
+    ],
+    "buttonCount": 1,
+    "linkCount": 11,
+    "cardCount": 3,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/settings",
+    "viewport": "360",
+    "requested": {
+      "width": 360,
+      "height": 800
+    },
+    "finalPath": "/center-preview/admin/settings",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 360,
+    "innerHeight": 800,
+    "clientWidth": 360,
+    "scrollWidth": 360,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "센터 설정 상태를 확인하세요"
+    ],
+    "h2": [
+      "현재 확인 가능한 정보",
+      "아직 확인할 수 없는 설정",
+      "설정 변경은 아직 사용할 수 없습니다",
+      "민감정보는 표시하지 않습니다"
+    ],
+    "buttonCount": 1,
+    "linkCount": 11,
+    "cardCount": 3,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/settings",
+    "viewport": "320",
+    "requested": {
+      "width": 320,
+      "height": 700
+    },
+    "finalPath": "/center-preview/admin/settings",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 320,
+    "innerHeight": 700,
+    "clientWidth": 320,
+    "scrollWidth": 320,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "센터 설정 상태를 확인하세요"
+    ],
+    "h2": [
+      "현재 확인 가능한 정보",
+      "아직 확인할 수 없는 설정",
+      "설정 변경은 아직 사용할 수 없습니다",
+      "민감정보는 표시하지 않습니다"
+    ],
+    "buttonCount": 1,
+    "linkCount": 11,
+    "cardCount": 3,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  }
+]

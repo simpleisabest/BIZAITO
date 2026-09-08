@@ -1,0 +1,914 @@
+[
+  {
+    "route": "/center-preview/admin/sales",
+    "viewport": "1440",
+    "requested": {
+      "width": 1440,
+      "height": 900
+    },
+    "finalPath": "/center-preview/admin/sales",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "clientWidth": 1425,
+    "scrollWidth": 1425,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "주문·매출 연결 상태"
+    ],
+    "h2": [
+      "주문·매출 DATA가 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 12,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO CENTER",
+      "width": 149,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/financial",
+    "viewport": "1440",
+    "requested": {
+      "width": 1440,
+      "height": 900
+    },
+    "finalPath": "/center-preview/admin/financial",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "clientWidth": 1425,
+    "scrollWidth": 1425,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "금융·수익 정책 경계"
+    ],
+    "h2": [
+      "금융·수익 DATA와 정책이 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 12,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO CENTER",
+      "width": 149,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/settlements",
+    "viewport": "1440",
+    "requested": {
+      "width": 1440,
+      "height": 900
+    },
+    "finalPath": "/center-preview/admin/settlements",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "clientWidth": 1425,
+    "scrollWidth": 1425,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "정산·지급 연결 상태"
+    ],
+    "h2": [
+      "정산 DATA와 지급 기능이 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 12,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO CENTER",
+      "width": 149,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/sales",
+    "viewport": "1024",
+    "requested": {
+      "width": 1024,
+      "height": 900
+    },
+    "finalPath": "/center-preview/admin/sales",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 1024,
+    "innerHeight": 900,
+    "clientWidth": 1009,
+    "scrollWidth": 1009,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "주문·매출 연결 상태"
+    ],
+    "h2": [
+      "주문·매출 DATA가 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 12,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO CENTER",
+      "width": 149,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/financial",
+    "viewport": "1024",
+    "requested": {
+      "width": 1024,
+      "height": 900
+    },
+    "finalPath": "/center-preview/admin/financial",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 1024,
+    "innerHeight": 900,
+    "clientWidth": 1009,
+    "scrollWidth": 1009,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "금융·수익 정책 경계"
+    ],
+    "h2": [
+      "금융·수익 DATA와 정책이 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 12,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO CENTER",
+      "width": 149,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/settlements",
+    "viewport": "1024",
+    "requested": {
+      "width": 1024,
+      "height": 900
+    },
+    "finalPath": "/center-preview/admin/settlements",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 1024,
+    "innerHeight": 900,
+    "clientWidth": 1009,
+    "scrollWidth": 1009,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "정산·지급 연결 상태"
+    ],
+    "h2": [
+      "정산 DATA와 지급 기능이 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 12,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO CENTER",
+      "width": 149,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/sales",
+    "viewport": "768",
+    "requested": {
+      "width": 768,
+      "height": 900
+    },
+    "finalPath": "/center-preview/admin/sales",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 768,
+    "innerHeight": 900,
+    "clientWidth": 753,
+    "scrollWidth": 753,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "주문·매출 연결 상태"
+    ],
+    "h2": [
+      "주문·매출 DATA가 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 2,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/financial",
+    "viewport": "768",
+    "requested": {
+      "width": 768,
+      "height": 900
+    },
+    "finalPath": "/center-preview/admin/financial",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 768,
+    "innerHeight": 900,
+    "clientWidth": 753,
+    "scrollWidth": 753,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "금융·수익 정책 경계"
+    ],
+    "h2": [
+      "금융·수익 DATA와 정책이 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 2,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/settlements",
+    "viewport": "768",
+    "requested": {
+      "width": 768,
+      "height": 900
+    },
+    "finalPath": "/center-preview/admin/settlements",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 768,
+    "innerHeight": 900,
+    "clientWidth": 753,
+    "scrollWidth": 753,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "정산·지급 연결 상태"
+    ],
+    "h2": [
+      "정산 DATA와 지급 기능이 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 2,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/sales",
+    "viewport": "430",
+    "requested": {
+      "width": 430,
+      "height": 844
+    },
+    "finalPath": "/center-preview/admin/sales",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 430,
+    "innerHeight": 844,
+    "clientWidth": 430,
+    "scrollWidth": 430,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "주문·매출 연결 상태"
+    ],
+    "h2": [
+      "주문·매출 DATA가 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 2,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/financial",
+    "viewport": "430",
+    "requested": {
+      "width": 430,
+      "height": 844
+    },
+    "finalPath": "/center-preview/admin/financial",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 430,
+    "innerHeight": 844,
+    "clientWidth": 430,
+    "scrollWidth": 430,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "금융·수익 정책 경계"
+    ],
+    "h2": [
+      "금융·수익 DATA와 정책이 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 2,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/settlements",
+    "viewport": "430",
+    "requested": {
+      "width": 430,
+      "height": 844
+    },
+    "finalPath": "/center-preview/admin/settlements",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 430,
+    "innerHeight": 844,
+    "clientWidth": 430,
+    "scrollWidth": 430,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "정산·지급 연결 상태"
+    ],
+    "h2": [
+      "정산 DATA와 지급 기능이 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 2,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/sales",
+    "viewport": "390",
+    "requested": {
+      "width": 390,
+      "height": 844
+    },
+    "finalPath": "/center-preview/admin/sales",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "주문·매출 연결 상태"
+    ],
+    "h2": [
+      "주문·매출 DATA가 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 2,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/financial",
+    "viewport": "390",
+    "requested": {
+      "width": 390,
+      "height": 844
+    },
+    "finalPath": "/center-preview/admin/financial",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "금융·수익 정책 경계"
+    ],
+    "h2": [
+      "금융·수익 DATA와 정책이 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 2,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/settlements",
+    "viewport": "390",
+    "requested": {
+      "width": 390,
+      "height": 844
+    },
+    "finalPath": "/center-preview/admin/settlements",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "정산·지급 연결 상태"
+    ],
+    "h2": [
+      "정산 DATA와 지급 기능이 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 2,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/sales",
+    "viewport": "375",
+    "requested": {
+      "width": 375,
+      "height": 812
+    },
+    "finalPath": "/center-preview/admin/sales",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 375,
+    "innerHeight": 812,
+    "clientWidth": 375,
+    "scrollWidth": 375,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "주문·매출 연결 상태"
+    ],
+    "h2": [
+      "주문·매출 DATA가 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 2,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/financial",
+    "viewport": "375",
+    "requested": {
+      "width": 375,
+      "height": 812
+    },
+    "finalPath": "/center-preview/admin/financial",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 375,
+    "innerHeight": 812,
+    "clientWidth": 375,
+    "scrollWidth": 375,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "금융·수익 정책 경계"
+    ],
+    "h2": [
+      "금융·수익 DATA와 정책이 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 2,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/settlements",
+    "viewport": "375",
+    "requested": {
+      "width": 375,
+      "height": 812
+    },
+    "finalPath": "/center-preview/admin/settlements",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 375,
+    "innerHeight": 812,
+    "clientWidth": 375,
+    "scrollWidth": 375,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "정산·지급 연결 상태"
+    ],
+    "h2": [
+      "정산 DATA와 지급 기능이 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 2,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/sales",
+    "viewport": "360",
+    "requested": {
+      "width": 360,
+      "height": 800
+    },
+    "finalPath": "/center-preview/admin/sales",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 360,
+    "innerHeight": 800,
+    "clientWidth": 360,
+    "scrollWidth": 360,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "주문·매출 연결 상태"
+    ],
+    "h2": [
+      "주문·매출 DATA가 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 2,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/financial",
+    "viewport": "360",
+    "requested": {
+      "width": 360,
+      "height": 800
+    },
+    "finalPath": "/center-preview/admin/financial",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 360,
+    "innerHeight": 800,
+    "clientWidth": 360,
+    "scrollWidth": 360,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "금융·수익 정책 경계"
+    ],
+    "h2": [
+      "금융·수익 DATA와 정책이 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 2,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/settlements",
+    "viewport": "360",
+    "requested": {
+      "width": 360,
+      "height": 800
+    },
+    "finalPath": "/center-preview/admin/settlements",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 360,
+    "innerHeight": 800,
+    "clientWidth": 360,
+    "scrollWidth": 360,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "정산·지급 연결 상태"
+    ],
+    "h2": [
+      "정산 DATA와 지급 기능이 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 2,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/sales",
+    "viewport": "320",
+    "requested": {
+      "width": 320,
+      "height": 700
+    },
+    "finalPath": "/center-preview/admin/sales",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 320,
+    "innerHeight": 700,
+    "clientWidth": 320,
+    "scrollWidth": 320,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "주문·매출 연결 상태"
+    ],
+    "h2": [
+      "주문·매출 DATA가 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 2,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/financial",
+    "viewport": "320",
+    "requested": {
+      "width": 320,
+      "height": 700
+    },
+    "finalPath": "/center-preview/admin/financial",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 320,
+    "innerHeight": 700,
+    "clientWidth": 320,
+    "scrollWidth": 320,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "금융·수익 정책 경계"
+    ],
+    "h2": [
+      "금융·수익 DATA와 정책이 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 2,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/center-preview/admin/settlements",
+    "viewport": "320",
+    "requested": {
+      "width": 320,
+      "height": 700
+    },
+    "finalPath": "/center-preview/admin/settlements",
+    "title": "Center Admin Home Preview | BIZAITO",
+    "innerWidth": 320,
+    "innerHeight": 700,
+    "clientWidth": 320,
+    "scrollWidth": 320,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "정산·지급 연결 상태"
+    ],
+    "h2": [
+      "정산 DATA와 지급 기능이 연결되지 않았습니다",
+      "연결 시 확인할 항목",
+      "금액 처리와 상태 변경은 사용할 수 없습니다",
+      "금융정보 보호 경계"
+    ],
+    "buttonCount": 1,
+    "linkCount": 2,
+    "cardCount": 4,
+    "images": [],
+    "keyboardFocus": {
+      "tag": "summary",
+      "label": "센터 메뉴 열기",
+      "width": 48,
+      "height": 48
+    },
+    "consoleErrors": []
+  }
+]

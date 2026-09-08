@@ -1,0 +1,914 @@
+{
+  "generatedAt": "2026-09-08T13:22:52.718Z",
+  "pageSources": 126,
+  "canonicalPages": 122,
+  "redirectAliases": 4,
+  "explicitRouteHandlers": 11,
+  "buildManifestEntries": 142,
+  "buildGenerationUnits": 131,
+  "generatedSystem": [
+    "/_global-error/page",
+    "/_not-found/page",
+    "/favicon.ico/route",
+    "/robots.txt/route",
+    "/sitemap.xml/route"
+  ],
+  "counts": {
+    "PAGE": 55,
+    "DYNAMIC_PAGE": 23,
+    "AUTH_SYSTEM_PAGE": 8,
+    "ADMIN_PAGE": 36,
+    "REDIRECT_ALIAS": 4
+  },
+  "designCounts": {
+    "KEEP": 89,
+    "SIMPLIFY": 30,
+    "MERGE": 4,
+    "REMOVE": 0,
+    "REDESIGN": 3
+  },
+  "rows": [
+    {
+      "route": "/[locale]/center/admin/financial",
+      "category": "ADMIN_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/[locale]/center/admin/financial/page.tsx"
+    },
+    {
+      "route": "/[locale]/center/admin/funnels",
+      "category": "ADMIN_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/[locale]/center/admin/funnels/page.tsx"
+    },
+    {
+      "route": "/[locale]/center/admin/instructors",
+      "category": "ADMIN_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/[locale]/center/admin/instructors/page.tsx"
+    },
+    {
+      "route": "/[locale]/center/admin/members",
+      "category": "ADMIN_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/[locale]/center/admin/members/page.tsx"
+    },
+    {
+      "route": "/[locale]/center/admin",
+      "category": "ADMIN_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/[locale]/center/admin/page.tsx"
+    },
+    {
+      "route": "/[locale]/center/admin/sales",
+      "category": "ADMIN_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/[locale]/center/admin/sales/page.tsx"
+    },
+    {
+      "route": "/[locale]/center/admin/settings",
+      "category": "ADMIN_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/[locale]/center/admin/settings/page.tsx"
+    },
+    {
+      "route": "/[locale]/center/admin/settlements",
+      "category": "ADMIN_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/[locale]/center/admin/settlements/page.tsx"
+    },
+    {
+      "route": "/[locale]/community/[slug]",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "REDESIGN",
+      "source": "src/app/[locale]/community/[slug]/page.tsx"
+    },
+    {
+      "route": "/[locale]/community/ask",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "REDESIGN",
+      "source": "src/app/[locale]/community/ask/page.tsx"
+    },
+    {
+      "route": "/[locale]/community",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "REDESIGN",
+      "source": "src/app/[locale]/community/page.tsx"
+    },
+    {
+      "route": "/[locale]/help/[slug]",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/[locale]/help/[slug]/page.tsx"
+    },
+    {
+      "route": "/[locale]/help",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/[locale]/help/page.tsx"
+    },
+    {
+      "route": "/[locale]/news/[slug]",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/[locale]/news/[slug]/page.tsx"
+    },
+    {
+      "route": "/[locale]/news/blog",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/[locale]/news/blog/page.tsx"
+    },
+    {
+      "route": "/[locale]/news",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/[locale]/news/page.tsx"
+    },
+    {
+      "route": "/[locale]/news/write",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/[locale]/news/write/page.tsx"
+    },
+    {
+      "route": "/[locale]/organization/admin",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/[locale]/organization/admin/page.tsx"
+    },
+    {
+      "route": "/[locale]/organizations/[slug]",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/[locale]/organizations/[slug]/page.tsx"
+    },
+    {
+      "route": "/[locale]/organizations",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/[locale]/organizations/page.tsx"
+    },
+    {
+      "route": "/[locale]",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/[locale]/page.tsx"
+    },
+    {
+      "route": "/[locale]/qna/[slug]",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/[locale]/qna/[slug]/page.tsx"
+    },
+    {
+      "route": "/[locale]/qna/ask",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/[locale]/qna/ask/page.tsx"
+    },
+    {
+      "route": "/[locale]/qna",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/[locale]/qna/page.tsx"
+    },
+    {
+      "route": "/academy",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/academy/page.tsx"
+    },
+    {
+      "route": "/admin-login-preview",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-login-preview/page.tsx"
+    },
+    {
+      "route": "/admin-preview/ai-workforce",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/ai-workforce/page.tsx"
+    },
+    {
+      "route": "/admin-preview/blog-distribution",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/blog-distribution/page.tsx"
+    },
+    {
+      "route": "/admin-preview/business-os",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/business-os/page.tsx"
+    },
+    {
+      "route": "/admin-preview/campaigns",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/campaigns/page.tsx"
+    },
+    {
+      "route": "/admin-preview/centers",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/centers/page.tsx"
+    },
+    {
+      "route": "/admin-preview/content-distribution",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/content-distribution/page.tsx"
+    },
+    {
+      "route": "/admin-preview/due-diligence",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/due-diligence/page.tsx"
+    },
+    {
+      "route": "/admin-preview/editorial-integrity",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/editorial-integrity/page.tsx"
+    },
+    {
+      "route": "/admin-preview/external-traffic",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/external-traffic/page.tsx"
+    },
+    {
+      "route": "/admin-preview/global-content",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/global-content/page.tsx"
+    },
+    {
+      "route": "/admin-preview/global-distribution",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/global-distribution/page.tsx"
+    },
+    {
+      "route": "/admin-preview/growth-analytics",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/growth-analytics/page.tsx"
+    },
+    {
+      "route": "/admin-preview/growth-benchmarks",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/growth-benchmarks/page.tsx"
+    },
+    {
+      "route": "/admin-preview/growth-funnels",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/growth-funnels/page.tsx"
+    },
+    {
+      "route": "/admin-preview/marketplace-revenue",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/marketplace-revenue/page.tsx"
+    },
+    {
+      "route": "/admin-preview/news-genesis",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/news-genesis/page.tsx"
+    },
+    {
+      "route": "/admin-preview/news-moderation",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/news-moderation/page.tsx"
+    },
+    {
+      "route": "/admin-preview/news-operations",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/news-operations/page.tsx"
+    },
+    {
+      "route": "/admin-preview",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/page.tsx"
+    },
+    {
+      "route": "/admin-preview/reporter-ai-writing",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/reporter-ai-writing/page.tsx"
+    },
+    {
+      "route": "/admin-preview/reporter-rewards",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/reporter-rewards/page.tsx"
+    },
+    {
+      "route": "/admin-preview/revenue-calculator",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/revenue-calculator/page.tsx"
+    },
+    {
+      "route": "/admin-preview/tracking-audience",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/tracking-audience/page.tsx"
+    },
+    {
+      "route": "/admin-preview/unified-workspace",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin-preview/unified-workspace/page.tsx"
+    },
+    {
+      "route": "/admin/campaigns",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin/campaigns/page.tsx"
+    },
+    {
+      "route": "/admin/news",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/admin/news/page.tsx"
+    },
+    {
+      "route": "/admin",
+      "category": "ADMIN_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/admin/page.tsx"
+    },
+    {
+      "route": "/ai-sales",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/ai-sales/page.tsx"
+    },
+    {
+      "route": "/auth/error",
+      "category": "AUTH_SYSTEM_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/auth/error/page.tsx"
+    },
+    {
+      "route": "/auth/find-id",
+      "category": "AUTH_SYSTEM_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/auth/find-id/page.tsx"
+    },
+    {
+      "route": "/auth/forgot-password",
+      "category": "AUTH_SYSTEM_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/auth/forgot-password/page.tsx"
+    },
+    {
+      "route": "/auth/reset-password",
+      "category": "AUTH_SYSTEM_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/auth/reset-password/page.tsx"
+    },
+    {
+      "route": "/brain",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/brain/page.tsx"
+    },
+    {
+      "route": "/business/network",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/business/network/page.tsx"
+    },
+    {
+      "route": "/business",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/business/page.tsx"
+    },
+    {
+      "route": "/business/web3/nft",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/business/web3/nft/page.tsx"
+    },
+    {
+      "route": "/business/web3",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/business/web3/page.tsx"
+    },
+    {
+      "route": "/center-preview/admin/financial",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/center-preview/admin/financial/page.tsx"
+    },
+    {
+      "route": "/center-preview/admin/funnels",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/center-preview/admin/funnels/page.tsx"
+    },
+    {
+      "route": "/center-preview/admin/instructors",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/center-preview/admin/instructors/page.tsx"
+    },
+    {
+      "route": "/center-preview/admin/members",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/center-preview/admin/members/page.tsx"
+    },
+    {
+      "route": "/center-preview/admin",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/center-preview/admin/page.tsx"
+    },
+    {
+      "route": "/center-preview/admin/sales",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/center-preview/admin/sales/page.tsx"
+    },
+    {
+      "route": "/center-preview/admin/settings",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/center-preview/admin/settings/page.tsx"
+    },
+    {
+      "route": "/center-preview/admin/settlements",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/center-preview/admin/settlements/page.tsx"
+    },
+    {
+      "route": "/center-preview/financial",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/center-preview/financial/page.tsx"
+    },
+    {
+      "route": "/center-preview",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/center-preview/page.tsx"
+    },
+    {
+      "route": "/center-preview/representative",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/center-preview/representative/page.tsx"
+    },
+    {
+      "route": "/challenge-preview/[type]",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/challenge-preview/[type]/page.tsx"
+    },
+    {
+      "route": "/community",
+      "category": "REDIRECT_ALIAS",
+      "dynamic": false,
+      "designDecision": "MERGE",
+      "source": "src/app/community/page.tsx"
+    },
+    {
+      "route": "/customer-maker",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/customer-maker/page.tsx"
+    },
+    {
+      "route": "/data/[slug]",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/data/[slug]/page.tsx"
+    },
+    {
+      "route": "/data",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/data/page.tsx"
+    },
+    {
+      "route": "/deals/[id]",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/deals/[id]/page.tsx"
+    },
+    {
+      "route": "/deals",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/deals/page.tsx"
+    },
+    {
+      "route": "/help",
+      "category": "REDIRECT_ALIAS",
+      "dynamic": false,
+      "designDecision": "MERGE",
+      "source": "src/app/help/page.tsx"
+    },
+    {
+      "route": "/join/[code]",
+      "category": "AUTH_SYSTEM_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/join/[code]/page.tsx"
+    },
+    {
+      "route": "/legal",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/legal/page.tsx"
+    },
+    {
+      "route": "/login",
+      "category": "AUTH_SYSTEM_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/login/page.tsx"
+    },
+    {
+      "route": "/market-maker",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/market-maker/page.tsx"
+    },
+    {
+      "route": "/market",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/market/page.tsx"
+    },
+    {
+      "route": "/member-preview",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/member-preview/page.tsx"
+    },
+    {
+      "route": "/my/account",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/account/page.tsx"
+    },
+    {
+      "route": "/my/automation",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/automation/page.tsx"
+    },
+    {
+      "route": "/my/business",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/business/page.tsx"
+    },
+    {
+      "route": "/my/calendar/events/[activityId]",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/calendar/events/[activityId]/page.tsx"
+    },
+    {
+      "route": "/my/communication",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/communication/page.tsx"
+    },
+    {
+      "route": "/my/consents",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/consents/page.tsx"
+    },
+    {
+      "route": "/my/content",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/content/page.tsx"
+    },
+    {
+      "route": "/my/credits",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/credits/page.tsx"
+    },
+    {
+      "route": "/my/customers/[id]",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/customers/[id]/page.tsx"
+    },
+    {
+      "route": "/my/customers/new",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/customers/new/page.tsx"
+    },
+    {
+      "route": "/my/customers",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/customers/page.tsx"
+    },
+    {
+      "route": "/my/data",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/data/page.tsx"
+    },
+    {
+      "route": "/my/distribution",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/distribution/page.tsx"
+    },
+    {
+      "route": "/my/marketing",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/marketing/page.tsx"
+    },
+    {
+      "route": "/my/notifications",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/notifications/page.tsx"
+    },
+    {
+      "route": "/my",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/page.tsx"
+    },
+    {
+      "route": "/my/profile",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/profile/page.tsx"
+    },
+    {
+      "route": "/my/referrals",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/referrals/page.tsx"
+    },
+    {
+      "route": "/my/reporter-rewards",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/reporter-rewards/page.tsx"
+    },
+    {
+      "route": "/my/reporter",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/reporter/page.tsx"
+    },
+    {
+      "route": "/my/settings",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/settings/page.tsx"
+    },
+    {
+      "route": "/my/shorts",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/my/shorts/page.tsx"
+    },
+    {
+      "route": "/news/[slug]",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/news/[slug]/page.tsx"
+    },
+    {
+      "route": "/news",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "SIMPLIFY",
+      "source": "src/app/news/page.tsx"
+    },
+    {
+      "route": "/opportunity-maker",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/opportunity-maker/page.tsx"
+    },
+    {
+      "route": "/organizations",
+      "category": "REDIRECT_ALIAS",
+      "dynamic": false,
+      "designDecision": "MERGE",
+      "source": "src/app/organizations/page.tsx"
+    },
+    {
+      "route": "/p/[username]",
+      "category": "DYNAMIC_PAGE",
+      "dynamic": true,
+      "designDecision": "KEEP",
+      "source": "src/app/p/[username]/page.tsx"
+    },
+    {
+      "route": "/",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/page.tsx"
+    },
+    {
+      "route": "/physical-ai",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/physical-ai/page.tsx"
+    },
+    {
+      "route": "/pricing",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/pricing/page.tsx"
+    },
+    {
+      "route": "/pro",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/pro/page.tsx"
+    },
+    {
+      "route": "/professional/live-consulting",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/professional/live-consulting/page.tsx"
+    },
+    {
+      "route": "/projects",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/projects/page.tsx"
+    },
+    {
+      "route": "/qna",
+      "category": "REDIRECT_ALIAS",
+      "dynamic": false,
+      "designDecision": "MERGE",
+      "source": "src/app/qna/page.tsx"
+    },
+    {
+      "route": "/search",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/search/page.tsx"
+    },
+    {
+      "route": "/signup/consent",
+      "category": "AUTH_SYSTEM_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/signup/consent/page.tsx"
+    },
+    {
+      "route": "/signup",
+      "category": "AUTH_SYSTEM_PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/signup/page.tsx"
+    },
+    {
+      "route": "/tools",
+      "category": "PAGE",
+      "dynamic": false,
+      "designDecision": "KEEP",
+      "source": "src/app/tools/page.tsx"
+    }
+  ]
+}

@@ -1,0 +1,2433 @@
+[
+  {
+    "route": "/",
+    "viewport": "1440",
+    "requested": {
+      "width": 1440,
+      "height": 900
+    },
+    "finalPath": "/",
+    "title": "BIZAITO | From AI to Business",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "clientWidth": 1440,
+    "scrollWidth": 1440,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "AI를 비즈니스로"
+    ],
+    "h2": [],
+    "buttonCount": 7,
+    "linkCount": 2,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 224,
+        "height": 82
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "input",
+      "label": "",
+      "width": 768,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/tools",
+    "viewport": "1440",
+    "requested": {
+      "width": 1440,
+      "height": 900
+    },
+    "finalPath": "/tools",
+    "title": "AI 만들기 | 무료·Preview 도구 | BIZAITO",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "clientWidth": 1425,
+    "scrollWidth": 1425,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "무료·Preview 도구"
+    ],
+    "h2": [
+      "콘텐츠 만들기",
+      "콘텐츠 수익 계산기",
+      "AI 만들기",
+      "홈페이지 미리보기",
+      "사업 점수",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 23,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 144,
+      "height": 53
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/customer-maker",
+    "viewport": "1440",
+    "requested": {
+      "width": 1440,
+      "height": 900
+    },
+    "finalPath": "/customer-maker",
+    "title": "Customer Maker | BIZAITO | BIZAITO",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "clientWidth": 1425,
+    "scrollWidth": 1425,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "고객을 만들고 싶으세요?"
+    ],
+    "h2": [
+      "무슨 사업을 하세요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 5,
+    "linkCount": 21,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "무료로 시작하기",
+      "width": 172,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/ko/organizations",
+    "viewport": "1440",
+    "requested": {
+      "width": 1440,
+      "height": 900
+    },
+    "finalPath": "/ko/organizations",
+    "title": "협회 · 단체 · 모임 | BIZAITO",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "clientWidth": 1425,
+    "scrollWidth": 1425,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "우리 단체도 이제AI로 운영하세요."
+    ],
+    "h2": [
+      "단체 운영의 다음 단계를 연결합니다.",
+      "회원 명단만 가지고 계십니까?이제 회원과 연결되는 DATA를 가지십시오.",
+      "BIZAITO 회원가입 후 단체 신청을 이어가세요.",
+      "우리 단체를 AI 비즈니스로 확장하기",
+      "링크와 QR로 구성원이 직접 가입합니다.",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 25,
+    "cardCount": 8,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 144,
+      "height": 53
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/market-maker",
+    "viewport": "1440",
+    "requested": {
+      "width": 1440,
+      "height": 900
+    },
+    "finalPath": "/market-maker",
+    "title": "Market Maker | BIZAITO | BIZAITO",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "clientWidth": 1425,
+    "scrollWidth": 1425,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "상품은 있는데 판로가 필요하세요?"
+    ],
+    "h2": [
+      "어떤 상품이나 서비스를 판매하세요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 5,
+    "linkCount": 21,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "상품 보기",
+      "width": 172,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/opportunity-maker",
+    "viewport": "1440",
+    "requested": {
+      "width": 1440,
+      "height": 900
+    },
+    "finalPath": "/opportunity-maker",
+    "title": "Opportunity Maker | BIZAITO | BIZAITO",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "clientWidth": 1425,
+    "scrollWidth": 1425,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "기술이나 능력은 있는데 일거리가 필요하세요?"
+    ],
+    "h2": [
+      "어떤 기술이나 경험이 있나요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 5,
+    "linkCount": 21,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "무료로 시작하기",
+      "width": 172,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/",
+    "viewport": "1024",
+    "requested": {
+      "width": 1024,
+      "height": 900
+    },
+    "finalPath": "/",
+    "title": "BIZAITO | From AI to Business",
+    "innerWidth": 1024,
+    "innerHeight": 900,
+    "clientWidth": 1024,
+    "scrollWidth": 1024,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "AI를 비즈니스로"
+    ],
+    "h2": [],
+    "buttonCount": 7,
+    "linkCount": 2,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 224,
+        "height": 82
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "input",
+      "label": "",
+      "width": 768,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/tools",
+    "viewport": "1024",
+    "requested": {
+      "width": 1024,
+      "height": 900
+    },
+    "finalPath": "/tools",
+    "title": "AI 만들기 | 무료·Preview 도구 | BIZAITO",
+    "innerWidth": 1024,
+    "innerHeight": 900,
+    "clientWidth": 1009,
+    "scrollWidth": 1009,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "무료·Preview 도구"
+    ],
+    "h2": [
+      "콘텐츠 만들기",
+      "콘텐츠 수익 계산기",
+      "AI 만들기",
+      "홈페이지 미리보기",
+      "사업 점수",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 23,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 144,
+      "height": 53
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/customer-maker",
+    "viewport": "1024",
+    "requested": {
+      "width": 1024,
+      "height": 900
+    },
+    "finalPath": "/customer-maker",
+    "title": "Customer Maker | BIZAITO | BIZAITO",
+    "innerWidth": 1024,
+    "innerHeight": 900,
+    "clientWidth": 1009,
+    "scrollWidth": 1009,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "고객을 만들고 싶으세요?"
+    ],
+    "h2": [
+      "무슨 사업을 하세요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 5,
+    "linkCount": 21,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "무료로 시작하기",
+      "width": 172,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/ko/organizations",
+    "viewport": "1024",
+    "requested": {
+      "width": 1024,
+      "height": 900
+    },
+    "finalPath": "/ko/organizations",
+    "title": "협회 · 단체 · 모임 | BIZAITO",
+    "innerWidth": 1024,
+    "innerHeight": 900,
+    "clientWidth": 1009,
+    "scrollWidth": 1009,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "우리 단체도 이제AI로 운영하세요."
+    ],
+    "h2": [
+      "단체 운영의 다음 단계를 연결합니다.",
+      "회원 명단만 가지고 계십니까?이제 회원과 연결되는 DATA를 가지십시오.",
+      "BIZAITO 회원가입 후 단체 신청을 이어가세요.",
+      "우리 단체를 AI 비즈니스로 확장하기",
+      "링크와 QR로 구성원이 직접 가입합니다.",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 25,
+    "cardCount": 8,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 144,
+      "height": 53
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/market-maker",
+    "viewport": "1024",
+    "requested": {
+      "width": 1024,
+      "height": 900
+    },
+    "finalPath": "/market-maker",
+    "title": "Market Maker | BIZAITO | BIZAITO",
+    "innerWidth": 1024,
+    "innerHeight": 900,
+    "clientWidth": 1009,
+    "scrollWidth": 1009,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "상품은 있는데 판로가 필요하세요?"
+    ],
+    "h2": [
+      "어떤 상품이나 서비스를 판매하세요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 5,
+    "linkCount": 21,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "상품 보기",
+      "width": 172,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/opportunity-maker",
+    "viewport": "1024",
+    "requested": {
+      "width": 1024,
+      "height": 900
+    },
+    "finalPath": "/opportunity-maker",
+    "title": "Opportunity Maker | BIZAITO | BIZAITO",
+    "innerWidth": 1024,
+    "innerHeight": 900,
+    "clientWidth": 1009,
+    "scrollWidth": 1009,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "기술이나 능력은 있는데 일거리가 필요하세요?"
+    ],
+    "h2": [
+      "어떤 기술이나 경험이 있나요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 5,
+    "linkCount": 21,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "무료로 시작하기",
+      "width": 172,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/",
+    "viewport": "768",
+    "requested": {
+      "width": 768,
+      "height": 900
+    },
+    "finalPath": "/",
+    "title": "BIZAITO | From AI to Business",
+    "innerWidth": 768,
+    "innerHeight": 900,
+    "clientWidth": 768,
+    "scrollWidth": 768,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "AI를 비즈니스로"
+    ],
+    "h2": [],
+    "buttonCount": 7,
+    "linkCount": 2,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 224,
+        "height": 82
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "input",
+      "label": "",
+      "width": 720,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/tools",
+    "viewport": "768",
+    "requested": {
+      "width": 768,
+      "height": 900
+    },
+    "finalPath": "/tools",
+    "title": "AI 만들기 | 무료·Preview 도구 | BIZAITO",
+    "innerWidth": 768,
+    "innerHeight": 900,
+    "clientWidth": 753,
+    "scrollWidth": 753,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "무료·Preview 도구"
+    ],
+    "h2": [
+      "콘텐츠 만들기",
+      "콘텐츠 수익 계산기",
+      "AI 만들기",
+      "홈페이지 미리보기",
+      "사업 점수",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 20,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 144,
+      "height": 53
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/customer-maker",
+    "viewport": "768",
+    "requested": {
+      "width": 768,
+      "height": 900
+    },
+    "finalPath": "/customer-maker",
+    "title": "Customer Maker | BIZAITO | BIZAITO",
+    "innerWidth": 768,
+    "innerHeight": 900,
+    "clientWidth": 753,
+    "scrollWidth": 753,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "고객을 만들고 싶으세요?"
+    ],
+    "h2": [
+      "무슨 사업을 하세요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 5,
+    "linkCount": 18,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "무료로 시작하기",
+      "width": 142,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/ko/organizations",
+    "viewport": "768",
+    "requested": {
+      "width": 768,
+      "height": 900
+    },
+    "finalPath": "/ko/organizations",
+    "title": "협회 · 단체 · 모임 | BIZAITO",
+    "innerWidth": 768,
+    "innerHeight": 900,
+    "clientWidth": 753,
+    "scrollWidth": 753,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "우리 단체도 이제AI로 운영하세요."
+    ],
+    "h2": [
+      "단체 운영의 다음 단계를 연결합니다.",
+      "회원 명단만 가지고 계십니까?이제 회원과 연결되는 DATA를 가지십시오.",
+      "BIZAITO 회원가입 후 단체 신청을 이어가세요.",
+      "우리 단체를 AI 비즈니스로 확장하기",
+      "링크와 QR로 구성원이 직접 가입합니다.",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 22,
+    "cardCount": 8,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 144,
+      "height": 53
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/market-maker",
+    "viewport": "768",
+    "requested": {
+      "width": 768,
+      "height": 900
+    },
+    "finalPath": "/market-maker",
+    "title": "Market Maker | BIZAITO | BIZAITO",
+    "innerWidth": 768,
+    "innerHeight": 900,
+    "clientWidth": 753,
+    "scrollWidth": 753,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "상품은 있는데 판로가 필요하세요?"
+    ],
+    "h2": [
+      "어떤 상품이나 서비스를 판매하세요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 5,
+    "linkCount": 18,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "상품 보기",
+      "width": 104,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/opportunity-maker",
+    "viewport": "768",
+    "requested": {
+      "width": 768,
+      "height": 900
+    },
+    "finalPath": "/opportunity-maker",
+    "title": "Opportunity Maker | BIZAITO | BIZAITO",
+    "innerWidth": 768,
+    "innerHeight": 900,
+    "clientWidth": 753,
+    "scrollWidth": 753,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "기술이나 능력은 있는데 일거리가 필요하세요?"
+    ],
+    "h2": [
+      "어떤 기술이나 경험이 있나요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 5,
+    "linkCount": 18,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "무료로 시작하기",
+      "width": 142,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/",
+    "viewport": "430",
+    "requested": {
+      "width": 430,
+      "height": 844
+    },
+    "finalPath": "/",
+    "title": "BIZAITO | From AI to Business",
+    "innerWidth": 430,
+    "innerHeight": 844,
+    "clientWidth": 430,
+    "scrollWidth": 430,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [
+      {
+        "tag": "p",
+        "text": "저장·발행·개인 기록이 필요한 순간에만 계정을 안내하며 PREVIEW는 실제 실행을 뜻하지 않습니다.",
+        "left": 15,
+        "right": 16,
+        "width": 1,
+        "scrollWidth": 670,
+        "minWidth": "0px",
+        "whiteSpace": "nowrap",
+        "wordBreak": "normal",
+        "overflowWrap": "normal",
+        "className": "sr-only"
+      },
+      {
+        "tag": "p",
+        "text": "무엇을 도와드릴까요? 하고 싶은 일을 말씀해 주세요. 원하는 일을 글이나 음성으로 알려주세요.",
+        "left": 15,
+        "right": 16,
+        "width": 1,
+        "scrollWidth": 629,
+        "minWidth": "0px",
+        "whiteSpace": "nowrap",
+        "wordBreak": "normal",
+        "overflowWrap": "normal",
+        "className": "sr-only"
+      }
+    ],
+    "smallTargets": [],
+    "h1": [
+      "AI를 비즈니스로"
+    ],
+    "h2": [],
+    "buttonCount": 7,
+    "linkCount": 2,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 192,
+        "height": 71
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "input",
+      "label": "",
+      "width": 398,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/tools",
+    "viewport": "430",
+    "requested": {
+      "width": 430,
+      "height": 844
+    },
+    "finalPath": "/tools",
+    "title": "AI 만들기 | 무료·Preview 도구 | BIZAITO",
+    "innerWidth": 430,
+    "innerHeight": 844,
+    "clientWidth": 430,
+    "scrollWidth": 430,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "무료·Preview 도구"
+    ],
+    "h2": [
+      "콘텐츠 만들기",
+      "콘텐츠 수익 계산기",
+      "AI 만들기",
+      "홈페이지 미리보기",
+      "사업 점수",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 3,
+    "linkCount": 19,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 128,
+      "height": 47
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/customer-maker",
+    "viewport": "430",
+    "requested": {
+      "width": 430,
+      "height": 844
+    },
+    "finalPath": "/customer-maker",
+    "title": "Customer Maker | BIZAITO | BIZAITO",
+    "innerWidth": 430,
+    "innerHeight": 844,
+    "clientWidth": 430,
+    "scrollWidth": 430,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "고객을 만들고 싶으세요?"
+    ],
+    "h2": [
+      "무슨 사업을 하세요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 17,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "무료로 시작하기",
+      "width": 356,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/ko/organizations",
+    "viewport": "430",
+    "requested": {
+      "width": 430,
+      "height": 844
+    },
+    "finalPath": "/ko/organizations",
+    "title": "협회 · 단체 · 모임 | BIZAITO",
+    "innerWidth": 430,
+    "innerHeight": 844,
+    "clientWidth": 430,
+    "scrollWidth": 430,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "우리 단체도 이제AI로 운영하세요."
+    ],
+    "h2": [
+      "단체 운영의 다음 단계를 연결합니다.",
+      "회원 명단만 가지고 계십니까?이제 회원과 연결되는 DATA를 가지십시오.",
+      "BIZAITO 회원가입 후 단체 신청을 이어가세요.",
+      "우리 단체를 AI 비즈니스로 확장하기",
+      "링크와 QR로 구성원이 직접 가입합니다.",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 3,
+    "linkCount": 21,
+    "cardCount": 8,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 128,
+      "height": 47
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/market-maker",
+    "viewport": "430",
+    "requested": {
+      "width": 430,
+      "height": 844
+    },
+    "finalPath": "/market-maker",
+    "title": "Market Maker | BIZAITO | BIZAITO",
+    "innerWidth": 430,
+    "innerHeight": 844,
+    "clientWidth": 430,
+    "scrollWidth": 430,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "상품은 있는데 판로가 필요하세요?"
+    ],
+    "h2": [
+      "어떤 상품이나 서비스를 판매하세요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 17,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "상품 보기",
+      "width": 356,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/opportunity-maker",
+    "viewport": "430",
+    "requested": {
+      "width": 430,
+      "height": 844
+    },
+    "finalPath": "/opportunity-maker",
+    "title": "Opportunity Maker | BIZAITO | BIZAITO",
+    "innerWidth": 430,
+    "innerHeight": 844,
+    "clientWidth": 430,
+    "scrollWidth": 430,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "기술이나 능력은 있는데 일거리가 필요하세요?"
+    ],
+    "h2": [
+      "어떤 기술이나 경험이 있나요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 17,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "무료로 시작하기",
+      "width": 356,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/",
+    "viewport": "390",
+    "requested": {
+      "width": 390,
+      "height": 844
+    },
+    "finalPath": "/",
+    "title": "BIZAITO | From AI to Business",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [
+      {
+        "tag": "p",
+        "text": "저장·발행·개인 기록이 필요한 순간에만 계정을 안내하며 PREVIEW는 실제 실행을 뜻하지 않습니다.",
+        "left": 15,
+        "right": 16,
+        "width": 1,
+        "scrollWidth": 670,
+        "minWidth": "0px",
+        "whiteSpace": "nowrap",
+        "wordBreak": "normal",
+        "overflowWrap": "normal",
+        "className": "sr-only"
+      },
+      {
+        "tag": "p",
+        "text": "무엇을 도와드릴까요? 하고 싶은 일을 말씀해 주세요. 원하는 일을 글이나 음성으로 알려주세요.",
+        "left": 15,
+        "right": 16,
+        "width": 1,
+        "scrollWidth": 629,
+        "minWidth": "0px",
+        "whiteSpace": "nowrap",
+        "wordBreak": "normal",
+        "overflowWrap": "normal",
+        "className": "sr-only"
+      }
+    ],
+    "smallTargets": [],
+    "h1": [
+      "AI를 비즈니스로"
+    ],
+    "h2": [],
+    "buttonCount": 7,
+    "linkCount": 2,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 192,
+        "height": 71
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "input",
+      "label": "",
+      "width": 358,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/tools",
+    "viewport": "390",
+    "requested": {
+      "width": 390,
+      "height": 844
+    },
+    "finalPath": "/tools",
+    "title": "AI 만들기 | 무료·Preview 도구 | BIZAITO",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "무료·Preview 도구"
+    ],
+    "h2": [
+      "콘텐츠 만들기",
+      "콘텐츠 수익 계산기",
+      "AI 만들기",
+      "홈페이지 미리보기",
+      "사업 점수",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 3,
+    "linkCount": 19,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 128,
+      "height": 47
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/customer-maker",
+    "viewport": "390",
+    "requested": {
+      "width": 390,
+      "height": 844
+    },
+    "finalPath": "/customer-maker",
+    "title": "Customer Maker | BIZAITO | BIZAITO",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "고객을 만들고 싶으세요?"
+    ],
+    "h2": [
+      "무슨 사업을 하세요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 17,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "무료로 시작하기",
+      "width": 316,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/ko/organizations",
+    "viewport": "390",
+    "requested": {
+      "width": 390,
+      "height": 844
+    },
+    "finalPath": "/ko/organizations",
+    "title": "협회 · 단체 · 모임 | BIZAITO",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "우리 단체도 이제AI로 운영하세요."
+    ],
+    "h2": [
+      "단체 운영의 다음 단계를 연결합니다.",
+      "회원 명단만 가지고 계십니까?이제 회원과 연결되는 DATA를 가지십시오.",
+      "BIZAITO 회원가입 후 단체 신청을 이어가세요.",
+      "우리 단체를 AI 비즈니스로 확장하기",
+      "링크와 QR로 구성원이 직접 가입합니다.",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 3,
+    "linkCount": 21,
+    "cardCount": 8,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 128,
+      "height": 47
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/market-maker",
+    "viewport": "390",
+    "requested": {
+      "width": 390,
+      "height": 844
+    },
+    "finalPath": "/market-maker",
+    "title": "Market Maker | BIZAITO | BIZAITO",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "상품은 있는데 판로가 필요하세요?"
+    ],
+    "h2": [
+      "어떤 상품이나 서비스를 판매하세요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 17,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "상품 보기",
+      "width": 316,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/opportunity-maker",
+    "viewport": "390",
+    "requested": {
+      "width": 390,
+      "height": 844
+    },
+    "finalPath": "/opportunity-maker",
+    "title": "Opportunity Maker | BIZAITO | BIZAITO",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "기술이나 능력은 있는데 일거리가 필요하세요?"
+    ],
+    "h2": [
+      "어떤 기술이나 경험이 있나요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 17,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "무료로 시작하기",
+      "width": 316,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/",
+    "viewport": "375",
+    "requested": {
+      "width": 375,
+      "height": 812
+    },
+    "finalPath": "/",
+    "title": "BIZAITO | From AI to Business",
+    "innerWidth": 375,
+    "innerHeight": 812,
+    "clientWidth": 375,
+    "scrollWidth": 375,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [
+      {
+        "tag": "p",
+        "text": "저장·발행·개인 기록이 필요한 순간에만 계정을 안내하며 PREVIEW는 실제 실행을 뜻하지 않습니다.",
+        "left": 15,
+        "right": 16,
+        "width": 1,
+        "scrollWidth": 670,
+        "minWidth": "0px",
+        "whiteSpace": "nowrap",
+        "wordBreak": "normal",
+        "overflowWrap": "normal",
+        "className": "sr-only"
+      },
+      {
+        "tag": "p",
+        "text": "무엇을 도와드릴까요? 하고 싶은 일을 말씀해 주세요. 원하는 일을 글이나 음성으로 알려주세요.",
+        "left": 15,
+        "right": 16,
+        "width": 1,
+        "scrollWidth": 629,
+        "minWidth": "0px",
+        "whiteSpace": "nowrap",
+        "wordBreak": "normal",
+        "overflowWrap": "normal",
+        "className": "sr-only"
+      }
+    ],
+    "smallTargets": [],
+    "h1": [
+      "AI를 비즈니스로"
+    ],
+    "h2": [],
+    "buttonCount": 7,
+    "linkCount": 2,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 192,
+        "height": 71
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "input",
+      "label": "",
+      "width": 343,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/tools",
+    "viewport": "375",
+    "requested": {
+      "width": 375,
+      "height": 812
+    },
+    "finalPath": "/tools",
+    "title": "AI 만들기 | 무료·Preview 도구 | BIZAITO",
+    "innerWidth": 375,
+    "innerHeight": 812,
+    "clientWidth": 375,
+    "scrollWidth": 375,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "무료·Preview 도구"
+    ],
+    "h2": [
+      "콘텐츠 만들기",
+      "콘텐츠 수익 계산기",
+      "AI 만들기",
+      "홈페이지 미리보기",
+      "사업 점수",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 3,
+    "linkCount": 19,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 128,
+      "height": 47
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/customer-maker",
+    "viewport": "375",
+    "requested": {
+      "width": 375,
+      "height": 812
+    },
+    "finalPath": "/customer-maker",
+    "title": "Customer Maker | BIZAITO | BIZAITO",
+    "innerWidth": 375,
+    "innerHeight": 812,
+    "clientWidth": 375,
+    "scrollWidth": 375,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "고객을 만들고 싶으세요?"
+    ],
+    "h2": [
+      "무슨 사업을 하세요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 17,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "무료로 시작하기",
+      "width": 301,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/ko/organizations",
+    "viewport": "375",
+    "requested": {
+      "width": 375,
+      "height": 812
+    },
+    "finalPath": "/ko/organizations",
+    "title": "협회 · 단체 · 모임 | BIZAITO",
+    "innerWidth": 375,
+    "innerHeight": 812,
+    "clientWidth": 375,
+    "scrollWidth": 375,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "우리 단체도 이제AI로 운영하세요."
+    ],
+    "h2": [
+      "단체 운영의 다음 단계를 연결합니다.",
+      "회원 명단만 가지고 계십니까?이제 회원과 연결되는 DATA를 가지십시오.",
+      "BIZAITO 회원가입 후 단체 신청을 이어가세요.",
+      "우리 단체를 AI 비즈니스로 확장하기",
+      "링크와 QR로 구성원이 직접 가입합니다.",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 3,
+    "linkCount": 21,
+    "cardCount": 8,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 128,
+      "height": 47
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/market-maker",
+    "viewport": "375",
+    "requested": {
+      "width": 375,
+      "height": 812
+    },
+    "finalPath": "/market-maker",
+    "title": "Market Maker | BIZAITO | BIZAITO",
+    "innerWidth": 375,
+    "innerHeight": 812,
+    "clientWidth": 375,
+    "scrollWidth": 375,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "상품은 있는데 판로가 필요하세요?"
+    ],
+    "h2": [
+      "어떤 상품이나 서비스를 판매하세요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 17,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "상품 보기",
+      "width": 301,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/opportunity-maker",
+    "viewport": "375",
+    "requested": {
+      "width": 375,
+      "height": 812
+    },
+    "finalPath": "/opportunity-maker",
+    "title": "Opportunity Maker | BIZAITO | BIZAITO",
+    "innerWidth": 375,
+    "innerHeight": 812,
+    "clientWidth": 375,
+    "scrollWidth": 375,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "기술이나 능력은 있는데 일거리가 필요하세요?"
+    ],
+    "h2": [
+      "어떤 기술이나 경험이 있나요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 17,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "무료로 시작하기",
+      "width": 301,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/",
+    "viewport": "360",
+    "requested": {
+      "width": 360,
+      "height": 800
+    },
+    "finalPath": "/",
+    "title": "BIZAITO | From AI to Business",
+    "innerWidth": 360,
+    "innerHeight": 800,
+    "clientWidth": 360,
+    "scrollWidth": 360,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [
+      {
+        "tag": "p",
+        "text": "저장·발행·개인 기록이 필요한 순간에만 계정을 안내하며 PREVIEW는 실제 실행을 뜻하지 않습니다.",
+        "left": 15,
+        "right": 16,
+        "width": 1,
+        "scrollWidth": 670,
+        "minWidth": "0px",
+        "whiteSpace": "nowrap",
+        "wordBreak": "normal",
+        "overflowWrap": "normal",
+        "className": "sr-only"
+      },
+      {
+        "tag": "p",
+        "text": "무엇을 도와드릴까요? 하고 싶은 일을 말씀해 주세요. 원하는 일을 글이나 음성으로 알려주세요.",
+        "left": 15,
+        "right": 16,
+        "width": 1,
+        "scrollWidth": 629,
+        "minWidth": "0px",
+        "whiteSpace": "nowrap",
+        "wordBreak": "normal",
+        "overflowWrap": "normal",
+        "className": "sr-only"
+      }
+    ],
+    "smallTargets": [],
+    "h1": [
+      "AI를 비즈니스로"
+    ],
+    "h2": [],
+    "buttonCount": 7,
+    "linkCount": 2,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 192,
+        "height": 71
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "input",
+      "label": "",
+      "width": 328,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/tools",
+    "viewport": "360",
+    "requested": {
+      "width": 360,
+      "height": 800
+    },
+    "finalPath": "/tools",
+    "title": "AI 만들기 | 무료·Preview 도구 | BIZAITO",
+    "innerWidth": 360,
+    "innerHeight": 800,
+    "clientWidth": 360,
+    "scrollWidth": 360,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "무료·Preview 도구"
+    ],
+    "h2": [
+      "콘텐츠 만들기",
+      "콘텐츠 수익 계산기",
+      "AI 만들기",
+      "홈페이지 미리보기",
+      "사업 점수",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 3,
+    "linkCount": 19,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 128,
+      "height": 47
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/customer-maker",
+    "viewport": "360",
+    "requested": {
+      "width": 360,
+      "height": 800
+    },
+    "finalPath": "/customer-maker",
+    "title": "Customer Maker | BIZAITO | BIZAITO",
+    "innerWidth": 360,
+    "innerHeight": 800,
+    "clientWidth": 360,
+    "scrollWidth": 360,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "고객을 만들고 싶으세요?"
+    ],
+    "h2": [
+      "무슨 사업을 하세요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 17,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "무료로 시작하기",
+      "width": 286,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/ko/organizations",
+    "viewport": "360",
+    "requested": {
+      "width": 360,
+      "height": 800
+    },
+    "finalPath": "/ko/organizations",
+    "title": "협회 · 단체 · 모임 | BIZAITO",
+    "innerWidth": 360,
+    "innerHeight": 800,
+    "clientWidth": 360,
+    "scrollWidth": 360,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "우리 단체도 이제AI로 운영하세요."
+    ],
+    "h2": [
+      "단체 운영의 다음 단계를 연결합니다.",
+      "회원 명단만 가지고 계십니까?이제 회원과 연결되는 DATA를 가지십시오.",
+      "BIZAITO 회원가입 후 단체 신청을 이어가세요.",
+      "우리 단체를 AI 비즈니스로 확장하기",
+      "링크와 QR로 구성원이 직접 가입합니다.",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 3,
+    "linkCount": 21,
+    "cardCount": 8,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 128,
+      "height": 47
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/market-maker",
+    "viewport": "360",
+    "requested": {
+      "width": 360,
+      "height": 800
+    },
+    "finalPath": "/market-maker",
+    "title": "Market Maker | BIZAITO | BIZAITO",
+    "innerWidth": 360,
+    "innerHeight": 800,
+    "clientWidth": 360,
+    "scrollWidth": 360,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "상품은 있는데 판로가 필요하세요?"
+    ],
+    "h2": [
+      "어떤 상품이나 서비스를 판매하세요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 17,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "상품 보기",
+      "width": 286,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/opportunity-maker",
+    "viewport": "360",
+    "requested": {
+      "width": 360,
+      "height": 800
+    },
+    "finalPath": "/opportunity-maker",
+    "title": "Opportunity Maker | BIZAITO | BIZAITO",
+    "innerWidth": 360,
+    "innerHeight": 800,
+    "clientWidth": 360,
+    "scrollWidth": 360,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "기술이나 능력은 있는데 일거리가 필요하세요?"
+    ],
+    "h2": [
+      "어떤 기술이나 경험이 있나요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 17,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "무료로 시작하기",
+      "width": 286,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/",
+    "viewport": "320",
+    "requested": {
+      "width": 320,
+      "height": 700
+    },
+    "finalPath": "/",
+    "title": "BIZAITO | From AI to Business",
+    "innerWidth": 320,
+    "innerHeight": 700,
+    "clientWidth": 320,
+    "scrollWidth": 320,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [
+      {
+        "tag": "p",
+        "text": "저장·발행·개인 기록이 필요한 순간에만 계정을 안내하며 PREVIEW는 실제 실행을 뜻하지 않습니다.",
+        "left": 15,
+        "right": 16,
+        "width": 1,
+        "scrollWidth": 670,
+        "minWidth": "0px",
+        "whiteSpace": "nowrap",
+        "wordBreak": "normal",
+        "overflowWrap": "normal",
+        "className": "sr-only"
+      },
+      {
+        "tag": "p",
+        "text": "무엇을 도와드릴까요? 하고 싶은 일을 말씀해 주세요. 원하는 일을 글이나 음성으로 알려주세요.",
+        "left": 15,
+        "right": 16,
+        "width": 1,
+        "scrollWidth": 629,
+        "minWidth": "0px",
+        "whiteSpace": "nowrap",
+        "wordBreak": "normal",
+        "overflowWrap": "normal",
+        "className": "sr-only"
+      }
+    ],
+    "smallTargets": [],
+    "h1": [
+      "AI를 비즈니스로"
+    ],
+    "h2": [],
+    "buttonCount": 7,
+    "linkCount": 2,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 192,
+        "height": 71
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "input",
+      "label": "",
+      "width": 288,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/tools",
+    "viewport": "320",
+    "requested": {
+      "width": 320,
+      "height": 700
+    },
+    "finalPath": "/tools",
+    "title": "AI 만들기 | 무료·Preview 도구 | BIZAITO",
+    "innerWidth": 320,
+    "innerHeight": 700,
+    "clientWidth": 320,
+    "scrollWidth": 320,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "무료·Preview 도구"
+    ],
+    "h2": [
+      "콘텐츠 만들기",
+      "콘텐츠 수익 계산기",
+      "AI 만들기",
+      "홈페이지 미리보기",
+      "사업 점수",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 3,
+    "linkCount": 19,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 128,
+      "height": 47
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/customer-maker",
+    "viewport": "320",
+    "requested": {
+      "width": 320,
+      "height": 700
+    },
+    "finalPath": "/customer-maker",
+    "title": "Customer Maker | BIZAITO | BIZAITO",
+    "innerWidth": 320,
+    "innerHeight": 700,
+    "clientWidth": 320,
+    "scrollWidth": 320,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "고객을 만들고 싶으세요?"
+    ],
+    "h2": [
+      "무슨 사업을 하세요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 17,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "무료로 시작하기",
+      "width": 246,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/ko/organizations",
+    "viewport": "320",
+    "requested": {
+      "width": 320,
+      "height": 700
+    },
+    "finalPath": "/ko/organizations",
+    "title": "협회 · 단체 · 모임 | BIZAITO",
+    "innerWidth": 320,
+    "innerHeight": 700,
+    "clientWidth": 320,
+    "scrollWidth": 320,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "우리 단체도 이제AI로 운영하세요."
+    ],
+    "h2": [
+      "단체 운영의 다음 단계를 연결합니다.",
+      "회원 명단만 가지고 계십니까?이제 회원과 연결되는 DATA를 가지십시오.",
+      "BIZAITO 회원가입 후 단체 신청을 이어가세요.",
+      "우리 단체를 AI 비즈니스로 확장하기",
+      "링크와 QR로 구성원이 직접 가입합니다.",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 3,
+    "linkCount": 21,
+    "cardCount": 8,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 128,
+      "height": 47
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/market-maker",
+    "viewport": "320",
+    "requested": {
+      "width": 320,
+      "height": 700
+    },
+    "finalPath": "/market-maker",
+    "title": "Market Maker | BIZAITO | BIZAITO",
+    "innerWidth": 320,
+    "innerHeight": 700,
+    "clientWidth": 320,
+    "scrollWidth": 320,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "상품은 있는데 판로가 필요하세요?"
+    ],
+    "h2": [
+      "어떤 상품이나 서비스를 판매하세요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 17,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "상품 보기",
+      "width": 246,
+      "height": 44
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/opportunity-maker",
+    "viewport": "320",
+    "requested": {
+      "width": 320,
+      "height": 700
+    },
+    "finalPath": "/opportunity-maker",
+    "title": "Opportunity Maker | BIZAITO | BIZAITO",
+    "innerWidth": 320,
+    "innerHeight": 700,
+    "clientWidth": 320,
+    "scrollWidth": 320,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "기술이나 능력은 있는데 일거리가 필요하세요?"
+    ],
+    "h2": [
+      "어떤 기술이나 경험이 있나요?",
+      "AI 정보를 보는 것에서 끝내지 마세요.",
+      "BIZAITO AI는 회원전용 서비스입니다."
+    ],
+    "buttonCount": 4,
+    "linkCount": 17,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "무료로 시작하기",
+      "width": 246,
+      "height": 44
+    },
+    "consoleErrors": []
+  }
+]

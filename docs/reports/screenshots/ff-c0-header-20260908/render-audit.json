@@ -1,0 +1,654 @@
+[
+  {
+    "route": "/news",
+    "viewport": "1440",
+    "requested": {
+      "width": 1440,
+      "height": 900
+    },
+    "finalPath": "/news",
+    "title": "BIZAITO NEWS | BIZAITO",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "clientWidth": 1425,
+    "scrollWidth": 1425,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "AI와 비즈니스의 최신 뉴스와 인사이트"
+    ],
+    "h2": [
+      "주요 뉴스",
+      "최신 뉴스",
+      "실시간 헤드라인",
+      "인기 키워드",
+      "시장·기업·기술을 연결하는 심층 분석"
+    ],
+    "buttonCount": 3,
+    "linkCount": 35,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 144,
+      "height": 53
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/news",
+    "viewport": "1024",
+    "requested": {
+      "width": 1024,
+      "height": 900
+    },
+    "finalPath": "/news",
+    "title": "BIZAITO NEWS | BIZAITO",
+    "innerWidth": 1024,
+    "innerHeight": 900,
+    "clientWidth": 1009,
+    "scrollWidth": 1009,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "AI와 비즈니스의 최신 뉴스와 인사이트"
+    ],
+    "h2": [
+      "주요 뉴스",
+      "최신 뉴스",
+      "실시간 헤드라인",
+      "인기 키워드",
+      "시장·기업·기술을 연결하는 심층 분석"
+    ],
+    "buttonCount": 3,
+    "linkCount": 35,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 144,
+      "height": 53
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/news",
+    "viewport": "768",
+    "requested": {
+      "width": 768,
+      "height": 900
+    },
+    "finalPath": "/news",
+    "title": "BIZAITO NEWS | BIZAITO",
+    "innerWidth": 768,
+    "innerHeight": 900,
+    "clientWidth": 753,
+    "scrollWidth": 753,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [],
+    "smallTargets": [],
+    "h1": [
+      "AI와 비즈니스의 최신 뉴스와 인사이트"
+    ],
+    "h2": [
+      "주요 뉴스",
+      "최신 뉴스",
+      "실시간 헤드라인",
+      "인기 키워드",
+      "시장·기업·기술을 연결하는 심층 분석"
+    ],
+    "buttonCount": 3,
+    "linkCount": 32,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 144,
+        "height": 53
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 144,
+      "height": 53
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/news",
+    "viewport": "430",
+    "requested": {
+      "width": 430,
+      "height": 844
+    },
+    "finalPath": "/news",
+    "title": "BIZAITO NEWS | BIZAITO",
+    "innerWidth": 430,
+    "innerHeight": 844,
+    "clientWidth": 430,
+    "scrollWidth": 430,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [
+      {
+        "tag": "a",
+        "text": "AI BUSINESS",
+        "left": 515,
+        "right": 623,
+        "width": 109,
+        "scrollWidth": 107,
+        "minWidth": "44px",
+        "whiteSpace": "normal",
+        "wordBreak": "normal",
+        "overflowWrap": "normal",
+        "className": "inline-flex min-h-10 shrink-0 items-center rounded-lg border px-3.5 text-xs font-bold border-slate-200 bg-white text-sla"
+      },
+      {
+        "tag": "nav",
+        "text": "NEWS 카테고리",
+        "left": 16,
+        "right": 414,
+        "width": 398,
+        "scrollWidth": 607,
+        "minWidth": "0px",
+        "whiteSpace": "normal",
+        "wordBreak": "normal",
+        "overflowWrap": "normal",
+        "className": "flex gap-1.5 overflow-x-auto pb-1"
+      },
+      {
+        "tag": "a",
+        "text": "AI PEOPLE",
+        "left": 413,
+        "right": 509,
+        "width": 96,
+        "scrollWidth": 94,
+        "minWidth": "44px",
+        "whiteSpace": "normal",
+        "wordBreak": "normal",
+        "overflowWrap": "normal",
+        "className": "inline-flex min-h-10 shrink-0 items-center rounded-lg border px-3.5 text-xs font-bold border-slate-200 bg-white text-sla"
+      }
+    ],
+    "smallTargets": [],
+    "h1": [
+      "AI와 비즈니스의 최신 뉴스와 인사이트"
+    ],
+    "h2": [
+      "주요 뉴스",
+      "최신 뉴스",
+      "실시간 헤드라인",
+      "인기 키워드",
+      "시장·기업·기술을 연결하는 심층 분석"
+    ],
+    "buttonCount": 3,
+    "linkCount": 32,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 128,
+      "height": 47
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/news",
+    "viewport": "390",
+    "requested": {
+      "width": 390,
+      "height": 844
+    },
+    "finalPath": "/news",
+    "title": "BIZAITO NEWS | BIZAITO",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [
+      {
+        "tag": "a",
+        "text": "AI BUSINESS",
+        "left": 515,
+        "right": 623,
+        "width": 109,
+        "scrollWidth": 107,
+        "minWidth": "44px",
+        "whiteSpace": "normal",
+        "wordBreak": "normal",
+        "overflowWrap": "anywhere",
+        "className": "inline-flex min-h-10 shrink-0 items-center rounded-lg border px-3.5 text-xs font-bold border-slate-200 bg-white text-sla"
+      },
+      {
+        "tag": "nav",
+        "text": "NEWS 카테고리",
+        "left": 16,
+        "right": 374,
+        "width": 358,
+        "scrollWidth": 607,
+        "minWidth": "0px",
+        "whiteSpace": "normal",
+        "wordBreak": "normal",
+        "overflowWrap": "anywhere",
+        "className": "flex gap-1.5 overflow-x-auto pb-1"
+      },
+      {
+        "tag": "a",
+        "text": "AI PEOPLE",
+        "left": 413,
+        "right": 509,
+        "width": 96,
+        "scrollWidth": 94,
+        "minWidth": "44px",
+        "whiteSpace": "normal",
+        "wordBreak": "normal",
+        "overflowWrap": "anywhere",
+        "className": "inline-flex min-h-10 shrink-0 items-center rounded-lg border px-3.5 text-xs font-bold border-slate-200 bg-white text-sla"
+      },
+      {
+        "tag": "a",
+        "text": "PHYSICAL AI",
+        "left": 300,
+        "right": 407,
+        "width": 106,
+        "scrollWidth": 104,
+        "minWidth": "44px",
+        "whiteSpace": "normal",
+        "wordBreak": "normal",
+        "overflowWrap": "anywhere",
+        "className": "inline-flex min-h-10 shrink-0 items-center rounded-lg border px-3.5 text-xs font-bold border-slate-200 bg-white text-sla"
+      }
+    ],
+    "smallTargets": [],
+    "h1": [
+      "AI와 비즈니스의 최신 뉴스와 인사이트"
+    ],
+    "h2": [
+      "주요 뉴스",
+      "최신 뉴스",
+      "실시간 헤드라인",
+      "인기 키워드",
+      "시장·기업·기술을 연결하는 심층 분석"
+    ],
+    "buttonCount": 3,
+    "linkCount": 32,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 128,
+      "height": 47
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/news",
+    "viewport": "375",
+    "requested": {
+      "width": 375,
+      "height": 812
+    },
+    "finalPath": "/news",
+    "title": "BIZAITO NEWS | BIZAITO",
+    "innerWidth": 375,
+    "innerHeight": 812,
+    "clientWidth": 375,
+    "scrollWidth": 375,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [
+      {
+        "tag": "a",
+        "text": "AI BUSINESS",
+        "left": 515,
+        "right": 623,
+        "width": 109,
+        "scrollWidth": 107,
+        "minWidth": "44px",
+        "whiteSpace": "normal",
+        "wordBreak": "normal",
+        "overflowWrap": "anywhere",
+        "className": "inline-flex min-h-10 shrink-0 items-center rounded-lg border px-3.5 text-xs font-bold border-slate-200 bg-white text-sla"
+      },
+      {
+        "tag": "nav",
+        "text": "NEWS 카테고리",
+        "left": 16,
+        "right": 359,
+        "width": 343,
+        "scrollWidth": 607,
+        "minWidth": "0px",
+        "whiteSpace": "normal",
+        "wordBreak": "normal",
+        "overflowWrap": "anywhere",
+        "className": "flex gap-1.5 overflow-x-auto pb-1"
+      },
+      {
+        "tag": "a",
+        "text": "AI PEOPLE",
+        "left": 413,
+        "right": 509,
+        "width": 96,
+        "scrollWidth": 94,
+        "minWidth": "44px",
+        "whiteSpace": "normal",
+        "wordBreak": "normal",
+        "overflowWrap": "anywhere",
+        "className": "inline-flex min-h-10 shrink-0 items-center rounded-lg border px-3.5 text-xs font-bold border-slate-200 bg-white text-sla"
+      },
+      {
+        "tag": "a",
+        "text": "PHYSICAL AI",
+        "left": 300,
+        "right": 407,
+        "width": 106,
+        "scrollWidth": 104,
+        "minWidth": "44px",
+        "whiteSpace": "normal",
+        "wordBreak": "normal",
+        "overflowWrap": "anywhere",
+        "className": "inline-flex min-h-10 shrink-0 items-center rounded-lg border px-3.5 text-xs font-bold border-slate-200 bg-white text-sla"
+      }
+    ],
+    "smallTargets": [],
+    "h1": [
+      "AI와 비즈니스의 최신 뉴스와 인사이트"
+    ],
+    "h2": [
+      "주요 뉴스",
+      "최신 뉴스",
+      "실시간 헤드라인",
+      "인기 키워드",
+      "시장·기업·기술을 연결하는 심층 분석"
+    ],
+    "buttonCount": 3,
+    "linkCount": 32,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 128,
+      "height": 47
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/news",
+    "viewport": "360",
+    "requested": {
+      "width": 360,
+      "height": 800
+    },
+    "finalPath": "/news",
+    "title": "BIZAITO NEWS | BIZAITO",
+    "innerWidth": 360,
+    "innerHeight": 800,
+    "clientWidth": 360,
+    "scrollWidth": 360,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [
+      {
+        "tag": "a",
+        "text": "AI BUSINESS",
+        "left": 515,
+        "right": 623,
+        "width": 109,
+        "scrollWidth": 107,
+        "minWidth": "44px",
+        "whiteSpace": "normal",
+        "wordBreak": "normal",
+        "overflowWrap": "anywhere",
+        "className": "inline-flex min-h-10 shrink-0 items-center rounded-lg border px-3.5 text-xs font-bold border-slate-200 bg-white text-sla"
+      },
+      {
+        "tag": "nav",
+        "text": "NEWS 카테고리",
+        "left": 16,
+        "right": 344,
+        "width": 328,
+        "scrollWidth": 607,
+        "minWidth": "0px",
+        "whiteSpace": "normal",
+        "wordBreak": "normal",
+        "overflowWrap": "anywhere",
+        "className": "flex gap-1.5 overflow-x-auto pb-1"
+      },
+      {
+        "tag": "a",
+        "text": "AI PEOPLE",
+        "left": 413,
+        "right": 509,
+        "width": 96,
+        "scrollWidth": 94,
+        "minWidth": "44px",
+        "whiteSpace": "normal",
+        "wordBreak": "normal",
+        "overflowWrap": "anywhere",
+        "className": "inline-flex min-h-10 shrink-0 items-center rounded-lg border px-3.5 text-xs font-bold border-slate-200 bg-white text-sla"
+      },
+      {
+        "tag": "a",
+        "text": "PHYSICAL AI",
+        "left": 300,
+        "right": 407,
+        "width": 106,
+        "scrollWidth": 104,
+        "minWidth": "44px",
+        "whiteSpace": "normal",
+        "wordBreak": "normal",
+        "overflowWrap": "anywhere",
+        "className": "inline-flex min-h-10 shrink-0 items-center rounded-lg border px-3.5 text-xs font-bold border-slate-200 bg-white text-sla"
+      }
+    ],
+    "smallTargets": [],
+    "h1": [
+      "AI와 비즈니스의 최신 뉴스와 인사이트"
+    ],
+    "h2": [
+      "주요 뉴스",
+      "최신 뉴스",
+      "실시간 헤드라인",
+      "인기 키워드",
+      "시장·기업·기술을 연결하는 심층 분석"
+    ],
+    "buttonCount": 3,
+    "linkCount": 32,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 128,
+      "height": 47
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/news",
+    "viewport": "320",
+    "requested": {
+      "width": 320,
+      "height": 700
+    },
+    "finalPath": "/news",
+    "title": "BIZAITO NEWS | BIZAITO",
+    "innerWidth": 320,
+    "innerHeight": 700,
+    "clientWidth": 320,
+    "scrollWidth": 320,
+    "horizontalOverflow": false,
+    "overflowElements": [],
+    "widthDiagnostics": [
+      {
+        "tag": "a",
+        "text": "AI BUSINESS",
+        "left": 515,
+        "right": 623,
+        "width": 109,
+        "scrollWidth": 107,
+        "minWidth": "44px",
+        "whiteSpace": "normal",
+        "wordBreak": "normal",
+        "overflowWrap": "anywhere",
+        "className": "inline-flex min-h-10 shrink-0 items-center rounded-lg border px-3.5 text-xs font-bold border-slate-200 bg-white text-sla"
+      },
+      {
+        "tag": "nav",
+        "text": "NEWS 카테고리",
+        "left": 16,
+        "right": 304,
+        "width": 288,
+        "scrollWidth": 607,
+        "minWidth": "0px",
+        "whiteSpace": "normal",
+        "wordBreak": "normal",
+        "overflowWrap": "anywhere",
+        "className": "flex gap-1.5 overflow-x-auto pb-1"
+      },
+      {
+        "tag": "a",
+        "text": "AI PEOPLE",
+        "left": 413,
+        "right": 509,
+        "width": 96,
+        "scrollWidth": 94,
+        "minWidth": "44px",
+        "whiteSpace": "normal",
+        "wordBreak": "normal",
+        "overflowWrap": "anywhere",
+        "className": "inline-flex min-h-10 shrink-0 items-center rounded-lg border px-3.5 text-xs font-bold border-slate-200 bg-white text-sla"
+      },
+      {
+        "tag": "a",
+        "text": "PHYSICAL AI",
+        "left": 300,
+        "right": 407,
+        "width": 106,
+        "scrollWidth": 104,
+        "minWidth": "44px",
+        "whiteSpace": "normal",
+        "wordBreak": "normal",
+        "overflowWrap": "anywhere",
+        "className": "inline-flex min-h-10 shrink-0 items-center rounded-lg border px-3.5 text-xs font-bold border-slate-200 bg-white text-sla"
+      }
+    ],
+    "smallTargets": [],
+    "h1": [
+      "AI와 비즈니스의 최신 뉴스와 인사이트"
+    ],
+    "h2": [
+      "주요 뉴스",
+      "최신 뉴스",
+      "실시간 헤드라인",
+      "인기 키워드",
+      "시장·기업·기술을 연결하는 심층 분석"
+    ],
+    "buttonCount": 3,
+    "linkCount": 32,
+    "cardCount": 0,
+    "images": [
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      },
+      {
+        "alt": "BIZAITO",
+        "width": 128,
+        "height": 47
+      }
+    ],
+    "keyboardFocus": {
+      "tag": "a",
+      "label": "BIZAITO 홈",
+      "width": 128,
+      "height": 47
+    },
+    "consoleErrors": []
+  }
+]
