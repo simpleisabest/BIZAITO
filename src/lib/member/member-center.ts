@@ -8,7 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 
 export async function requireMemberSession(nextPath = "/my") {
   const access = await getCurrentMemberAccess();
-  if (access.status === "unauthenticated") redirect(`/login?next=${encodeURIComponent(nextPath)}`);
+  if (access.status === "unauthenticated") redirect(`/login?reason=session_required&next=${encodeURIComponent(nextPath)}`);
   if (access.status === "configuration_error") redirect("/auth/error?reason=consent_storage_required");
   if (access.status === "restricted") redirect("/auth/error?reason=account_restricted");
   if (access.status === "consent_required") {

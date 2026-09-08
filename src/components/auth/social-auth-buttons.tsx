@@ -47,13 +47,15 @@ const visibleSocialProviders = socialProviders.filter(({ id }) => id === "google
 type SocialAuthButtonsProps = {
   nextPath?: string;
   compact?: boolean;
-  title?: string;
+  intent: "login" | "signup";
 };
 
-export function SocialAuthButtons({ nextPath = "/", title = "간편 회원가입" }: SocialAuthButtonsProps) {
+export function SocialAuthButtons({ nextPath = "/", intent }: SocialAuthButtonsProps) {
   const requestLock = useRef(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [pendingProvider, setPendingProvider] = useState<SocialProvider>();
+  const isLogin = intent === "login";
+  const title = isLogin ? "간편 로그인" : "간편 회원가입";
 
   async function handleProvider(provider: SocialProvider) {
     if (requestLock.current) {
@@ -138,7 +140,7 @@ export function SocialAuthButtons({ nextPath = "/", title = "간편 회원가입
             <button
               key={provider.id}
               type="button"
-              aria-label={provider.label}
+              aria-label={isLogin ? "Google로 로그인" : "Google로 회원가입"}
               disabled={pendingProvider !== undefined}
               onClick={() => handleProvider(provider.id)}
               className={`relative flex min-h-11 w-full touch-manipulation items-center justify-center border px-12 py-2 text-sm font-semibold rounded-[var(--radius-button)] shadow-sm transition-[transform,box-shadow,background-color,border-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${provider.className}`}
@@ -150,7 +152,11 @@ export function SocialAuthButtons({ nextPath = "/", title = "간편 회원가입
                 <SocialBrandIcon provider={provider.id} />
               </span>
               <span className="whitespace-nowrap">
-                {pendingProvider === provider.id ? `${provider.label}로 이동 중...` : provider.label}
+                {pendingProvider === provider.id
+                  ? "Google 인증 화면으로 이동 중..."
+                  : isLogin
+                    ? "Google로 로그인"
+                    : "Google로 회원가입"}
               </span>
             </button>
           ))}

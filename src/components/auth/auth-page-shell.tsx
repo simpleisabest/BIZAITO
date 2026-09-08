@@ -21,10 +21,10 @@ export function AuthPageShell({
       <Container className="min-w-0">
         <div className="auth-page-content mx-auto min-w-0 w-full max-w-md">
           <div className="text-center">
-            <p className="text-[13px] font-semibold leading-[18px] tracking-[0.14em] text-primary">
+            <p className="text-[13px] font-semibold leading-[18px] tracking-[0.14em] text-text-muted">
               {eyebrow}
             </p>
-            <h1 className="mt-2 text-[28px] font-bold leading-[34px] tracking-tight text-foreground sm:mt-3 sm:text-4xl sm:leading-normal">
+            <h1 className="mt-2 text-[28px] font-semibold leading-[34px] tracking-tight text-foreground sm:mt-3 sm:text-4xl sm:leading-normal">
               {title}
             </h1>
             <p className="mt-2 text-sm leading-[21px] text-text-secondary sm:mt-3 sm:text-base sm:leading-6">

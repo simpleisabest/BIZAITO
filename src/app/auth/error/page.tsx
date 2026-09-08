@@ -44,6 +44,9 @@ export default async function AuthErrorPage({ searchParams }: AuthErrorPageProps
         >
           로그인으로 돌아가기
         </Link>
+        <Link className="flex min-h-11 items-center justify-center rounded-lg border border-primary/30 text-sm font-semibold text-primary hover:bg-primary-soft" href="/ko/help/login-troubleshooting?from=/auth/error">
+          문제 해결하기
+        </Link>
         <Link
           className="flex min-h-11 items-center justify-center text-sm font-semibold text-text-secondary hover:text-primary"
           href="/"
