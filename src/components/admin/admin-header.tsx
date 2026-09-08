@@ -5,9 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { AdminIcon } from "@/components/admin/admin-icon";
+import { BizaitoWordmark } from "@/components/brand/bizaito-wordmark";
+import { ContextHelpLink } from "@/components/help/context-help-link";
 import type { AdminNavigationGroup } from "@/config/admin/navigation";
 
-const pageNames: Record<string, string> = { "/admin": "경영 현황", "/admin/campaigns": "AI 캠페인 스튜디오" };
+const pageNames: Record<string, string> = { "/admin": "경영 현황", "/admin/campaigns": "AI 캠페인 스튜디오", "/admin/revenue-calculator": "수익·정산 계산기" };
 
 export function AdminHeader({ navigation, roleLabel, centerLabel, routeBase, onOpenMobile }: { navigation: readonly AdminNavigationGroup[]; roleLabel: string; centerLabel: string | null; routeBase: "/admin" | "/admin-preview"; onOpenMobile: () => void }) {
   const pathname = usePathname();
@@ -36,14 +38,15 @@ export function AdminHeader({ navigation, roleLabel, centerLabel, routeBase, onO
   }, []);
 
   return <>
-    <header className="sticky top-0 z-30 flex min-h-20 items-center gap-3 border-b border-violet-100/80 bg-white/92 px-4 py-3 backdrop-blur-xl sm:px-6 xl:px-8">
+    <header className="sticky top-0 z-30 flex min-h-20 items-center gap-3 border-b border-neutral-200 bg-white/95 px-4 py-3 backdrop-blur sm:px-6 xl:px-8">
       <button type="button" onClick={onOpenMobile} className="grid size-10 shrink-0 place-items-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 lg:hidden" aria-label="관리자 메뉴 열기"><AdminIcon name="menu" className="size-5" /></button>
-      <div className="min-w-0"><p className="truncate text-[10px] font-bold tracking-[0.1em] text-violet-500">BIZAITO 통합 관제센터 / {isDashboard ? "대시보드" : pageTitle}</p><h1 className="truncate text-base font-black tracking-tight text-slate-950 sm:text-lg">{isDashboard ? "안녕하세요, 데모 최고 관리자님! 👋" : pageTitle}</h1>{isDashboard ? <p className="hidden truncate text-[11px] text-slate-500 sm:block">BIZAITO 전체 사업 현황을 한눈에 분석하고 관리하세요.</p> : null}</div>
+      <div className="min-w-0"><div className="flex min-w-0 items-center gap-1.5"><BizaitoWordmark size="xs" variant="compact"/><p className="truncate text-[10px] font-semibold tracking-[0.1em] text-neutral-500">관리자 · 통합 관제센터 / {isDashboard ? "대시보드" : pageTitle}</p></div><p className="truncate text-base font-semibold tracking-tight text-neutral-950 sm:text-lg">{isDashboard ? "운영 현황과 다음 조치" : pageTitle}</p>{isDashboard ? <p className="hidden truncate text-[11px] text-neutral-500 sm:block">검증된 운영 상태와 필요한 조치를 확인합니다.</p> : null}</div>
       <div className="ml-auto flex items-center gap-2">
         <p suppressHydrationWarning className="hidden text-right text-[11px] font-medium leading-4 text-slate-400 2xl:block">{formattedDateTime}</p>
-        <button type="button" onClick={() => setPaletteOpen(true)} className="hidden h-10 w-56 items-center gap-2 rounded-xl border border-violet-100 bg-violet-50/60 px-3 text-left text-sm text-slate-500 transition hover:border-violet-200 hover:bg-white md:flex" aria-haspopup="dialog"><span className="grid size-7 place-items-center rounded-lg bg-white text-violet-500 shadow-sm"><AdminIcon name="search" className="size-3.5" /></span><span className="flex-1">메뉴 및 기능 검색</span><kbd className="rounded border border-violet-100 bg-white px-1.5 py-0.5 text-[10px] text-violet-400">Ctrl K</kbd></button>
-        <button type="button" disabled title="기능 연결 안 됨" className="hidden h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-3.5 text-xs font-semibold text-white shadow-md shadow-violet-200 disabled:cursor-not-allowed disabled:opacity-60 sm:flex"><AdminIcon name="sparkles" className="size-4" />빠른 실행</button>
-        <button type="button" disabled title="알림 연결 안 됨" className="relative grid size-10 place-items-center rounded-xl border border-orange-100 bg-orange-50 text-orange-500 disabled:cursor-not-allowed" aria-label="알림 기능 연결 안 됨"><AdminIcon name="bell" className="size-[18px]" /></button>
+        <button type="button" onClick={() => setPaletteOpen(true)} className="hidden min-h-11 w-56 items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3 text-left text-sm text-neutral-500 transition hover:bg-neutral-50 md:flex" aria-haspopup="dialog"><span className="grid size-7 place-items-center rounded-lg bg-neutral-100 text-neutral-600"><AdminIcon name="search" className="size-3.5" /></span><span className="flex-1">메뉴 및 기능 검색</span><kbd className="rounded border border-neutral-200 bg-neutral-50 px-1.5 py-0.5 text-[10px] text-neutral-500">Ctrl K</kbd></button>
+        <button type="button" disabled title="기능 연결 안 됨" className="hidden min-h-11 items-center gap-2 rounded-xl border border-neutral-950 bg-neutral-950 px-3.5 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 sm:flex"><AdminIcon name="sparkles" className="size-4" />빠른 실행</button>
+        <button type="button" disabled title="알림 연결 안 됨" className="relative grid size-11 shrink-0 place-items-center rounded-xl border border-neutral-200 bg-white text-neutral-500 disabled:cursor-not-allowed" aria-label="알림 기능 연결 안 됨"><AdminIcon name="bell" className="size-[18px]" /></button>
+        <ContextHelpLink compact />
         <div className="hidden items-center gap-2 border-l border-slate-200 pl-3 xl:flex"><div className="text-right"><p className="text-[11px] font-bold text-slate-800">{roleLabel}</p><p className="text-[10px] text-slate-400">{centerLabel ?? "본사 운영 범위"}</p></div><span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-slate-800 to-slate-950 text-xs font-bold text-white">BA</span></div>
       </div>
     </header>

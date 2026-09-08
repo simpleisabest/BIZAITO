@@ -52,7 +52,7 @@ const groups = [
     label: "회원 · 센터 관리",
     items: [
       { id: "members", label: "회원 관리", href: "/admin/members", icon: "members", permission: "members.read", availability: "coming_soon" },
-      { id: "centers", label: "센터 관리", href: "/admin/centers", icon: "centers", permission: "roles.manage", availability: "connected", priority: "primary" },
+      { id: "centers", label: "센터 관리", href: "/admin/centers", icon: "centers", permission: "roles.manage", availability: "coming_soon", priority: "primary" },
     ],
   },
   {
@@ -65,7 +65,7 @@ const groups = [
   {
     label: "운영 관리",
     items: [
-      { id: "moderation", label: "콘텐츠 심사", href: "/admin/moderation", icon: "moderation", permission: "content.moderate", availability: "coming_soon" },
+      { id: "moderation", label: "NEWS 심사", href: "/admin/news", icon: "moderation", permission: "content.moderate", availability: "connected" },
       { id: "ads", label: "광고 관리", href: "/admin/ads", icon: "ads", permission: "content.moderate", availability: "coming_soon" },
     ],
   },
