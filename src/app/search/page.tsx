@@ -25,11 +25,11 @@ const categoryOrder: readonly PublicSearchCategory[] = [
 ];
 
 const categoryStyles: Record<PublicSearchCategory, string> = {
-  TOOLS: "border-blue-200 bg-blue-50 text-blue-700",
-  NEWS: "border-cyan-200 bg-cyan-50 text-cyan-700",
-  ACADEMY: "border-purple-200 bg-purple-50 text-purple-700",
-  PRO: "border-violet-200 bg-violet-50 text-violet-700",
-  PROJECTS: "border-orange-200 bg-orange-50 text-orange-700",
+  TOOLS: "border-neutral-200 bg-neutral-50 text-neutral-700",
+  NEWS: "border-neutral-200 bg-neutral-50 text-neutral-700",
+  ACADEMY: "border-neutral-200 bg-neutral-50 text-neutral-700",
+  PRO: "border-neutral-200 bg-neutral-50 text-neutral-700",
+  PROJECTS: "border-neutral-200 bg-neutral-50 text-neutral-700",
 };
 
 type SearchPageProps = {
@@ -53,7 +53,7 @@ function searchUrl(query: string, category?: PublicSearchCategory) {
 
 function ResultCard({ item }: { item: PublicSearchItem }) {
   return (
-    <article className="interactive-card group flex h-full flex-col rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-6">
+    <article className="group flex h-full flex-col border-b border-neutral-200 bg-white py-5 sm:py-6">
       <div className="flex items-start justify-between gap-4">
         <span className={`rounded-full border px-2.5 py-1 text-xs font-bold ${categoryStyles[item.category]}`}>
           {item.category}
@@ -92,7 +92,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
   );
 
   return (
-    <div className="bg-[linear-gradient(180deg,#f8faff_0%,#ffffff_34%)] py-10 sm:py-14">
+    <div className="bg-white py-10 sm:py-14">
       <Container>
         <header>
           <p className="text-sm font-bold tracking-[0.14em] text-primary">AI BUSINESS DISCOVERY SEARCH</p>
@@ -127,7 +127,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             {results.map((item) => <ResultCard item={item} key={item.url} />)}
           </section>
         ) : query ? (
-          <section className="mt-6 rounded-3xl border border-primary/15 bg-white p-6 shadow-[0_16px_40px_rgba(37,99,235,0.08)] sm:p-9" aria-labelledby="no-search-results">
+          <section className="mt-6 border-l-2 border-neutral-300 px-5 py-2 sm:px-7" aria-labelledby="no-search-results">
             <h2 className="text-xl font-bold text-foreground" id="no-search-results">찾으시는 결과가 아직 없습니다.</h2>
             <p className="mt-2 text-sm leading-6 text-text-secondary">검색어의 철자를 확인하거나 현재 공개된 서비스 카테고리를 둘러보세요.</p>
             <div className="mt-5 flex flex-wrap gap-2">
@@ -138,8 +138,8 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             <p className="mt-4 text-xs text-text-muted">검색은 공개 기능이며, BIZAITO AI 대화는 기존 회원전용 정책을 따릅니다.</p>
           </section>
         ) : (
-          <section className="mt-6 rounded-3xl border border-border bg-white p-6 text-sm text-text-secondary shadow-sm sm:p-8">
-            검색어를 입력하면 현재 공개된 BIZAITO 서비스에서 결과를 찾습니다.
+          <section className="mt-6 border-l-2 border-neutral-300 px-5 py-2 text-sm leading-6 text-text-secondary">
+            찾고 싶은 일이나 문제를 입력하면 현재 공개된 서비스에서 다음 행동을 찾습니다.
           </section>
         )}
       </Container>

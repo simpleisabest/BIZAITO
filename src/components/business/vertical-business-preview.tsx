@@ -1,0 +1,16 @@
+import Link from "next/link";
+
+import { businessVerticals } from "@/config/business-verticals";
+import { capabilities } from "@/config/capabilities";
+
+export function VerticalBusinessPreview({ verticalId }: { verticalId: keyof typeof businessVerticals }) {
+  const vertical = businessVerticals[verticalId];
+  const connected = vertical.capabilityIds.map((id) => capabilities.find((item) => item.id === id)).filter((item): item is (typeof capabilities)[number] => Boolean(item));
+
+  return <main className="min-w-0 bg-[linear-gradient(180deg,#f7f9ff_0%,#ffffff_48%)] px-4 py-12 sm:px-6 sm:py-16"><div className="mx-auto w-full max-w-6xl">
+    <header className="max-w-3xl"><p className="text-xs font-black tracking-[.15em] text-violet-700">{vertical.eyebrow}</p><h1 className="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-5xl">{vertical.name}</h1><p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">{vertical.description}</p></header>
+    <section aria-labelledby="vertical-questions" className="mt-8 rounded-3xl border border-blue-100 bg-blue-50/70 p-5 sm:p-7"><h2 id="vertical-questions" className="text-lg font-black text-slate-950">어떤 도움이 필요하세요?</h2><ul className="mt-4 grid gap-3 sm:grid-cols-2">{vertical.questions.map((question) => <li key={question} className="flex min-h-14 items-center rounded-2xl border border-blue-100 bg-white px-4 text-sm font-bold text-slate-800">{question}</li>)}</ul></section>
+    <section aria-labelledby="connected-capabilities" className="mt-10"><div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-black tracking-[.13em] text-violet-700">ONE CAPABILITY · MANY ENTRY POINTS</p><h2 id="connected-capabilities" className="mt-2 text-2xl font-black text-slate-950">기존 BIZAITO 기능으로 연결합니다.</h2></div><Link href="/help" className="inline-flex min-h-11 items-center text-sm font-black text-blue-700">HELP에서 시작점 찾기 →</Link></div><ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{connected.map((item) => <li key={item.id} className="flex min-w-0 flex-col rounded-3xl border border-slate-200 bg-white p-5 shadow-sm"><div className="flex items-start justify-between gap-3"><h3 className="font-black text-slate-950">{item.displayName}</h3><span className="shrink-0 rounded-full bg-slate-100 px-2 py-1 text-[9px] font-black text-slate-600">{item.availability === "available" ? "ACTIVE" : item.availability === "preview" ? "PREVIEW" : "COMING SOON"}</span></div><p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{item.description}</p><p className="mt-3 text-[11px] font-bold text-slate-500">OWNER · {item.ownerDomain}</p><Link href={item.route} className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-slate-950 px-4 text-sm font-black text-white">시작점 보기</Link></li>)}</ul></section>
+    <section aria-labelledby="vertical-boundary" className="mt-9 rounded-3xl border border-amber-200 bg-amber-50 p-6"><p className="text-xs font-black tracking-[.12em] text-amber-800">SAFETY BOUNDARY</p><h2 id="vertical-boundary" className="mt-2 text-lg font-black text-slate-950">실행되지 않는 영역</h2><p className="mt-2 text-sm leading-6 text-slate-700">{vertical.boundary}</p><p className="mt-2 text-xs leading-5 text-slate-500">이 페이지는 Local Frontend Preview입니다. 권한, 결제, 정산, 지갑, 거래 또는 Remote DATA를 변경하지 않습니다.</p></section>
+  </div></main>;
+}

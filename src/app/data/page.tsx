@@ -36,7 +36,7 @@ export default async function DataPage({ searchParams }: DataPageProps) {
   };
 
   return (
-    <div className="min-w-0 bg-[linear-gradient(180deg,#f7f9ff_0%,#ffffff_30%)] pb-16 sm:pb-20">
+    <div className="phase4-data min-w-0 bg-white pb-16 sm:pb-20">
       <script dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll("<", "\\u003c") }} type="application/ld+json" />
       <section className="py-10 sm:py-14 lg:py-16" aria-labelledby="data-page-heading">
         <Container>
@@ -44,11 +44,11 @@ export default async function DataPage({ searchParams }: DataPageProps) {
             <p className="text-sm font-bold tracking-[0.18em] text-primary">BIZAITO DATA</p>
             <h1 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl" id="data-page-heading">비즈니스에 필요한 데이터를 발견하세요.</h1>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-text-secondary sm:text-base sm:leading-7">출처, 라이선스, 최신성과 품질 상태를 함께 확인하는 데이터 플랫폼의 기본 구조입니다.</p>
-            <form action="/data" className="mx-auto mt-7 flex max-w-3xl flex-col gap-2 rounded-2xl border border-border-strong bg-white p-2 shadow-[0_14px_40px_rgba(37,99,235,0.1)] sm:flex-row" method="get" role="search">
+            <form action="/data" className="mx-auto mt-7 flex max-w-3xl flex-col gap-2 rounded-2xl border border-neutral-300 bg-white p-2 sm:flex-row" method="get" role="search">
               {activeCategory && <input name="category" type="hidden" value={activeCategory} />}
               <label className="sr-only" htmlFor="data-search">DATA 통합검색</label>
               <input className="min-h-12 min-w-0 flex-1 bg-transparent px-4 text-base text-foreground outline-none placeholder:text-text-muted" defaultValue={query} id="data-search" name="q" placeholder="기업, 산업, 공공데이터를 검색하세요" type="search" />
-              <button className="interactive-button min-h-12 rounded-xl bg-brand-gradient px-6 text-sm font-bold text-white" type="submit">통합검색</button>
+              <button className="interactive-button min-h-12 rounded-xl bg-neutral-950 px-6 text-sm font-semibold text-white" type="submit">통합검색</button>
             </form>
             <p className="mt-3 text-xs leading-5 text-text-muted">현재 결과는 화면 구조 검증용 sample이며 실제 수집·판매·다운로드 데이터가 아닙니다.</p>
           </div>

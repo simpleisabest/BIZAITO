@@ -1,4 +1,5 @@
 import { Container } from "@/components/ui";
+import { BizaitoWordmark } from "@/components/brand/bizaito-wordmark";
 import { ProductDiscoveryInput } from "./product-discovery-input";
 
 const flowNodes = [
@@ -13,7 +14,7 @@ export function DataHero() {
       <Container>
         <div className="grid items-center gap-9 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
           <div>
-            <p className="text-sm font-bold tracking-[0.18em] text-primary">BIZAITO DATA</p>
+            <div className="flex items-center gap-2"><BizaitoWordmark size="sm"/><span className="text-sm font-bold tracking-[0.18em] text-primary">DATA</span></div>
             <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl" id="data-hero-heading">누구에게 무엇을 팔고 싶으십니까?</h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-text-secondary sm:text-lg">상품과 서비스를 입력하면 BIZAITO가 고객과 시장을 탐색하는 과정을 도와드립니다.</p>
             <ProductDiscoveryInput />
