@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 
-const baseUrl = process.env.FF_C0_BASE_URL ?? "http://localhost:3000";
+const baseUrl = process.env.FF_C0_BASE_URL;
+assert.ok(baseUrl, "FF_C0_BASE_URL must identify an explicit production-equivalent server");
 const routes = [
   ["admin", "/admin-preview", ["로컬 UI 미리보기 · 데모 데이터", "데모 최고 관리자"]],
   ["center", "/center-preview/admin", ["TEST-ONLY PRESENTATION", "Center Manager", "₩2.4M"]],

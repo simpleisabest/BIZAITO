@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 
 const standard = fs.readFileSync("docs/project-reference/BIZAITO_FRONTEND_FIRST_AUTOMATION_STANDARD.md", "utf8");
-const audit = fs.readFileSync("docs/reports/FRONTEND_ROUTE_AUDIT_20260902.md", "utf8");
+const inventory = fs.readFileSync("docs/reports/CANONICAL_PAGE_INVENTORY_20260908.md", "utf8");
 
 test("frontend readiness precedes automation connection", () => {
   assert.match(standard, /Frontend route and IA contract/);
@@ -30,10 +30,11 @@ test("status is visible and completion requires evidence", () => {
   assert.match(standard, /Silent Failure is prohibited/);
 });
 
-test("current route audit numbers are evidence-backed", () => {
-  for (const evidence of ["102 actual", "19 Complete", "64 Partial", "19 Skeleton", "21 explicit", "47% weighted"]) assert.match(standard, new RegExp(evidence));
-  assert.match(audit, /Actual page source files audited: \*\*102\*\*/);
-  assert.match(audit, /Weighted frontend source completion: \*\*47%\*\*/);
+test("current frozen route inventory is evidence-backed", () => {
+  assert.match(inventory, /Page source files: \*\*126\*\*/);
+  assert.match(inventory, /Canonical pages: \*\*122\*\*/);
+  assert.match(inventory, /Redirect\/Alias pages: \*\*4\*\*/);
+  assert.match(inventory, /Build generation units: \*\*131/);
 });
 
 test("standard remains architecture-only and reports missing IA reference", () => {

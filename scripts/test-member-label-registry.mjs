@@ -10,9 +10,8 @@ test("member label registry owns the bounded mobile labels", () => {
   assert.match(labels, /as const/);
 });
 
-test("member bottom navigation consumes labels without changing routes", () => {
-  assert.match(bottomNavigation, /@\/config\/labels/);
-  assert.match(bottomNavigation, /memberLabels\.(home|news|ai|account|help)/);
-  for (const route of ["/my", "/news", "/tools", "/my/account", "/ko/help"]) assert.match(bottomNavigation, new RegExp(route));
+test("member bottom navigation exposes the frozen HOME BIZ BRAIN CHAT MY contract", () => {
+  for (const label of ["HOME", "BIZ", "BRAIN", "CHAT", "MY"]) assert.match(bottomNavigation, new RegExp(`"${label}"`));
+  for (const route of ["/my", "/community", "/brain", "/my/communication", "/my/profile"]) assert.match(bottomNavigation, new RegExp(route));
   assert.match(bottomNavigation, /aria-current/);
 });

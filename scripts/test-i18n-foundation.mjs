@@ -1,9 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { registerHooks } from "node:module";
+import { pathToFileURL } from "node:url";
 import { supportedLocales, defaultLocale, fallbackLocale, normalizeLocale, availableTranslationLocales } from "../src/lib/i18n/config.ts";
 import { canPublishTranslation, translationState, translationHreflang } from "../src/lib/i18n/contracts.ts";
-import { localizedArticleSchema, localizedMetadata } from "../src/lib/i18n/seo.ts";
+
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier.startsWith("@/")) return { url: pathToFileURL(`src/${specifier.slice(2)}.ts`).href, shortCircuit: true };
+    return nextResolve(specifier, context);
+  },
+});
+const { localizedArticleSchema, localizedMetadata } = await import("../src/lib/i18n/seo.ts");
 
 test("supported locales and normalization are explicit", () => {
   assert.equal(supportedLocales.length, 8); assert.equal(defaultLocale, "ko"); assert.equal(fallbackLocale, "en"); assert.equal(normalizeLocale("zh-cn"), "zh-CN"); assert.equal(normalizeLocale("xx"), null);

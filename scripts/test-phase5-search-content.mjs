@@ -6,12 +6,15 @@ import { duplicateRecommendation, validateNewsArticle } from "../src/lib/seo/con
 import { breadcrumbSchema, newsArticleSchema } from "../src/lib/seo/structured-data.ts";
 
 const robots = await readFile("src/app/robots.ts", "utf8");
+const indexability = await readFile("src/config/seo-indexability.ts", "utf8");
 const sitemap = await readFile("src/app/sitemap.ts", "utf8");
 const articlePage = await readFile("src/app/news/[slug]/page.tsx", "utf8");
 
 test("public/private indexability policy is explicit", () => {
   assert.equal(isIndexablePath("/news"), true); assert.equal(isIndexablePath("/admin-preview"), false); assert.equal(isIndexablePath("/my/profile"), false);
-  assert.match(robots, /admin-preview/); assert.match(robots, /challenge-preview/); assert.match(sitemap, /publicPaths/);
+  assert.match(robots, /robotsDisallowedPrefixes/);
+  for (const prefix of ["/admin-preview", "/challenge-preview", "/member-preview"]) assert.match(indexability, new RegExp(prefix));
+  assert.match(sitemap, /getIndexableRoutes/);
 });
 
 test("news article contract requires verified facts for publish", () => {
