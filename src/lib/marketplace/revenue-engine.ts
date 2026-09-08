@@ -89,4 +89,3 @@ export function refundRevenueSnapshot(snapshot: TransactionRevenueSnapshot, refu
     requiresSettlementReview: refundAmount !== snapshot.paidAmount.amount,
   });
 }
-
