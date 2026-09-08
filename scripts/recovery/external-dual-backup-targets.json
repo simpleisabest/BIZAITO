@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "targets": [
+    {
+      "name": "A",
+      "volumeLabel": "BIZAITO_A",
+      "diskSerialNumber": "1223391007686565869",
+      "diskUniqueIdSha256": "0c3a531c56f8b0a627009bc79f58d3570b75761a852fb62fd1216636e3577459"
+    },
+    {
+      "name": "B",
+      "volumeLabel": "BIZAITO_B",
+      "diskSerialNumber": "8973831067385055820",
+      "diskUniqueIdSha256": "b6c3a5505ffdf713afa83195b45cbafb3c7af86fa35868e96c6d2773c63f7934"
+    }
+  ]
+}
