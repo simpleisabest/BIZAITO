@@ -1,0 +1,3 @@
+export function AsyncPageLoading({ label }: { label: string }) {
+  return <main className="bg-white px-4 py-12"><div role="status" aria-live="polite" aria-label={`${label} 불러오는 중`} className="mx-auto max-w-6xl"><p className="text-xs font-semibold tracking-[.16em] text-neutral-500">확인 중</p><div className="mt-4 h-9 w-2/3 max-w-xl animate-pulse rounded-lg bg-neutral-200" /><div className="mt-3 h-5 w-full max-w-2xl animate-pulse rounded bg-neutral-100" /><div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 3 }, (_, index)=><div key={index} className="h-36 animate-pulse rounded-2xl border border-neutral-200 bg-neutral-50" />)}</div><span className="sr-only">{label}을 안전하게 준비하고 있습니다.</span></div></main>;
+}

@@ -35,6 +35,7 @@ export const robotsDisallowedPrefixes = [
   "/admin-login-preview",
   "/center-preview",
   "/challenge-preview",
+  "/member-preview",
   "/my",
   "/auth",
   "/login",

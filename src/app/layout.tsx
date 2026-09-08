@@ -61,7 +61,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           search={<GlobalSearch />}
           footer={<Footer />}
           assistant={<ChatbotLauncher isMember={isActiveMember} />}
-          conversionAudience={isActiveMember ? "FREE" : "ANONYMOUS"}
+          conversionAudience={isAuthenticated ? "FREE" : "ANONYMOUS"}
         >
           {children}
         </RouteAwareShell>

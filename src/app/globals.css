@@ -196,14 +196,41 @@ textarea {
 }
 
 .chatbot-launcher {
-  right: max(1rem, env(safe-area-inset-right));
-  bottom: max(1rem, calc(env(safe-area-inset-bottom) + 1rem));
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: max(1rem, calc(env(safe-area-inset-bottom, 0px) + 1rem));
+}
+
+nav[aria-label="Community Breadcrumb"] > a:first-child,
+nav[aria-label="Q&A Breadcrumb"] > a:first-child,
+nav[aria-label="현재 위치"] > a:first-child {
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+}
+
+nav[aria-label="Community Breadcrumb"] > a:first-child:focus-visible,
+nav[aria-label="Q&A Breadcrumb"] > a:first-child:focus-visible,
+nav[aria-label="현재 위치"] > a:first-child:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.centers-preview-page table button {
+  min-height: 2.75rem;
+}
+
+.centers-preview-page table button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 @media (min-width: 40rem) {
   .chatbot-launcher {
     right: 1.5rem;
-    bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 1rem));
+    bottom: max(1.5rem, calc(env(safe-area-inset-bottom, 0px) + 1rem));
   }
 }
 
@@ -591,6 +618,53 @@ body {
   .animated-search-placeholder {
     transform: none;
     transition: none;
+  }
+}
+
+article nav[aria-label="Breadcrumb"] a {
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-items: center;
+}
+
+@media (max-width: 639px) {
+  [aria-label="BIZ FEED 필터"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  [aria-label="BIZ FEED 필터"] > button {
+    width: 100%;
+  }
+
+  [aria-label="BIZ FEED 필터"] > button:last-child {
+    grid-column: 1 / -1;
+  }
+
+  [aria-label$="콘텐츠 행동"] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .25rem;
+  }
+
+  [aria-label$="콘텐츠 행동"] > button {
+    min-width: 0;
+    padding-inline: .5rem;
+  }
+
+  .community-page > section:first-of-type > div {
+    padding-block: 2.5rem;
+  }
+
+  .community-page > section:first-of-type form {
+    margin-top: 1.5rem;
+  }
+
+  .market-page h1 {
+    font-size: 1.75rem;
+    line-height: 1.2;
   }
 }
 

@@ -23,11 +23,15 @@ export const publicServiceNavigation = {
   market: { id: "market", label: "MARKET", href: "/market" },
   aiSales: { id: "ai-sales", label: "AI SALES", href: "/ai-sales" },
   physicalAi: { id: "physical-ai", label: "PHYSICAL AI", href: "/physical-ai" },
+  organizations: { id: "organizations", label: "협회 · 단체 · 모임", href: "/organizations", emphasis: "primary" },
+  community: { id: "community", label: "비즈니스 광장", href: "/community" },
 } as const satisfies Record<string, NavigationItem>;
 
 export type PublicServiceId = keyof typeof publicServiceNavigation;
 
 export const mainNavigation = [
+  publicServiceNavigation.organizations,
+  publicServiceNavigation.community,
   publicServiceNavigation.data,
   publicServiceNavigation.tools,
   publicServiceNavigation.pro,
@@ -39,9 +43,15 @@ export const mainNavigation = [
   publicServiceNavigation.physicalAi,
 ] as const satisfies readonly NavigationItem[];
 
+export function navigationHrefForPath(pathname: string, item: NavigationItem) {
+  if (item.id !== "organizations") return item.href;
+  const locale = pathname.split("/").filter(Boolean)[0];
+  return locale && ["ko", "en", "ja", "zh-CN", "es", "de", "fr", "vi"].includes(locale)
+    ? `/${locale}/organizations` as NavigationHref
+    : item.href;
+}
+
 const supportNavigation = [
-  { id: "notices", label: "공지사항", href: "/notices" },
-  { id: "ads", label: "광고센터", href: "/ads" },
   { id: "terms", label: "이용약관", href: "/legal#terms" },
   { id: "privacy", label: "개인정보처리방침", href: "/legal#privacy-policy" },
 ] as const satisfies readonly NavigationItem[];

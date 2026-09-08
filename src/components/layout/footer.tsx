@@ -20,7 +20,7 @@ export function Footer() {
               <li key={item.id} className="min-w-0">
                 <Link
                   href={item.href}
-                  className="inline-flex min-h-10 max-w-full items-center rounded text-sm font-semibold text-text-secondary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  className="inline-flex min-h-11 min-w-11 max-w-full items-center justify-center rounded px-1 text-sm font-semibold text-text-secondary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                   {item.label}
                 </Link>

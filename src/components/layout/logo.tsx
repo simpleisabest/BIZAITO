@@ -1,23 +1,14 @@
-import Image from "next/image";
 import Link from "next/link";
+import { BizaitoWordmark } from "@/components/brand/bizaito-wordmark";
 
 export function Logo() {
   return (
     <Link
       href="/"
       aria-label="BIZAITO 홈"
-      className="inline-flex shrink-0 rounded-md"
+      className="inline-flex min-h-11 shrink-0 items-center rounded-md"
     >
-      <span className="relative block h-14 w-[clamp(7.5rem,34vw,12rem)] max-w-full">
-        <Image
-          src="/bizaito-logo-transparent.png"
-          alt="BIZAITO"
-          width={1536}
-          height={1024}
-          priority
-          className="size-full object-contain"
-        />
-      </span>
+      <BizaitoWordmark size="lg" variant="compact" />
     </Link>
   );
 }
