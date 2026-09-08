@@ -37,6 +37,14 @@ export async function requireAdminAccess(): Promise<AdminContext> {
   return context;
 }
 
+export async function requireAdminShellAccess(): Promise<AdminContext> {
+  const fullContext = await getCurrentAdminContext();
+  if (fullContext) return fullContext;
+  const directContext = await getDirectPermissionContext("content.moderate");
+  if (!directContext) notFound();
+  return directContext;
+}
+
 export async function requirePermission(
   permission: AdminPermission,
 ): Promise<AdminContext> {
@@ -44,4 +52,31 @@ export async function requirePermission(
   if (!context) notFound();
   if (!contextHasPermission(context, permission)) notFound();
   return context;
+}
+
+export async function requireDirectPermission(
+  permission: AdminPermission,
+): Promise<{ userId: string }> {
+  const context = await getDirectPermissionContext(permission);
+  if (!context) notFound();
+  return { userId: context.userId };
+}
+
+async function getDirectPermissionContext(
+  permission: AdminPermission,
+): Promise<AdminContext | null> {
+  const supabase = await createClient();
+  const { data: authData, error: authError } = await supabase.auth.getUser();
+  if (authError || !authData.user) return null;
+
+  const { data, error } = await supabase.rpc("has_admin_permission", {
+    permission_code_value: permission,
+  });
+  if (error || data !== true) return null;
+  return {
+    userId: authData.user.id,
+    accountStatus: "active",
+    roles: ["permission_scoped_admin"],
+    permissions: [permission],
+  };
 }

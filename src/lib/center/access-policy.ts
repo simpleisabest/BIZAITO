@@ -122,3 +122,12 @@ export function centerContextHasRole(
   return context?.tenantScope === "global" || (context ? roles.includes(context.centerRole as Exclude<CenterRole, "super_admin">) : false);
 }
 
+export function isDedicatedCenterManagerContext(context: CenterContext | null): context is CenterContext {
+  return Boolean(
+    context &&
+    context.tenantScope === "center" &&
+    context.centerRole === "center_manager" &&
+    context.centerStatus === "active" &&
+    context.permissions.includes("center.read"),
+  );
+}

@@ -16,5 +16,12 @@ function getPublicSupabaseConfig() {
 export function createClient() {
   const { publishableKey, url } = getPublicSupabaseConfig();
 
-  return createBrowserClient(url, publishableKey);
+  return createBrowserClient(url, publishableKey, {
+    isSingleton: true,
+    auth: {
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+      persistSession: true,
+    },
+  });
 }
