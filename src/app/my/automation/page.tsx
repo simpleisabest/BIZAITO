@@ -1,3 +1,3 @@
-import { WorkspaceFeaturePlaceholder } from "@/components/my/workspace-feature-placeholder";
-
-export default function AutomationPage() { return <WorkspaceFeaturePlaceholder nextPath="/my/automation" eyebrow="AUTOMATION ENGINE" title="자동화 만들기" description="반복되는 비즈니스 업무와 실행 흐름을 연결하고 자동화하는 공간입니다." />; }
+import type{Metadata}from "next";import {AutomationFrontendShell}from "@/components/automation/automation-frontend-shell";import {requireMemberSession}from "@/lib/member/member-center";
+export const metadata:Metadata={title:"자동화 | MY BIZAITO",description:"목표, 미리보기, 승인과 결과가 보이는 자동화 Frontend Preview",robots:{index:false,follow:false}};
+export default async function AutomationPage(){await requireMemberSession("/my/automation");return <AutomationFrontendShell/>}

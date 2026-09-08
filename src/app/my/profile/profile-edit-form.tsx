@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useActionState } from "react";
 import { removeProfileAvatarAction, updateProfileAction, uploadProfileAvatarAction, type ProfileActionState } from "./actions";
 
@@ -16,7 +17,7 @@ export function ProfileEditForm({ profile, metadata, avatarUrl }: { profile: Pro
     <section className="rounded-2xl border border-border bg-white p-5 sm:p-6" aria-labelledby="profile-photo-title">
       <h2 id="profile-photo-title" className="text-sm font-bold">프로필 사진 <span className="font-normal text-text-secondary">(선택)</span></h2>
       <div className="mt-4 flex flex-wrap items-center gap-4">
-        {avatarUrl ? <img src={avatarUrl} alt="프로필 사진 미리보기" className="h-20 w-20 rounded-full object-cover ring-2 ring-border" /> : <div aria-label="기본 프로필 아바타" className="grid h-20 w-20 place-items-center rounded-full bg-primary/10 text-2xl font-bold text-primary">{initial}</div>}
+        {avatarUrl ? <Image src={avatarUrl} alt="프로필 사진 미리보기" width={80} height={80} unoptimized className="h-20 w-20 rounded-full object-cover ring-2 ring-border" /> : <div aria-label="기본 프로필 아바타" className="grid h-20 w-20 place-items-center rounded-full bg-primary/10 text-2xl font-bold text-primary">{initial}</div>}
         <div className="min-w-0 flex-1">
           <form action={avatarAction} className="flex flex-wrap gap-2">
             <label className="inline-flex min-h-12 cursor-pointer items-center rounded-xl bg-primary px-4 font-bold text-white"><span>{avatarUrl ? "사진 변경" : "사진 업로드"}</span><input className="sr-only" type="file" name="avatar" accept="image/jpeg,image/png,image/webp" disabled={avatarPending} /></label>

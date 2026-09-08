@@ -1,0 +1,3 @@
+export default function NewCustomerLoading() {
+  return <main aria-busy="true" aria-label="고객 추가 화면 불러오는 중" className="mx-auto w-full max-w-4xl animate-pulse px-4 py-10 sm:px-6"><div className="h-9 w-40 rounded-lg bg-slate-200"/><div className="mt-3 h-5 w-80 max-w-full rounded bg-slate-100"/><div className="mt-7 max-w-xl space-y-5 rounded-3xl border border-slate-200 bg-white p-5 sm:p-7">{[1, 2, 3, 4, 5].map((field) => <div key={field}><div className="h-4 w-24 rounded bg-slate-200"/><div className="mt-2 h-12 rounded-xl bg-slate-100"/></div>)}<div className="h-12 rounded-xl bg-slate-200"/></div><span className="sr-only">고객 추가 화면을 불러오고 있습니다.</span></main>;
+}

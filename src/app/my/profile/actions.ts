@@ -55,7 +55,9 @@ export async function uploadProfileAvatarAction(_previousState: ProfileActionSta
   } catch { return { message: "프로필 사진을 업로드하지 못했습니다.", success: false }; }
 }
 
-export async function removeProfileAvatarAction(_previousState: ProfileActionState, _formData: FormData): Promise<ProfileActionState> {
+export async function removeProfileAvatarAction(previousState: ProfileActionState, formData: FormData): Promise<ProfileActionState> {
+  void previousState;
+  void formData;
   try {
     const { supabase, user } = await requireMemberSession();
     const { data: profile } = await supabase.from("profiles").select("avatar_path").eq("id", user.id).maybeSingle();

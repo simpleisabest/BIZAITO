@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
+import { hasRecentAuthentication } from "@/lib/auth/risk-based-reauth";
 
 export type DeleteAccountState = Readonly<{ message: string }>;
 
@@ -22,7 +23,7 @@ export async function deleteOwnAccount(
     return { message: "인증 세션이 만료되었습니다. 다시 로그인해 주세요." };
   }
 
-  if (!wasRecentlyAuthenticated(data.user.last_sign_in_at)) {
+  if (!hasRecentAuthentication(data.user.last_sign_in_at)) {
     return { message: "안전을 위해 다시 로그인한 후 15분 이내에 회원탈퇴를 진행해 주세요." };
   }
 
@@ -71,12 +72,6 @@ function isLocalSupabase() {
   } catch {
     return false;
   }
-}
-
-function wasRecentlyAuthenticated(lastSignInAt: string | undefined) {
-  if (!lastSignInAt) return false;
-  const lastSignInTime = new Date(lastSignInAt).getTime();
-  return Number.isFinite(lastSignInTime) && Date.now() - lastSignInTime <= 15 * 60 * 1000;
 }
 
 function logAccountDeletionError(stage: string, error: unknown) {
