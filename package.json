@@ -17,6 +17,7 @@
     "test:admin-preview": "node --experimental-strip-types --test scripts/test-admin-preview.mjs",
     "test:center-tenant": "node --experimental-strip-types --test scripts/test-center-tenant.mjs",
     "test:content-engine": "node --experimental-strip-types --test scripts/test-content-engine.mjs",
+    "test:index-world": "node --experimental-strip-types --test scripts/test-index-world-foundation.mjs",
     "backup:snapshot": "node scripts/safety/safety.mjs backup:snapshot",
     "backup:db": "node scripts/safety/safety.mjs backup:db",
     "safety:check": "node scripts/safety/safety.mjs safety:check",

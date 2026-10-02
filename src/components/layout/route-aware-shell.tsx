@@ -25,8 +25,13 @@ export function RouteAwareShell({
   const isAdminLoginPreview = pathname === "/admin-login-preview" || pathname.startsWith("/admin-login-preview/");
   const isAdminRoute = isProtectedAdminRoute || isLocalAdminPreview || isCenterPreview || isAdminLoginPreview;
   const isMemberWorkspace = pathname === "/my" || pathname.startsWith("/my/");
+  const isIndexWorldRoute = /^\/(en|ko|ja|es|pt|de|fr|zh-CN|zh-TW|hi|id|it|vi)\/(korea|japan|america)(?:\/|$)/.test(pathname);
 
   if (isAdminRoute) {
+    return <>{children}</>;
+  }
+
+  if (isIndexWorldRoute) {
     return <>{children}</>;
   }
 

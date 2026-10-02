@@ -1,0 +1,2 @@
+export type CitationContract = Readonly<{ indicatorName: string; regionName: string; referenceDate: string; sourceOrganization: string; sourceDataset: string; sourceUrl: string; indexWorldUrl: string }>;
+export function createIndexCitation(input: CitationContract) { return `${input.sourceOrganization}, ${input.sourceDataset}, ${input.indicatorName}, ${input.regionName}, ${input.referenceDate}. INDEX WORLD: ${input.indexWorldUrl}. Original data: ${input.sourceUrl}`; }
