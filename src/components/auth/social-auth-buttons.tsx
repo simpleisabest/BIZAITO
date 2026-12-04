@@ -12,6 +12,7 @@ const socialProviders: ReadonlyArray<{
   id: SocialProvider;
   label: string;
   className: string;
+  preparing?: boolean;
 }> = [
   {
     id: "google",
@@ -36,13 +37,17 @@ const socialProviders: ReadonlyArray<{
     label: "Apple로 계속하기",
     className:
       "border-black bg-black text-white hover:bg-[#1f1f1f] hover:shadow-[0_9px_22px_rgba(15,23,42,0.2)] focus-visible:ring-black",
+    // Apple Provider는 Supabase에서 아직 비활성화되어 있다(supabase/config.toml).
+    // 버튼 순서(Google → Apple → 이메일)는 유지하되, 실제 로그인은 설정 완료 후 연다.
+    preparing: true,
   },
 ];
 
-// Global-first surface: regional provider definitions remain preserved for
-// future Korea-specific entry points, but this shared auth surface exposes
-// Google only. Email auth is rendered by the existing form alongside it.
-const visibleSocialProviders = socialProviders.filter(({ id }) => id === "google");
+// 로그인 순서: Google → Apple → 이메일.
+// Apple은 Provider 설정 전까지 비활성 상태로 노출한다.
+const visibleSocialProviders = socialProviders.filter(
+  ({ id }) => id === "google" || id === "apple",
+);
 
 type SocialAuthButtonsProps = {
   nextPath?: string;
@@ -134,14 +139,20 @@ export function SocialAuthButtons({ nextPath = "/", title = "간편 회원가입
         </div>
 
         <div className="relative space-y-2">
-          {visibleSocialProviders.map((provider) => (
+          {visibleSocialProviders.map((provider) => {
+            const isPreparing = provider.preparing === true;
+
+            return (
             <button
               key={provider.id}
               type="button"
-              aria-label={provider.label}
-              disabled={pendingProvider !== undefined}
+              aria-label={isPreparing ? `${provider.label} (준비 중)` : provider.label}
+              disabled={isPreparing || pendingProvider !== undefined}
               onClick={() => handleProvider(provider.id)}
-              className={`relative flex min-h-11 w-full touch-manipulation items-center justify-center border px-12 py-2 text-sm font-semibold rounded-[var(--radius-button)] shadow-sm transition-[transform,box-shadow,background-color,border-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${provider.className}`}
+              title={isPreparing ? "Apple 로그인은 준비 중입니다. Google 또는 이메일로 계속해 주세요." : undefined}
+              className={`relative flex min-h-11 w-full touch-manipulation items-center justify-center border px-12 py-2 text-sm font-semibold rounded-[var(--radius-button)] shadow-sm transition-[transform,box-shadow,background-color,border-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${provider.className} ${
+                isPreparing ? "cursor-not-allowed opacity-60 hover:translate-y-0" : ""
+              }`}
             >
               <span
                 aria-hidden="true"
@@ -152,8 +163,14 @@ export function SocialAuthButtons({ nextPath = "/", title = "간편 회원가입
               <span className="whitespace-nowrap">
                 {pendingProvider === provider.id ? `${provider.label}로 이동 중...` : provider.label}
               </span>
+              {isPreparing ? (
+                <span className="absolute right-4 rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold">
+                  준비 중
+                </span>
+              ) : null}
             </button>
-          ))}
+            );
+          })}
         </div>
         <p aria-live="polite" className="relative mt-3 px-3 text-sm text-error sm:px-4">
           {errorMessage}

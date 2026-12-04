@@ -197,6 +197,32 @@ textarea {
   }
 }
 
+/* 플로팅 상담 버튼은 AI 챗봇 런처 위에 쌓는다. */
+.consult-fab {
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(max(1rem, calc(env(safe-area-inset-bottom) + 1rem)) + 4.75rem);
+}
+
+@media (min-width: 40rem) {
+  .consult-fab {
+    right: 1.5rem;
+    bottom: calc(max(1.5rem, calc(env(safe-area-inset-bottom) + 1rem)) + 5rem);
+  }
+}
+
+@media (min-width: 64rem) {
+  .consult-fab {
+    right: max(2rem, calc((100vw - 72rem) / 2 + 2rem));
+  }
+}
+
+@media print {
+  .consult-fab,
+  .chatbot-launcher {
+    display: none;
+  }
+}
+
 .living-ai-character__eyes {
   transform-box: fill-box;
   transform-origin: center;

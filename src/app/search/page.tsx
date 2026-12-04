@@ -17,19 +17,21 @@ export const metadata: Metadata = {
 };
 
 const categoryOrder: readonly PublicSearchCategory[] = [
-  "TOOLS",
+  "MARKET",
   "NEWS",
-  "ACADEMY",
+  "TOOLS",
   "PRO",
+  "ACADEMY",
   "PROJECTS",
 ];
 
 const categoryStyles: Record<PublicSearchCategory, string> = {
+  MARKET: "border-orange-200 bg-orange-50 text-orange-700",
   TOOLS: "border-blue-200 bg-blue-50 text-blue-700",
   NEWS: "border-cyan-200 bg-cyan-50 text-cyan-700",
   ACADEMY: "border-purple-200 bg-purple-50 text-purple-700",
   PRO: "border-violet-200 bg-violet-50 text-violet-700",
-  PROJECTS: "border-orange-200 bg-orange-50 text-orange-700",
+  PROJECTS: "border-amber-200 bg-amber-50 text-amber-700",
 };
 
 type SearchPageProps = {

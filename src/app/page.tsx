@@ -1,16 +1,16 @@
 import Link from "next/link";
 
+import { ConsultActions } from "@/components/consult/consult-actions";
 import { HeroEcosystemVisual } from "@/components/home/hero-ecosystem-visual";
-import { PromotionSlot } from "@/components/promotion-slot";
+import { TrackSelector } from "@/components/home/track-selector";
+import { ProductGrid, ProductTeaser } from "@/components/marketplace/product-card";
 import { Card, Container } from "@/components/ui";
-
-const services = [
-  { name: "PRO", description: "AI 전문가를 찾고 연결합니다.", href: "/pro", cta: "전문가 둘러보기" },
-  { name: "TOOLS", description: "필요한 AI 도구를 발견하고 비교합니다.", href: "/tools", cta: "AI 도구 찾기" },
-  { name: "NEWS", description: "AI와 비즈니스의 중요한 변화를 확인합니다.", href: "/news", cta: "뉴스 확인하기" },
-  { name: "ACADEMY", description: "AI를 실제 비즈니스 역량으로 배웁니다.", href: "/academy", cta: "과정 둘러보기" },
-  { name: "PROJECTS", description: "AI 전문가와 실제 프로젝트를 연결합니다.", href: "/projects", cta: "프로젝트 보기" },
-] as const;
+import { company } from "@/config/company";
+import {
+  featuredProducts,
+  marketplaceCategories,
+  marketplaceProducts,
+} from "@/config/marketplace";
 
 const challengeEntries = [
   { label: "센터장", href: "/challenge-preview/center-manager", tone: "bg-[#edf2ff] text-[#315dff]" },
@@ -18,61 +18,106 @@ const challengeEntries = [
   { label: "기자단", href: "/challenge-preview/journalist", tone: "bg-[#fff2e8] text-[#ff7a18]" },
 ] as const;
 
-const tickerAds = [] as const;
+const newsEngineCards = [
+  {
+    title: "AI 뉴스 레이더",
+    status: "구축 중",
+    description:
+      "공식 API·RSS·뉴스룸을 우선 소스로 수집하고, 중복 제거와 팩트체크, 편집 승인을 거쳐 기사로 발행하는 파이프라인입니다.",
+    points: ["수집 → 중복 제거 → 팩트체크", "출처·확인일 기록", "편집 승인 후 게시"],
+    href: "/news",
+    cta: "NEWS 둘러보기",
+  },
+  {
+    title: "검색·AI 인용 유입",
+    status: "설계 반영",
+    description:
+      "SSR·사이트맵·구조화 데이터로 검색(SEO)을, 질문형 콘텐츠 구조로 답변엔진(AEO)과 생성형 AI 인용(GEO)을 겨냥합니다.",
+    points: ["SEO: SSR·canonical·sitemap", "AEO: 결론→근거→출처 구조", "GEO: 정의·비교·확인일 제공"],
+    href: "/news",
+    cta: "콘텐츠 기준 보기",
+  },
+  {
+    title: "좋은 SaaS 소개·비교",
+    status: "운영 중",
+    description:
+      "뉴스를 읽다가 자연스럽게 도구를 비교하고 스토어로 이동합니다. 기사와 SaaS 정보가 같은 분류로 연결됩니다.",
+    points: ["분야별 SaaS 비교", "기사 → 도구 → 스토어 연결", "출처와 가격 유형 표시"],
+    href: "/market",
+    cta: "MARKET 보기",
+  },
+] as const;
 
-const tickerFallback = {
-  id: "bizaito-house-promotion",
-  advertiser: "BIZAITO",
-  title: "BIZAITO 서비스 둘러보기",
-  shortText: "AI 비즈니스 기회와 서비스를 한곳에서 확인하세요",
-  targetUrl: "#services",
-  status: "ACTIVE",
-  housePromotion: true,
-} as const;
+const trustPoints = [
+  "회원가입·로그인은 Google·이메일로 시작하고, Apple 로그인은 준비 중입니다.",
+  "권한과 데이터 접근은 서버 검증과 RLS 정책으로 통제합니다.",
+  "결제는 검증된 주문·결제·정산 구조를 갖춘 뒤 단계적으로 연다.",
+] as const;
 
 function Home() {
+  const utilityProducts = marketplaceProducts.filter(
+    (product) => product.category === "utility" || product.category === "finance",
+  );
+
   return (
     <div className="min-w-0 flex-1 bg-background text-foreground">
       <section className="overflow-hidden bg-surface">
-        <Container className="py-16 sm:py-20 lg:py-24">
+        <Container className="py-14 sm:py-18 lg:py-24">
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(22rem,0.92fr)] lg:gap-14">
             <div className="min-w-0">
-              <p className="text-sm font-bold tracking-[0.18em] text-primary sm:text-base">
-              AI BUSINESS PLATFORM
+              <p className="text-xs font-bold tracking-[0.18em] text-primary sm:text-sm">
+                AI SPECIALTY CHANNEL · SaaS MARKETPLACE
               </p>
 
-              <h1 className="mt-5 text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl">
-                AI를 비즈니스로,
+              <h1 className="mt-5 text-4xl font-bold leading-[1.16] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+                AI 전문 채널에서
                 <br />
                 <span className="bg-brand-gradient bg-clip-text text-transparent">
-                  가능성을 현실로.
+                  찾고, 배우고, 사고팝니다.
                 </span>
               </h1>
 
               <p className="mt-6 max-w-2xl text-base leading-7 text-text-secondary sm:text-lg sm:leading-8">
-                AI 전문가, 도구, 뉴스, 교육과 프로젝트를
-                <br className="hidden sm:block" /> 하나의 플랫폼에서 연결합니다.
-                <br />
-                배우고, 찾고, 연결하고, 비즈니스로 성장하세요.
+                BIZAITO는 전 세계 AI 뉴스와 좋은 SaaS를 소개·비교하는 AI 전문 채널입니다.
+                <br className="hidden sm:block" />
+                전문가는 SaaS를 등록하고, 회원은 가입 후 구매와 의뢰로 이어갑니다.
+              </p>
+
+              <p className="mt-3 text-sm font-semibold text-text-muted">
+                {company.groupDescription}
               </p>
 
               <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-                <a
-                  href="#services"
-                  className="interactive-button inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-primary px-6 py-3 text-base font-semibold text-white shadow-sm hover:bg-primary-hover sm:w-auto"
+                <Link
+                  className="interactive-button inline-flex min-h-12 w-full items-center justify-center rounded-[var(--radius-button)] border border-primary bg-primary px-6 py-3 text-base font-semibold text-white shadow-sm hover:bg-primary-hover sm:w-auto"
+                  href="/market"
                 >
-                  BIZAITO 시작하기
-                </a>
-                <a
-                  href="#service-list"
-                  className="interactive-button inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-border-strong bg-surface px-6 py-3 text-base font-semibold text-foreground hover:bg-surface-subtle sm:w-auto"
+                  MARKET 둘러보기
+                </Link>
+                <Link
+                  className="interactive-button inline-flex min-h-12 w-full items-center justify-center rounded-[var(--radius-button)] border border-border-strong bg-surface px-6 py-3 text-base font-semibold text-foreground hover:bg-surface-subtle sm:w-auto"
+                  href="/seller"
                 >
-                  서비스 둘러보기
-                </a>
+                  SaaS 입점 사전 신청
+                </Link>
               </div>
 
-              <p className="mt-10 text-sm font-semibold tracking-wide text-text-muted">
-                From AI to Business
+              <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-text-secondary">
+                <span className="font-semibold text-foreground">상담</span>
+                <a
+                  className="font-semibold text-primary hover:text-primary-hover"
+                  href={company.kakaoChannelUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  1:1 카톡 상담
+                </a>
+                <span aria-hidden="true" className="text-border-strong">
+                  ·
+                </span>
+                <a className="font-semibold text-primary hover:text-primary-hover" href={company.phoneHref}>
+                  전화 상담 {company.phone}
+                </a>
               </p>
             </div>
 
@@ -81,80 +126,300 @@ function Home() {
         </Container>
       </section>
 
-      <section
-        id="services"
-        className="scroll-mt-6 border-t border-border bg-background py-14 sm:py-16 lg:py-20"
-      >
-        <Container>
-          <section aria-labelledby="challenge-title" className="mb-14 sm:mb-16">
-            <h2 id="challenge-title" className="text-center text-2xl font-bold tracking-tight sm:text-3xl">
-              지금 도전하세요
-            </h2>
-            <div className="mx-auto mt-7 grid max-w-4xl gap-3 sm:grid-cols-3">
-              {challengeEntries.map((entry) => (
-                <Link
-                  key={entry.label}
-                  href={entry.href}
-                  className="group flex min-h-24 items-center justify-center rounded-2xl border border-border bg-surface p-5 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                >
-                  <span className={`grid size-10 place-items-center rounded-xl text-sm font-black ${entry.tone}`} aria-hidden="true">
-                    {entry.label.slice(0, 1)}
-                  </span>
-                  <span className="ml-3 text-base font-bold text-foreground">{entry.label}</span>
-                </Link>
-              ))}
-            </div>
-          </section>
+      <TrackSelector />
 
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              BIZAITO에서 무엇을 할 수 있나요?
+      <section aria-labelledby="store-title" className="border-t border-border bg-surface py-14 sm:py-16">
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="min-w-0">
+              <p className="text-xs font-bold tracking-[0.18em] text-[#c2410c]">BIZAITO MARKET</p>
+              <h2 id="store-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+                AI SaaS 스토어
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-text-secondary sm:text-base">
+                플레이스토어처럼 탐색하고, 필요한 솔루션은 바로 이용합니다. 지금은 BIZAITO가 직접
+                운영하는 대표 솔루션을 공개하고, 외부 SaaS 입점을 준비하고 있습니다.
+              </p>
+            </div>
+            <Link
+              className="interactive-button inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-button)] border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-foreground hover:bg-surface-subtle"
+              href="/market"
+            >
+              전체 스토어 보기
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {marketplaceCategories.map((category) => (
+              <li key={category.id}>
+                <Link
+                  className="interactive-button inline-flex min-h-9 items-center rounded-full border border-border bg-surface-subtle px-3.5 py-1.5 text-xs font-semibold text-text-secondary hover:border-primary/30 hover:text-primary"
+                  href={`/market?category=${category.id}`}
+                >
+                  {category.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-6">
+            <ProductGrid products={featuredProducts} />
+          </div>
+
+          <div className="mt-6 grid gap-4 rounded-[var(--radius-card)] border border-border bg-surface-subtle p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-6">
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-foreground">전문가·셀러라면</p>
+              <p className="mt-1 text-sm leading-6 text-text-secondary">
+                SaaS 정보만 입력하면 AI가 상세페이지 초안을 만들고, 판매와 정산까지 한 흐름으로
+                이어집니다. 지금은 입점 사전 신청을 받습니다.
+              </p>
+            </div>
+            <Link
+              className="interactive-button inline-flex min-h-11 items-center justify-center rounded-[var(--radius-button)] border border-[#f97316] bg-[#f97316] px-5 py-2.5 text-sm font-semibold text-white hover:brightness-95"
+              href="/seller"
+            >
+              입점 안내 보기
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="news-title" className="border-t border-border bg-background py-14 sm:py-16">
+        <Container>
+          <div className="max-w-3xl">
+            <p className="text-xs font-bold tracking-[0.18em] text-[#0369a1]">NEWS ENGINE</p>
+            <h2 id="news-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+              AI 뉴스 레이더에서 검색 유입까지
             </h2>
-            <p className="mt-4 text-base leading-7 text-text-secondary sm:text-lg">
-              AI를 배우는 것에서 끝나지 않고 전문가, 도구, 정보와 실제 비즈니스
-              기회를 연결합니다.
+            <p className="mt-3 text-sm leading-6 text-text-secondary sm:text-base">
+              레이더가 수집한 AI 뉴스를 블로그·뉴스로 생산하고, 검색(SEO)·AI 인용(GEO)·답변엔진(AEO)
+              구조로 유입을 만듭니다. 기사는 좋은 SaaS를 소개·비교하는 입구가 됩니다.
             </p>
           </div>
 
-          <ul
-            id="service-list"
-            className="mt-8 grid min-w-0 scroll-mt-6 gap-4 md:grid-cols-2 lg:grid-cols-3"
-          >
-            {services.map((service) => (
-              <li key={service.name} className="min-w-0">
-                <Card className="flex h-full min-w-0 flex-col" hoverable>
-                  <div className="flex items-center justify-between gap-4">
-                    <h3 className="text-lg font-bold tracking-wide text-foreground">
-                      {service.name}
-                    </h3>
-                  </div>
-                  <p className="mt-3 flex-1 text-sm leading-6 text-text-secondary sm:text-base">
-                    {service.description}
-                  </p>
-                  <Link
-                    href={service.href}
-                    className="mt-6 flex min-h-11 items-center justify-between gap-3 rounded-md border-t border-border pt-4 text-sm font-semibold text-primary hover:text-primary-hover"
-                  >
-                    <span>{service.cta}</span>
-                    <span aria-hidden="true" className="shrink-0 text-lg">
-                      →
-                    </span>
-                  </Link>
-                </Card>
-              </li>
+          <div className="mt-6 grid min-w-0 gap-4 lg:grid-cols-3">
+            {newsEngineCards.map((card) => (
+              <Card className="flex h-full min-w-0 flex-col" hoverable key={card.title}>
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-lg font-bold text-foreground">{card.title}</h3>
+                  <span className="shrink-0 rounded-full bg-surface-subtle px-2.5 py-1 text-[11px] font-bold text-text-secondary">
+                    {card.status}
+                  </span>
+                </div>
+                <p className="mt-3 flex-1 text-sm leading-6 text-text-secondary">{card.description}</p>
+                <ul className="mt-4 space-y-1.5">
+                  {card.points.map((point) => (
+                    <li className="flex gap-2 text-xs font-semibold text-foreground" key={point}>
+                      <span aria-hidden="true" className="text-primary">
+                        ·
+                      </span>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-primary hover:text-primary-hover"
+                  href={card.href}
+                >
+                  {card.cta}
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </Card>
             ))}
-            <li className="min-w-0">
-              <PromotionSlot
-                active
-                description="BIZAITO의 새로운 서비스와 비즈니스 기회를 소개합니다."
-                label="PROMOTION"
-                sponsored
-                title="BIZAITO Spotlight"
-                tickerAds={tickerAds}
-                tickerFallback={tickerFallback}
-              />
-            </li>
-          </ul>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="academy-title" className="border-t border-border bg-surface py-14 sm:py-16">
+        <Container>
+          <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center">
+            <div className="min-w-0">
+              <p className="text-xs font-bold tracking-[0.18em] text-secondary">BIZAITO ACADEMY</p>
+              <h2 id="academy-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+                클라우드템과 AI 바이브 코딩으로 배웁니다
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-text-secondary sm:text-base">
+                커머스 자동화 솔루션 클라우드템의 실제 운영 방식과, AI 바이브 코딩으로 웹·앱을
+                만드는 실전 과정을 중심으로 교육을 구성합니다. 교육 후에는 PRO로 이어져 제작과
+                판매까지 이어갈 수 있습니다.
+              </p>
+              <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+                <Link
+                  className="interactive-button inline-flex min-h-11 items-center justify-center rounded-[var(--radius-button)] border border-primary bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover"
+                  href="/academy"
+                >
+                  ACADEMY 보기
+                </Link>
+                <a
+                  className="interactive-button inline-flex min-h-11 items-center justify-center rounded-[var(--radius-button)] border border-border-strong bg-surface px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-surface-subtle"
+                  href="https://primecodinglab.com"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  프라임코딩랩 교육 보기
+                  <span aria-hidden="true" className="ml-1">
+                    ↗
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <div className="grid min-w-0 gap-3">
+              {[
+                {
+                  name: "클라우드템",
+                  line: "상품 수집 → 쇼핑몰 등록 → 영상·SNS 홍보까지 AI 브라우저 자동화",
+                  tag: "커머스 자동화",
+                },
+                {
+                  name: "AI 바이브 코딩",
+                  line: "기획 → 화면 → 배포까지 AI와 함께 만드는 실전 제작 과정",
+                  tag: "제작 교육",
+                },
+              ].map((item) => (
+                <div
+                  className="flex min-w-0 items-start gap-3 rounded-xl border border-border bg-surface-subtle p-4"
+                  key={item.name}
+                >
+                  <span className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-primary shadow-sm">
+                    {item.tag}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-bold text-foreground">{item.name}</span>
+                    <span className="mt-1 block text-sm leading-6 text-text-secondary">{item.line}</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="match-title" className="border-t border-border bg-background py-14 sm:py-16">
+        <Container>
+          <div className="max-w-3xl">
+            <p className="text-xs font-bold tracking-[0.18em] text-[#7c3aed]">PRO · PROJECTS</p>
+            <h2 id="match-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+              전문가로 활동하고, 의뢰를 받습니다
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-text-secondary sm:text-base">
+              PRO는 전문가 프로필과 검증, PROJECTS는 의뢰와 매칭을 맡습니다. 등록한 전문가는
+              MARKET에서 자신의 SaaS를 판매하는 셀러가 될 수 있습니다.
+            </p>
+          </div>
+
+          <div className="mt-6 grid min-w-0 gap-4 sm:grid-cols-2">
+            <Card className="flex h-full min-w-0 flex-col">
+              <h3 className="text-lg font-bold text-foreground">PRO — 전문가</h3>
+              <p className="mt-2 flex-1 text-sm leading-6 text-text-secondary">
+                AI 바이브 코딩, 웹·앱 제작, 마케팅·SEO, 자동화 구축 분야의 전문가를 등록받습니다.
+                관리자 검증을 거친 프로필만 공개하는 구조입니다.
+              </p>
+              <Link
+                className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-primary hover:text-primary-hover"
+                href="/pro"
+              >
+                전문가 등록 안내
+                <span aria-hidden="true">→</span>
+              </Link>
+            </Card>
+            <Card className="flex h-full min-w-0 flex-col">
+              <h3 className="text-lg font-bold text-foreground">PROJECTS — 의뢰</h3>
+              <p className="mt-2 flex-1 text-sm leading-6 text-text-secondary">
+                만들고 싶은 서비스나 필요한 마케팅을 정리해 의뢰하면, 조건에 맞는 전문가와
+                연결합니다. 지금은 상담으로 요구사항을 정리합니다.
+              </p>
+              <Link
+                className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-primary hover:text-primary-hover"
+                href="/projects"
+              >
+                의뢰 방법 보기
+                <span aria-hidden="true">→</span>
+              </Link>
+            </Card>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="tools-title" className="border-t border-border bg-surface py-14 sm:py-16">
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="min-w-0">
+              <p className="text-xs font-bold tracking-[0.18em] text-primary">BIZAITO TOOLS</p>
+              <h2 id="tools-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+                바로 써보는 무료 도구
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-text-secondary sm:text-base">
+                설치 없이 브라우저에서 쓰는 무료 도구와 데이터 서비스입니다. 모든 도구는 공식
+                URL과 가격 유형, 제공 기업을 함께 표시합니다.
+              </p>
+            </div>
+            <Link
+              className="interactive-button inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-button)] border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-foreground hover:bg-surface-subtle"
+              href="/tools"
+            >
+              도구 디렉터리
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+
+          <div className="mt-6 grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {utilityProducts.map((product) => (
+              <ProductTeaser key={product.slug} product={product} />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="trust-title" className="border-t border-border bg-background py-12 sm:py-14">
+        <Container>
+          <div className="rounded-[var(--radius-card)] border border-border bg-surface p-6 sm:p-8">
+            <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+              <div className="min-w-0">
+                <p className="text-xs font-bold tracking-[0.18em] text-primary">TRUST & SECURITY</p>
+                <h2 id="trust-title" className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">
+                  가입·권한·결제는 단계적으로 검증합니다
+                </h2>
+                <ul className="mt-4 space-y-2">
+                  {trustPoints.map((point) => (
+                    <li className="flex gap-2 text-sm leading-6 text-text-secondary" key={point}>
+                      <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <ConsultActions />
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="challenge-title" className="border-t border-border bg-surface py-12 sm:py-14">
+        <Container>
+          <div className="max-w-2xl">
+            <h2 id="challenge-title" className="text-center text-2xl font-bold tracking-tight sm:text-3xl">
+              지금 도전하세요
+            </h2>
+            <p className="mt-3 text-center text-sm leading-6 text-text-secondary">
+              BIZAITO와 함께 센터를 열거나 강의하고, 기자단으로 뉴스를 만듭니다.
+            </p>
+          </div>
+          <div className="mx-auto mt-7 grid max-w-4xl gap-3 sm:grid-cols-3">
+            {challengeEntries.map((entry) => (
+              <Link
+                key={entry.label}
+                href={entry.href}
+                className="group flex min-h-24 items-center justify-center rounded-2xl border border-border bg-surface p-5 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              >
+                <span className={`grid size-10 place-items-center rounded-xl text-sm font-black ${entry.tone}`} aria-hidden="true">
+                  {entry.label.slice(0, 1)}
+                </span>
+                <span className="ml-3 text-base font-bold text-foreground">{entry.label}</span>
+              </Link>
+            ))}
+          </div>
         </Container>
       </section>
     </div>

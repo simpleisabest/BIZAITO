@@ -1,0 +1,205 @@
+/**
+ * BIZAITO MARKET · SaaS 스토어 카탈로그.
+ *
+ * 원칙
+ * - 등록된 솔루션은 실제로 운영 중인 사이트만 링크한다. (2026-12-05 HTTP 200 확인)
+ * - 아직 열지 않은 솔루션은 `preparing`으로 표시하고 구매·주문이 되는 것처럼 쓰지 않는다.
+ * - 가격·후기·평점처럼 확인되지 않은 값은 만들지 않는다.
+ */
+export type MarketplaceCategoryId =
+  | "education"
+  | "marketing"
+  | "commerce"
+  | "finance"
+  | "utility";
+
+export type MarketplaceCategory = {
+  id: MarketplaceCategoryId;
+  label: string;
+  description: string;
+};
+
+export type MarketplaceProduct = {
+  slug: string;
+  name: string;
+  nameEn: string;
+  monogram: string;
+  category: MarketplaceCategoryId;
+  tagline: string;
+  description: string;
+  highlights: readonly string[];
+  url: string;
+  status: "live" | "preparing";
+  statusLabel: string;
+  featured?: boolean;
+  accent: string;
+};
+
+export const marketplaceCategories: readonly MarketplaceCategory[] = [
+  { id: "education", label: "AI 교육·제작", description: "AI 교육과 웹·앱·랜딩 제작" },
+  { id: "marketing", label: "마케팅·SEO", description: "검색 유입과 퍼널·DB 자동화" },
+  { id: "commerce", label: "커머스 자동화", description: "상품 등록·홍보·주문 자동화" },
+  { id: "finance", label: "금융·데이터", description: "트레이딩 훈련과 경제 지표" },
+  { id: "utility", label: "유틸리티", description: "무료 도구와 문제 해결 가이드" },
+] as const;
+
+export const marketplaceProducts: readonly MarketplaceProduct[] = [
+  {
+    slug: "prime-coding-lab",
+    name: "프라임코딩랩",
+    nameEn: "PRIME CODING LAB",
+    monogram: "PC",
+    category: "education",
+    tagline: "AI 바이브 코딩 교육 · 맞춤형 웹·앱·랜딩 제작",
+    description:
+      "기획부터 디자인·개발·운영까지 한 흐름으로 홈페이지·랜딩·앱·플랫폼을 제작하고, AI 바이브 코딩 교육과 기업·기관 출강을 진행합니다.",
+    highlights: ["AI 바이브 코딩 실전 교육·출강", "홈페이지·랜딩·앱·플랫폼 제작", "오픈 후 유지보수·운영 지원"],
+    url: "https://primecodinglab.com",
+    status: "live",
+    statusLabel: "운영 중",
+    featured: true,
+    accent: "from-[#315dff] to-[#7a42e8]",
+  },
+  {
+    slug: "cloudtem",
+    name: "클라우드템",
+    nameEn: "CLOUDTEM",
+    monogram: "CT",
+    category: "commerce",
+    tagline: "직원 월급 0원! 잠든 사이 상품등록·홍보까지 100% AI",
+    description:
+      "상품 수집부터 쇼핑몰 등록, 영상 제작과 SNS 마케팅까지 AI 브라우저가 반복 업무를 대신하는 커머스 자동화 솔루션입니다.",
+    highlights: ["AI 브라우저 자동화", "상품 수집·쇼핑몰 등록", "영상·SNS 홍보 자동화"],
+    url: "https://cloudtem.co.kr/r/sufPuxSA",
+    status: "live",
+    statusLabel: "운영 중",
+    featured: true,
+    accent: "from-[#0ea5e9] to-[#2563eb]",
+  },
+  {
+    slug: "backlink-signal",
+    name: "백링크 시그널",
+    nameEn: "BACKLINK SIGNAL",
+    monogram: "BS",
+    category: "marketing",
+    tagline: "SEO · 백링크 분석 · AI 검색 인용",
+    description:
+      "백링크 레이더로 사이트의 검색 신호를 진단하고, 검색엔진과 생성형 AI가 인용하기 좋은 콘텐츠 구조를 점검합니다.",
+    highlights: ["백링크 레이더 진단", "SEO·콘텐츠 구조 점검", "AI 검색(GEO·AEO) 대비"],
+    url: "https://backlinksignal.com",
+    status: "live",
+    statusLabel: "운영 중",
+    featured: true,
+    accent: "from-[#7c3aed] to-[#c026d3]",
+  },
+  {
+    slug: "dbtalk",
+    name: "디비톡",
+    nameEn: "DB TALK",
+    monogram: "DB",
+    category: "marketing",
+    tagline: "7대 업종 유입·퍼널·DB 자동화",
+    description:
+      "광고 유입부터 DB 보관, 상담과 계약까지 업종별 퍼널을 자동화하는 서비스입니다. 현재 오픈 준비 중입니다.",
+    highlights: ["7대 업종 퍼널 설계", "유입→DB→상담 자동화", "상담·계약 흐름 연결"],
+    url: "https://dbtalk.biz",
+    status: "preparing",
+    statusLabel: "오픈 준비 중",
+    featured: true,
+    accent: "from-[#f97316] to-[#dc2626]",
+  },
+  {
+    slug: "winnertradingx",
+    name: "위너 트레이딩 X",
+    nameEn: "WINNER TRADING X",
+    monogram: "WX",
+    category: "finance",
+    tagline: "페이퍼 트레이딩 · 리그",
+    description:
+      "실제 자금 없이 전략을 검증하는 페이퍼 트레이딩과 리그 기능으로 투자 습관을 훈련하는 트레이딩 서비스입니다.",
+    highlights: ["페이퍼 트레이딩", "전략 검증 리그", "기록 기반 성과 확인"],
+    url: "https://winnertradingx.com",
+    status: "live",
+    statusLabel: "운영 중",
+    accent: "from-[#0f766e] to-[#15803d]",
+  },
+  {
+    slug: "neostools",
+    name: "네오스 툴즈",
+    nameEn: "NEOS TOOLS",
+    monogram: "NT",
+    category: "utility",
+    tagline: "무료 온라인 웹 도구 모음",
+    description:
+      "타이머·계산기·PDF·이미지·QR 코드부터 SEO·AEO·GEO 도구까지, 설치 없이 브라우저에서 바로 쓰는 무료 도구 모음입니다.",
+    highlights: ["설치 없는 웹 도구", "SEO·AEO·GEO 도구 포함", "한국어·영어·일본어 지원"],
+    url: "https://neostools.com",
+    status: "live",
+    statusLabel: "무료 공개",
+    accent: "from-[#2563eb] to-[#0ea5e9]",
+  },
+  {
+    slug: "fixworld",
+    name: "픽스 월드",
+    nameEn: "FIX WORLD",
+    monogram: "FX",
+    category: "utility",
+    tagline: "프린터·스캐너 트러블슈팅 가이드",
+    description:
+      "프린터와 스캐너에서 자주 생기는 오류를 원인별로 정리한 문제 해결 가이드입니다.",
+    highlights: ["오류 코드별 해결 가이드", "프린터·스캐너 점검 순서", "단계별 확인 방법"],
+    url: "https://fixworld.app",
+    status: "live",
+    statusLabel: "운영 중",
+    accent: "from-[#475569] to-[#0f172a]",
+  },
+  {
+    slug: "indexworld",
+    name: "인덱스 월드",
+    nameEn: "INDEX WORLD",
+    monogram: "IW",
+    category: "finance",
+    tagline: "한국 경제·통계 지표 탐색",
+    description:
+      "인구·부동산·경제·고용·물가 등 한국의 주요 지표를 출처와 함께 비교하는 데이터 탐색 서비스입니다.",
+    highlights: ["12개 데이터 카테고리", "출처·비교·인용 구조", "지표 랭킹·비교"],
+    url: "https://indexworld.app",
+    status: "live",
+    statusLabel: "운영 중",
+    accent: "from-[#b45309] to-[#92400e]",
+  },
+  {
+    slug: "kkotbaro",
+    name: "꽃바로",
+    nameEn: "KKOTBARO",
+    monogram: "KB",
+    category: "commerce",
+    tagline: "꽃 주문·배달 플랫폼",
+    description:
+      "동네 꽃집과 고객을 연결하는 전국 꽃배달 플랫폼입니다. 현재 브랜드 미리보기 단계로 주문 기능은 준비 중입니다.",
+    highlights: ["지역 꽃집 네트워크", "꽃 주문·배달", "브랜드 미리보기 공개"],
+    url: "https://kkotbaro.vercel.app",
+    status: "preparing",
+    statusLabel: "준비 중",
+    accent: "from-[#db2777] to-[#f43f5e]",
+  },
+] as const;
+
+export const featuredProducts = marketplaceProducts.filter((product) => product.featured);
+
+export function isMarketplaceCategory(value: string | undefined): value is MarketplaceCategoryId {
+  return marketplaceCategories.some((category) => category.id === value);
+}
+
+export function productsByCategory(category?: MarketplaceCategoryId) {
+  if (!category) return marketplaceProducts;
+  return marketplaceProducts.filter((product) => product.category === category);
+}
+
+export function productCountByCategory(category: MarketplaceCategoryId) {
+  return marketplaceProducts.filter((product) => product.category === category).length;
+}
+
+export function findProduct(slug: string) {
+  return marketplaceProducts.find((product) => product.slug === slug);
+}
