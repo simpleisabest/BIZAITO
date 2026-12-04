@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 import { Card, Container } from "@/components/ui";
+import { businessInfoRows, company } from "@/config/company";
 
 export const metadata: Metadata = {
   title: "법적 문서 안내",
@@ -45,6 +46,31 @@ export default async function LegalCenterPage() {
           </nav>
 
           <div className="mt-8 space-y-5">
+            <Card id="operator-info" className="scroll-mt-24">
+              <p className="text-xs font-bold tracking-[0.14em] text-primary">OPERATOR</p>
+              <h2 className="mt-2 text-xl font-bold text-foreground">사업자 정보</h2>
+              <dl className="mt-4 grid gap-2 text-sm leading-6 sm:grid-cols-2">
+                {businessInfoRows.map((row) => (
+                  <div className="flex min-w-0 gap-3" key={row.label}>
+                    <dt className="w-32 shrink-0 font-semibold text-text-muted">{row.label}</dt>
+                    <dd className="min-w-0 text-text-secondary">
+                      {"href" in row && row.href ? (
+                        <a className="hover:text-primary" href={row.href}>
+                          {row.value}
+                        </a>
+                      ) : (
+                        row.value
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-4 text-sm leading-6 text-text-secondary">
+                사업자 정보는 {company.serviceNameKo}의 실제 운영 정보입니다. 아래 약관·정책
+                본문은 법률 검토 전 초안이며, 확정 전에는 게시판 운영 약관으로 사용하지 않습니다.
+              </p>
+            </Card>
+
             {sections.map((section) => (
               <Card className="scroll-mt-24" id={section.id} key={section.id}>
                 <p className="text-xs font-bold tracking-[0.14em] text-warning">DRAFT · LEGAL REVIEW REQUIRED</p>

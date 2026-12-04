@@ -9,6 +9,7 @@ type RouteAwareShellProps = Readonly<{
   search: ReactNode;
   footer: ReactNode;
   assistant: ReactNode;
+  consult: ReactNode;
 }>;
 
 export function RouteAwareShell({
@@ -17,6 +18,7 @@ export function RouteAwareShell({
   search,
   footer,
   assistant,
+  consult,
 }: RouteAwareShellProps) {
   const pathname = usePathname();
   const isProtectedAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
@@ -41,6 +43,7 @@ export function RouteAwareShell({
       <main className="flex min-w-0 w-full flex-1 flex-col">{children}</main>
       {footer}
       {assistant}
+      {consult}
     </>
   );
 }

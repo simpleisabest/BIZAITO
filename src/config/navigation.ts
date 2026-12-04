@@ -14,39 +14,48 @@ export type FooterNavigationGroup = Readonly<{
 
 export const publicServiceNavigation = {
   home: { id: "home", label: "HOME", href: "/" },
-  data: { id: "data", label: "DATA", href: "/data" },
-  pro: { id: "pro", label: "PRO", href: "/pro" },
-  tools: { id: "tools", label: "TOOLS", href: "/tools" },
+  market: { id: "market", label: "MARKET", href: "/market" },
   news: { id: "news", label: "NEWS", href: "/news" },
+  tools: { id: "tools", label: "TOOLS", href: "/tools" },
+  pro: { id: "pro", label: "PRO", href: "/pro" },
   academy: { id: "academy", label: "ACADEMY", href: "/academy" },
   projects: { id: "projects", label: "PROJECTS", href: "/projects" },
-  market: { id: "market", label: "MARKET", href: "/market" },
+  data: { id: "data", label: "DATA", href: "/data" },
   aiSales: { id: "ai-sales", label: "AI SALES", href: "/ai-sales" },
   physicalAi: { id: "physical-ai", label: "PHYSICAL AI", href: "/physical-ai" },
 } as const satisfies Record<string, NavigationItem>;
 
 export type PublicServiceId = keyof typeof publicServiceNavigation;
 
+/**
+ * 공개 상단 메뉴.
+ * MARKET을 첫 자리에 두어 "SaaS 마켓"이라는 현재 포지셔닝을 먼저 보여준다.
+ * /ai-sales, /physical-ai는 foundation preview 경로로 남아 있고 푸터·사이트맵에서 접근한다.
+ */
 export const mainNavigation = [
-  publicServiceNavigation.data,
+  { ...publicServiceNavigation.market, emphasis: "primary" as const },
+  publicServiceNavigation.news,
   publicServiceNavigation.tools,
   publicServiceNavigation.pro,
   publicServiceNavigation.academy,
   publicServiceNavigation.projects,
-  publicServiceNavigation.market,
-  publicServiceNavigation.news,
-  publicServiceNavigation.aiSales,
-  publicServiceNavigation.physicalAi,
+  publicServiceNavigation.data,
 ] as const satisfies readonly NavigationItem[];
 
 const supportNavigation = [
-  { id: "notices", label: "공지사항", href: "/notices" },
-  { id: "ads", label: "광고센터", href: "/ads" },
+  { id: "seller", label: "입점·광고 문의", href: "/seller" },
+  { id: "contact", label: "상담 문의", href: "/contact" },
   { id: "terms", label: "이용약관", href: "/legal#terms" },
   { id: "privacy", label: "개인정보처리방침", href: "/legal#privacy-policy" },
+] as const satisfies readonly NavigationItem[];
+
+const foundationNavigation = [
+  publicServiceNavigation.aiSales,
+  publicServiceNavigation.physicalAi,
 ] as const satisfies readonly NavigationItem[];
 
 export const footerNavigation = [
   { label: "서비스", items: mainNavigation },
   { label: "지원", items: supportNavigation },
+  { label: "확장", items: foundationNavigation },
 ] as const satisfies readonly FooterNavigationGroup[];
