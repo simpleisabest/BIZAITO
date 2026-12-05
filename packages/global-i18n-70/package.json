@@ -1,0 +1,50 @@
+{
+  "name": "global-i18n-70",
+  "version": "1.0.0",
+  "private": true,
+  "description": "70개 언어 공통 i18n 엔진 — 정적 사전·영문 폴백·hreflang·언어 선택기 (Google Play 70개 언어 기준)",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./locales": "./src/locales.ts",
+    "./engine": "./src/engine.ts",
+    "./seo": "./src/seo.ts",
+    "./picker": "./src/UniversalLanguagePicker.tsx",
+    "./dictionaries/*": "./src/dictionaries/*"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "audit": "tsx scripts/audit.ts",
+    "check": "npm run typecheck && npm run test && npm run audit"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.1",
+    "vitest": "5.0.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -4,7 +4,9 @@ import { Container } from "@/components/ui";
 import { company } from "@/config/company";
 import { familySites } from "@/config/family-sites";
 import { footerNavigation } from "@/config/navigation";
+import { trustPrinciple } from "@/config/trust";
 
+import { GlobalLanguagePicker } from "./global-language-picker";
 import { Logo } from "./logo";
 
 export function Footer() {
@@ -46,6 +48,28 @@ export function Footer() {
             ))}
           </div>
         </div>
+
+        <section
+          aria-labelledby="footer-language-title"
+          className="mt-8 flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface-subtle px-4 py-4 sm:px-5"
+        >
+          <div className="min-w-0">
+            <h2 className="text-xs font-bold tracking-[0.14em] text-text-muted" id="footer-language-title">
+              Language · 언어
+            </h2>
+            <p className="mt-1 text-xs leading-5 text-text-secondary">
+              70개 언어로 열립니다. 언어별 페이지가 있는 8개 언어는 해당 언어 페이지로 이동하고, 나머지는 번역 준비 안내를 보여 줍니다.
+            </p>
+          </div>
+          <GlobalLanguagePicker variant="footer" />
+        </section>
+
+        <p className="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-success/25 bg-success-soft px-4 py-3 text-xs font-semibold leading-5 text-success">
+          <span className="rounded-full bg-success px-2 py-0.5 text-[10px] font-black tracking-[0.08em] text-white">
+            {trustPrinciple.badge}
+          </span>
+          <span className="min-w-0 text-foreground">{trustPrinciple.shortStatement}</span>
+        </p>
 
         <section
           aria-labelledby="family-sites-title"

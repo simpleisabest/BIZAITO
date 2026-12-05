@@ -9,6 +9,7 @@ import { Card, Container } from "@/components/ui";
 import { company } from "@/config/company";
 import { featuredProducts, marketplaceProducts } from "@/config/marketplace";
 import { storeCategories } from "@/config/store-categories";
+import { trustPrinciple } from "@/config/trust";
 
 const challengeEntries = [
   { label: "센터장", href: "/challenge-preview/center-manager", tone: "bg-[#edf2ff] text-[#315dff]" },
@@ -448,7 +449,29 @@ function Home() {
       <section aria-labelledby="trust-title" className="border-t border-border bg-background py-12 sm:py-14">
         <Container>
           <div className="rounded-[var(--radius-card)] border border-border bg-surface p-6 sm:p-8">
-            <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+            <div className="rounded-[var(--radius-xl)] border border-success/25 bg-success-soft p-4 sm:p-5">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-success px-3 py-1 text-xs font-black tracking-[0.02em] text-white">
+                  <span aria-hidden="true">✓</span>
+                  {trustPrinciple.badge}
+                </span>
+                <span className="text-[11px] font-bold tracking-[0.16em] text-success">{trustPrinciple.eyebrow}</span>
+              </div>
+              <p className="mt-3 text-lg font-bold leading-7 text-foreground sm:text-xl">
+                {trustPrinciple.headline} — {trustPrinciple.statement}
+              </p>
+              <p className="mt-2 text-xs leading-5 text-text-secondary">{trustPrinciple.english}</p>
+              <ul className="mt-3 grid gap-1.5">
+                {trustPrinciple.points.map((point) => (
+                  <li className="flex gap-1.5 text-xs leading-5 text-text-secondary" key={point}>
+                    <span aria-hidden="true" className="mt-1.5 size-1 shrink-0 rounded-full bg-success" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-6 grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
               <div className="min-w-0">
                 <p className="text-xs font-bold tracking-[0.18em] text-primary">TRUST & SECURITY</p>
                 <h2 id="trust-title" className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">

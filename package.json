@@ -39,12 +39,14 @@
     "db:status": "node scripts/supabase/deploy-pipeline.mjs status --dry-run",
     "db:deploy:test": "node scripts/supabase/deploy-pipeline.mjs deploy:test --dry-run",
     "db:deploy:production": "node scripts/supabase/deploy-pipeline.mjs deploy:production --dry-run",
-    "test:sponsor-auction": "node --test scripts/test-sponsor-auction.mjs"
+    "test:sponsor-auction": "node --test scripts/test-sponsor-auction.mjs",
+    "test:universal-i18n": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-universal-i18n.mjs"
   },
   "dependencies": {
     "@portone/browser-sdk": "0.2.1",
     "@supabase/ssr": "^0.12.4",
     "@supabase/supabase-js": "^2.112.3",
+    "global-i18n-70": "file:packages/global-i18n-70",
     "next": "16.3.2",
     "react": "19.2.8",
     "react-dom": "19.2.8"
