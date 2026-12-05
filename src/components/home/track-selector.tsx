@@ -7,7 +7,7 @@ const memberPoints = [
 ] as const;
 
 const sellerPoints = [
-  "SaaS 정보만 입력하면 입점 신청",
+  "상품 정보만 입력하면 바로 등록·공개",
   "AI가 상세페이지 초안을 자동 생성",
   "판매·문의·정산을 한 화면에서 관리",
 ] as const;
@@ -106,7 +106,7 @@ export function TrackSelector() {
                 FOR SELLERS
               </span>
               <span className="rounded-full border border-white/20 px-2.5 py-1 text-[11px] font-semibold text-white/75">
-                사전 신청 받는 중
+                지금 바로 등록 가능
               </span>
             </div>
             <h3 className="relative mt-4 text-2xl font-bold leading-snug tracking-tight sm:text-[1.75rem]">
@@ -115,8 +115,8 @@ export function TrackSelector() {
               AI 상세페이지로 팝니다
             </h3>
             <p className="relative mt-3 text-sm leading-6 text-white/70">
-              복잡한 페이지 제작 없이 SaaS 정보만 등록하세요. AI가 상세페이지 초안을 만들고,
-              회원은 가입 후 결제·구매로 이어집니다.
+              복잡한 페이지 제작 없이 상품 정보·파일·가격만 직접 등록하세요. 등록 즉시 스토어와
+              신상품 매거진에 공개되고, 1:1 문의·후기·정산까지 이어집니다.
             </p>
             <ul className="relative mt-5 flex-1 space-y-2.5">
               {sellerPoints.map((point) => (
@@ -131,7 +131,7 @@ export function TrackSelector() {
                 className="interactive-button inline-flex min-h-12 flex-1 items-center justify-center rounded-[var(--radius-button)] border border-[#f97316] bg-[#f97316] px-5 py-3 text-sm font-semibold text-white hover:brightness-95"
                 href="/seller"
               >
-                SaaS 입점 사전 신청
+                100% 셀프 입점하기
               </Link>
               <Link
                 className="interactive-button inline-flex min-h-12 flex-1 items-center justify-center rounded-[var(--radius-button)] border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"

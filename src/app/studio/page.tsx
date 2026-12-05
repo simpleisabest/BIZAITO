@@ -41,7 +41,7 @@ const studios = [
     badgeTone: "bg-warning-soft text-warning",
     title: "SaaS 상세페이지 스튜디오",
     description:
-      "SaaS 정보를 입력하면 STORE 상세페이지 구조와 문구 초안을 만드는 도구입니다. 입점 신청과 함께 순차적으로 엽니다.",
+      "SaaS 정보를 입력하면 STORE 상세페이지 구조와 문구 초안을 만드는 도구입니다. 셀프 입점과 함께 순차적으로 엽니다.",
     points: ["입력 → 상세페이지 초안", "가격 유형 · 기능 표", "STORE 공개 연동"],
     href: "/seller",
     cta: "입점 안내 보기",
