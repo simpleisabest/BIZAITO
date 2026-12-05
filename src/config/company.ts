@@ -1,12 +1,14 @@
 /**
- * BIZAITO 운영 사업자 정보와 공식 상담 채널.
+ * BIZAITO 운영 사업자 정보.
  *
  * 값의 근거
  * - 상호·대표·사업자등록번호·통신판매업 신고번호·사업장 주소: primecodinglab.com
- *   공개 푸터와 비자이토 카카오톡 채널 개설 정보에서 확인한 값.
- * - 고객센터 이메일·전화: 비자이토 대표 지정 채널.
+ *   공개 푸터에서 확인한 값.
+ * - 고객센터 이메일·전화: 전자상거래법상 표시하는 사업자 연락처.
  *
- * 사업자 정보가 바뀌면 이 파일만 수정하면 푸터·법적 안내·상담 화면에 함께 반영된다.
+ * BIZAITO는 100% 셀프 자동화로 운영하며 전화·카카오톡 상담을 받지 않는다.
+ * 이 파일의 연락처는 법적 고지(사업자 정보)용이며, 상담 유도 문구에 쓰지 않는다.
+ * 사업자 정보가 바뀌면 이 파일만 수정하면 푸터·법적 안내·고객지원 화면에 함께 반영된다.
  */
 export const company = {
   serviceName: "BIZAITO",
@@ -19,29 +21,9 @@ export const company = {
   email: "simpleisabest@gmail.com",
   phone: "010-8040-7997",
   phoneHref: "tel:+821080407997",
-  kakaoChannelUrl: "http://pf.kakao.com/_TxhpeX",
   groupDescription: "AI 기반 종합 홍보·마케팅 · 웹서비스 그룹 비자이토",
   copyrightYear: 2026,
 } as const;
-
-export const consultChannels = [
-  {
-    id: "kakao",
-    label: "1:1 카톡 상담",
-    shortLabel: "카톡 상담",
-    description: "카카오톡 채널에서 바로 문의하세요.",
-    href: company.kakaoChannelUrl,
-    external: true,
-  },
-  {
-    id: "phone",
-    label: "전화 상담",
-    shortLabel: "전화 상담",
-    description: `${company.phone} 로 연결됩니다.`,
-    href: company.phoneHref,
-    external: false,
-  },
-] as const;
 
 export const businessInfoRows = [
   { label: "상호", value: company.legalName },

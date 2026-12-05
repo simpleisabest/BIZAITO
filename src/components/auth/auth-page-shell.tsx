@@ -17,7 +17,7 @@ export function AuthPageShell({
   title,
 }: AuthPageShellProps) {
   return (
-    <section className="auth-page-shell flex flex-1 items-start bg-background py-5 sm:py-8 lg:py-10">
+    <section className="auth-page-shell flex flex-1 items-start bg-background pb-24 pt-5 sm:pb-28 sm:pt-8 lg:pt-10">
       <Container className="min-w-0">
         <div className="auth-page-content mx-auto min-w-0 w-full max-w-md">
           <div className="text-center">

@@ -46,8 +46,8 @@ export const mainNavigation = [
 ] as const satisfies readonly NavigationItem[];
 
 const supportNavigation = [
-  { id: "seller", label: "입점·광고 문의", href: "/seller" },
-  { id: "contact", label: "상담 문의", href: "/contact" },
+  { id: "faq", label: "자주 묻는 질문", href: "/faq" },
+  { id: "contact", label: "고객지원", href: "/contact" },
   { id: "terms", label: "이용약관", href: "/legal#terms" },
   { id: "privacy", label: "개인정보처리방침", href: "/legal#privacy-policy" },
 ] as const satisfies readonly NavigationItem[];

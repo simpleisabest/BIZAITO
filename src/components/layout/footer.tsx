@@ -140,16 +140,11 @@ export function Footer() {
               </dd>
             </div>
             <div className="flex min-w-0 gap-2">
-              <dt className="shrink-0 font-semibold text-text-muted">카카오톡</dt>
+              <dt className="shrink-0 font-semibold text-text-muted">고객지원</dt>
               <dd className="min-w-0">
-                <a
-                  className="hover:text-primary"
-                  href={company.kakaoChannelUrl}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  1:1 상담 채널
-                </a>
+                <Link className="hover:text-primary" href="/faq">
+                  자주 묻는 질문 · 셀프 가이드
+                </Link>
               </dd>
             </div>
           </dl>

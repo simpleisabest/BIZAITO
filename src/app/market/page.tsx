@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ConsultActions } from "@/components/consult/consult-actions";
+import { SelfServeActions } from "@/components/consult/self-serve-actions";
 import { ProductGrid } from "@/components/marketplace/product-card";
 import { Container } from "@/components/ui";
 import { affiliatePolicy, formatRate } from "@/config/affiliate";
-import { company } from "@/config/company";
 import {
   findProduct,
   isMarketplaceCategory,
@@ -135,14 +134,12 @@ export default async function MarketPage({ searchParams }: MarketPageProps) {
                 >
                   SaaS 입점 사전 신청
                 </Link>
-                <a
+                <Link
                   className="interactive-button inline-flex min-h-12 items-center justify-center rounded-[var(--radius-button)] border border-border-strong bg-surface px-6 py-3 text-sm font-semibold text-foreground hover:bg-surface-subtle"
-                  href={company.kakaoChannelUrl}
-                  rel="noopener noreferrer"
-                  target="_blank"
+                  href="/faq"
                 >
-                  1:1 카톡 상담
-                </a>
+                  자주 묻는 질문
+                </Link>
               </div>
             </div>
 
@@ -150,7 +147,7 @@ export default async function MarketPage({ searchParams }: MarketPageProps) {
               <p className="text-xs font-bold tracking-[0.14em]">결제·구매 준비 중</p>
               <p className="mt-2">
                 MARKET 안에서의 결제·주문·정산은 아직 열지 않았습니다. 지금은 각 솔루션의 공식
-                사이트에서 직접 이용하고, 도입 상담은 카카오톡으로 받습니다.
+                사이트에서 직접 이용하고, 도입 방법과 조건은 FAQ에서 확인합니다.
               </p>
               <p className="mt-3 text-warning/90">
                 가격·후기·평점처럼 확인되지 않은 정보는 표시하지 않습니다.
@@ -277,8 +274,8 @@ export default async function MarketPage({ searchParams }: MarketPageProps) {
           </ol>
 
           <p className="mt-5 rounded-xl border border-border bg-surface-subtle px-4 py-3 text-sm leading-6 text-text-secondary">
-            AI 상세페이지 생성, MARKET 내 결제, 판매 정산은 현재 구축 중입니다. 입점 신청과
-            상담은 카카오톡·전화로 먼저 받고, 기능이 열리는 순서대로 안내드립니다.
+            AI 상세페이지 생성, MARKET 내 결제, 판매 정산은 현재 구축 중입니다. 입점 접수와
+            기능 공개는 이 안내 페이지와 FAQ에서 순서대로 알려드립니다.
           </p>
         </Container>
       </section>
@@ -409,14 +406,18 @@ export default async function MarketPage({ searchParams }: MarketPageProps) {
             <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
               <div className="min-w-0">
                 <h2 id="market-consult-title" className="text-xl font-bold tracking-tight sm:text-2xl">
-                  입점·도입 상담
+                  입점·도입 안내
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-text-secondary">
-                  SaaS 입점, 기업 도입, 광고 상품 문의를 함께 받습니다. 어떤 솔루션인지 정리되지
-                  않아도 괜찮습니다.
+                  SaaS 입점 기준과 판매 흐름은 입점 안내 페이지에, 자주 묻는 질문과 수수료·정산
+                  기준은 FAQ에 정리되어 있습니다. 상담 없이 화면에서 확인하고 준비하세요.
                 </p>
               </div>
-              <ConsultActions />
+              <SelfServeActions
+                primaryHref="/seller"
+                primaryLabel="입점 안내 보기"
+                secondaryLabel="자주 묻는 질문"
+              />
             </div>
           </div>
         </Container>

@@ -59,6 +59,26 @@ export function toneName(tone: EbookTone) {
   return toneLabel[tone];
 }
 
+/**
+ * 마지막 한글 음절의 받침 유무로 조사를 고른다.
+ * 한글이 아닌 글자(괄호·숫자·영문 등)로 끝나면 앞쪽의 한글 음절을 기준으로 판단한다.
+ * 예: 직장인 + 을/이, 주부 + 를/가
+ */
+function hasFinalConsonant(word: string) {
+  for (let index = word.trim().length - 1; index >= 0; index -= 1) {
+    const code = word.trim().charCodeAt(index);
+    if (code >= 0xac00 && code <= 0xd7a3) {
+      return (code - 0xac00) % 28 !== 0;
+    }
+  }
+  return false;
+}
+
+/** 받침 여부에 맞는 조사만 돌려준다. 예: josa("직장인", "을", "를") → "을" */
+export function josa(word: string, withFinal: string, withoutFinal: string) {
+  return hasFinalConsonant(word) ? withFinal : withoutFinal;
+}
+
 export function normalizeInput(input: Partial<EbookInput>): EbookInput {
   const merged: EbookInput = { ...defaultEbookInput, ...input };
   return {
@@ -330,10 +350,11 @@ export type KmongPackage = {
 
 export function buildKmongPackage(rawInput: Partial<EbookInput>): KmongPackage {
   const input = normalizeInput(rawInput);
-  const productName = `${input.title} | ${input.audience}를 위한 ${input.keyword} 실전 가이드 (PDF ${input.chapters}장)`;
-  const summary = `${input.audience}가 ${input.keyword}를 처음 시작할 때 필요한 순서만 ${input.chapters}장으로 정리했습니다. 목표는 ${input.promise}.`;
+  const audienceTopic = josa(input.audience, "을", "를");
+  const audienceSubject = josa(input.audience, "이", "가");  const productName = `${input.title} | ${input.audience}${audienceTopic} 위한 ${input.keyword} 실전 가이드 (PDF ${input.chapters}장)`;
+  const summary = `${input.audience}${audienceSubject} ${input.keyword}를 처음 시작할 때 필요한 순서만 ${input.chapters}장으로 정리했습니다. 목표는 ${input.promise}.`;
   const description = [
-    `이 전자책은 ${input.audience}를 위해 만들었습니다.`,
+    `이 전자책은 ${input.audience}${audienceTopic} 위해 만들었습니다.`,
     "",
     "이런 분께 맞습니다",
     `- ${input.keyword}를 처음 시작하는데 어디서부터 손대야 할지 모르는 분`,
