@@ -9,6 +9,7 @@ import { ConsentSection, type SignupConsentValues } from "@/components/auth/cons
 import { prepareAuthenticatedMember } from "@/lib/auth/consent-store";
 import { getConsentGatePath } from "@/lib/auth/post-auth-redirect";
 import { getSafeNextPath } from "@/lib/auth/safe-redirect";
+import { setPixelConsent, trackPixel } from "@/lib/pixel/client";
 import { createClient } from "@/lib/supabase/client";
 
 const inputClassName =
@@ -58,6 +59,13 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
     setSignupErrorCode(undefined);
 
     try {
+      // 선택 마케팅 동의는 재방문 알림·자사 리타게팅의 법적 근거다.
+      // 동의가 없으면 픽셀은 익명 집계만 남기고 재방문 대상에서 제외한다(Fail-Closed).
+      const marketingAccepted = consent.emailAdvertisingAccepted || consent.smsAdvertisingAccepted;
+      await setPixelConsent(
+        marketingAccepted ? { analytics: true, advertising: true, marketing: true } : {},
+      );
+
       const supabase = createClient();
       const safeNextPath = getSafeNextPath(nextPath);
       const confirmUrl = new URL("/auth/confirm", window.location.origin);
@@ -117,6 +125,8 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
           return;
         }
 
+        void trackPixel("signup_complete", { provider: "email", step: decision.status });
+
         router.push(
           decision.status === "active"
             ? safeNextPath
@@ -125,6 +135,7 @@ export function SignupForm({ nextPath = "/" }: SignupFormProps) {
         return;
       }
 
+      void trackPixel("lead", { provider: "email", step: "email_verification_sent" });
       setStatusMessage(
         "입력한 이메일로 확인 링크를 보냈습니다. 이메일 확인 후 필수동의를 완료해 주세요.",
       );

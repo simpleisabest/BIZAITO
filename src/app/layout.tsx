@@ -7,6 +7,7 @@ import { Footer, Header } from "@/components/layout";
 import { RouteAwareShell } from "@/components/layout/route-aware-shell";
 import { ChatbotLauncher } from "@/components/chat/chatbot-launcher";
 import { GlobalSearch } from "@/components/search/global-search";
+import { PixelTracker } from "@/components/pixel/pixel-tracker";
 import { getCurrentMemberAccess } from "@/lib/auth/member-access";
 
 import "./globals.css";
@@ -62,6 +63,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
+        <PixelTracker />
         <RouteAwareShell
           header={<Header initialIsAuthenticated={isAuthenticated} />}
           search={<GlobalSearch />}

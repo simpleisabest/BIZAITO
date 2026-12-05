@@ -19,6 +19,7 @@
     "test:content-engine": "node --experimental-strip-types --test scripts/test-content-engine.mjs",
     "test:store": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-store.mjs scripts/test-store-catalog.mjs",
     "test:news-magazine": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-news-magazine.mjs",
+    "test:pixel-tracking": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-pixel-tracking.mjs",
     "backup:snapshot": "node scripts/safety/safety.mjs backup:snapshot",
     "backup:db": "node scripts/safety/safety.mjs backup:db",
     "safety:check": "node scripts/safety/safety.mjs safety:check",
