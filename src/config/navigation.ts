@@ -15,7 +15,7 @@ export type FooterNavigationGroup = Readonly<{
 export const publicServiceNavigation = {
   home: { id: "home", label: "HOME", href: "/" },
   store: { id: "store", label: "STORE", href: "/store" },
-  news: { id: "news", label: "NEWS", href: "/news" },
+  news: { id: "news", label: "MAGAZINE", href: "/news" },
   tools: { id: "tools", label: "TOOLS", href: "/tools" },
   pro: { id: "pro", label: "PRO", href: "/pro" },
   studio: { id: "studio", label: "STUDIO", href: "/studio/ebook" },
