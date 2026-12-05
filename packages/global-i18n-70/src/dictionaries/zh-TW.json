@@ -1,0 +1,34 @@
+{
+  "common": {
+    "search": "搜尋",
+    "close": "關閉",
+    "cancel": "取消",
+    "continue": "繼續",
+    "retry": "重試",
+    "loading": "載入中…",
+    "home": "首頁",
+    "back": "返回"
+  },
+  "nav": {
+    "tools": "工具",
+    "pricing": "價格",
+    "blog": "部落格",
+    "about": "關於",
+    "contact": "聯絡我們"
+  },
+  "language": {
+    "title": "選擇語言",
+    "search": "搜尋語言",
+    "popular": "熱門語言",
+    "all": "所有語言",
+    "empty": "找不到語言",
+    "suggested": "建議語言",
+    "current": "目前語言"
+  },
+  "footer": {
+    "privacy": "隱私權政策",
+    "terms": "服務條款",
+    "contact": "聯絡我們",
+    "copyright": "© {year} {site}"
+  }
+}

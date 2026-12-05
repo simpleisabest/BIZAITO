@@ -1,0 +1,34 @@
+{
+  "common": {
+    "search": "搜索",
+    "close": "关闭",
+    "cancel": "取消",
+    "continue": "继续",
+    "retry": "重试",
+    "loading": "加载中…",
+    "home": "首页",
+    "back": "返回"
+  },
+  "nav": {
+    "tools": "工具",
+    "pricing": "价格",
+    "blog": "博客",
+    "about": "关于",
+    "contact": "联系我们"
+  },
+  "language": {
+    "title": "选择语言",
+    "search": "搜索语言",
+    "popular": "热门语言",
+    "all": "所有语言",
+    "empty": "未找到语言",
+    "suggested": "推荐语言",
+    "current": "当前语言"
+  },
+  "footer": {
+    "privacy": "隐私政策",
+    "terms": "服务条款",
+    "contact": "联系我们",
+    "copyright": "© {year} {site}"
+  }
+}

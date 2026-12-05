@@ -1,0 +1,34 @@
+{
+  "common": {
+    "search": "Search",
+    "close": "Close",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "retry": "Try again",
+    "loading": "Loading…",
+    "home": "Home",
+    "back": "Back"
+  },
+  "nav": {
+    "tools": "Tools",
+    "pricing": "Pricing",
+    "blog": "Blog",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "language": {
+    "title": "Choose your language",
+    "search": "Search languages",
+    "popular": "Popular languages",
+    "all": "All languages",
+    "empty": "No languages found",
+    "suggested": "Suggested for you",
+    "current": "Current language"
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact us",
+    "copyright": "© {year} {site}"
+  }
+}

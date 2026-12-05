@@ -6,6 +6,8 @@ import { useRef, useState, type ReactNode } from "react";
 
 import { mainNavigation } from "@/config/navigation";
 
+import { GlobalLanguagePicker } from "./global-language-picker";
+
 function isCurrentPath(pathname: string, href: string) {
   return href === "/" ? pathname === href : pathname.startsWith(`${href}/`) || pathname === href;
 }
@@ -16,11 +18,17 @@ export type MobileNavigationProps = {
 
 export function MobileNavigation({ actions }: MobileNavigationProps) {
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(false);
+  // 다른 경로로 이동하면(state.path !== pathname) 메뉴를 자동으로 닫는다. effect 없이 파생시킨다.
+  const [menu, setMenu] = useState({ path: pathname, open: false });
+  const isOpen = menu.open && menu.path === pathname;
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   function closeMenu() {
-    setIsOpen(false);
+    setMenu({ path: pathname, open: false });
+  }
+
+  function toggleMenu() {
+    setMenu({ path: pathname, open: !isOpen });
   }
 
   return (
@@ -39,7 +47,7 @@ export function MobileNavigation({ actions }: MobileNavigationProps) {
         aria-expanded={isOpen}
         aria-controls="mobile-navigation-menu"
         aria-label={isOpen ? "메뉴 닫기" : "메뉴 열기"}
-        onClick={() => setIsOpen((current) => !current)}
+        onClick={toggleMenu}
         className="interactive-button inline-flex size-11 items-center justify-center rounded-lg border border-border-strong bg-surface text-foreground hover:bg-surface-subtle"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
@@ -59,6 +67,12 @@ export function MobileNavigation({ actions }: MobileNavigationProps) {
                 {actions}
               </div>
             ) : null}
+            <div className="mb-4 rounded-xl border border-border bg-surface-subtle p-3">
+              <p className="text-[11px] font-bold tracking-[0.14em] text-text-muted">Language · 언어</p>
+              <div className="mt-2">
+                <GlobalLanguagePicker variant="menu" />
+              </div>
+            </div>
             <ul className="grid gap-1">
             {mainNavigation.map((item) => {
               const isCurrent = isCurrentPath(pathname, item.href);

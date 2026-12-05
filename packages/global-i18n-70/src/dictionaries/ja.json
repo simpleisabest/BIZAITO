@@ -1,0 +1,34 @@
+{
+  "common": {
+    "search": "検索",
+    "close": "閉じる",
+    "cancel": "キャンセル",
+    "continue": "続ける",
+    "retry": "再試行",
+    "loading": "読み込み中…",
+    "home": "ホーム",
+    "back": "戻る"
+  },
+  "nav": {
+    "tools": "ツール",
+    "pricing": "料金プラン",
+    "blog": "ブログ",
+    "about": "概要",
+    "contact": "お問い合わせ"
+  },
+  "language": {
+    "title": "言語を選択",
+    "search": "言語を検索",
+    "popular": "人気の言語",
+    "all": "すべての言語",
+    "empty": "言語が見つかりません",
+    "suggested": "おすすめの言語",
+    "current": "現在の言語"
+  },
+  "footer": {
+    "privacy": "プライバシー",
+    "terms": "利用規約",
+    "contact": "お問い合わせ",
+    "copyright": "© {year} {site}"
+  }
+}

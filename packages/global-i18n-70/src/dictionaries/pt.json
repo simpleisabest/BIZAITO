@@ -1,0 +1,34 @@
+{
+  "common": {
+    "search": "Pesquisar",
+    "close": "Fechar",
+    "cancel": "Cancelar",
+    "continue": "Continuar",
+    "retry": "Tentar novamente",
+    "loading": "Carregando…",
+    "home": "Início",
+    "back": "Voltar"
+  },
+  "nav": {
+    "tools": "Ferramentas",
+    "pricing": "Preços",
+    "blog": "Blog",
+    "about": "Sobre",
+    "contact": "Contato"
+  },
+  "language": {
+    "title": "Escolha seu idioma",
+    "search": "Pesquisar idiomas",
+    "popular": "Idiomas populares",
+    "all": "Todos os idiomas",
+    "empty": "Nenhum idioma encontrado",
+    "suggested": "Sugerido para você",
+    "current": "Idioma atual"
+  },
+  "footer": {
+    "privacy": "Privacidade",
+    "terms": "Termos",
+    "contact": "Fale conosco",
+    "copyright": "© {year} {site}"
+  }
+}
