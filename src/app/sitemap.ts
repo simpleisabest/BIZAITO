@@ -4,6 +4,10 @@ const publicPaths = [
   "/",
   "/market",
   "/seller",
+  "/cloudtem",
+  "/studio",
+  "/studio/ebook",
+  "/affiliate",
   "/news",
   "/tools",
   "/pro",
@@ -15,7 +19,7 @@ const publicPaths = [
   "/ai-sales",
 ] as const;
 
-const highPriorityPaths: ReadonlySet<string> = new Set(["/", "/market", "/seller"]);
+const highPriorityPaths: ReadonlySet<string> = new Set(["/", "/market", "/seller", "/cloudtem", "/studio/ebook"]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://bizaito.com";

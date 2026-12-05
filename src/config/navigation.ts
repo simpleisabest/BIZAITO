@@ -18,6 +18,9 @@ export const publicServiceNavigation = {
   news: { id: "news", label: "NEWS", href: "/news" },
   tools: { id: "tools", label: "TOOLS", href: "/tools" },
   pro: { id: "pro", label: "PRO", href: "/pro" },
+  studio: { id: "studio", label: "STUDIO", href: "/studio/ebook" },
+  affiliate: { id: "affiliate", label: "AFFILIATE", href: "/affiliate" },
+  cloudtem: { id: "cloudtem", label: "CLOUDTEM", href: "/cloudtem" },
   academy: { id: "academy", label: "ACADEMY", href: "/academy" },
   projects: { id: "projects", label: "PROJECTS", href: "/projects" },
   data: { id: "data", label: "DATA", href: "/data" },
@@ -50,6 +53,9 @@ const supportNavigation = [
 ] as const satisfies readonly NavigationItem[];
 
 const foundationNavigation = [
+  publicServiceNavigation.studio,
+  publicServiceNavigation.affiliate,
+  publicServiceNavigation.cloudtem,
   publicServiceNavigation.aiSales,
   publicServiceNavigation.physicalAi,
 ] as const satisfies readonly NavigationItem[];
@@ -57,5 +63,5 @@ const foundationNavigation = [
 export const footerNavigation = [
   { label: "서비스", items: mainNavigation },
   { label: "지원", items: supportNavigation },
-  { label: "확장", items: foundationNavigation },
+  { label: "제작·제휴", items: foundationNavigation },
 ] as const satisfies readonly FooterNavigationGroup[];

@@ -128,6 +128,84 @@ function Home() {
 
       <TrackSelector />
 
+      <section aria-labelledby="quick-start-title" className="border-t border-border bg-surface py-12 sm:py-14">
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold tracking-[0.18em] text-[#c2410c]">START IN ONE CLICK</p>
+              <h2 id="quick-start-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+                오늘 바로 시작하는 세 가지
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-text-secondary sm:text-base">
+                무료로 쇼핑몰을 열어보고, 전자책을 만들고, 제휴로 소개하며 수익 구조를 확인합니다.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6 grid min-w-0 gap-3 lg:grid-cols-3">
+            <Link
+              className="interactive-card flex min-w-0 flex-col rounded-[var(--radius-card)] border border-[#bae6fd] bg-[linear-gradient(160deg,#f0f9ff_0%,#ffffff_70%)] p-5"
+              href="/cloudtem"
+            >
+              <span className="w-fit rounded-full bg-[#0284c7] px-2.5 py-1 text-[11px] font-bold text-white">
+                0원 체험
+              </span>
+              <span className="mt-3 text-lg font-bold leading-snug text-foreground">
+                직원 월급 0원!
+                <br />
+                AI 쇼핑몰 먼저 써보기
+              </span>
+              <span className="mt-2 flex-1 text-sm leading-6 text-text-secondary">
+                잠든 사이 상품등록·홍보까지 AI가 처리하는 클라우드템을 무료로 체험합니다.
+              </span>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-[#0369a1]">
+                무료 체험 보기 <span aria-hidden="true">→</span>
+              </span>
+            </Link>
+
+            <Link
+              className="interactive-card flex min-w-0 flex-col rounded-[var(--radius-card)] border border-border bg-[linear-gradient(160deg,#f5f3ff_0%,#ffffff_70%)] p-5"
+              href="/studio/ebook"
+            >
+              <span className="w-fit rounded-full bg-secondary px-2.5 py-1 text-[11px] font-bold text-white">
+                STUDIO
+              </span>
+              <span className="mt-3 text-lg font-bold leading-snug text-foreground">
+                전자책 ‘딸깍’
+                <br />
+                기획부터 출판·홍보까지
+              </span>
+              <span className="mt-2 flex-1 text-sm leading-6 text-text-secondary">
+                4단계로 원고 초안, PDF, 출판 페이지, 릴스 대본, 크몽 등록 패키지까지 만듭니다.
+              </span>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-secondary">
+                전자책 만들기 <span aria-hidden="true">→</span>
+              </span>
+            </Link>
+
+            <Link
+              className="interactive-card flex min-w-0 flex-col rounded-[var(--radius-card)] border border-border bg-[linear-gradient(160deg,#ecfdf5_0%,#ffffff_70%)] p-5"
+              href="/affiliate"
+            >
+              <span className="w-fit rounded-full bg-[#047857] px-2.5 py-1 text-[11px] font-bold text-white">
+                AFFILIATE
+              </span>
+              <span className="mt-3 text-lg font-bold leading-snug text-foreground">
+                소개하고
+                <br />
+                수수료로 받기
+              </span>
+              <span className="mt-2 flex-1 text-sm leading-6 text-text-secondary">
+                상품별 제휴 링크와 홍보 키트를 만들고, 단층 제휴 정산 구조를 확인합니다.
+              </span>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-[#047857]">
+                제휴 마켓 보기 <span aria-hidden="true">→</span>
+              </span>
+            </Link>
+          </div>
+        </Container>
+      </section>
+
       <section aria-labelledby="store-title" className="border-t border-border bg-surface py-14 sm:py-16">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">

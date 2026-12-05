@@ -5,6 +5,7 @@
  * - 등록된 솔루션은 실제로 운영 중인 사이트만 링크한다. (2026-12-05 HTTP 200 확인)
  * - 아직 열지 않은 솔루션은 `preparing`으로 표시하고 구매·주문이 되는 것처럼 쓰지 않는다.
  * - 가격·후기·평점처럼 확인되지 않은 값은 만들지 않는다.
+ * - 판매 수수료는 정률 10%(PG 포함)로 확정되어 있다. (src/config/affiliate.ts)
  */
 export type MarketplaceCategoryId =
   | "education"
@@ -107,6 +108,21 @@ export const marketplaceProducts: readonly MarketplaceProduct[] = [
     statusLabel: "오픈 준비 중",
     featured: true,
     accent: "from-[#f97316] to-[#dc2626]",
+  },
+  {
+    slug: "funding365",
+    name: "지원금365",
+    nameEn: "FUNDING365",
+    monogram: "365",
+    category: "finance",
+    tagline: "회원가입 없이 찾는 지원금·지원사업 통합 검색",
+    description:
+      "지역·대상·분야로 지원금과 지원사업을 찾고, 마감 임박 공고와 공식 원문 링크를 한 화면에서 확인하는 서비스입니다. 현재 공개 준비 중입니다.",
+    highlights: ["지역·대상·분야 검색", "마감 임박 공고", "공식 원문 링크"],
+    url: "https://jiwon365.com",
+    status: "preparing",
+    statusLabel: "오픈 준비 중",
+    accent: "from-[#059669] to-[#0f766e]",
   },
   {
     slug: "winnertradingx",
