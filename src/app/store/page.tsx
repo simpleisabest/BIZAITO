@@ -347,7 +347,7 @@ export default async function StorePage({ searchParams }: StorePageProps) {
               <div className="mt-5 rounded-2xl border border-[#e6eaf0] bg-white p-8 text-center">
                 <p className="text-[15px] font-bold text-[#18243a]">조건에 맞는 상품이 없습니다.</p>
                 <p className="mt-1.5 text-[13px] text-[#697386]">
-                  검색어를 줄이거나 가격 필터를 바꿔 보세요. 없는 상품은 입점 신청으로 받습니다.
+                  검색어를 줄이거나 가격 필터를 바꿔 보세요. 없는 상품은 셀러가 직접 등록할 수 있습니다.
                 </p>
                 <div className="mt-5 flex flex-wrap justify-center gap-2">
                   <Link
@@ -360,7 +360,7 @@ export default async function StorePage({ searchParams }: StorePageProps) {
                     className="interactive-button inline-flex min-h-10 items-center rounded-xl bg-[#FF6F0F] px-4 text-[13px] font-black text-white hover:brightness-95"
                     href="/seller"
                   >
-                    입점 안내 보기
+                    셀프 입점하기
                   </Link>
                 </div>
               </div>

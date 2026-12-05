@@ -97,7 +97,7 @@ function Home() {
                   className="interactive-button inline-flex min-h-12 w-full items-center justify-center rounded-[var(--radius-button)] border border-border-strong bg-surface px-6 py-3 text-base font-semibold text-foreground hover:bg-surface-subtle sm:w-auto"
                   href="/seller"
                 >
-                  SaaS 입점 사전 신청
+                  100% 셀프 입점하기
                 </Link>
               </div>
 
@@ -245,8 +245,7 @@ function Home() {
             <div className="min-w-0">
               <p className="text-sm font-bold text-foreground">전문가·셀러라면</p>
               <p className="mt-1 text-sm leading-6 text-text-secondary">
-                SaaS 정보만 입력하면 AI가 상세페이지 초안을 만들고, 판매와 정산까지 한 흐름으로
-                이어집니다. 지금은 입점 사전 신청을 받습니다.
+                SaaS 정보만 직접 입력하면 AI가 신상품 소개 글까지 자동으로 만들고, 판매·정산·1:1 문의가 한 흐름으로 이어집니다. 신청·대기 없이 지금 바로 등록됩니다.
               </p>
             </div>
             <Link
