@@ -2,7 +2,25 @@ import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { createAdminClient } from "@/lib/supabase/admin";
+import { createClient, type SupabaseClient as SupabaseJsClient } from "@supabase/supabase-js";
+
+/**
+ * 입찰 저장소는 서버에서만 쓴다.
+ * 운영 환경변수 이름이 두 가지(SUPABASE_SERVICE_ROLE_KEY / SUPABASE_SECRET_KEY)로 갈려 있어 둘 다 받는다.
+ * 비밀 키가 없으면 메모리 저장소로 뜨고, 그 상태에서는 실제 입찰 접수를 받지 않는다(입찰 유실 방지).
+ */
+export function sponsorAdminClient(): SupabaseJsClient | null {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL;
+  const secret = process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SECRET_KEY;
+  if (!url || !secret) return null;
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(parsed.hostname)) return null;
+  } catch {
+    return null;
+  }
+  return createClient(url, secret, { auth: { autoRefreshToken: false, persistSession: false } });
+}
 import type {
   SponsorAward,
   SponsorAwardStatus,
@@ -402,15 +420,15 @@ export type SponsorStorageMode = "supabase" | "memory";
 
 export function sponsorStorageMode(): SponsorStorageMode {
   if (process.env.SPONSOR_STORE === "memory") return "memory";
-  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) return "supabase";
-  return "memory";
+  return sponsorAdminClient() ? "supabase" : "memory";
 }
 
 let cached: SponsorStore | null = null;
 
 export function getSponsorStore(): SponsorStore {
   if (cached) return cached;
-  cached = sponsorStorageMode() === "supabase" ? new SupabaseSponsorStore(createAdminClient()) : new MemorySponsorStore();
+  const client = sponsorStorageMode() === "supabase" ? sponsorAdminClient() : null;
+  cached = client ? new SupabaseSponsorStore(client) : new MemorySponsorStore();
   return cached;
 }
 

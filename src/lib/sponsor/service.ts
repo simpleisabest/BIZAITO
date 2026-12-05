@@ -20,7 +20,7 @@ import {
 } from "./engine";
 import { TERMS_VERSION, type SponsorAward, type SponsorBid, type SponsorSlot } from "./contracts";
 import { dispatchNotification, outbidDraft, sponsorEmailConfigured } from "./notify";
-import { getSponsorStore, resolveSlotSettings, sponsorStorageMode, type SponsorStore } from "./store";
+import { getSponsorStore, MemorySponsorStore, resolveSlotSettings, sponsorStorageMode, type SponsorStore } from "./store";
 import { findSponsorSlot } from "./slots";
 import { seedPreviewData } from "./preview";
 
@@ -64,9 +64,19 @@ export async function getSponsorOverview(now: Date = new Date()): Promise<{
 }> {
   const store = getSponsorStore();
   await seedPreviewData(store, now);
-  const settings = await resolveSlotSettings(store);
   const round = currentRound(now);
-  const [bids, awards] = await Promise.all([store.listBids({ month: round.month }), store.listAwards({ month: round.month })]);
+  let settings: Awaited<ReturnType<typeof resolveSlotSettings>>;
+  let bids: readonly SponsorBid[] = [];
+  let awards: readonly SponsorAward[] = [];
+  let available = true;
+  try {
+    settings = await resolveSlotSettings(store);
+    [bids, awards] = await Promise.all([store.listBids({ month: round.month }), store.listAwards({ month: round.month })]);
+  } catch {
+    // 표가 아직 적용되지 않았거나 연결이 끊겨도 페이지는 열려야 한다. 입찰 접수만 닫는다.
+    available = false;
+    settings = await resolveSlotSettings(new MemorySponsorStore());
+  }
   const slots = [...settings.values()]
     .filter(({ setting }) => setting.enabled)
     .map(({ slot, setting }) => {
@@ -74,7 +84,7 @@ export async function getSponsorOverview(now: Date = new Date()): Promise<{
       const award = awards.find((entry) => entry.slotId === slot.id) ?? null;
       return { board: buildBoard({ award, bids, now, round, slot: configured }), slot: configured };
     });
-  return { durable: store.durable, emailConfigured: sponsorEmailConfigured(), round, slots, storage: sponsorStorageMode() };
+  return { durable: store.durable && available, emailConfigured: sponsorEmailConfigured(), round, slots, storage: sponsorStorageMode() };
 }
 
 export async function getSlotView(
@@ -86,12 +96,16 @@ export async function getSlotView(
   if (!context || !context.enabled) return null;
   await seedPreviewData(context.store, now);
   const round = currentRound(now);
-  const [bids, award] = await Promise.all([
-    context.store.listBids({ slotId, month: round.month }),
-    context.store.getAward(slotId, round.month),
-  ]);
+  let bids: readonly SponsorBid[] = [];
+  let award: SponsorAward | null = null;
+  let available = true;
+  try {
+    [bids, award] = await Promise.all([context.store.listBids({ slotId, month: round.month }), context.store.getAward(slotId, round.month)]);
+  } catch {
+    available = false;
+  }
   return {
-    durable: context.store.durable,
+    durable: context.store.durable && available,
     my: myBidView({ bidderKey, bids, round, slot: context.slot }),
     serverNow: now.toISOString(),
     round,
@@ -163,7 +177,16 @@ export async function placeBid(input: {
     termsVersion: TERMS_VERSION,
   };
   void input.ipHash; // 개인정보 최소화: IP 원문은 저장하지 않는다. 필요하면 해시만 별도 저장한다.
-  await context.store.insertBid(bid);
+  try {
+    await context.store.insertBid(bid);
+  } catch {
+    return {
+      ok: false,
+      status: 503,
+      code: "STORAGE_ERROR",
+      message: "입찰을 저장하지 못했습니다. 잠시 후 다시 시도하시고, 계속되면 simpleisabest@gmail.com 으로 알려 주세요.",
+    };
+  }
 
   const nextBids = await context.store.listBids({ slotId: input.slotId, month: round.month });
   const nextRanked = rankBids(nextBids, context.slot.reservePriceKrw);

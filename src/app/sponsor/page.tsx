@@ -48,7 +48,7 @@ export default async function SponsorPage() {
 
           {!overview.durable ? (
             <p className="mt-6 rounded-xl border border-warning/30 bg-warning-soft p-4 text-sm leading-6 text-warning">
-              지금은 입찰 저장소가 연결되기 전의 미리보기입니다. 화면과 규칙은 그대로 동작하지만 실제 입찰 접수는 저장소 연결 후에 열립니다.
+              지금은 입찰 접수가 열리기 전입니다(저장소 연결·마이그레이션 준비 중). 화면과 규칙은 그대로 동작하며, 준비가 끝나면 이 화면에서 바로 접수됩니다.
               광고 문의는 {company.email} 로 보내 주세요.
             </p>
           ) : null}
