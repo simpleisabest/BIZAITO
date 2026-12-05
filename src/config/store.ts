@@ -172,7 +172,7 @@ export const storeProducts: readonly StoreProduct[] = [
     ],
     delivery: "결제 즉시 다운로드 (24시간 · 3회 서명 링크)",
     fulfillment:
-      "결제가 확인되면 워터마크 없는 원본 PDF 다운로드 링크를 화면과 이메일로 보내 드립니다. 링크는 24시간 동안 3회까지 열립니다.",
+      "결제가 확인되면 원본 PDF 다운로드 링크가 결제 완료 화면에 열립니다. 링크는 24시간 동안 3회까지 열리며, 만료되면 주문조회에서 다시 발급할 수 있습니다.",
     filePath: "assets/store/autodb-master-2026-12-05.pdf",
     fileName: "BIZAITO-오토디비-마스터-2026.pdf",
     toc: ebookToc,
