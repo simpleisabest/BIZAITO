@@ -102,8 +102,9 @@ export default async function StorePage({ searchParams }: StorePageProps) {
   const sections = groupStoreListingsByCategory(
     filterStoreListings(storeListings, { price, sort }),
   );
+  // 카테고리 칩의 개수는 지금 고른 가격 탭 기준으로 센다(전체 17 · 무료 10 · 유료 4와 어긋나지 않게).
   const categoryCounts = new Map<StoreCategoryId, number>(
-    groupStoreListingsByCategory(storeListings).map((section) => [
+    groupStoreListingsByCategory(filterStoreListings(storeListings, { price })).map((section) => [
       section.category.id,
       section.listings.length,
     ]),
