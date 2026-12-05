@@ -849,3 +849,44 @@ body {
     filter: none !important;
   }
 }
+
+/* 전자책 스튜디오 · 인쇄(PDF 저장)용 문서 */
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  html,
+  body {
+    background: #ffffff;
+  }
+
+  .ebook-print-sheet,
+  .ebook-print-cover,
+  .ebook-print-chapter {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .ebook-print-sheet {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .ebook-print-cover {
+    min-height: 0 !important;
+    border-radius: 0 !important;
+    padding: 22mm 16mm !important;
+    break-after: page;
+  }
+
+  .ebook-print-chapter {
+    break-before: page;
+  }
+
+  .ebook-print-chapter h2,
+  .ebook-print-chapter h3 {
+    break-after: avoid;
+  }
+}

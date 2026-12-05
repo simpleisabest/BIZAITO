@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { ConsultActions } from "@/components/consult/consult-actions";
 import { Container } from "@/components/ui";
+import { affiliatePolicy, formatRate } from "@/config/affiliate";
 import { company } from "@/config/company";
 
 const pageDescription =
@@ -66,6 +67,7 @@ const readyItems = [
   "회원가입·로그인·계정 관리 (Google·이메일)",
   "입점 문의 접수 (카카오톡·전화)",
   "솔루션 공식 URL 연결과 운영 상태 표시",
+  `판매 수수료 정률 ${formatRate(affiliatePolicy.platformFeeRate)} (PG 포함) 기준 공개`,
 ] as const;
 
 const buildingItems = [
@@ -83,8 +85,7 @@ const faqs = [
   },
   {
     question: "수수료와 정산 조건은 어떻게 되나요?",
-    answer:
-      "확정된 수수료율을 먼저 공지하지 않습니다. 계약 전에 판매 유형, 정산 주기, 세무 처리 조건을 문서로 안내하고 동의를 받은 뒤 진행합니다.",
+    answer: `판매 수수료는 정률 ${formatRate(affiliatePolicy.platformFeeRate)}이며 PG 결제 수수료를 포함합니다. 구매 확정 후 ${affiliatePolicy.refundHoldDaysMin}~${affiliatePolicy.refundHoldDaysMax}일의 환불 대기 기간을 두고 취소·환불이 없는 건만 정산합니다. 제휴 파트너를 붙이는 경우 상품별 제휴 수수료율을 판매자가 정하며, 파트너 지급액에는 3.3% 원천징수가 적용됩니다.`,
   },
   {
     question: "어떤 SaaS든 등록할 수 있나요?",
@@ -197,6 +198,83 @@ export default function SellerPage() {
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="fee-title" className="mt-0 border-t border-border bg-surface py-14">
+        <Container>
+          <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
+            <div className="min-w-0">
+              <p className="text-xs font-bold tracking-[0.18em] text-[#c2410c]">FEE & SETTLEMENT</p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl" id="fee-title">
+                판매 수수료와 정산 기준
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-text-secondary sm:text-base">
+                BIZAITO 판매 수수료는 정률 {formatRate(affiliatePolicy.platformFeeRate)}이며, PG 결제 수수료를
+                포함한 값입니다. 결제 수수료를 따로 더 때지 않습니다.
+              </p>
+
+              <dl className="mt-5 grid gap-2">
+                {[
+                  { term: "플랫폼 판매 수수료", desc: `정률 ${formatRate(affiliatePolicy.platformFeeRate)} · PG 수수료 포함` },
+                  { term: "정산 시점", desc: `구매 확정 후 ${affiliatePolicy.refundHoldDaysMin}~${affiliatePolicy.refundHoldDaysMax}일 환불 대기 후 에스크로 정산` },
+                  { term: "제휴 수수료", desc: "판매자가 상품별로 설정 · 판매자 정산액에서 지급" },
+                  { term: "원천징수", desc: `개인 제휴 파트너 지급액 ${formatRate(affiliatePolicy.withholdingTaxRate)}` },
+                  { term: "제휴 구조", desc: "단층(1단계)만 운영 · 다단계·방문판매 구조 없음" },
+                ].map((item) => (
+                  <div className="rounded-xl border border-border bg-background p-3" key={item.term}>
+                    <dt className="text-xs font-bold text-foreground">{item.term}</dt>
+                    <dd className="mt-0.5 text-sm leading-6 text-text-secondary">{item.desc}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <p className="mt-4 text-sm leading-6 text-text-muted">
+                결제·정산 기능은 아직 열리지 않았습니다. 열리는 시점에 판매자 화면에서 정산 내역을
+                확인할 수 있고, 세무 처리는 계약 전에 문서로 다시 안내합니다.
+              </p>
+            </div>
+
+            <div className="min-w-0 rounded-[var(--radius-card)] border border-border bg-background p-5">
+              <p className="text-sm font-bold text-foreground">판매가별 정산 예시</p>
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full min-w-[22rem] border-collapse text-sm">
+                  <thead>
+                    <tr className="border-b border-border text-left text-xs text-text-muted">
+                      <th className="py-2 pr-3 font-bold">판매가</th>
+                      <th className="py-2 pr-3 font-bold">수수료 {formatRate(affiliatePolicy.platformFeeRate)}</th>
+                      <th className="py-2 pr-3 font-bold">판매자 정산</th>
+                      <th className="py-2 font-bold">제휴 20% 시 정산</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[10000, 30000, 50000].map((price) => (
+                      <tr className="border-b border-border last:border-0" key={price}>
+                        <td className="py-2 pr-3 font-semibold text-foreground">{price.toLocaleString("ko-KR")}원</td>
+                        <td className="py-2 pr-3 text-text-secondary">
+                          {(price * affiliatePolicy.platformFeeRate).toLocaleString("ko-KR")}원
+                        </td>
+                        <td className="py-2 pr-3 font-bold text-foreground">
+                          {(price * (1 - affiliatePolicy.platformFeeRate)).toLocaleString("ko-KR")}원
+                        </td>
+                        <td className="py-2 font-bold text-foreground">
+                          {Math.round(price * (1 - affiliatePolicy.platformFeeRate) * 0.8).toLocaleString("ko-KR")}원
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-[11px] leading-5 text-text-muted">
+                제휴 20%는 계산 예시입니다. 실제 요율은 판매자가 상품별로 정합니다. 제휴 파트너
+                지급액에는 3.3% 원천징수가 적용됩니다. 자세한 계산은{" "}
+                <Link className="font-semibold text-primary hover:text-primary-hover" href="/affiliate">
+                  제휴 마켓
+                </Link>
+                에서 확인하세요.
+              </p>
             </div>
           </div>
         </Container>

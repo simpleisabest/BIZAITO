@@ -4,8 +4,10 @@ import Link from "next/link";
 import { ConsultActions } from "@/components/consult/consult-actions";
 import { ProductGrid } from "@/components/marketplace/product-card";
 import { Container } from "@/components/ui";
+import { affiliatePolicy, formatRate } from "@/config/affiliate";
 import { company } from "@/config/company";
 import {
+  findProduct,
   isMarketplaceCategory,
   marketplaceCategories,
   marketplaceProducts,
@@ -25,7 +27,11 @@ export const metadata: Metadata = {
 };
 
 type MarketPageProps = {
-  searchParams: Promise<{ category?: string | string[] }>;
+  searchParams: Promise<{
+    category?: string | string[];
+    product?: string | string[];
+    ref?: string | string[];
+  }>;
 };
 
 const sellerFlow = [
@@ -65,6 +71,8 @@ export default async function MarketPage({ searchParams }: MarketPageProps) {
   const activeCategory: MarketplaceCategoryId | undefined = isMarketplaceCategory(categoryValue)
     ? categoryValue
     : undefined;
+  const requestedProduct = findProduct(firstValue(params.product));
+  const partnerCode = firstValue(params.ref).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
   const products = productsByCategory(activeCategory);
   const liveCount = marketplaceProducts.filter((product) => product.status === "live").length;
   const preparingCount = marketplaceProducts.length - liveCount;
@@ -151,6 +159,25 @@ export default async function MarketPage({ searchParams }: MarketPageProps) {
           </div>
         </Container>
       </section>
+
+      {partnerCode || requestedProduct ? (
+        <section aria-label="제휴 링크 안내" className="mt-8">
+          <Container>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[var(--radius-card)] border border-secondary/25 bg-secondary-soft px-4 py-3 text-sm">
+              <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-secondary">
+                제휴 링크로 접속
+              </span>
+              {requestedProduct ? (
+                <span className="font-bold text-foreground">{requestedProduct.name}</span>
+              ) : null}
+              {partnerCode ? <span className="text-text-secondary">파트너 코드 {partnerCode}</span> : null}
+              <span className="text-xs text-text-muted">
+                이 링크로 구매가 일어나면 제휴 파트너에게 수수료가 정산됩니다.
+              </span>
+            </div>
+          </Container>
+        </section>
+      ) : null}
 
       <section aria-labelledby="catalog-title" className="mt-12 sm:mt-16">
         <Container>
@@ -253,6 +280,126 @@ export default async function MarketPage({ searchParams }: MarketPageProps) {
             AI 상세페이지 생성, MARKET 내 결제, 판매 정산은 현재 구축 중입니다. 입점 신청과
             상담은 카카오톡·전화로 먼저 받고, 기능이 열리는 순서대로 안내드립니다.
           </p>
+        </Container>
+      </section>
+
+      <section aria-labelledby="fee-title" className="border-t border-border bg-surface py-14 sm:py-16">
+        <Container>
+          <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start">
+            <div className="min-w-0">
+              <p className="text-xs font-bold tracking-[0.18em] text-[#c2410c]">SELLER TERMS</p>
+              <h2 id="fee-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+                판매 수수료는 정률 {formatRate(affiliatePolicy.platformFeeRate)}입니다
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-text-secondary sm:text-base">
+                플랫폼 수수료 {formatRate(affiliatePolicy.platformFeeRate)}에는 PG 결제 수수료가 포함됩니다.
+                구매자 결제액에서 수수료를 뺀 금액이 판매자 정산액이며, 제휴 파트너를 붙이면 그 안에서
+                상품별 제휴 수수료를 나눠 지급합니다.
+              </p>
+              <ul className="mt-4 space-y-2">
+                {[
+                  `판매 수수료 정률 ${formatRate(affiliatePolicy.platformFeeRate)} · PG 결제 수수료 포함`,
+                  `환불 대기 ${affiliatePolicy.refundHoldDaysMin}~${affiliatePolicy.refundHoldDaysMax}일 후 에스크로 정산`,
+                  "개인 제휴 파트너 지급액은 3.3% 원천징수 후 지급",
+                  "단층(1단계) 제휴만 운영 · 자기 추천 수수료 없음",
+                ].map((item) => (
+                  <li className="flex gap-2 text-sm leading-6 text-text-secondary" key={item}>
+                    <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-[#f97316]" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 flex flex-wrap gap-2">
+                <Link
+                  className="interactive-button inline-flex min-h-11 items-center rounded-[var(--radius-button)] border border-[#f97316] bg-[#f97316] px-5 py-2.5 text-sm font-semibold text-white hover:brightness-95"
+                  href="/seller"
+                >
+                  판매자 입점 안내
+                </Link>
+                <Link
+                  className="interactive-button inline-flex min-h-11 items-center rounded-[var(--radius-button)] border border-border-strong bg-surface px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-surface-subtle"
+                  href="/affiliate"
+                >
+                  제휴 마켓 보기
+                </Link>
+              </div>
+            </div>
+
+            <div className="min-w-0 rounded-[var(--radius-card)] border border-border bg-background p-5">
+              <p className="text-sm font-bold text-foreground">정산 예시 (판매가 30,000원)</p>
+              <dl className="mt-3 grid gap-1.5 text-sm">
+                <div className="flex justify-between gap-2">
+                  <dt className="text-text-secondary">구매자 결제액</dt>
+                  <dd className="font-bold text-foreground">30,000원</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-text-secondary">플랫폼 수수료 10%</dt>
+                  <dd className="font-bold text-error">-3,000원</dd>
+                </div>
+                <div className="flex justify-between gap-2 border-t border-border pt-2">
+                  <dt className="font-semibold text-foreground">제휴 파트너 없음 · 판매자 정산</dt>
+                  <dd className="font-black text-foreground">27,000원</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-text-secondary">제휴 20% 붙는 경우 · 파트너 수수료</dt>
+                  <dd className="font-bold text-foreground">5,400원</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-text-secondary">제휴 20% 붙는 경우 · 판매자 정산</dt>
+                  <dd className="font-black text-foreground">21,600원</dd>
+                </div>
+              </dl>
+              <p className="mt-3 text-[11px] leading-5 text-text-muted">
+                제휴 요율은 판매자가 상품별로 정합니다. 위 20%는 계산 예시입니다.
+              </p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="market-links-title" className="border-t border-border bg-background py-12 sm:py-14">
+        <Container>
+          <h2 className="sr-only" id="market-links-title">
+            함께 쓰는 스튜디오와 제휴
+          </h2>
+          <div className="grid min-w-0 gap-3 sm:grid-cols-3">
+            <Link
+              className="interactive-card flex min-w-0 flex-col rounded-[var(--radius-card)] border border-border bg-surface p-5"
+              href="/studio/ebook"
+            >
+              <span className="w-fit rounded-full bg-secondary-soft px-2.5 py-1 text-[11px] font-bold text-secondary">
+                STUDIO
+              </span>
+              <span className="mt-3 text-base font-bold text-foreground">전자책 ‘딸깍’ 스튜디오</span>
+              <span className="mt-1 text-sm leading-6 text-text-secondary">
+                기획부터 PDF·홍보영상 대본·크몽 등록 패키지까지 한 화면에서 준비합니다.
+              </span>
+            </Link>
+            <Link
+              className="interactive-card flex min-w-0 flex-col rounded-[var(--radius-card)] border border-border bg-surface p-5"
+              href="/affiliate"
+            >
+              <span className="w-fit rounded-full bg-[#d1fae5] px-2.5 py-1 text-[11px] font-bold text-[#047857]">
+                AFFILIATE
+              </span>
+              <span className="mt-3 text-base font-bold text-foreground">단층 제휴 마켓</span>
+              <span className="mt-1 text-sm leading-6 text-text-secondary">
+                상품별 제휴 링크와 홍보 키트로 소개하고, 판매 뒤 수수료를 정산받습니다.
+              </span>
+            </Link>
+            <Link
+              className="interactive-card flex min-w-0 flex-col rounded-[var(--radius-card)] border border-border bg-surface p-5"
+              href="/cloudtem"
+            >
+              <span className="w-fit rounded-full bg-[#e0f2fe] px-2.5 py-1 text-[11px] font-bold text-[#0369a1]">
+                0원 체험
+              </span>
+              <span className="mt-3 text-base font-bold text-foreground">클라우드템 AI 쇼핑몰</span>
+              <span className="mt-1 text-sm leading-6 text-text-secondary">
+                직원 없이 상품등록·홍보를 자동화하는 쇼핑몰을 무료로 먼저 확인합니다.
+              </span>
+            </Link>
+          </div>
         </Container>
       </section>
 

@@ -2,13 +2,12 @@ import Link from "next/link";
 
 import { Container } from "@/components/ui";
 import { company } from "@/config/company";
+import { familySites } from "@/config/family-sites";
 import { footerNavigation } from "@/config/navigation";
 
 import { Logo } from "./logo";
 
 export function Footer() {
-  const [serviceNavigation, supportNavigation, foundationNavigation] = footerNavigation;
-
   return (
     <footer className="border-t border-border bg-surface">
       <Container className="min-w-0 py-8 lg:py-10">
@@ -28,7 +27,7 @@ export function Footer() {
           </div>
 
           <div className="grid min-w-0 gap-6 sm:grid-cols-3">
-            {[serviceNavigation, supportNavigation, foundationNavigation].map((group) => (
+            {footerNavigation.map((group) => (
               <nav aria-label={group.label} className="min-w-0" key={group.label}>
                 <h2 className="text-xs font-bold tracking-[0.14em] text-text-muted">{group.label}</h2>
                 <ul className="mt-3 grid gap-1">
@@ -48,7 +47,60 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 rounded-xl border border-border bg-surface-subtle px-4 py-4">
+        <section
+          aria-labelledby="family-sites-title"
+          className="mt-8 min-w-0 rounded-xl border border-border bg-surface-subtle px-4 py-5 sm:px-5"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-xs font-bold tracking-[0.14em] text-text-muted" id="family-sites-title">
+              Family Sites
+            </h2>
+            <p className="text-[11px] text-text-muted">비자이토가 직접 운영·제작한 서비스</p>
+          </div>
+
+          <ul className="mt-3 grid min-w-0 gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+            {familySites.map((site) => (
+              <li className="min-w-0" key={site.id}>
+                {site.status === "live" ? (
+                  <a
+                    className="group inline-flex max-w-full flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm font-semibold text-text-secondary hover:text-primary"
+                    href={site.url}
+                    rel={site.sponsored ? "sponsored noopener noreferrer" : "noopener noreferrer"}
+                    target="_blank"
+                  >
+                    <span className="truncate">{site.name}</span>
+                    <span aria-hidden="true" className="text-[10px] text-text-muted group-hover:text-primary">
+                      ↗
+                    </span>
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                        site.highlight ? "bg-accent-soft text-accent-foreground" : "bg-white text-text-muted"
+                      }`}
+                    >
+                      {site.tag}
+                    </span>
+                  </a>
+                ) : (
+                  <span className="inline-flex max-w-full flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm font-semibold text-text-muted">
+                    <span className="truncate">{site.name}</span>
+                    <span className="rounded-full bg-white px-1.5 py-0.5 text-[10px] font-bold text-warning">
+                      준비 중
+                    </span>
+                  </span>
+                )}
+                <p className="mt-0.5 text-[12px] leading-5 text-text-muted">{site.summary}</p>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-4 border-t border-border pt-3 text-[11px] leading-5 text-text-muted">
+            클라우드템 AI 쇼핑몰 링크는 BIZAITO의 추천(제휴) 링크입니다. 링크를 통해 가입하면
+            BIZAITO에 소정의 수수료가 지급될 수 있습니다. 준비 중으로 표시한 사이트는 공개 후
+            링크가 열립니다.
+          </p>
+        </section>
+
+        <div className="mt-6 rounded-xl border border-border bg-surface-subtle px-4 py-4">
           <h2 className="text-xs font-bold tracking-[0.14em] text-text-muted">사업자 정보</h2>
           <dl className="mt-3 grid gap-x-6 gap-y-1.5 text-xs leading-5 text-text-secondary sm:grid-cols-2 lg:grid-cols-3">
             <div className="flex min-w-0 gap-2">
