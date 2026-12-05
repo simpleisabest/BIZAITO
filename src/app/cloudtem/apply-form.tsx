@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { company } from "@/config/company";
+
 const storeStatusOptions = [
   { value: "none", label: "아직 쇼핑몰이 없어요" },
   { value: "preparing", label: "쇼핑몰을 준비 중이에요" },
@@ -43,8 +45,8 @@ const initialState: FormState = {
 };
 
 const errorMessages: Record<string, string> = {
-  delivery_failed: "접수 발송 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.",
-  delivery_unavailable: "접수 시스템이 준비되지 않았습니다. 잠시 후 다시 시도해 주세요.",
+  delivery_failed: "접수 메일 발송에 실패했습니다. 아래 방법으로 보내 주시면 바로 접수됩니다.",
+  delivery_unavailable: "자동 접수 메일 발송이 아직 연결되지 않았습니다. 아래 방법으로 보내 주시면 바로 접수됩니다.",
   invalid_email: "이메일 주소를 다시 확인해 주세요.",
   invalid_name: "이름을 2자 이상 입력해 주세요.",
   invalid_phone: "연락 가능한 전화번호를 입력해 주세요.",
@@ -57,12 +59,42 @@ export function CloudtemApplyForm() {
   const [form, setForm] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [submitError, setSubmitError] = useState("");
+  const [fallbackOpen, setFallbackOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  const applicationText = [
+    "[BIZAITO · 클라우드템 무료 체험 신청]",
+    `이름: ${form.name}`,
+    `연락처: ${form.phone}`,
+    `이메일: ${form.email}`,
+    `쇼핑몰 상태: ${storeStatusOptions.find((option) => option.value === form.storeStatus)?.label ?? form.storeStatus}`,
+    `관심 범위: ${interestOptions.find((option) => option.value === form.interest)?.label ?? form.interest}`,
+    form.note.trim() ? `남기실 말: ${form.note.trim()}` : "",
+    "개인정보 수집·이용 동의: 예",
+    "",
+    "무료(0원) 체험을 시작하고 싶습니다.",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const mailtoHref = `mailto:${company.email}?subject=${encodeURIComponent(
+    `[BIZAITO] 클라우드템 체험 신청 · ${form.name || "신청자"}`,
+  )}&body=${encodeURIComponent(applicationText)}`;
+
+  async function copyApplication() {
+    try {
+      await navigator.clipboard.writeText(applicationText);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((current) => ({ ...current, [key]: value }));
     setErrors((current) => ({ ...current, [key]: undefined }));
     setSubmitError("");
+    setCopied(false);
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -108,6 +140,7 @@ export function CloudtemApplyForm() {
       setSubmitError(
         errorMessages[result.error ?? ""] ?? "신청 접수에 실패했습니다. 잠시 후 다시 시도해 주세요.",
       );
+      setFallbackOpen(result.error === "delivery_unavailable" || result.error === "delivery_failed");
     } catch {
       setSubmitError("네트워크 연결을 확인하고 다시 시도해 주세요.");
     } finally {
@@ -257,9 +290,35 @@ export function CloudtemApplyForm() {
       </div>
 
       {submitError ? (
-        <p aria-live="polite" className="rounded-lg bg-[#fef2f2] px-3 py-2 text-sm font-semibold text-[#b91c1c]">
-          {submitError}
-        </p>
+        <div aria-live="polite" className="rounded-lg bg-[#fef2f2] px-3 py-3 text-sm font-semibold text-[#b91c1c]">
+          <p>{submitError}</p>
+          {fallbackOpen ? (
+            <div className="mt-3 rounded-lg border border-[#fecaca] bg-white p-3 font-normal text-[#475569]">
+              <p className="text-xs leading-5">
+                자동 접수 메일 발송이 연결되지 않아, 아래 버튼으로 메일 앱에서 보내면 바로
+                접수됩니다. 신청 내용은 이미 채워져 있습니다.
+              </p>
+              <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+                <a
+                  className="interactive-button inline-flex min-h-11 items-center justify-center rounded-lg border border-[#0284c7] bg-[#0284c7] px-4 text-sm font-bold text-white hover:brightness-95"
+                  href={mailtoHref}
+                >
+                  메일 앱으로 신청서 보내기
+                </a>
+                <button
+                  className="interactive-button inline-flex min-h-11 items-center justify-center rounded-lg border border-[#cbd5e1] bg-white px-4 text-sm font-semibold text-[#0b2540] hover:bg-[#f1f5f9]"
+                  onClick={copyApplication}
+                  type="button"
+                >
+                  {copied ? "복사되었습니다" : "신청 내용 복사"}
+                </button>
+              </div>
+              <p className="mt-2 text-xs leading-5 text-[#64748b]">
+                메일 앱이 열리지 않으면 {company.email} 로 보내 주세요.
+              </p>
+            </div>
+          ) : null}
+        </div>
       ) : null}
 
       <button
