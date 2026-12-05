@@ -119,7 +119,8 @@ export function EbookStudio() {
   const totalChars = useMemo(() => totalManuscriptLength(manuscripts), [manuscripts]);
   const snsScript = useMemo(() => buildSnsScript(input), [input]);
   const kmong = useMemo(() => buildKmongPackage(input), [input]);
-  const earnings = useMemo(
+  const earnings = useMemo(() => calculateEarnings(input.price, 0, 1), [input.price]);
+  const earningsWithAffiliate = useMemo(
     () => calculateEarnings(input.price, affiliatePolicy.defaultAffiliateRate, 1),
     [input.price],
   );
@@ -725,13 +726,25 @@ export function EbookStudio() {
                     <dd className="font-bold text-error">-{formatKrw(earnings.platformFee)}</dd>
                   </div>
                   <div className="flex justify-between gap-2 border-t border-border pt-1.5">
-                    <dt className="text-text-secondary">판매자 정산 예상</dt>
+                    <dt className="font-semibold text-foreground">제휴 파트너 없음 · 판매자 정산</dt>
                     <dd className="font-black text-foreground">{formatKrw(earnings.sellerNet)}</dd>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-text-secondary">
+                      제휴 {formatRate(affiliatePolicy.defaultAffiliateRate)} 붙는 경우 · 파트너 수수료
+                    </dt>
+                    <dd className="font-bold text-foreground">{formatKrw(earningsWithAffiliate.affiliateGross)}</dd>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-text-secondary">
+                      제휴 {formatRate(affiliatePolicy.defaultAffiliateRate)} 붙는 경우 · 판매자 정산
+                    </dt>
+                    <dd className="font-black text-foreground">{formatKrw(earningsWithAffiliate.sellerNet)}</dd>
                   </div>
                 </dl>
                 <p className="mt-2 text-[11px] leading-5 text-text-muted">
-                  제휴 마케터를 붙이면 판매자 정산액에서 상품별 제휴 수수료를 나눠 지급합니다.
-                  자세한 계산은{" "}
+                  제휴 요율은 판매자가 상품별로 정합니다. 위 {formatRate(affiliatePolicy.defaultAffiliateRate)}는
+                  계산 예시이며, 자세한 계산은{" "}
                   <Link className="font-semibold text-primary hover:text-primary-hover" href="/affiliate">
                     제휴 마켓
                   </Link>
