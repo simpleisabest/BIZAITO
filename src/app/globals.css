@@ -880,3 +880,25 @@ body {
     break-after: avoid;
   }
 }
+
+/* BIZAITO 스토어: 바텀시트/모달 등장 모션. */
+@keyframes store-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.store-sheet-enter {
+  animation: store-sheet-up 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .store-sheet-enter {
+    animation: none;
+  }
+}

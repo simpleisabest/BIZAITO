@@ -17,6 +17,7 @@
     "test:admin-preview": "node --experimental-strip-types --test scripts/test-admin-preview.mjs",
     "test:center-tenant": "node --experimental-strip-types --test scripts/test-center-tenant.mjs",
     "test:content-engine": "node --experimental-strip-types --test scripts/test-content-engine.mjs",
+    "test:store": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-store.mjs",
     "backup:snapshot": "node scripts/safety/safety.mjs backup:snapshot",
     "backup:db": "node scripts/safety/safety.mjs backup:db",
     "safety:check": "node scripts/safety/safety.mjs safety:check",
@@ -39,6 +40,7 @@
     "test:sponsor-auction": "node --test scripts/test-sponsor-auction.mjs"
   },
   "dependencies": {
+    "@portone/browser-sdk": "0.2.1",
     "@supabase/ssr": "^0.12.4",
     "@supabase/supabase-js": "^2.112.3",
     "next": "16.3.2",
