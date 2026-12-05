@@ -229,7 +229,7 @@ export function SponsorLive({ slot, initialBoard, initialMy, initialServerNow, d
 
         {!durable ? (
           <p className="mt-4 rounded-lg border border-warning/30 bg-warning-soft p-3 text-xs leading-5 text-warning">
-            지금은 미리보기 모드입니다. 입찰 저장소(Supabase)가 연결되면 이 화면에서 바로 접수됩니다. 그 전에는 이메일로 문의해 주세요.
+            지금은 입찰 접수가 열리기 전입니다(저장소 연결·마이그레이션 준비 중). 준비가 끝나면 이 화면에서 바로 접수되고, 그 전에는 이메일로 문의해 주세요.
           </p>
         ) : null}
 
