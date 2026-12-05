@@ -15,7 +15,7 @@ import {
   normalizePixelPath,
   sanitizePixelMetadata,
 } from "../src/lib/pixel/events.ts";
-import { externalPixelConfig } from "../src/lib/pixel/external.ts";
+import { SITE_GA4_MEASUREMENT_ID, externalPixelConfig, resolvedExternalPixelConfig } from "../src/lib/pixel/external.ts";
 import {
   handlePixelConsentRequest,
   handlePixelEventRequest,
@@ -195,7 +195,9 @@ test("상태 조회는 fail-closed 정책과 외부 슬롯 설정 여부를 노�
   delete process.env.NEXT_PUBLIC_GA_ID;
   const status = pixelStatus(new Request(ENDPOINT));
   assert.equal(status.body.policy, "fail-closed");
-  assert.deepEqual(status.body.externalPixels, { meta: false, ga4: false });
+  // GA4 ships as the site default (SITE_GA4_MEASUREMENT_ID) even without an env var;
+  // the script is still withheld until the visitor consents to analytics.
+  assert.deepEqual(status.body.externalPixels, { meta: false, ga4: true });
   assert.equal(status.body.consent.analytics, false);
   if (previousMeta !== undefined) process.env.NEXT_PUBLIC_META_PIXEL_ID = previousMeta;
   if (previousGa !== undefined) process.env.NEXT_PUBLIC_GA_ID = previousGa;
@@ -208,6 +210,16 @@ test("외부 픽셀은 유효한 ID 가 있을 때만 로드 대상이 된다", 
   assert.deepEqual(externalPixelConfig("123456789012345", "G-ABCDE12345"), {
     meta: "123456789012345",
     ga4: "G-ABCDE12345",
+  });
+});
+
+test("사이트 기본 GA4 속성은 환경변수가 없어도 적용되고, 환경변수가 있으면 그 값이 우선한다", () => {
+  assert.equal(SITE_GA4_MEASUREMENT_ID, "G-PNS7S2W46P");
+  assert.deepEqual(resolvedExternalPixelConfig(undefined, undefined), { meta: null, ga4: SITE_GA4_MEASUREMENT_ID });
+  assert.deepEqual(resolvedExternalPixelConfig(undefined, "G-OVERRIDE1"), { meta: null, ga4: "G-OVERRIDE1" });
+  assert.deepEqual(resolvedExternalPixelConfig("123456789012345", "not-a-property"), {
+    meta: "123456789012345",
+    ga4: SITE_GA4_MEASUREMENT_ID,
   });
 });
 

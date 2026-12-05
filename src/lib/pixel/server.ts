@@ -26,6 +26,7 @@ import {
   sanitizePixelMetadata,
 } from "./events";
 import { pixelStats, recordPixelEvent } from "./sink";
+import { resolvedExternalPixelConfig } from "./external";
 
 const MAX_BODY_BYTES = 4096;
 const VISITOR_PATTERN = /^pxv_[a-zA-Z0-9]{8,64}$/;
@@ -156,8 +157,8 @@ export function pixelStatus(request: Request): PixelResponseSpec {
       messagingEligible: eligibility.messagingEligible,
       visitor: readVisitorFromRequest(request) ? "present" : "none",
       externalPixels: {
-        meta: Boolean(process.env.NEXT_PUBLIC_META_PIXEL_ID),
-        ga4: Boolean(process.env.NEXT_PUBLIC_GA_ID),
+        meta: Boolean(resolvedExternalPixelConfig().meta),
+        ga4: Boolean(resolvedExternalPixelConfig().ga4),
       },
       stats: pixelStats(),
     },
