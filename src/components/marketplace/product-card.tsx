@@ -77,7 +77,7 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
           ) : (
             <Link
               className="interactive-button inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-border-strong bg-surface-subtle px-4 py-2 text-sm font-semibold text-text-secondary hover:border-accent/40 hover:text-accent-foreground"
-              href="/faq#market"
+              href="/faq#store"
             >
               오픈 소식·이용 안내 보기
               <span aria-hidden="true">→</span>
@@ -110,7 +110,7 @@ export function ProductTeaser({ product }: { product: MarketplaceProduct }) {
   return (
     <Link
       className="interactive-card group flex min-w-0 items-center gap-3 rounded-xl border border-border bg-surface p-3 hover:border-primary/30"
-      href="/market"
+      href="/store"
     >
       <span
         aria-hidden="true"

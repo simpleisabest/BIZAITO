@@ -30,7 +30,7 @@ export function NewsChannelIntro() {
             <div className="mt-5 flex flex-col gap-2 sm:flex-row">
               <Link
                 className="interactive-button inline-flex min-h-11 items-center justify-center rounded-full border border-orange-400 bg-orange-500 px-5 py-2.5 text-sm font-bold text-white hover:brightness-95"
-                href="/market"
+                href="/store"
               >
                 비교한 SaaS 스토어에서 보기
               </Link>

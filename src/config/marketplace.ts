@@ -1,5 +1,5 @@
 /**
- * BIZAITO MARKET · SaaS 스토어 카탈로그.
+ * BIZAITO STORE · SaaS 스토어 카탈로그.
  *
  * 원칙
  * - 등록된 솔루션은 실제로 운영 중인 사이트만 링크한다. (2026-12-05 HTTP 200 확인)

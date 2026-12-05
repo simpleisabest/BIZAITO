@@ -6,13 +6,13 @@ import { Container } from "@/components/ui";
 import { affiliatePolicy, formatRate } from "@/config/affiliate";
 
 const pageDescription =
-  "SaaS 정보만 정리하면 BIZAITO MARKET 입점을 신청할 수 있습니다. AI가 상세페이지 초안을 만들고, 검토·공개 후 판매와 정산으로 이어집니다.";
+  "SaaS 정보만 정리하면 BIZAITO STORE 입점을 신청할 수 있습니다. AI가 상세페이지 초안을 만들고, 검토·공개 후 판매와 정산으로 이어집니다.";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/seller" },
   title: "SaaS 입점 안내",
   description: pageDescription,
-  openGraph: { description: pageDescription, title: "BIZAITO MARKET 입점 안내" },
+  openGraph: { description: pageDescription, title: "BIZAITO STORE 입점 안내" },
 };
 
 const sellerTypes = [
@@ -38,7 +38,7 @@ const flow = [
   {
     step: "01",
     title: "입점 신청",
-    description: "SaaS 이름, 공식 URL, 한 줄 소개, 가격 유형, 담당자 이메일을 정리해 입점 신청서에 제출합니다.",
+    description: "상품 이름, 공식 URL, 한 줄 소개, 가격(무료 0원 또는 9,900원 이상), 담당자 이메일을 정리해 제출합니다.",
     output: "신청 접수",
   },
   {
@@ -51,7 +51,7 @@ const flow = [
     step: "03",
     title: "검토·공개",
     description: "셀러가 초안을 수정하고, BIZAITO가 출처·권리·링크를 확인한 뒤 공개합니다.",
-    output: "MARKET 공개",
+    output: "STORE 공개",
   },
   {
     step: "04",
@@ -62,7 +62,7 @@ const flow = [
 ] as const;
 
 const readyItems = [
-  "MARKET 카탈로그와 솔루션 소개 화면",
+  "STORE 카탈로그와 솔루션 소개 화면",
   "회원가입·로그인·계정 관리 (Google·이메일)",
   "입점 사전 신청 안내 페이지",
   "솔루션 공식 URL 연결과 운영 상태 표시",
@@ -72,7 +72,7 @@ const readyItems = [
 const buildingItems = [
   "셀러용 SaaS 등록 화면과 입력 검증",
   "AI 상세페이지 초안 생성과 셀러 편집",
-  "MARKET 내 결제·주문·이용 권한",
+  "외부 셀러 상품의 스토어 결제·주문·이용 권한",
   "판매 정산·세무 문서와 셀러 대시보드",
 ] as const;
 
@@ -80,7 +80,12 @@ const faqs = [
   {
     question: "지금 바로 판매할 수 있나요?",
     answer:
-      "아직 MARKET 안에서 결제와 주문은 열리지 않았습니다. 지금은 입점 사전 신청 안내를 확인하고 준비하시면, 상세페이지·결제 기능이 열리는 순서대로 화면에서 안내드립니다.",
+      "BIZAITO가 직접 만든 전자책·세팅·강의는 스토어에서 결제·다운로드까지 운영 중입니다. 외부 셀러의 SaaS·디지털 상품은 입점 사전 신청을 받고 있고, 등록 화면과 정산이 열리는 순서대로 안내드립니다.",
+  },
+  {
+    question: "가격은 얼마로 정할 수 있나요?",
+    answer:
+      "무료(0원)로 공개하거나, 9,900원 이상의 유료로만 판매할 수 있습니다. 9,900원 미만의 유료 상품은 입점 심사에서 반려합니다. 무료 상품은 결제 없이 바로 체험·다운로드 흐름으로 연결합니다.",
   },
   {
     question: "수수료와 정산 조건은 어떻게 되나요?",
@@ -105,7 +110,7 @@ export default function SellerPage() {
             </h1>
             <p className="mt-5 text-base leading-7 text-text-secondary sm:text-lg sm:leading-8">
               페이지를 직접 만들지 않아도 됩니다. 가진 SaaS 정보만 정리하면 AI가 상세페이지 초안을
-              만들고, 셀러가 확인한 뒤 MARKET에 공개합니다. 지금은 입점 사전 신청을 받습니다.
+              만들고, 셀러가 확인한 뒤 STORE에 공개합니다. 지금은 입점 사전 신청을 받습니다.
             </p>
             <div className="mt-7 flex flex-col gap-2 sm:flex-row">
               <a
@@ -116,7 +121,7 @@ export default function SellerPage() {
               </a>
               <Link
                 className="interactive-button inline-flex min-h-12 items-center justify-center rounded-[var(--radius-button)] border border-border-strong bg-surface px-6 py-3 text-sm font-semibold text-foreground hover:bg-surface-subtle"
-                href="/faq#market"
+                href="/faq#store"
               >
                 자주 묻는 질문
               </Link>
@@ -288,7 +293,7 @@ export default function SellerPage() {
                 {[
                   "SaaS 이름과 공식 URL",
                   "한 줄 소개와 주요 기능 3개",
-                  "가격 유형 (무료 / 구독 / 일회성 / 별도 견적)",
+                  "가격 (무료 0원 또는 9,900원 이상 · 구독·일회성·별도 견적)",
                   "담당자 연락처와 응답 가능 시간",
                 ].map((item) => (
                   <li className="flex gap-2 text-sm leading-6 text-text-secondary" key={item}>
@@ -303,10 +308,10 @@ export default function SellerPage() {
               </p>
               <div className="mt-6">
                 <SelfServeActions
-                  primaryHref="/faq#market"
+                  primaryHref="/faq#store"
                   primaryLabel="입점 FAQ 보기"
-                  secondaryHref="/market"
-                  secondaryLabel="MARKET 둘러보기"
+                  secondaryHref="/store"
+                  secondaryLabel="STORE 둘러보기"
                 />
               </div>
             </div>
@@ -326,8 +331,8 @@ export default function SellerPage() {
 
           <p className="mt-8 rounded-xl border border-border bg-surface-subtle px-4 py-3 text-sm leading-6 text-text-secondary">
             스토어의 대표 솔루션은{" "}
-            <Link className="font-semibold text-primary hover:text-primary-hover" href="/market">
-              MARKET
+            <Link className="font-semibold text-primary hover:text-primary-hover" href="/store">
+              STORE
             </Link>
             에서 확인하실 수 있습니다. 도구만 무료로 둘러보려면{" "}
             <Link className="font-semibold text-primary hover:text-primary-hover" href="/tools">

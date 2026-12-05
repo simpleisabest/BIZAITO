@@ -116,7 +116,7 @@ export default function ProjectsPage() {
             <div className="rounded-xl border border-border bg-background p-5">
               <p className="text-sm font-bold text-foreground">계약과 결제</p>
               <p className="mt-2 text-sm leading-6 text-text-secondary">
-                프로젝트 거래·계약·마일스톤 결제는 아직 MARKET에 연결되지 않았습니다. 조건은
+                프로젝트 거래·계약·마일스톤 결제는 아직 STORE에 연결되지 않았습니다. 조건은
                 계약 전에 문서로 안내하고 동의를 받습니다.
               </p>
             </div>

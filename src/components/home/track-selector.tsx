@@ -82,7 +82,7 @@ export function TrackSelector() {
               </Link>
               <Link
                 className="interactive-button inline-flex min-h-12 flex-1 items-center justify-center rounded-[var(--radius-button)] border border-border-strong bg-surface px-5 py-3 text-sm font-semibold text-foreground hover:bg-surface-subtle"
-                href="/market"
+                href="/store"
               >
                 스토어 둘러보기
               </Link>

@@ -24,16 +24,16 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://bizaito.com"),
   title: {
-    default: "BIZAITO | AI 전문 채널 · SaaS 마켓",
+    default: "BIZAITO | AI 전문 채널 · 디지털 스토어",
     template: "%s | BIZAITO",
   },
   description:
-    "AI 뉴스와 전문가, 검증된 SaaS를 한곳에서. BIZAITO는 AI 전문 채널이자 전문가가 SaaS를 등록하고 판매하는 AI 비즈니스 마켓입니다.",
+    "AI 뉴스와 전문가, 검증된 SaaS를 한곳에서. BIZAITO는 AI 전문 채널이자 전자책·AI 에이전트·SaaS·PWA를 한곳에서 사고파는 디지털 스토어입니다.",
   keywords: [
     "BIZAITO",
     "비자이토",
     "AI 뉴스",
-    "AI SaaS 마켓",
+    "AI 디지털 스토어",
     "AI 전문가",
     "SaaS 입점",
     "AI 바이브 코딩",

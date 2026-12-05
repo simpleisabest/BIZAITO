@@ -59,7 +59,7 @@ const steps = [
   {
     step: "04",
     title: "매칭 · 의뢰",
-    description: "PROJECTS 의뢰와 연결되고, MARKET에서 SaaS를 판매할 수 있습니다.",
+    description: "PROJECTS 의뢰와 연결되고, STORE에서 SaaS를 판매할 수 있습니다.",
   },
 ] as const;
 
@@ -77,7 +77,7 @@ export default function ProPage() {
             </h1>
             <p className="mt-5 text-base leading-7 text-text-secondary sm:text-lg sm:leading-8">
               PRO는 AI 분야 전문가의 프로필과 검증을 맡습니다. 검증을 통과한 전문가는 프로젝트
-              의뢰를 받고, 자신의 SaaS를 MARKET에서 판매하는 셀러로 이어집니다.
+              의뢰를 받고, 자신의 SaaS를 STORE에서 판매하는 셀러로 이어집니다.
             </p>
             <div className="mt-7">
               <SelfServeActions

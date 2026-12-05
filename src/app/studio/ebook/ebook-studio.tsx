@@ -806,7 +806,7 @@ export function EbookStudio() {
               <p className="font-bold text-foreground">다음에 필요한 것</p>
               <p className="mt-1">
                 BIZAITO 스토어 입점은 계정 연결 후 상품 등록 → 검토 → 공개 순서로 진행됩니다. 지금은
-                미리보기와 패키지 준비까지이며, 결제·정산은 MARKET 결제 기능이 열린 뒤 시작합니다.
+                미리보기와 패키지 준비까지이며, 결제·정산은 STORE 결제 기능이 열린 뒤 시작합니다.
                 크몽에는 지금 바로 등록할 수 있습니다.
               </p>
               <div className="mt-3 flex flex-wrap gap-2">

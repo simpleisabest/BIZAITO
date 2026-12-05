@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 const publicPaths = [
   "/",
-  "/market",
+  "/store",
   "/seller",
   "/cloudtem",
   "/studio",
@@ -21,7 +21,7 @@ const publicPaths = [
   "/ai-sales",
 ] as const;
 
-const highPriorityPaths: ReadonlySet<string> = new Set(["/", "/market", "/seller", "/cloudtem", "/studio/ebook"]);
+const highPriorityPaths: ReadonlySet<string> = new Set(["/", "/store", "/seller", "/cloudtem", "/studio/ebook"]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://bizaito.com";

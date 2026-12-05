@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const items = [["홈", "/my", "⌂"], ["AI", "/tools", "✦"], ["마켓", "/market", "◇"], ["성장", "/academy", "↗"], ["MY", "/my/account", "○"]] as const;
+const items = [["홈", "/my", "⌂"], ["AI", "/tools", "✦"], ["스토어", "/store", "◇"], ["성장", "/academy", "↗"], ["MY", "/my/account", "○"]] as const;
 
 export function MemberBottomNavigation() {
   const pathname = usePathname();

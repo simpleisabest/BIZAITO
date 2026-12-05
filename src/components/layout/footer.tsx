@@ -15,7 +15,7 @@ export function Footer() {
           <div className="min-w-0">
             <Logo />
             <p className="mt-3 max-w-sm text-sm font-semibold leading-6 text-foreground">
-              AI 전문 채널 · SaaS 마켓 {company.serviceNameKo}
+              AI 전문 채널 · 디지털 스토어 {company.serviceNameKo}
             </p>
             <p className="mt-1 max-w-sm text-sm leading-6 text-text-secondary">
               {company.groupDescription}

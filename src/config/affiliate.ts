@@ -97,7 +97,7 @@ export type AffiliateProduct = {
   exampleRate: number;
   priceHint: string;
   /** 제휴 링크를 붙일 BIZAITO 내부 경로 */
-  marketHref: string;
+  storeHref: string;
 };
 
 const categoryLabels: Record<MarketplaceProduct["category"], string> = {
@@ -117,7 +117,7 @@ export const affiliateProducts: readonly AffiliateProduct[] = marketplaceProduct
     tagline: product.tagline,
     exampleRate: [0.2, 0.15, 0.25, 0.2, 0.15, 0.1, 0.15, 0.2][index % 8] ?? affiliatePolicy.defaultAffiliateRate,
     priceHint: "판매자가 정한 가격 기준",
-    marketHref: `/market?product=${product.slug}`,
+    storeHref: `/store?product=${product.slug}`,
   }));
 
 export function findAffiliateProduct(slug: string | undefined) {
@@ -128,5 +128,5 @@ export function findAffiliateProduct(slug: string | undefined) {
 /** 홍보 문구에 쓰는 제휴 링크 예시. 실제 발급 코드가 들어간다. */
 export function buildAffiliateLink(slug: string, code: string) {
   const normalized = code.trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12) || "PARTNER01";
-  return `https://bizaito.com/market?product=${slug}&ref=${normalized}`;
+  return `https://bizaito.com/store?product=${slug}&ref=${normalized}`;
 }

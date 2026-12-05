@@ -235,9 +235,9 @@ export default function AffiliatePage() {
             </div>
             <Link
               className="interactive-button inline-flex min-h-10 items-center gap-2 rounded-[var(--radius-button)] border border-border-strong bg-surface px-4 py-2 text-xs font-semibold text-foreground hover:bg-surface-subtle"
-              href="/market"
+              href="/store"
             >
-              MARKET 전체 보기
+              STORE 전체 보기
               <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -267,9 +267,9 @@ export default function AffiliatePage() {
                   </dl>
                   <Link
                     className="mt-2 inline-flex text-[11px] font-semibold text-primary hover:text-primary-hover"
-                    href={product.marketHref}
+                    href={product.storeHref}
                   >
-                    MARKET에서 상품 보기 →
+                    STORE에서 상품 보기 →
                   </Link>
                 </li>
               );

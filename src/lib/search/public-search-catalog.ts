@@ -1,7 +1,8 @@
 import { marketplaceProducts } from "@/config/marketplace";
+import { findStoreListing } from "@/config/store-catalog";
 
 export type PublicSearchCategory =
-  | "MARKET"
+  | "STORE"
   | "PRO"
   | "TOOLS"
   | "NEWS"
@@ -24,7 +25,7 @@ export type PublicSearchRecommendation = {
 };
 
 export const publicSearchRecommendations: readonly PublicSearchRecommendation[] = [
-  { label: "SaaS 마켓", query: "SaaS" },
+  { label: "디지털 스토어", query: "스토어" },
   { label: "AI 뉴스", query: "뉴스" },
   { label: "AI 도구", query: "도구" },
   { label: "AI 전문가", query: "전문가" },
@@ -34,12 +35,12 @@ export const publicSearchRecommendations: readonly PublicSearchRecommendation[] 
 
 export const publicSearchCatalog: readonly PublicSearchItem[] = [
   {
-    category: "MARKET",
-    title: "BIZAITO MARKET",
-    description: "전문가가 SaaS를 등록하고 AI 상세페이지로 판매하는 SaaS 마켓입니다.",
+    category: "STORE",
+    title: "BIZAITO STORE",
+    description: "전자책·AI 에이전트·SaaS·PWA·강의를 한곳에서 찾는 디지털 스토어입니다.",
     type: "service",
-    url: "/market",
-    keywords: ["마켓", "스토어", "saas", "입점", "판매", "marketplace"],
+    url: "/store",
+    keywords: ["스토어", "전자책", "saas", "pwa", "입점", "판매", "store"],
   },
   {
     category: "PRO",
@@ -82,11 +83,12 @@ export const publicSearchCatalog: readonly PublicSearchItem[] = [
     keywords: ["프로젝트", "의뢰", "지원", "협업", "projects"],
   },
   ...marketplaceProducts.map<PublicSearchItem>((product) => ({
-    category: "MARKET",
+    category: "STORE",
     title: product.name,
     description: `${product.tagline} · ${product.statusLabel}`,
     type: "service",
-    url: `/market?category=${product.category}`,
+    // 상품은 스토어의 진열 카테고리로 연결한다(마켓 카테고리와 값이 다르다).
+    url: `/store?category=${findStoreListing(product.slug)?.category ?? "saas"}`,
     keywords: [product.nameEn, product.tagline, ...product.highlights],
   })),
 ] as const;

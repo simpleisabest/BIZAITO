@@ -15,7 +15,7 @@ export const sponsorSlots: readonly SponsorSlot[] = [
     site: "BIZAITO",
     name: "홈 상단 스폰서 배너",
     placement: "bizaito.com 홈 첫 화면 상단",
-    description: "AI·SaaS 마켓에 관심 있는 방문자가 가장 먼저 보는 자리입니다. 1개월 단독 노출.",
+    description: "AI·디지털 스토어에 관심 있는 방문자가 가장 먼저 보는 자리입니다. 1개월 단독 노출.",
     reservePriceKrw: 100_000,
     estimatedMonthlyViews: 30_000,
     houseAd: {
@@ -49,8 +49,8 @@ export const sponsorSlots: readonly SponsorSlot[] = [
   {
     id: "market-top",
     site: "BIZAITO",
-    name: "SaaS 마켓 상단 스폰서",
-    placement: "bizaito.com/market 목록 상단",
+    name: "디지털 스토어 상단 스폰서",
+    placement: "bizaito.com/store 목록 상단",
     description: "SaaS를 찾거나 등록하려는 사업자가 모이는 자리입니다. 1개월 단독 노출.",
     reservePriceKrw: 100_000,
     estimatedMonthlyViews: 12_000,
