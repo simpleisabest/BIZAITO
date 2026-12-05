@@ -150,7 +150,7 @@ export function CloudtemApplyForm() {
 
   return (
     <form
-      className="grid gap-4 rounded-[1.4rem] border border-[#bae6fd] bg-white p-5 shadow-xl shadow-sky-900/5 sm:p-7"
+      className="relative z-40 grid gap-4 rounded-[1.4rem] border border-[#bae6fd] bg-white p-5 shadow-xl shadow-sky-900/5 sm:p-7"
       noValidate
       onSubmit={handleSubmit}
     >

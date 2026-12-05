@@ -52,7 +52,7 @@ export default function CloudtemThanksPage() {
               주신 이메일로 보냅니다.
             </p>
 
-            <div className="mt-8">
+            <div className="relative z-40 mt-8">
               <a
                 className="interactive-button inline-flex min-h-16 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] border border-[#0284c7] bg-[#0284c7] px-8 py-5 text-lg font-black text-white shadow-xl shadow-sky-600/25 hover:brightness-95 sm:w-auto sm:text-xl"
                 href={cloudtemReferralUrl}

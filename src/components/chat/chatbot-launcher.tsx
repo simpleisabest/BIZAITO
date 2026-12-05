@@ -64,7 +64,7 @@ export function ChatbotLauncher({ isMember }: ChatbotLauncherProps) {
     <>
       <button
         aria-label="BIZAITO AI 챗봇 열기"
-        className="chatbot-launcher interactive-button group fixed z-40 flex size-15 items-center justify-center rounded-2xl border border-white/60 bg-brand-gradient text-white shadow-[0_12px_30px_rgba(37,99,235,0.28)] sm:size-16"
+        className="chatbot-launcher interactive-button group fixed z-30 flex size-15 items-center justify-center rounded-2xl border border-white/60 bg-brand-gradient text-white shadow-[0_12px_30px_rgba(37,99,235,0.28)] sm:size-16"
         onClick={handleOpen}
         type="button"
       >
