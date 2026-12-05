@@ -32,7 +32,7 @@ export function AuthPageShell({
             </p>
           </div>
 
-          <Card className="auth-page-card mt-4 p-3 sm:mt-6 sm:p-6" padding="none">
+          <Card className="auth-page-card relative z-40 mt-4 p-3 sm:mt-6 sm:p-6" padding="none">
             {children}
           </Card>
         </div>
