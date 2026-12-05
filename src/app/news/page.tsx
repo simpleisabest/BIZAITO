@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { NewsChannelIntro } from "@/components/news/news-channel-intro";
+import { SponsorBanner } from "@/components/sponsor/sponsor-banner";
 import { NewsPortal } from "@/components/news/news-portal";
 import { getReporterWriteAccess } from "@/lib/news/reporter-write-access";
 
@@ -15,6 +16,7 @@ export default async function NewsPage() {
   return (
     <>
       <NewsChannelIntro />
+      <SponsorBanner slotId="news-top" />
       <NewsPortal canWrite={allowed} />
     </>
   );

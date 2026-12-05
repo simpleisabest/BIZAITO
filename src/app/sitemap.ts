@@ -16,6 +16,7 @@ const publicPaths = [
   "/data",
   "/contact",
   "/faq",
+  "/sponsor",
   "/physical-ai",
   "/ai-sales",
 ] as const;

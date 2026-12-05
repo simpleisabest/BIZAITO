@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { SelfServeActions } from "@/components/consult/self-serve-actions";
 import { ProductGrid } from "@/components/marketplace/product-card";
+import { SponsorBanner } from "@/components/sponsor/sponsor-banner";
 import { Container } from "@/components/ui";
 import { affiliatePolicy, formatRate } from "@/config/affiliate";
 import {
@@ -156,6 +157,8 @@ export default async function MarketPage({ searchParams }: MarketPageProps) {
           </div>
         </Container>
       </section>
+
+      <SponsorBanner slotId="market-top" />
 
       {partnerCode || requestedProduct ? (
         <section aria-label="제휴 링크 안내" className="mt-8">

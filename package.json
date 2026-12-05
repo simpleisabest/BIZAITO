@@ -31,11 +31,12 @@
     "db:backup-status": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/database-safety/backup-status.ps1",
     "db:retention": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/database-safety/retention.ps1",
     "db:scheduled-backup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/database-safety/scheduled-backup.ps1",
-    "db:end-of-day-backup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/database-safety/end-of-day-backup.ps1"
-    ,"db:audit": "node scripts/supabase/deploy-pipeline.mjs audit --dry-run"
-    ,"db:status": "node scripts/supabase/deploy-pipeline.mjs status --dry-run"
-    ,"db:deploy:test": "node scripts/supabase/deploy-pipeline.mjs deploy:test --dry-run"
-    ,"db:deploy:production": "node scripts/supabase/deploy-pipeline.mjs deploy:production --dry-run"
+    "db:end-of-day-backup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/database-safety/end-of-day-backup.ps1",
+    "db:audit": "node scripts/supabase/deploy-pipeline.mjs audit --dry-run",
+    "db:status": "node scripts/supabase/deploy-pipeline.mjs status --dry-run",
+    "db:deploy:test": "node scripts/supabase/deploy-pipeline.mjs deploy:test --dry-run",
+    "db:deploy:production": "node scripts/supabase/deploy-pipeline.mjs deploy:production --dry-run",
+    "test:sponsor-auction": "node --test scripts/test-sponsor-auction.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.4",
