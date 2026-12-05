@@ -7,6 +7,8 @@ import { StoreSearchBar } from "@/components/store/store-search-bar";
 import { StoreBusinessInfo } from "@/components/store/store-business-info";
 import { Container } from "@/components/ui";
 import { storeMeta } from "@/config/store";
+import { sellerProductToListing } from "@/lib/seller/listing";
+import { listLiveSellerProducts, sellerReviewStats } from "@/lib/seller/service";
 import {
   countStoreListings,
   filterStoreListings,
@@ -96,15 +98,24 @@ export default async function StorePage({ searchParams }: StorePageProps) {
   const partnerCode = firstValue(params.ref).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
   const requestedProduct = findStoreListing(firstValue(params.product));
 
-  const counts = countStoreListings(storeListings);
-  const filtered = filterStoreListings(storeListings, filters);
+  // 셀러 셀프 입점 상품 + 검증된 후기 수(후기순 정렬·카드 배지).
+  const sellerProducts = await listLiveSellerProducts(24);
+  const reviewStats = await sellerReviewStats([
+    ...storeListings.map((listing) => listing.slug),
+    ...sellerProducts.map((product) => product.slug),
+  ]);
+  const sellerListings = sellerProducts.map((product) => sellerProductToListing(product, reviewStats[product.slug]));
+  const allListings = [...sellerListings, ...storeListings];
+
+  const counts = countStoreListings(allListings);
+  const filtered = filterStoreListings(allListings, { ...filters, reviewStats });
   const isSearching = query.length > 0;
   const sections = groupStoreListingsByCategory(
-    filterStoreListings(storeListings, { price, sort }),
+    filterStoreListings(allListings, { price, sort, reviewStats }),
   );
   // 카테고리 칩의 개수는 지금 고른 가격 탭 기준으로 센다(전체 17 · 무료 10 · 유료 4와 어긋나지 않게).
   const categoryCounts = new Map<StoreCategoryId, number>(
-    groupStoreListingsByCategory(filterStoreListings(storeListings, { price })).map((section) => [
+    groupStoreListingsByCategory(filterStoreListings(allListings, { price })).map((section) => [
       section.category.id,
       section.listings.length,
     ]),
@@ -114,8 +125,8 @@ export default async function StorePage({ searchParams }: StorePageProps) {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "BIZAITO 스토어",
-    numberOfItems: storeListings.length,
-    itemListElement: storeListings.map((listing, index) => ({
+    numberOfItems: allListings.length,
+    itemListElement: allListings.map((listing, index) => ({
       "@type": "ListItem",
       position: index + 1,
       item: {
@@ -179,6 +190,29 @@ export default async function StorePage({ searchParams }: StorePageProps) {
           </ul>
         </Container>
       </section>
+
+      {sellerListings.length > 0 ? (
+        <section aria-labelledby="new-sellers-title" className="mt-8 sm:mt-10">
+          <Container>
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <div className="min-w-0">
+                <h2 className="text-xl font-black tracking-tight text-[#18243a]" id="new-sellers-title">
+                  셀러가 직접 올린 새 상품
+                </h2>
+                <p className="mt-1 text-[13px] text-[#697386]">
+                  승인 대기 없이 셀프로 등록된 상품입니다. 무료는 로그인 후 바로 받고, 유료는 판매자에게 문의합니다.
+                </p>
+              </div>
+              <Link className="text-[12.5px] font-bold text-[#c2410c] hover:underline" href="/seller#register">
+                내 상품도 등록하기 →
+              </Link>
+            </div>
+            <div className="mt-4">
+              <StoreListingGrid listings={sellerListings.slice(0, 6)} />
+            </div>
+          </Container>
+        </section>
+      ) : null}
 
       {partnerCode || requestedProduct ? (
         <section aria-label="제휴 링크 안내" className="mt-6">
@@ -280,13 +314,17 @@ export default async function StorePage({ searchParams }: StorePageProps) {
         </Container>
       </section>
 
-      {isSearching || category ? (
+      {isSearching || category || sort === "reviews" ? (
         <section aria-labelledby="store-results-title" className="mt-8">
           <Container>
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div className="min-w-0">
                 <h2 className="text-xl font-black tracking-tight text-[#18243a]" id="store-results-title">
-                  {isSearching ? `‘${query}’ 검색 결과` : storeCategories.find((item) => item.id === category)?.label}
+                  {isSearching
+                    ? `‘${query}’ 검색 결과`
+                    : category
+                      ? storeCategories.find((item) => item.id === category)?.label
+                      : "후기 많은 순"}
                 </h2>
                 <p className="mt-1 text-[13px] text-[#697386]">
                   {filtered.length}개 상품

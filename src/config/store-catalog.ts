@@ -57,6 +57,12 @@ export type StoreListing = {
   /** internal: /store/[slug] · external: 공식 사이트 · none: 아직 열리지 않음 */
   linkKind: "internal" | "external" | "none";
   href: string | null;
+  /**
+   * 내부 상품의 구매 방식.
+   * cart: 기존 스토어 결제(정적 상품) · inquiry: 셀러 유료 상품(1:1 문의) ·
+   * free-download: 셀러 무료 상품(로그인 후 다운로드)
+   */
+  purchaseMode?: "cart" | "inquiry" | "free-download";
   /** 최신순 정렬 기준(YYYY-MM-DD). */
   publishedAt: string;
   /** 인기순 정렬 기준(0~100). 사람이 정한 큐레이션 점수이며 판매량이 아니다. */
@@ -69,12 +75,13 @@ export type StoreListing = {
 };
 
 export type StorePriceFilter = "all" | "free" | "paid";
-export type StoreSort = "recommended" | "latest" | "popular";
+export type StoreSort = "recommended" | "latest" | "popular" | "reviews";
 
 export const storeSortOptions: readonly { id: StoreSort; label: string }[] = [
   { id: "recommended", label: "추천순" },
   { id: "latest", label: "최신순" },
   { id: "popular", label: "인기순" },
+  { id: "reviews", label: "후기순" },
 ] as const;
 
 export const storePriceFilters: readonly { id: StorePriceFilter; label: string }[] = [
@@ -408,7 +415,14 @@ export function searchStoreListings(listings: readonly StoreListing[], query: st
   });
 }
 
-export function sortStoreListings(listings: readonly StoreListing[], sort: StoreSort) {
+/** 후기 수·평점. DB 조회 결과를 호출자가 넘긴다(없으면 0). */
+export type StoreReviewStats = Readonly<Record<string, { count: number; ratingSum: number }>>;
+
+export function sortStoreListings(
+  listings: readonly StoreListing[],
+  sort: StoreSort,
+  reviewStats: StoreReviewStats = {},
+) {
   const copy = [...listings];
   if (sort === "latest") {
     copy.sort(
@@ -421,6 +435,22 @@ export function sortStoreListings(listings: readonly StoreListing[], sort: Store
   }
   if (sort === "popular") {
     copy.sort((a, b) => b.popularity - a.popularity || a.name.localeCompare(b.name, "ko"));
+    return copy;
+  }
+  if (sort === "reviews") {
+    const stats = (slug: string) => reviewStats[slug] ?? { count: 0, ratingSum: 0 };
+    copy.sort((a, b) => {
+      const left = stats(a.slug);
+      const right = stats(b.slug);
+      const leftRating = left.count > 0 ? left.ratingSum / left.count : 0;
+      const rightRating = right.count > 0 ? right.ratingSum / right.count : 0;
+      return (
+        right.count - left.count ||
+        rightRating - leftRating ||
+        b.popularity - a.popularity ||
+        a.name.localeCompare(b.name, "ko")
+      );
+    });
     return copy;
   }
   copy.sort(
@@ -437,15 +467,16 @@ export type StoreListingFilters = {
   price?: StorePriceFilter;
   category?: StoreCategoryId;
   sort?: StoreSort;
+  reviewStats?: StoreReviewStats;
 };
 
 export function filterStoreListings(
   listings: readonly StoreListing[],
-  { query = "", price = "all", category, sort = "recommended" }: StoreListingFilters = {},
+  { query = "", price = "all", category, sort = "recommended", reviewStats }: StoreListingFilters = {},
 ) {
   const byCategory = category ? listings.filter((listing) => listing.category === category) : listings;
   const byPrice = byCategory.filter((listing) => matchesPriceFilter(listing, price));
-  return sortStoreListings(searchStoreListings(byPrice, query), sort);
+  return sortStoreListings(searchStoreListings(byPrice, query), sort, reviewStats);
 }
 
 export type StoreCategorySection = {

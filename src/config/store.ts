@@ -79,6 +79,11 @@ export type StoreProduct = {
   publishedAt: string;
   /** 인기순 정렬 기준(0~100, 사람이 정한 큐레이션 점수). */
   popularity: number;
+  /**
+   * 이 상품의 제휴 마케팅 요율(0 = 미사용). 결제 완료·다운로드 완료 화면에서
+   * '추천 링크 복사하고 N% 수익 받기' 버튼을 띄우는 기준이다.
+   */
+  affiliateRate?: number;
   /** 미리 캐싱된 다국어 문안. 없으면 한국어로 폴백한다. */
   translations?: Record<string, StoreTranslation>;
 };
@@ -221,6 +226,7 @@ export const storeProducts: readonly StoreProduct[] = [
     consultationRecommended: false,
     publishedAt: "2026-12-05",
     popularity: 96,
+    affiliateRate: 0.2,
     translations: {
       en: {
         title: "AutoDB Master — Complete Ebook Set",
@@ -277,6 +283,7 @@ export const storeProducts: readonly StoreProduct[] = [
     consultationRecommended: false,
     publishedAt: "2026-12-05",
     popularity: 78,
+    affiliateRate: 0.15,
     translations: {
       en: {
         title: "AutoDB Master + 30-minute 1:1 review",
@@ -343,6 +350,7 @@ export const storeProducts: readonly StoreProduct[] = [
     consultationRecommended: true,
     publishedAt: "2026-12-05",
     popularity: 64,
+    affiliateRate: 0.2,
     translations: {
       en: {
         title: "Funnel page + lead capture and auto-send setup",
@@ -408,6 +416,7 @@ export const storeProducts: readonly StoreProduct[] = [
     consultationRecommended: true,
     publishedAt: "2026-12-05",
     popularity: 58,
+    affiliateRate: 0.15,
     translations: {
       en: {
         title: "Solo Automation Founders Course",

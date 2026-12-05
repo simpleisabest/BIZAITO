@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 import { businessInfoRows, company } from "@/config/company";
-import { storeMeta } from "@/config/store";
 
 /** 스토어 하단 사업자 정본 + 법적 문서 링크(PG 심사 요건). */
 export function StoreBusinessInfo({ compact = false }: { compact?: boolean }) {
@@ -45,8 +44,9 @@ export function StoreBusinessInfo({ compact = false }: { compact?: boolean }) {
       </dl>
 
       <p className="mt-3 border-t border-[#eef1f5] pt-3 text-[11px] leading-5 text-[#8290a8]">
-        {company.legalName}는 통신판매중개자가 아닌 통신판매업자로, 스토어의 상품을 직접 판매합니다. 결제는
-        포트원 V2를 통해 처리되며, 결제·환불 문의는 {storeMeta.supportEmail}로 접수해 주세요.
+        {company.legalName}는 통신판매중개자가 아닌 통신판매업자로, 셀러가 직접 등록한 상품을 제외한 스토어 상품을 직접
+        판매합니다. 결제는 포트원 V2를 통해 처리되며, 문의는 이메일 · 카카오톡 채널 ‘비자이토’ · 상품의 1:1 채팅으로만
+        받습니다(전화 상담 미운영).
       </p>
     </section>
   );

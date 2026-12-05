@@ -8,8 +8,11 @@ import {
   StoreBuyBar,
   StoreBuyButton,
 } from "@/components/store/purchase-provider";
+import { SellerInquiryChat } from "@/components/store/seller-inquiry-chat";
+import { SellerProductDetail } from "@/components/store/seller-product-detail";
 import { StoreBusinessInfo } from "@/components/store/store-business-info";
 import { Container } from "@/components/ui";
+import { affiliatePolicy } from "@/config/affiliate";
 import { company } from "@/config/company";
 import {
   findStoreProduct,
@@ -18,6 +21,7 @@ import {
   storeProductSlugs,
   vatBreakdown,
 } from "@/config/store";
+import { findSellerProductSafe, listSellerReviewsSafe } from "@/lib/seller/service";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -28,7 +32,23 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = findStoreProduct(slug);
-  if (!product) return { title: "상품을 찾을 수 없습니다" };
+  if (!product) {
+    const sellerProduct = await findSellerProductSafe(slug);
+    if (!sellerProduct) return { title: "상품을 찾을 수 없습니다" };
+    const sellerDescription = `${sellerProduct.tagline} · ${formatKrw(sellerProduct.priceKrw)} (VAT 포함) · 셀러 셀프 입점 상품`;
+    return {
+      alternates: { canonical: `/store/${sellerProduct.slug}` },
+      title: sellerProduct.title,
+      description: sellerDescription,
+      robots: sellerProduct.status === "live" ? undefined : { index: false, follow: false },
+      openGraph: {
+        description: sellerDescription,
+        title: `${sellerProduct.title} · BIZAITO 스토어`,
+        type: "website",
+        images: sellerProduct.thumbnailUrl ? [{ url: sellerProduct.thumbnailUrl }] : undefined,
+      },
+    };
+  }
   const description = `${product.subtitle} · ${formatKrw(product.priceKrw)} (VAT 포함) · ${product.delivery}`;
   return {
     alternates: { canonical: `/store/${product.slug}` },
@@ -46,7 +66,28 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function StoreProductPage({ params }: PageProps) {
   const { slug } = await params;
   const product = findStoreProduct(slug);
-  if (!product) notFound();
+  if (!product) {
+    const sellerProduct = await findSellerProductSafe(slug);
+    if (!sellerProduct) notFound();
+    if (sellerProduct.status !== "live") {
+      return (
+        <Container className="py-20 text-center">
+          <p className="text-[11px] font-black tracking-[0.16em] text-[#b45309]">HIDDEN PRODUCT</p>
+          <h1 className="mt-2 text-xl font-black text-[#18243a]">이 상품은 현재 숨김 처리되었습니다</h1>
+          <p className="mx-auto mt-2 max-w-md text-[13px] leading-6 text-[#697386]">
+            {sellerProduct.hiddenReason ?? "판매자 요청 또는 운영 정책에 따라 잠시 내려갔습니다."}
+            <br />
+            판매자 회원은 그대로이며, 다른 상품은 계속 판매됩니다.
+          </p>
+          <Link className="mt-6 inline-flex rounded-xl bg-[#18243a] px-5 py-3 text-[13px] font-bold text-white" href="/store">
+            다른 상품 보기
+          </Link>
+        </Container>
+      );
+    }
+    const sellerReviews = await listSellerReviewsSafe(sellerProduct.slug);
+    return <SellerProductDetail product={sellerProduct} reviews={sellerReviews} />;
+  }
 
   const vat = vatBreakdown(product.priceKrw);
   const isEbook = product.kind === "ebook" || product.kind === "coaching";
@@ -169,6 +210,9 @@ export default async function StoreProductPage({ params }: PageProps) {
               <Link className="mt-3 block text-center text-[11px] font-semibold text-[#697386] underline underline-offset-2 hover:text-[#FF6F0F]" href="/store/refund">
                 환불·청약철회 규정 보기
               </Link>
+              <p className="mt-2 text-center text-[10.5px] leading-4 text-[#8290a8]">
+                입점 수수료 {Math.round(affiliatePolicy.platformFeeRate * 100)}%(PG 포함) · 판매자·BIZAITO에 문의
+              </p>
             </div>
 
             {product.consultationRecommended ? (
@@ -341,6 +385,8 @@ export default async function StoreProductPage({ params }: PageProps) {
             </div>
           </div>
         </section>
+
+        <SellerInquiryChat productSlug={product.slug} productTitle={product.title} />
 
         <div className="mt-8">
           <StoreBusinessInfo />

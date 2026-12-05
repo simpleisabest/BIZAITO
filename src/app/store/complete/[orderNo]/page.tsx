@@ -32,10 +32,19 @@ export default async function StoreCompletePage({ params, searchParams }: PagePr
   const rawMessage = Array.isArray(query.message) ? query.message[0] : query.message;
   const redirectError = rawCode ? rawMessage || `결제가 완료되지 않았습니다. (${rawCode})` : undefined;
   const hasDownload = order.items.some((item) => Boolean(findStoreProductBySku(item.sku)?.filePath));
+  // 결제·다운로드 완료 = 마케터 전환 지점. 요율이 있는 상품만 버튼을 띄운다.
+  const affiliateItem = order.items.find((item) => (findStoreProductBySku(item.sku)?.affiliateRate ?? 0) > 0);
+  const affiliate = affiliateItem
+    ? {
+        rate: findStoreProductBySku(affiliateItem.sku)?.affiliateRate ?? 0,
+        slug: findStoreProductBySku(affiliateItem.sku)?.slug ?? affiliateItem.slug,
+      }
+    : null;
 
   return (
     <div className="min-w-0 bg-[#f7f9fc] pb-16">
       <PaymentResult
+        affiliate={affiliate}
         amountKrw={order.amountKrw}
         buyerEmail={order.buyerEmail}
         hasDownload={hasDownload}

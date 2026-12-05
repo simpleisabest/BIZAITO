@@ -12,6 +12,7 @@ const statusStyles: Record<StoreListing["status"], string> = {
 function listingCtaLabel(listing: StoreListing) {
   if (listing.status === "preparing") return "출시 준비 중";
   if (listing.price.kind === "free") return "무료로 체험";
+  if (listing.purchaseMode === "inquiry") return "구매 문의";
   return "사이트에서 열기";
 }
 
@@ -81,7 +82,14 @@ export function StoreListingCard({ listing }: { listing: StoreListing }) {
             >
               자세히 보기
             </Link>
-            {listing.price.kind === "paid" ? (
+            {listing.price.kind === "paid" && listing.purchaseMode === "inquiry" ? (
+              <Link
+                className="interactive-button inline-flex min-h-10 flex-1 items-center justify-center rounded-xl bg-[#FF6F0F] px-4 py-2 text-[13px] font-black text-white hover:brightness-95"
+                href={listing.href as string}
+              >
+                구매 문의
+              </Link>
+            ) : listing.price.kind === "paid" ? (
               <StoreBuyButton className="min-h-10 flex-1 px-4 py-2 text-[13px]" slug={listing.slug}>
                 구매하기
               </StoreBuyButton>

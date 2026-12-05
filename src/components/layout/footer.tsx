@@ -157,11 +157,7 @@ export function Footer() {
             </div>
             <div className="flex min-w-0 gap-2">
               <dt className="shrink-0 font-semibold text-text-muted">전화</dt>
-              <dd className="min-w-0">
-                <a className="hover:text-primary" href={company.phoneHref}>
-                  {company.phone}
-                </a>
-              </dd>
+              <dd className="min-w-0">{company.phone}</dd>
             </div>
             <div className="flex min-w-0 gap-2">
               <dt className="shrink-0 font-semibold text-text-muted">고객지원</dt>
@@ -172,6 +168,10 @@ export function Footer() {
               </dd>
             </div>
           </dl>
+          <p className="mt-3 border-t border-border pt-3 text-[11px] leading-5 text-text-muted">
+            고객 문의는 이메일 · 카카오톡 채널 ‘비자이토’ · 상품의 1:1 채팅으로만 받습니다. 전화 상담은
+            운영하지 않으며, 위 전화번호는 법적 고지용 표시입니다.
+          </p>
         </div>
 
         <div className="mt-6 flex flex-col gap-2 border-t border-border pt-4 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
