@@ -13,7 +13,11 @@ import {
   type MagazineArticle,
 } from "./magazine";
 
-export const magazineSiteUrl = "https://bizaito.com";
+/**
+ * 사이트 기준 URL. canonical·sitemap과 같은 값이 되도록 NEXT_PUBLIC_SITE_URL을 따른다.
+ * (운영: https://www.bizaito.com, 미설정 시 https://bizaito.com)
+ */
+export const magazineSiteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://bizaito.com";
 
 export type JsonLdValue = Readonly<Record<string, unknown>>;
 
