@@ -130,9 +130,9 @@ test("목록 CollectionPage ItemList는 지금 보이는 글과 순서가 같다
   );
 });
 
-test("sitemap.xml에 모든 /news/[slug]가 들어간다", () => {
+test("sitemap.xml에 모든 /news/[slug]가 들어간다", async () => {
   const siteUrl = "https://bizaito.com";
-  const entries = sitemap();
+  const entries = await sitemap();
   const urls = entries.map((entry) => entry.url);
   assert.equal(new Set(urls).size, urls.length, "사이트맵 URL 중복");
   assert.ok(urls.includes(`${siteUrl}/news`), "/news 없음");

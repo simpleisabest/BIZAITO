@@ -40,7 +40,8 @@
     "db:deploy:test": "node scripts/supabase/deploy-pipeline.mjs deploy:test --dry-run",
     "db:deploy:production": "node scripts/supabase/deploy-pipeline.mjs deploy:production --dry-run",
     "test:sponsor-auction": "node --test scripts/test-sponsor-auction.mjs",
-    "test:universal-i18n": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-universal-i18n.mjs"
+    "test:universal-i18n": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-universal-i18n.mjs",
+    "test:seller-selfserve": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-seller-selfserve.mjs"
   },
   "dependencies": {
     "@portone/browser-sdk": "0.2.1",

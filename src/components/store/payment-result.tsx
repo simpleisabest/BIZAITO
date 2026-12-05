@@ -6,6 +6,8 @@ import Link from "next/link";
 import { formatKrw, storeMeta } from "@/config/store";
 import type { StoreOrderStatus, StorePaymentMode } from "@/lib/store/domain";
 
+import { AffiliateCopyButton } from "./seller-product-actions";
+
 type DownloadInfo = { url: string; expiresAt: string; maxUses: number };
 
 type Props = {
@@ -19,6 +21,8 @@ type Props = {
   paymentId?: string;
   redirectError?: string;
   initialDownload?: DownloadInfo | null;
+  /** 결제 완료 화면에서 '추천 링크 복사'를 띄울 상품·요율. */
+  affiliate?: { slug: string; rate: number } | null;
 };
 
 export function PaymentResult({
@@ -32,6 +36,7 @@ export function PaymentResult({
   paymentId,
   redirectError,
   initialDownload = null,
+  affiliate = null,
 }: Props) {
   const verified = useRef(false);
   const [phase, setPhase] = useState<"checking" | "paid" | "waiting" | "failed">(
@@ -183,6 +188,12 @@ export function PaymentResult({
             <p className="mt-3 rounded-lg bg-[#fef2f2] px-3 py-2 text-[12px] leading-5 text-[#b91c1c]" role="alert">
               {message}
             </p>
+          ) : null}
+
+          {affiliate && affiliate.rate > 0 ? (
+            <div className="mt-4">
+              <AffiliateCopyButton rate={affiliate.rate} slug={affiliate.slug} />
+            </div>
           ) : null}
 
           <div className="mt-6 flex flex-wrap gap-2">

@@ -4,7 +4,9 @@ import { MagazineIndex } from "@/components/news/magazine/magazine-index";
 import { SponsorBanner } from "@/components/sponsor/sponsor-banner";
 import { allMagazineArticles, findMagazineCategory, isMagazineCategoryId, listMagazineArticles, type MagazineCategoryId } from "@/lib/news/magazine";
 import { magazineCollectionSchema } from "@/lib/news/magazine-seo";
+import { buildSellerProductArticle } from "@/lib/news/seller-articles";
 import { jsonLd } from "@/lib/seo/structured-data";
+import { listLiveSellerProducts } from "@/lib/seller/service";
 
 type NewsPageProps = {
   searchParams: Promise<{ category?: string | string[] }>;
@@ -44,9 +46,14 @@ export async function generateMetadata({ searchParams }: NewsPageProps): Promise
 
 export default async function NewsPage({ searchParams }: NewsPageProps) {
   const category = resolveCategory((await searchParams).category);
-  const articles = listMagazineArticles(category);
+  // 셀러가 등록한 상품도 '신상품' 글로 자동 발행되어 매거진 목록에 함께 뜹니다.
+  const sellerArticles = (await listLiveSellerProducts(30)).map(buildSellerProductArticle);
+  const sellerForCategory = category ? sellerArticles.filter((article) => article.category === category) : sellerArticles;
+  const articles = [...sellerForCategory, ...listMagazineArticles(category)];
   const categoryInfo = category ? findMagazineCategory(category) : null;
-  const latestDate = allMagazineArticles[0]?.publishedAt ?? "2026-12-05";
+  const latestDate = [...allMagazineArticles, ...sellerArticles]
+    .map((article) => article.publishedAt)
+    .sort((a, b) => b.localeCompare(a))[0] ?? "2026-12-05";
   const collection = magazineCollectionSchema(articles, {
     categoryLabel: categoryInfo?.label,
     url: category ? `https://bizaito.com/news?category=${category}` : undefined,

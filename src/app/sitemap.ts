@@ -25,12 +25,36 @@ const publicPaths = [
 
 const highPriorityPaths: ReadonlySet<string> = new Set(["/", "/store", "/seller", "/cloudtem", "/studio/ebook"]);
 
-export default function sitemap(): MetadataRoute.Sitemap {
+/** 셀러가 등록한 상품의 상세·신상품 글도 사이트맵에 자동으로 들어간다. */
+async function sellerSitemapEntries(siteUrl: string): Promise<MetadataRoute.Sitemap> {
+  try {
+    const { listLiveSellerProducts } = await import("../lib/seller/service");
+    const products = await listLiveSellerProducts(100);
+    return products.flatMap((product) => [
+      {
+        url: `${siteUrl}/store/${product.slug}`,
+        lastModified: product.updatedAt,
+        changeFrequency: "weekly" as const,
+        priority: 0.7,
+      },
+      {
+        url: `${siteUrl}/news/${product.slug}`,
+        lastModified: product.updatedAt,
+        changeFrequency: "weekly" as const,
+        priority: 0.65,
+      },
+    ]);
+  } catch {
+    return [];
+  }
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://bizaito.com";
   const pages: MetadataRoute.Sitemap = publicPaths.map((path) => ({
     url: `${siteUrl}${path}`,
     changeFrequency: path === "/news" ? "daily" : "weekly",
     priority: path === "/" ? 1 : highPriorityPaths.has(path) ? 0.8 : 0.7,
   }));
-  return [...pages, ...magazineSitemapEntries(siteUrl)];
+  return [...pages, ...magazineSitemapEntries(siteUrl), ...(await sellerSitemapEntries(siteUrl))];
 }
