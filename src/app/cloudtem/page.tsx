@@ -340,7 +340,7 @@ function CloudtemPage() {
               <p className="mt-2">
                 클라우드템은 BIZAITO 패밀리 서비스입니다. 이 페이지의 무료 체험 링크는 BIZAITO의
                 추천(제휴) 링크이며, 링크를 통해 가입하면 BIZAITO에 소정의 수수료가 지급될 수
-                있습니다. 상담은 {company.legalName}({company.representative})이 진행합니다.
+                있습니다. 상담은 {company.legalName} {company.representative} 대표가 진행합니다.
               </p>
               <p className="mt-2">
                 상품 등록과 홍보의 결과는 판매 상품, 시장 상황, 운영 방식에 따라 달라집니다.
