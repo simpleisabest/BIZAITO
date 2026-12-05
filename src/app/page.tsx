@@ -4,6 +4,7 @@ import { SelfServeActions } from "@/components/consult/self-serve-actions";
 import { HeroEcosystemVisual } from "@/components/home/hero-ecosystem-visual";
 import { TrackSelector } from "@/components/home/track-selector";
 import { ProductGrid, ProductTeaser } from "@/components/marketplace/product-card";
+import { SponsorBanner } from "@/components/sponsor/sponsor-banner";
 import { Card, Container } from "@/components/ui";
 import { company } from "@/config/company";
 import {
@@ -120,6 +121,8 @@ function Home() {
           </div>
         </Container>
       </section>
+
+      <SponsorBanner slotId="home-hero" />
 
       <TrackSelector />
 
