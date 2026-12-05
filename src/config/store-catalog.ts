@@ -293,7 +293,7 @@ function marketplaceProductToListing(product: MarketplaceProduct): StoreListing 
 const freeAppListings: readonly StoreListing[] = [
   {
     slug: "sound-talk-talk",
-    name: "사운드 톡톡 (SOUND TALK TALK)",
+    name: "사운드 톡톡",
     nameEn: "SOUND TALK TALK",
     monogram: "ST",
     summary: "6가지 목소리로 듣고 따라 말하는 무료 영어 회화 PWA",
@@ -315,7 +315,7 @@ const freeAppListings: readonly StoreListing[] = [
   },
   {
     slug: "solopaycalc",
-    name: "솔로페이캘크 (SoloPayCalc)",
+    name: "솔로페이캘크",
     nameEn: "SOLO PAY CALC",
     monogram: "SP",
     summary: "미국 프리랜서·1인 사업자를 위한 세금·실수령액 계산기",
@@ -337,7 +337,7 @@ const freeAppListings: readonly StoreListing[] = [
   },
   {
     slug: "aimodelfee",
-    name: "에이아이모델피 (AIModelFee)",
+    name: "에이아이모델피",
     nameEn: "AI MODEL FEE",
     monogram: "AF",
     summary: "LLM API 단가 비교·비용 계산기",
