@@ -1,0 +1,157 @@
+/**
+ * BIZAITO 매거진 구조화 데이터(JSON-LD).
+ *
+ * 화면에 보이는 데이터와 같은 객체에서 만든다. (Article · BreadcrumbList · FAQPage)
+ * 화면에 없는 FAQ나 목차를 코드에만 추가하지 않는다.
+ */
+import {
+  allMagazineArticles,
+  findMagazineCategory,
+  magazineAuthor,
+  magazineCategories,
+  magazinePath,
+  type MagazineArticle,
+} from "./magazine";
+
+export const magazineSiteUrl = "https://bizaito.com";
+
+export type JsonLdValue = Readonly<Record<string, unknown>>;
+
+function absoluteUrl(path: string, siteUrl: string) {
+  return `${siteUrl}${path}`;
+}
+
+/** 글의 대표 URL. canonical·og:url·schema가 모두 이 값을 쓴다. */
+export function magazineArticleUrl(article: MagazineArticle, siteUrl = magazineSiteUrl) {
+  return absoluteUrl(magazinePath(article.slug), siteUrl);
+}
+
+export function magazineArticleSchema(
+  article: MagazineArticle,
+  siteUrl = magazineSiteUrl,
+): JsonLdValue {
+  const category = findMagazineCategory(article.category);
+  const url = magazineArticleUrl(article, siteUrl);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: article.title,
+    description: article.subtitle,
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt,
+    inLanguage: "ko-KR",
+    articleSection: category.label,
+    keywords: article.keywords.join(", "),
+    author: {
+      "@type": "Person",
+      name: article.author,
+      jobTitle: magazineAuthor.role,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "비자이토(BIZAITO)",
+      url: siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/bizaito-logo-transparent.png`,
+      },
+    },
+    isAccessibleForFree: true,
+  };
+}
+
+/** 화면의 빵구름(홈 > 매거진 > 카테고리 > 글)과 같은 순서·이름. */
+export function magazineBreadcrumbSchema(
+  article: MagazineArticle,
+  siteUrl = magazineSiteUrl,
+): JsonLdValue {
+  const category = findMagazineCategory(article.category);
+  const items = [
+    { name: "홈", url: `${siteUrl}/` },
+    { name: "매거진", url: `${siteUrl}/news` },
+    {
+      name: category.label,
+      url: `${siteUrl}/news?category=${encodeURIComponent(category.id)}`,
+    },
+    { name: article.title, url: magazineArticleUrl(article, siteUrl) },
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+/** 화면에 보이는 FAQ와 글자까지 같은 항목만 넣는다. */
+export function magazineFaqSchema(article: MagazineArticle): JsonLdValue {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: article.faq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}
+
+/** 목록 화면용. 지금 보이는 글 목록 그대로 ItemList를 만든다. */
+export function magazineCollectionSchema(
+  articles: readonly MagazineArticle[],
+  options: Readonly<{ categoryLabel?: string; url?: string }> = {},
+  siteUrl = magazineSiteUrl,
+): JsonLdValue {
+  const url = options.url ?? `${siteUrl}/news`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#collection`,
+    url,
+    name: options.categoryLabel
+      ? `비자이토 매거진 · ${options.categoryLabel}`
+      : "비자이토 매거진 · 마케팅 스토리 & AI 비즈니스",
+    inLanguage: "ko-KR",
+    isPartOf: { "@type": "WebSite", name: "BIZAITO", url: siteUrl },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: articles.length,
+      itemListElement: articles.map((article, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: article.title,
+        url: magazineArticleUrl(article, siteUrl),
+      })),
+    },
+  };
+}
+
+/** 카테고리 칩에 쓰는 이름/설명을 한 곳에서 꺼낸다. */
+export function magazineCategoryOptions() {
+  return magazineCategories.map((category) => ({
+    id: category.id,
+    label: category.label,
+    shortLabel: category.shortLabel,
+    description: category.description,
+  }));
+}
+
+/**
+ * sitemap.xml에 넣을 매거진 글 목록. (/news/[slug] 전부)
+ * app/sitemap.ts가 이 함수만 호출하므로, 글을 추가하면 사이트맵도 자동으로 늘어난다.
+ */
+export function magazineSitemapEntries(siteUrl = magazineSiteUrl) {
+  return allMagazineArticles.map((article) => ({
+    url: `${siteUrl}${magazinePath(article.slug)}`,
+    lastModified: article.updatedAt,
+    changeFrequency: "weekly" as const,
+    priority: 0.75,
+  }));
+}

@@ -1,0 +1,134 @@
+import type { MagazineBlock } from "@/lib/news/magazine";
+
+const calloutStyles = {
+  note: {
+    box: "border-sky-200 bg-sky-50/70",
+    label: "text-sky-700",
+    title: "text-sky-950",
+  },
+  tip: {
+    box: "border-emerald-200 bg-emerald-50/70",
+    label: "text-emerald-700",
+    title: "text-emerald-950",
+  },
+  warning: {
+    box: "border-orange-200 bg-orange-50/80",
+    label: "text-orange-700",
+    title: "text-orange-950",
+  },
+} as const;
+
+export function MagazineBlocks({ blocks }: { blocks: readonly MagazineBlock[] }) {
+  return (
+    <>
+      {blocks.map((block, index) => {
+        const key = `${block.type}-${index}`;
+        switch (block.type) {
+          case "paragraph":
+            return (
+              <p className="mt-4 text-[16px] leading-8 text-slate-700 first:mt-0" key={key}>
+                {block.text}
+              </p>
+            );
+          case "list":
+            return block.ordered ? (
+              <ol className="mt-4 list-decimal space-y-3 pl-5 text-[16px] leading-8 text-slate-700 marker:font-black marker:text-orange-600" key={key}>
+                {block.items.map((item) => (
+                  <li className="pl-1" key={item}>
+                    {item}
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <ul className="mt-4 space-y-3 text-[16px] leading-8 text-slate-700" key={key}>
+                {block.items.map((item) => (
+                  <li className="relative pl-5" key={item}>
+                    <span aria-hidden="true" className="absolute left-0 top-[0.85rem] size-1.5 rounded-full bg-orange-500" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            );
+          case "checklist":
+            return (
+              <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-5" key={key}>
+                {block.title && (
+                  <p className="text-xs font-black tracking-[0.14em] text-slate-500">
+                    {block.title}
+                  </p>
+                )}
+                <ul className={`space-y-2.5 ${block.title ? "mt-4" : ""}`}>
+                  {block.items.map((item) => (
+                    <li className="flex gap-3 text-sm leading-6 text-slate-700" key={item}>
+                      <span
+                        aria-hidden="true"
+                        className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md border border-emerald-300 bg-emerald-50 text-[11px] font-black text-emerald-700"
+                      >
+                        ✓
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          case "table":
+            return (
+              <figure className="mt-6" key={key}>
+                {block.caption && (
+                  <figcaption className="mb-2 text-xs font-bold text-slate-500">
+                    {block.caption}
+                  </figcaption>
+                )}
+                <div className="overflow-x-auto rounded-2xl border border-slate-200">
+                  <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
+                    <thead>
+                      <tr className="bg-slate-50">
+                        {block.head.map((cell) => (
+                          <th
+                            className="border-b border-slate-200 px-4 py-3 text-xs font-black text-slate-600"
+                            key={cell}
+                            scope="col"
+                          >
+                            {cell}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {block.rows.map((row, rowIndex) => (
+                        <tr className={rowIndex % 2 === 1 ? "bg-slate-50/40" : "bg-white"} key={row.join("|")}>
+                          {row.map((cell, cellIndex) => (
+                            <td
+                              className={`border-b border-slate-100 px-4 py-3 align-top leading-6 ${
+                                cellIndex === 0 ? "font-bold text-slate-900" : "text-slate-600"
+                              }`}
+                              key={`${cellIndex}-${cell}`}
+                            >
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </figure>
+            );
+          case "callout": {
+            const style = calloutStyles[block.tone];
+            return (
+              <aside className={`mt-5 rounded-2xl border p-5 ${style.box}`} key={key}>
+                <p className={`text-[10px] font-black tracking-[0.18em] ${style.label}`}>
+                  {block.tone === "warning" ? "주의" : block.tone === "tip" ? "팁" : "확인"}
+                </p>
+                <p className={`mt-2 text-sm font-black ${style.title}`}>{block.title}</p>
+                <p className="mt-2 text-sm leading-7 text-slate-700">{block.text}</p>
+              </aside>
+            );
+          }
+        }
+      })}
+    </>
+  );
+}
