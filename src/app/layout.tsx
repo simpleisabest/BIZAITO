@@ -43,6 +43,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: { type: "website", siteName: "BIZAITO", title: "BIZAITO | AI Business Platform", description: "BIZAITO AI Business Platform" },
   twitter: { card: "summary_large_image", title: "BIZAITO | AI Business Platform", description: "BIZAITO AI Business Platform" },
+  // Search Console ownership for bizaito.com. GA4 (G-PNS7S2W46P) is wired through
+  // src/lib/pixel/external.ts and still loads only after analytics consent.
+  verification: { google: "zbncMKizlw8qpzA_Y7dSGXr01WsHIHtzrh2qY7YMnkE" },
   icons: { icon: "/icons/bizaito-favicon.svg" },
 };
 

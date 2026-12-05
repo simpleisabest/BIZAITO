@@ -18,6 +18,14 @@ type PixelWindow = Window & {
 
 export type ExternalPixelConfig = Readonly<{ meta: string | null; ga4: string | null }>;
 
+/**
+ * GA4 property for bizaito.com. The measurement id ships with the app so the
+ * analytics stream is connected without extra deployment configuration; the
+ * loader still refuses to create a script until the visitor consents to
+ * analytics (fail-closed, see ./consent).
+ */
+export const SITE_GA4_MEASUREMENT_ID = "G-PNS7S2W46P";
+
 export function externalPixelConfig(
   metaValue: string | undefined = process.env.NEXT_PUBLIC_META_PIXEL_ID,
   gaValue: string | undefined = process.env.NEXT_PUBLIC_GA_ID,
@@ -83,9 +91,18 @@ function ensureGa4(config: ExternalPixelConfig): boolean {
   return true;
 }
 
+/** 사이트 기본값(GA4)까지 포함한 실제 설정. 동의 판단은 호출부가 한다. */
+export function resolvedExternalPixelConfig(
+  metaValue: string | undefined = process.env.NEXT_PUBLIC_META_PIXEL_ID,
+  gaValue: string | undefined = process.env.NEXT_PUBLIC_GA_ID,
+): ExternalPixelConfig {
+  const config = externalPixelConfig(metaValue, gaValue);
+  return Object.freeze({ meta: config.meta, ga4: config.ga4 ?? SITE_GA4_MEASUREMENT_ID });
+}
+
 /** 동의 상태에 맞는 외부 픽셀만 준비한다. 동의가 없으면 아무것도 로드하지 않는다. */
 export function loadExternalPixels(consent: PixelConsentState): ExternalPixelConfig {
-  const config = externalPixelConfig();
+  const config = resolvedExternalPixelConfig();
   if (consent.advertising) ensureMeta(config);
   if (consent.analytics) ensureGa4(config);
   return config;
@@ -105,7 +122,7 @@ const ga4EventNames: Readonly<Record<PixelEventName, string>> = Object.freeze({
 export function trackExternalPixel(event: PixelEventName, path: string, consent: PixelConsentState): void {
   const target = pixelWindow();
   if (!target) return;
-  const config = externalPixelConfig();
+  const config = resolvedExternalPixelConfig();
 
   if (consent.advertising && config.meta && typeof target.fbq === "function") {
     target.fbq("track", event === "signup_complete" ? "CompleteRegistration" : event === "signup_start" || event === "lead" ? "Lead" : event === "page_view" ? "PageView" : "ViewContent", { path });
