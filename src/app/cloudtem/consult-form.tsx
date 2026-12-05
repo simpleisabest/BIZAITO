@@ -51,6 +51,7 @@ function buildMessage(state: FormState) {
     `쇼핑몰 상태: ${labelOf(storeStatusOptions, state.storeStatus)}`,
     `관심 범위: ${labelOf(interestOptions, state.interest)}`,
     state.note.trim() ? `남기실 말: ${state.note.trim()}` : "",
+    "개인정보 수집·이용 동의: 예",
     "",
     "무료(0원) 체험부터 시작하고 싶습니다. 상담 가능한 시간을 알려주세요.",
   ]
@@ -133,7 +134,7 @@ export function CloudtemConsultForm() {
               rel="noopener noreferrer"
               target="_blank"
             >
-              카카오톡 채널에 붙여넣기
+              카카오톡 채널 열기
             </a>
             <button
               className="interactive-button inline-flex min-h-12 flex-1 items-center justify-center rounded-[var(--radius-button)] border border-border-strong bg-surface px-5 py-3 text-sm font-semibold text-foreground hover:bg-surface-subtle"
