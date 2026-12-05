@@ -1,5 +1,4 @@
 import type { SponsorSlot } from "./contracts";
-import { company } from "@/config/company";
 import { cloudtemReferralUrl } from "@/config/family-sites";
 
 /**
@@ -20,12 +19,12 @@ export const sponsorSlots: readonly SponsorSlot[] = [
     reservePriceKrw: 100_000,
     estimatedMonthlyViews: 30_000,
     houseAd: {
-      serviceName: "오토디비 마스터",
-      label: "BIZAITO 자체 광고",
-      title: "오토디비 마스터 · 무인 고객 DB 구축 가이드",
-      body: "광고비 없이 잠재고객 DB를 모으고 자동으로 후속 안내까지 보내는 방법을 정리한 전자책입니다.",
-      href: company.kakaoChannelUrl,
-      affiliate: false,
+      serviceName: "클라우드템",
+      label: "BIZAITO 제휴 광고",
+      title: "클라우드템 AI 쇼핑몰 · 상품등록과 홍보를 AI가 대신",
+      body: "상품 등록부터 상세페이지·홍보 문구까지 AI가 만들어 주는 쇼핑몰. 무료로 시작할 수 있습니다.",
+      href: cloudtemReferralUrl,
+      affiliate: true,
     },
     enabled: true,
   },
