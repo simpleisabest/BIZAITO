@@ -49,7 +49,7 @@ export function MemberOnlyChatModal({ onClose, open }: MemberOnlyChatModalProps)
           </h2>
           <p id="member-chat-description" className="mt-4 text-sm leading-7 text-text-secondary sm:text-base">
             회원가입 후 BIZAITO AI와 대화하고 AI 도구, 전문가, 교육, 프로젝트,
-            MARKET 정보를 더 편리하게 찾아보세요.
+            STORE 정보를 더 편리하게 찾아보세요.
           </p>
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <Link

@@ -6,12 +6,26 @@
  *
  * 상품을 추가·수정할 때는
  * 1) sku·slug 중복 확인
- * 2) priceKrw 확정값 반영
- * 3) 상세 6블록(summary·toc·preview·audience·includes·refundPolicy) 채우기
+ * 2) priceKrw 확정값 반영 (0원 또는 9,900원 이상)
+ * 3) category 지정 — /store 카테고리 섹션은 이 값으로 자동 진열된다
+ * 4) 상세 6블록(summary·toc·preview·audience·includes·refundPolicy) 채우기
  * 를 지킨다.
  */
 
+import type { StoreCategoryId } from "./store-categories";
+
 export type StoreProductKind = "ebook" | "coaching" | "service" | "academy";
+
+/**
+ * 사전 캐싱용 다국어 문안(70개 언어 확장 대비).
+ *
+ * 조회 시 번역 API를 부르지 않고, 언어 코드 키로 꺼내 쓴다(런타임 비용 0원).
+ * 값이 없는 언어는 한국어(title·shortTitle·subtitle·summary)로 폴백한다.
+ */
+export type StoreTranslation = {
+  title: string;
+  summary: string;
+};
 
 export type StorePreviewImage = {
   src: string;
@@ -36,6 +50,8 @@ export type StoreProduct = {
   shortTitle: string;
   subtitle: string;
   kind: StoreProductKind;
+  /** /store 진열 카테고리. (src/config/store-categories.ts) */
+  category: StoreCategoryId;
   badge: string;
   highlight: boolean;
   /** VAT 포함 총액(원). */
@@ -56,6 +72,15 @@ export type StoreProduct = {
   refundPolicy: StoreRefundPolicy;
   purchaseNote: string;
   consultationRecommended: boolean;
+  /**
+   * 최신순 정렬 기준(YYYY-MM-DD). 카탈로그에 마지막으로 반영한 날짜다.
+   * 확인된 값이 없으면 스토어 개시일(2026-12-05)을 쓴다.
+   */
+  publishedAt: string;
+  /** 인기순 정렬 기준(0~100, 사람이 정한 큐레이션 점수). */
+  popularity: number;
+  /** 미리 캐싱된 다국어 문안. 없으면 한국어로 폴백한다. */
+  translations?: Record<string, StoreTranslation>;
 };
 
 const ebookRefund: StoreRefundPolicy = {
@@ -159,6 +184,7 @@ export const storeProducts: readonly StoreProduct[] = [
     shortTitle: "오토디비 마스터 세트",
     subtitle: "광고는 켰는데 DB가 안 남는 1인 사업자를 위한 4부 20장",
     kind: "ebook",
+    category: "ebook",
     badge: "추천 기본",
     highlight: true,
     priceKrw: 39000,
@@ -193,6 +219,20 @@ export const storeProducts: readonly StoreProduct[] = [
     purchaseNote:
       "비회원으로 구매할 수 있습니다. 결제 화면에서 청약철회 제한 고지에 동의해야 결제가 진행됩니다.",
     consultationRecommended: false,
+    publishedAt: "2026-12-05",
+    popularity: 96,
+    translations: {
+      en: {
+        title: "AutoDB Master — Complete Ebook Set",
+        summary:
+          "A four-part, 20-chapter field guide for solo operators who run ads but lose the leads: gather people with Meta ads, keep them in one central database, then let your Kakao channel and store take payment and delivery automatically.",
+      },
+      ja: {
+        title: "オートDBマスター — 電子書籍セット",
+        summary:
+          "広告は回しているのに見込み客が残らない個人事業主のための全4部20章。Meta広告で集客し、中央DBに残し、カカオチャンネルとストアで決済・配信まで自動化する手順をまとめました。",
+      },
+    },
   },
   {
     sku: "AUTODB-2026-COACH",
@@ -201,6 +241,7 @@ export const storeProducts: readonly StoreProduct[] = [
     shortTitle: "전자책 + 30분 진단",
     subtitle: "책의 순서를 내 계정에 대입해 보는 30분 화면 점검",
     kind: "coaching",
+    category: "ebook",
     badge: "진단 포함",
     highlight: false,
     priceKrw: 99000,
@@ -234,6 +275,20 @@ export const storeProducts: readonly StoreProduct[] = [
     purchaseNote:
       "진단 일정은 결제 순서대로 안내합니다. 일정 확정 전에는 전액 환불됩니다.",
     consultationRecommended: false,
+    publishedAt: "2026-12-05",
+    popularity: 78,
+    translations: {
+      en: {
+        title: "AutoDB Master + 30-minute 1:1 review",
+        summary:
+          "The ebook set plus a 30-minute screen review: find where your ad account, form, database and channel break, and leave with two tasks for the next two weeks.",
+      },
+      ja: {
+        title: "オートDBマスター＋30分1対1診断",
+        summary:
+          "電子書籍セットに30分の画面診断を追加。広告アカウント・フォーム・DB・チャンネルのどこが途切れているかを確認し、次の2週間の課題を2つに絞ります。",
+      },
+    },
   },
   {
     sku: "AUTODB-2026-FUNNEL",
@@ -242,6 +297,7 @@ export const storeProducts: readonly StoreProduct[] = [
     shortTitle: "퍼널·DB 세팅 대행",
     subtitle: "랜딩·폼·DB·문자까지, 결제와 전달이 자동으로 도는 동선 한 벌",
     kind: "service",
+    category: "automation",
     badge: "세팅 대행",
     highlight: false,
     priceKrw: 600000,
@@ -285,6 +341,20 @@ export const storeProducts: readonly StoreProduct[] = [
     purchaseNote:
       "고가 상품은 상담 후 계약·분납도 가능합니다. 결제 전에 카카오톡 상담을 권합니다.",
     consultationRecommended: true,
+    publishedAt: "2026-12-05",
+    popularity: 64,
+    translations: {
+      en: {
+        title: "Funnel page + lead capture and auto-send setup",
+        summary:
+          "We build one custom funnel page, connect the form to a central database, and set up day 1/3/7 messages so payment and delivery run on their own.",
+      },
+      ja: {
+        title: "ファネルページ＋リード獲得・自動配信の構築代行",
+        summary:
+          "専用ファネルページを1本制作し、フォームから入った見込み客を中央DBに貯めて1・3・7日の自動配信までつなぎます。",
+      },
+    },
   },
   {
     sku: "AUTODB-2026-ACADEMY",
@@ -293,6 +363,7 @@ export const storeProducts: readonly StoreProduct[] = [
     shortTitle: "1인 자동화 창업반",
     subtitle: "4주 동안 내 상품으로 광고·DB·판매 동선을 직접 완성하는 과정",
     kind: "academy",
+    category: "education",
     badge: "4주 과정",
     highlight: false,
     priceKrw: 1900000,
@@ -335,6 +406,20 @@ export const storeProducts: readonly StoreProduct[] = [
     purchaseNote:
       "1,900,000원은 상담·계약·분납으로 진행할 수 있습니다. 결제 전 카카오톡 상담을 먼저 권합니다.",
     consultationRecommended: true,
+    publishedAt: "2026-12-05",
+    popularity: 58,
+    translations: {
+      en: {
+        title: "Solo Automation Founders Course",
+        summary:
+          "Four weeks of live classes and 1:1 setup coaching to finish the ad, database, store and auto-send flow for your own product.",
+      },
+      ja: {
+        title: "ひとり自動化創業クラス",
+        summary:
+          "4週間のライブ講義と1対1の構築コーチングで、自分の商品の広告・DB・ストア・自動配信の流れを完成させます。",
+      },
+    },
   },
 ] as const;
 
@@ -369,3 +454,20 @@ export function findStoreProductBySku(sku: string): StoreProduct | undefined {
 }
 
 export const storeProductSlugs = storeProducts.map((product) => product.slug);
+
+/**
+ * 언어 코드에 맞는 문안을 돌려준다(70개 언어 확장 대비).
+ *
+ * 사전 캐싱된 `translations`에 값이 없으면 한국어 원문을 그대로 쓴다.
+ * 조회 시 번역 API를 호출하지 않으므로 언어를 늘려도 런타임 비용은 0원이다.
+ */
+export function localizeStoreProduct(
+  product: StoreProduct,
+  locale = "ko",
+): { title: string; summary: string; localized: boolean } {
+  if (locale !== "ko") {
+    const cached = product.translations?.[locale];
+    if (cached) return { ...cached, localized: true };
+  }
+  return { title: product.title, summary: product.summary, localized: locale === "ko" };
+}

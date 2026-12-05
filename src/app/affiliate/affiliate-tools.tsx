@@ -190,7 +190,7 @@ export function AffiliateSimulator() {
             </button>
             <a
               className="interactive-button inline-flex min-h-9 items-center rounded-[var(--radius-button)] border border-primary bg-primary px-3 text-[11px] font-bold text-white hover:bg-primary-hover"
-              href={`/market?product=${slug}&ref=${code.trim().toUpperCase()}`}
+              href={`/store?product=${slug}&ref=${code.trim().toUpperCase()}`}
             >
               내 링크로 열어보기
             </a>

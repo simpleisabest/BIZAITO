@@ -386,8 +386,8 @@ export default function CloudtemPage() {
               <p className="mt-2">
                 상품 등록과 홍보의 결과는 판매 상품, 시장 상황, 운영 방식에 따라 달라집니다.
                 BIZAITO는 매출이나 수익을 보장하지 않습니다.{" "}
-                <Link className="font-semibold text-[#0369a1] hover:underline" href="/market">
-                  MARKET에서 다른 솔루션도 확인하기
+                <Link className="font-semibold text-[#0369a1] hover:underline" href="/store">
+                  STORE에서 다른 솔루션도 확인하기
                 </Link>
               </p>
             </div>

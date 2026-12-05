@@ -9,9 +9,13 @@
 
 ## 2. 한 줄 포지셔닝
 
-> **BIZAITO는 AI 전문 채널이자 SaaS 마켓이다.**
-> AI 뉴스로 유입을 만들고, 전문가가 SaaS를 등록하면 AI가 상세페이지를 만들고,
-> 회원은 가입 후 구매한다.
+> **BIZAITO는 AI 전문 채널이자 디지털 스토어다.**
+> AI 뉴스로 유입을 만들고, 전문가가 전자책·AI 에이전트·SaaS·PWA·강의를 등록하면
+> AI가 상세페이지를 만들고, 회원은 가입 후 구매한다.
+
+> **2026-12-05 개정:** 대표님 확정에 따라 `/market`을 `/store`로 통합했다. 스토어는 구글
+> 플레이스토어형 오픈 쇼핑몰이며, 아래 표의 MARKET은 모두 STORE로 읽는다. 상세는
+> `docs/project-reference/STORE_CATALOG_2026.md`를 따른다.
 
 기존 PRD의 IA(HOME · PRO · TOOLS · NEWS · ACADEMY · BADGES · PROJECTS · SEARCH · ADMIN,
 후속 MARKET · BILLING)는 유지한다. 달라지는 것은 **MARKET을 "후속 확장"이 아니라 첫 화면의
@@ -75,7 +79,7 @@
 |---|---|---|
 | **NEWS** | 전 세계 AI 뉴스 + 좋은 SaaS 소개·비교. 레이더 수집과 SEO/GEO/AEO 유입. | 채널 소개 띠와 레이더 파이프라인 표시(`news-channel-intro.tsx`). 목록 본문은 기존 파일럿/데모 데이터 유지. |
 | **ACADEMY** | 클라우드템 중심 커머스 자동화 + AI 바이브 코딩 중심 교육. | 두 트랙 소개와 학습 흐름(과정→레슨→진도→평가→배지) 표시. 수강·결제는 준비 중. |
-| **MARKET** | 전문가가 쉽게 SaaS를 등록하고, AI가 상세페이지를 자동 생성해 판매하는 SaaS 마켓. | 카탈로그·카테고리·상품 카드·셀러 흐름·입점 안내(`/market`, `/seller`). 결제·정산은 준비 중 표시. |
+| **STORE** | 전문가가 전자책·AI 에이전트·SaaS·PWA·강의를 등록하고, AI가 상세페이지를 자동 생성해 판매하는 디지털 스토어. | 통합 검색·가격 필터·정렬·카테고리 자동 진열(`/store`), 전자책 결제·즉시 다운로드(포트원 V2), 셀러 흐름·입점 안내(`/seller`). 외부 셀러 결제·정산은 준비 중. |
 | **TOOLS** | PRD 정의 그대로. 도구 목록·카테고리·검색, 공식 URL·가격 유형·제공 기업 표시, 운영자 검토 후 공개. | 검색·목록·가격 유형·제공 기업 표시. 등록 화면은 준비 중. |
 | **PRO** | 전문가 등록 → 검증 → 공개 → 의뢰·매칭. | 분야·절차·등록 항목 안내. 등록 화면 준비 중, 상담 접수. |
 | **PROJECTS** | 의뢰 정리 → 전문가 매칭 → 진행 → 완료. | 의뢰 유형·절차 안내. 등록 화면 준비 중, 상담 접수. |
@@ -95,8 +99,8 @@
 | NEWS 데이터·기자 파이프라인 | 구현(도구) | `supabase/migrations/20260830120000_news_reporter_reward_audit_foundation.sql`, `src/lib/news/pipeline.ts` |
 | NEWS 공개 목록 | 데모 데이터 | `src/components/news/news-portal.tsx` (`DEMO DATA` 표시) |
 | 뉴스 수집 스케줄러(제네시스) | 스켈레톤 | `scripts/run-news-genesis.mjs`, `src/lib/news/genesis.ts` |
-| MARKET 상품·가격·주문 테이블 | 미구현 | `supabase/migrations`에 products/orders 없음 |
-| MARKET 카탈로그 화면 | 구현(정적 설정) | `src/config/marketplace.ts`, `/market` |
+| 판매자 상품·가격 테이블 | 미구현 | BIZAITO 자체 상품은 `src/config/store.ts` 정본. Supabase products/orders 테이블은 없음 |
+| STORE 카탈로그 화면 | 구현(정적 설정) | `src/config/store-catalog.ts`, `/store` |
 | 셀러 SaaS 등록 화면 | 미구현 | `/seller`는 안내·사전 신청만 |
 | AI 상세페이지 자동 생성 | 미구현 | AI 기사 작성 도구(`src/lib/reporter-ai-writing`)만 존재 |
 | 결제(PG)·환불·정산 | 미구현 | `package.json`에 결제 SDK 없음, 아키텍처 문서만 존재 |
@@ -107,8 +111,8 @@
 
 | 단계 | 범위 | 선행 조건 |
 |---|---|---|
-| A. 첫 화면·스토어 UX (이번 PR) | 2-트랙 진입, MARKET 카탈로그, NEWS 채널 소개, ACADEMY·PRO·PROJECTS·TOOLS 안내, 사업자 푸터, 플로팅 상담 | 없음 |
-| B. MARKET 데이터 모델 | `products`, `prices`, `product_media`, 공개 상태, RLS, 운영자 검토 | A 승인, 카탈로그 운영 방식 확정 |
+| A. 첫 화면·스토어 UX (이번 PR) | 2-트랙 진입, STORE 카탈로그, NEWS 채널 소개, ACADEMY·PRO·PROJECTS·TOOLS 안내, 사업자 푸터, 플로팅 상담 | 없음 |
+| B. STORE 데이터 모델 | `products`, `prices`, `product_media`, 공개 상태, RLS, 운영자 검토 | A 승인, 카탈로그 운영 방식 확정 |
 | C. 셀러 등록 + AI 상세페이지 | 등록 폼·검증·초안 생성·셀러 편집·검토·공개 | B, AI 호출 비용·보안 검토, `OPENAI_API_KEY` 운영 설정 |
 | D. 뉴스 레이더 자동화 | 소스 어댑터(API·RSS), 중복 제거, 팩트체크 게이트, 발행 스케줄, SEO/GEO/AEO 검수 | C와 독립적으로 착수 가능. 수집 권리·robots 검토 |
 | E. 결제·정산 | Payment Domain, PortOne V2 Sandbox, 서버 검증·Webhook, 취소·환불, ADMIN Payment Center | 사업자 계약, PG 심사, 약관·환불 정책 확정 |

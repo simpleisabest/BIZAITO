@@ -41,7 +41,7 @@ export const familySites: readonly FamilySite[] = [
     name: "비자이토",
     nameEn: "BIZAITO",
     url: "https://bizaito.com",
-    summary: "AI 전문 채널 · SaaS 마켓 (지금 보시는 사이트)",
+    summary: "AI 전문 채널 · 디지털 스토어 (지금 보시는 사이트)",
     tag: "본 사이트",
     status: "live",
   },

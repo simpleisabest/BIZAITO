@@ -7,11 +7,8 @@ import { ProductGrid, ProductTeaser } from "@/components/marketplace/product-car
 import { SponsorBanner } from "@/components/sponsor/sponsor-banner";
 import { Card, Container } from "@/components/ui";
 import { company } from "@/config/company";
-import {
-  featuredProducts,
-  marketplaceCategories,
-  marketplaceProducts,
-} from "@/config/marketplace";
+import { featuredProducts, marketplaceProducts } from "@/config/marketplace";
+import { storeCategories } from "@/config/store-categories";
 
 const challengeEntries = [
   { label: "센터장", href: "/challenge-preview/center-manager", tone: "bg-[#edf2ff] text-[#315dff]" },
@@ -44,8 +41,8 @@ const newsEngineCards = [
     description:
       "뉴스를 읽다가 자연스럽게 도구를 비교하고 스토어로 이동합니다. 기사와 SaaS 정보가 같은 분류로 연결됩니다.",
     points: ["분야별 SaaS 비교", "기사 → 도구 → 스토어 연결", "출처와 가격 유형 표시"],
-    href: "/market",
-    cta: "MARKET 보기",
+    href: "/store",
+    cta: "STORE 보기",
   },
 ] as const;
 
@@ -91,9 +88,9 @@ function Home() {
               <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
                 <Link
                   className="interactive-button inline-flex min-h-12 w-full items-center justify-center rounded-[var(--radius-button)] border border-primary bg-primary px-6 py-3 text-base font-semibold text-white shadow-sm hover:bg-primary-hover sm:w-auto"
-                  href="/market"
+                  href="/store"
                 >
-                  MARKET 둘러보기
+                  STORE 둘러보기
                 </Link>
                 <Link
                   className="interactive-button inline-flex min-h-12 w-full items-center justify-center rounded-[var(--radius-button)] border border-border-strong bg-surface px-6 py-3 text-base font-semibold text-foreground hover:bg-surface-subtle sm:w-auto"
@@ -208,18 +205,18 @@ function Home() {
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="min-w-0">
-              <p className="text-xs font-bold tracking-[0.18em] text-[#c2410c]">BIZAITO MARKET</p>
+              <p className="text-xs font-bold tracking-[0.18em] text-[#c2410c]">BIZAITO STORE</p>
               <h2 id="store-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-                AI SaaS 스토어
+                무료부터 유료까지, 디지털 스토어
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-text-secondary sm:text-base">
-                플레이스토어처럼 탐색하고, 필요한 솔루션은 바로 이용합니다. 지금은 BIZAITO가 직접
-                운영하는 대표 솔루션을 공개하고, 외부 SaaS 입점을 준비하고 있습니다.
+                전자책·AI 에이전트·SaaS·PWA·강의를 카테고리와 검색으로 찾습니다. 무료 상품은 바로
+                체험하고, 유료 상품은 결제 확인 후 바로 받습니다.
               </p>
             </div>
             <Link
               className="interactive-button inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-button)] border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-foreground hover:bg-surface-subtle"
-              href="/market"
+              href="/store"
             >
               전체 스토어 보기
               <span aria-hidden="true">→</span>
@@ -227,11 +224,11 @@ function Home() {
           </div>
 
           <ul className="mt-6 flex flex-wrap gap-2">
-            {marketplaceCategories.map((category) => (
+            {storeCategories.map((category) => (
               <li key={category.id}>
                 <Link
                   className="interactive-button inline-flex min-h-9 items-center rounded-full border border-border bg-surface-subtle px-3.5 py-1.5 text-xs font-semibold text-text-secondary hover:border-primary/30 hover:text-primary"
-                  href={`/market?category=${category.id}`}
+                  href={`/store?category=${category.id}`}
                 >
                   {category.label}
                 </Link>
@@ -381,7 +378,7 @@ function Home() {
             </h2>
             <p className="mt-3 text-sm leading-6 text-text-secondary sm:text-base">
               PRO는 전문가 프로필과 검증, PROJECTS는 의뢰와 매칭을 맡습니다. 등록한 전문가는
-              MARKET에서 자신의 SaaS를 판매하는 셀러가 될 수 있습니다.
+              STORE에서 자신의 SaaS를 판매하는 셀러가 될 수 있습니다.
             </p>
           </div>
 

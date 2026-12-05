@@ -14,7 +14,7 @@ export type FooterNavigationGroup = Readonly<{
 
 export const publicServiceNavigation = {
   home: { id: "home", label: "HOME", href: "/" },
-  market: { id: "market", label: "MARKET", href: "/market" },
+  store: { id: "store", label: "STORE", href: "/store" },
   news: { id: "news", label: "NEWS", href: "/news" },
   tools: { id: "tools", label: "TOOLS", href: "/tools" },
   pro: { id: "pro", label: "PRO", href: "/pro" },
@@ -32,11 +32,11 @@ export type PublicServiceId = keyof typeof publicServiceNavigation;
 
 /**
  * 공개 상단 메뉴.
- * MARKET을 첫 자리에 두어 "SaaS 마켓"이라는 현재 포지셔닝을 먼저 보여준다.
+ * STORE를 첫 자리에 두어 "모두의 디지털 스토어"라는 포지셔닝을 먼저 보여준다.
  * /ai-sales, /physical-ai는 foundation preview 경로로 남아 있고 푸터·사이트맵에서 접근한다.
  */
 export const mainNavigation = [
-  { ...publicServiceNavigation.market, emphasis: "primary" as const },
+  { ...publicServiceNavigation.store, emphasis: "primary" as const },
   publicServiceNavigation.news,
   publicServiceNavigation.tools,
   publicServiceNavigation.pro,

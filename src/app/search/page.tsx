@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 const categoryOrder: readonly PublicSearchCategory[] = [
-  "MARKET",
+  "STORE",
   "NEWS",
   "TOOLS",
   "PRO",
@@ -26,7 +26,7 @@ const categoryOrder: readonly PublicSearchCategory[] = [
 ];
 
 const categoryStyles: Record<PublicSearchCategory, string> = {
-  MARKET: "border-orange-200 bg-orange-50 text-orange-700",
+  STORE: "border-orange-200 bg-orange-50 text-orange-700",
   TOOLS: "border-blue-200 bg-blue-50 text-blue-700",
   NEWS: "border-cyan-200 bg-cyan-50 text-cyan-700",
   ACADEMY: "border-purple-200 bg-purple-50 text-purple-700",

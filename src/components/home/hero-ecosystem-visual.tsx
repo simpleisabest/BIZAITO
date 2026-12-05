@@ -28,7 +28,7 @@ const ecosystemSteps = [
     badge: "bg-[#f5f3ff] text-[#7c3aed]",
   },
   {
-    name: "MARKET",
+    name: "STORE",
     description: "SaaS 등록 · AI 상세페이지 · 판매",
     phase: "BUSINESS",
     accent: "bg-[#f97316]",

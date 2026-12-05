@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const supportRoutes = [
   {
     title: "이용 방법 · 자주 묻는 질문",
-    description: "회원가입, MARKET, 클라우드템, 전자책, 제휴, 계정까지 스스로 확인합니다.",
+    description: "회원가입, STORE, 클라우드템, 전자책, 제휴, 계정까지 스스로 확인합니다.",
     href: "/faq",
     cta: "FAQ 보기",
   },

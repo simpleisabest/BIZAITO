@@ -33,7 +33,7 @@ const tracks = [
     badge: "AI VIBE CODING TRACK",
     title: "AI 바이브 코딩으로 만드는 웹·앱",
     summary:
-      "프라임코딩랩의 실전 과정으로 기획, 화면, 배포까지 AI와 함께 완성합니다. 만든 결과물은 MARKET에서 판매로 이어갈 수 있습니다.",
+      "프라임코딩랩의 실전 과정으로 기획, 화면, 배포까지 AI와 함께 완성합니다. 만든 결과물은 STORE에서 판매로 이어갈 수 있습니다.",
     points: [
       "요구사항 정리 → 화면 설계",
       "AI와 함께 구현하고 배포",
@@ -66,7 +66,7 @@ export default function AcademyPage() {
             </h1>
             <p className="mt-5 text-base leading-7 text-text-secondary sm:text-lg sm:leading-8">
               ACADEMY는 클라우드템 커머스 자동화와 AI 바이브 코딩을 중심으로 구성합니다. 배운
-              내용은 PRO 활동과 MARKET 판매로 이어집니다.
+              내용은 PRO 활동과 STORE 판매로 이어집니다.
             </p>
             <div className="mt-7">
               <SelfServeActions
@@ -151,9 +151,9 @@ export default function AcademyPage() {
           <div className="mt-8 flex flex-wrap gap-2">
             <Link
               className="interactive-button inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-button)] border border-primary bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover"
-              href="/market"
+              href="/store"
             >
-              MARKET 둘러보기
+              STORE 둘러보기
               <span aria-hidden="true">→</span>
             </Link>
             <Link
