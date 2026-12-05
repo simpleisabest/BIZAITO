@@ -902,3 +902,8 @@ body {
     animation: none;
   }
 }
+
+/* 스토어 바텀시트 배경 잠금: 전역 button 둥글림 규칙을 무시하고 화면을 꽉 채운다. */
+button.store-sheet-backdrop {
+  border-radius: 0 !important;
+}

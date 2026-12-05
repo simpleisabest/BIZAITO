@@ -203,7 +203,7 @@ export function StorePurchaseProvider({
         <div className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center">
           <button
             aria-label="옵션 선택 닫기"
-            className="absolute inset-0 cursor-default bg-black/55"
+            className="store-sheet-backdrop absolute inset-0 cursor-default bg-black/55"
             onClick={closeSheet}
             type="button"
           />
@@ -246,7 +246,7 @@ export function StorePurchaseProvider({
                   }}
                   value=""
                 >
-                  <option value="">옵션을 선택하세요</option>
+                  <option value="">{draft.length > 0 ? "다른 옵션 추가…" : "옵션을 선택하세요"}</option>
                   {catalog.map((item) => (
                     <option key={item.sku} value={item.sku}>
                       {item.shortTitle} — {formatKrw(item.priceKrw)}
