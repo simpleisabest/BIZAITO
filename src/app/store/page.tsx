@@ -258,6 +258,8 @@ export default async function StorePage({ searchParams }: StorePageProps) {
             </Link>
             {storeCategories.map((item) => {
               const isActive = category === item.id;
+              // 지금 가격 탭에 상품이 없는 카테고리는 숨긴다. 단, 선택된 카테고리는 남겨 해제할 수 있게 한다.
+              if (!isActive && (categoryCounts.get(item.id) ?? 0) === 0) return null;
               return (
                 <Link
                   aria-current={isActive ? "true" : undefined}
