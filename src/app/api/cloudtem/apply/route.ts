@@ -93,10 +93,11 @@ export async function POST(request: Request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.RECOVERY_EMAIL_FROM;
-  if (!apiKey || !from) {
+  if (!apiKey) {
     return NextResponse.json({ ok: false, error: "delivery_unavailable" }, { status: 503 });
   }
+  // 도메인 인증 전에는 Resend 샌드박스 발신 주소를 쓴다(계정 소유자 메일로만 발송됨).
+  const from = process.env.RECOVERY_EMAIL_FROM?.trim() || "BIZAITO <onboarding@resend.dev>";
 
   const receivedAt = new Intl.DateTimeFormat("ko-KR", {
     dateStyle: "medium",

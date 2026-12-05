@@ -133,7 +133,7 @@ export default function CloudtemPage() {
               <p className="text-xs font-bold tracking-[0.18em] text-[#7dd3fc]">
                 CLOUDTEM · AI 쇼핑몰 자동화
               </p>
-              <h1 className="mt-4 text-[2.15rem] font-black leading-[1.14] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+              <h1 className="mt-4 break-keep text-[2rem] font-black leading-[1.16] tracking-tight text-white sm:text-[2.7rem] lg:text-[3.1rem]">
                 직원 월급 0원!
                 <br />
                 잠든 사이 상품등록·홍보까지

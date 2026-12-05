@@ -242,7 +242,7 @@ export default function FaqPage() {
           <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center">
             <div className="min-w-0">
               <p className="text-xs font-bold tracking-[0.18em] text-primary">FAQ &amp; SELF GUIDE</p>
-              <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+              <h1 className="mt-3 break-keep text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-[2.9rem]">
                 자주 묻는 질문으로
                 <br />
                 스스로 해결하고 바로 시작합니다
@@ -256,6 +256,8 @@ export default function FaqPage() {
                 <SelfServeActions
                   primaryHref="/signup"
                   primaryLabel="무료 회원가입"
+                  secondaryHref="#guide"
+                  secondaryLabel="이용 가이드 보기"
                   size="lg"
                 />
               </div>
