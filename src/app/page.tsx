@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { ConsultActions } from "@/components/consult/consult-actions";
+import { SelfServeActions } from "@/components/consult/self-serve-actions";
 import { HeroEcosystemVisual } from "@/components/home/hero-ecosystem-visual";
 import { TrackSelector } from "@/components/home/track-selector";
 import { ProductGrid, ProductTeaser } from "@/components/marketplace/product-card";
@@ -103,21 +103,16 @@ function Home() {
               </div>
 
               <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-text-secondary">
-                <span className="font-semibold text-foreground">상담</span>
-                <a
-                  className="font-semibold text-primary hover:text-primary-hover"
-                  href={company.kakaoChannelUrl}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  1:1 카톡 상담
-                </a>
+                <span className="font-semibold text-foreground">100% 셀프 자동화</span>
+                <Link className="font-semibold text-primary hover:text-primary-hover" href="/signup">
+                  무료 회원가입
+                </Link>
                 <span aria-hidden="true" className="text-border-strong">
                   ·
                 </span>
-                <a className="font-semibold text-primary hover:text-primary-hover" href={company.phoneHref}>
-                  전화 상담 {company.phone}
-                </a>
+                <Link className="font-semibold text-primary hover:text-primary-hover" href="/faq">
+                  자주 묻는 질문 바로 보기
+                </Link>
               </p>
             </div>
 
@@ -406,7 +401,7 @@ function Home() {
               <h3 className="text-lg font-bold text-foreground">PROJECTS — 의뢰</h3>
               <p className="mt-2 flex-1 text-sm leading-6 text-text-secondary">
                 만들고 싶은 서비스나 필요한 마케팅을 정리해 의뢰하면, 조건에 맞는 전문가와
-                연결합니다. 지금은 상담으로 요구사항을 정리합니다.
+                연결합니다. 의뢰 준비 순서는 FAQ에서 확인합니다.
               </p>
               <Link
                 className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-primary hover:text-primary-hover"
@@ -468,7 +463,7 @@ function Home() {
                   ))}
                 </ul>
               </div>
-              <ConsultActions />
+              <SelfServeActions />
             </div>
           </div>
         </Container>

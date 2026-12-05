@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ConsultActions } from "@/components/consult/consult-actions";
+import { SelfServeActions } from "@/components/consult/self-serve-actions";
 import { Container } from "@/components/ui";
 import { findProduct, type MarketplaceProduct } from "@/config/marketplace";
 
@@ -50,7 +50,7 @@ const toolEntries: readonly ToolEntry[] = [
     priceType: "별도 안내",
     provider: "비자이토",
     keywords: ["백링크", "seo", "레이더", "검색", "인용"],
-    note: "진단 범위와 이용 조건은 상담에서 안내합니다.",
+    note: "진단 범위와 이용 조건은 FAQ에서 안내합니다.",
   },
   {
     slug: "cloudtem",
@@ -235,11 +235,16 @@ export default async function ToolsPage({ searchParams }: ToolsPageProps) {
           <div className="mt-6 rounded-[var(--radius-card)] border border-border bg-surface-subtle p-5">
             <p className="text-sm font-bold text-foreground">도구 등록</p>
             <p className="mt-1 text-sm leading-6 text-text-secondary">
-              도구 등록과 공개는 운영자 검토를 거칩니다. 등록 화면은 준비 중이며, 지금은 상담으로
-              제안을 받습니다. 확인되지 않은 성과나 순위는 표시하지 않습니다.
+              도구 등록과 공개는 운영자 검토를 거칩니다. 등록 화면은 준비 중이며, 그동안 등록
+              기준은 FAQ에서 확인할 수 있습니다. 확인되지 않은 성과나 순위는 표시하지 않습니다.
             </p>
             <div className="mt-4">
-              <ConsultActions />
+              <SelfServeActions
+                primaryHref="/faq"
+                primaryLabel="등록 기준 FAQ 보기"
+                secondaryHref="/tools"
+                secondaryLabel="도구 디렉터리"
+              />
             </div>
           </div>
         </Container>

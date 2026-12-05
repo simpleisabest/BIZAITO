@@ -6,7 +6,6 @@ import { headers } from "next/headers";
 import { Footer, Header } from "@/components/layout";
 import { RouteAwareShell } from "@/components/layout/route-aware-shell";
 import { ChatbotLauncher } from "@/components/chat/chatbot-launcher";
-import { ConsultFab } from "@/components/consult/consult-fab";
 import { GlobalSearch } from "@/components/search/global-search";
 import { getCurrentMemberAccess } from "@/lib/auth/member-access";
 
@@ -68,7 +67,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           search={<GlobalSearch />}
           footer={<Footer />}
           assistant={<ChatbotLauncher isMember={isActiveMember} />}
-          consult={<ConsultFab />}
         >
           {children}
         </RouteAwareShell>

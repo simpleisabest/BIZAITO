@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ConsultActions } from "@/components/consult/consult-actions";
+import { SelfServeActions } from "@/components/consult/self-serve-actions";
 import { Container } from "@/components/ui";
 
 const pageDescription =
@@ -80,11 +80,16 @@ export default function ProPage() {
               의뢰를 받고, 자신의 SaaS를 MARKET에서 판매하는 셀러로 이어집니다.
             </p>
             <div className="mt-7">
-              <ConsultActions />
+              <SelfServeActions
+                primaryHref="/faq"
+                primaryLabel="등록 기준 FAQ 보기"
+                secondaryHref="/projects"
+                secondaryLabel="의뢰 안내 보기"
+              />
             </div>
             <p className="mt-4 text-sm leading-6 text-text-muted">
-              전문가 등록 화면은 준비 중입니다. 지금은 상담으로 접수하고, 등록 기능이 열리면
-              순서대로 안내드립니다.
+              전문가 등록 화면은 준비 중입니다. 등록이 열리면 회원가입 후 화면에서 직접 프로필을
+              제출할 수 있고, 기준은 FAQ에 정리되어 있습니다.
             </p>
           </div>
         </Container>

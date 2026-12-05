@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ConsultActions } from "@/components/consult/consult-actions";
+import { SelfServeActions } from "@/components/consult/self-serve-actions";
 import { Container } from "@/components/ui";
 import { affiliatePolicy, formatRate } from "@/config/affiliate";
-import { company } from "@/config/company";
 
 const pageDescription =
   "SaaS 정보만 정리하면 BIZAITO MARKET 입점을 신청할 수 있습니다. AI가 상세페이지 초안을 만들고, 검토·공개 후 판매와 정산으로 이어집니다.";
@@ -39,7 +38,7 @@ const flow = [
   {
     step: "01",
     title: "입점 신청",
-    description: "SaaS 이름, 공식 URL, 한 줄 소개, 가격 유형, 담당 연락처를 카카오톡으로 보냅니다.",
+    description: "SaaS 이름, 공식 URL, 한 줄 소개, 가격 유형, 담당자 이메일을 정리해 입점 신청서에 제출합니다.",
     output: "신청 접수",
   },
   {
@@ -65,7 +64,7 @@ const flow = [
 const readyItems = [
   "MARKET 카탈로그와 솔루션 소개 화면",
   "회원가입·로그인·계정 관리 (Google·이메일)",
-  "입점 문의 접수 (카카오톡·전화)",
+  "입점 사전 신청 안내 페이지",
   "솔루션 공식 URL 연결과 운영 상태 표시",
   `판매 수수료 정률 ${formatRate(affiliatePolicy.platformFeeRate)} (PG 포함) 기준 공개`,
 ] as const;
@@ -81,7 +80,7 @@ const faqs = [
   {
     question: "지금 바로 판매할 수 있나요?",
     answer:
-      "아직 MARKET 안에서 결제와 주문은 열리지 않았습니다. 지금은 입점 사전 신청과 상담을 받고, 상세페이지·결제 기능이 열리는 순서대로 안내드립니다.",
+      "아직 MARKET 안에서 결제와 주문은 열리지 않았습니다. 지금은 입점 사전 신청 안내를 확인하고 준비하시면, 상세페이지·결제 기능이 열리는 순서대로 화면에서 안내드립니다.",
   },
   {
     question: "수수료와 정산 조건은 어떻게 되나요?",
@@ -111,18 +110,16 @@ export default function SellerPage() {
             <div className="mt-7 flex flex-col gap-2 sm:flex-row">
               <a
                 className="interactive-button inline-flex min-h-12 items-center justify-center rounded-[var(--radius-button)] border border-[#f97316] bg-[#f97316] px-6 py-3 text-sm font-semibold text-white hover:brightness-95"
-                href={company.kakaoChannelUrl}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                1:1 카톡으로 입점 신청
-              </a>
-              <a
-                className="interactive-button inline-flex min-h-12 items-center justify-center rounded-[var(--radius-button)] border border-border-strong bg-surface px-6 py-3 text-sm font-semibold text-foreground hover:bg-surface-subtle"
                 href="#flow"
               >
-                판매 흐름 보기
+                입점 절차 보기
               </a>
+              <Link
+                className="interactive-button inline-flex min-h-12 items-center justify-center rounded-[var(--radius-button)] border border-border-strong bg-surface px-6 py-3 text-sm font-semibold text-foreground hover:bg-surface-subtle"
+                href="/faq#market"
+              >
+                자주 묻는 질문
+              </Link>
             </div>
           </div>
         </Container>
@@ -301,10 +298,16 @@ export default function SellerPage() {
                 ))}
               </ul>
               <p className="mt-4 text-sm leading-6 text-text-muted">
-                정리되지 않아도 괜찮습니다. 상담에서 함께 정리합니다.
+                정리되지 않아도 괜찮습니다. 입점 안내의 단계별 기준을 보며 준비하고, 신청 화면이
+                열리면 직접 제출합니다.
               </p>
               <div className="mt-6">
-                <ConsultActions />
+                <SelfServeActions
+                  primaryHref="/faq#market"
+                  primaryLabel="입점 FAQ 보기"
+                  secondaryHref="/market"
+                  secondaryLabel="MARKET 둘러보기"
+                />
               </div>
             </div>
 

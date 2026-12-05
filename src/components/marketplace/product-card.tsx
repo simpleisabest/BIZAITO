@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 import type { MarketplaceProduct } from "@/config/marketplace";
-import { company } from "@/config/company";
 
 type ProductCardProps = {
   product: MarketplaceProduct;
@@ -11,7 +10,7 @@ type ProductCardProps = {
 /**
  * 스토어 상품 카드.
  * - `live`: 실제 운영 사이트로 이동한다.
- * - `preparing`: 구매·주문 버튼을 만들지 않고 상담(카카오톡)으로 안내한다.
+ * - `preparing`: 구매·주문 버튼을 만들지 않고 FAQ의 이용 안내로 보낸다.
  */
 export function ProductCard({ product, compact = false }: ProductCardProps) {
   const isLive = product.status === "live";
@@ -76,15 +75,13 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
               <span className="sr-only">(새 창에서 열림)</span>
             </a>
           ) : (
-            <a
+            <Link
               className="interactive-button inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-border-strong bg-surface-subtle px-4 py-2 text-sm font-semibold text-text-secondary hover:border-accent/40 hover:text-accent-foreground"
-              href={company.kakaoChannelUrl}
-              rel="noopener noreferrer"
-              target="_blank"
+              href="/faq#market"
             >
-              오픈 소식 문의하기
+              오픈 소식·이용 안내 보기
               <span aria-hidden="true">→</span>
-            </a>
+            </Link>
           )}
         </div>
       </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ConsultActions } from "@/components/consult/consult-actions";
+import { SelfServeActions } from "@/components/consult/self-serve-actions";
 import { Container } from "@/components/ui";
 
 const pageDescription =
@@ -69,7 +69,11 @@ export default function AcademyPage() {
               내용은 PRO 활동과 MARKET 판매로 이어집니다.
             </p>
             <div className="mt-7">
-              <ConsultActions />
+              <SelfServeActions
+                primaryHref="/cloudtem"
+                primaryLabel="클라우드템 무료 체험"
+                secondaryLabel="교육 FAQ 보기"
+              />
             </div>
           </div>
         </Container>
@@ -124,7 +128,7 @@ export default function AcademyPage() {
             </h2>
             <p className="mt-3 text-sm leading-6 text-text-secondary sm:text-base">
               수강 신청, 진도, 평가, 배지 발급은 PRD의 ACADEMY 구조를 따릅니다. 온라인 수강
-              화면은 준비 중이며, 지금은 오프라인·기업 출강 상담을 받습니다.
+              화면은 준비 중이며, 현재는 오프라인 강의와 기업·기관 출강으로 진행합니다.
             </p>
           </div>
           <ol className="mt-6 grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -141,7 +145,7 @@ export default function AcademyPage() {
 
           <div className="mt-6 rounded-xl border border-warning/25 bg-warning-soft px-4 py-3 text-sm leading-6 text-warning">
             현재 공개된 과정은 오프라인 강의와 기업·기관 출강 중심입니다. 온라인 수강 신청과
-            결제는 준비 중이며, 일정과 대상은 카카오톡 채널에서 안내합니다.
+            결제는 준비 중이며, 일정과 대상은 사이트 공지와 FAQ에서 안내합니다.
           </div>
 
           <div className="mt-8 flex flex-wrap gap-2">

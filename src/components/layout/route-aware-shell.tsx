@@ -9,7 +9,6 @@ type RouteAwareShellProps = Readonly<{
   search: ReactNode;
   footer: ReactNode;
   assistant: ReactNode;
-  consult: ReactNode;
 }>;
 
 export function RouteAwareShell({
@@ -18,7 +17,6 @@ export function RouteAwareShell({
   search,
   footer,
   assistant,
-  consult,
 }: RouteAwareShellProps) {
   const pathname = usePathname();
   const isProtectedAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
@@ -27,6 +25,8 @@ export function RouteAwareShell({
   const isAdminLoginPreview = pathname === "/admin-login-preview" || pathname.startsWith("/admin-login-preview/");
   const isAdminRoute = isProtectedAdminRoute || isLocalAdminPreview || isCenterPreview || isAdminLoginPreview;
   const isMemberWorkspace = pathname === "/my" || pathname.startsWith("/my/");
+  // 클라우드템 전환 퍼널은 회사 헤더·메뉴 없이 후킹 화면부터 시작한다.
+  const isFunnelRoute = pathname === "/cloudtem" || pathname === "/cloudtem/thanks";
 
   if (isAdminRoute) {
     return <>{children}</>;
@@ -36,6 +36,15 @@ export function RouteAwareShell({
     return <>{children}</>;
   }
 
+  if (isFunnelRoute) {
+    return (
+      <>
+        <main className="flex min-w-0 w-full flex-1 flex-col">{children}</main>
+        {assistant}
+      </>
+    );
+  }
+
   return (
     <>
       {header}
@@ -43,7 +52,6 @@ export function RouteAwareShell({
       <main className="flex min-w-0 w-full flex-1 flex-col">{children}</main>
       {footer}
       {assistant}
-      {consult}
     </>
   );
 }

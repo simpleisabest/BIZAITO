@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ConsultActions } from "@/components/consult/consult-actions";
+import { SelfServeActions } from "@/components/consult/self-serve-actions";
 import { Container } from "@/components/ui";
 
 const pageDescription =
@@ -24,7 +24,7 @@ const flow = [
   {
     step: "01",
     title: "요구사항 정리",
-    description: "목표, 필요한 기능, 일정과 예산 범위를 상담으로 정리합니다.",
+    description: "목표, 필요한 기능, 일정과 예산 범위를 스스로 정리합니다.",
   },
   {
     step: "02",
@@ -57,10 +57,15 @@ export default function ProjectsPage() {
             </h1>
             <p className="mt-5 text-base leading-7 text-text-secondary sm:text-lg sm:leading-8">
               PROJECTS는 의뢰 내용을 정리하고 조건에 맞는 AI 전문가와 연결합니다. 프로젝트 등록
-              화면은 준비 중이며, 지금은 상담으로 요구사항을 정리합니다.
+              화면은 준비 중이며, 그동안 의뢰 준비 방법은 FAQ에서 확인할 수 있습니다.
             </p>
             <div className="mt-7">
-              <ConsultActions />
+              <SelfServeActions
+                primaryHref="/faq"
+                primaryLabel="의뢰 준비 FAQ 보기"
+                secondaryHref="/pro"
+                secondaryLabel="전문가 보기"
+              />
             </div>
           </div>
         </Container>
@@ -105,7 +110,7 @@ export default function ProjectsPage() {
               <p className="text-sm font-bold text-foreground">미리 알려주시면 좋은 것</p>
               <p className="mt-2 text-sm leading-6 text-text-secondary">
                 해결하려는 문제, 참고 사이트, 필요한 기능, 희망 일정, 예산 범위입니다. 정리되지
-                않아도 상담에서 함께 정리합니다.
+                않아도 FAQ의 의뢰 준비 항목을 보며 스스로 적어 두면 됩니다.
               </p>
             </div>
             <div className="rounded-xl border border-border bg-background p-5">

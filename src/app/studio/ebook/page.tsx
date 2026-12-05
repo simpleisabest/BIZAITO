@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { Container } from "@/components/ui";
 
@@ -61,6 +62,27 @@ export default function EbookStudioPage() {
             전자책 제작 마법사
           </h2>
           <EbookStudio />
+        </Container>
+      </section>
+
+      <section className="mt-10 border-t border-border bg-surface py-10">
+        <Container>
+          <div className="flex flex-col gap-4 rounded-[var(--radius-card)] border border-border bg-background p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+            <div className="min-w-0">
+              <p className="text-base font-bold text-foreground">만드는 순서와 판매 기준이 궁금하신가요?</p>
+              <p className="mt-1 text-sm leading-6 text-text-secondary">
+                전자책 제작·PDF 저장·크몽 등록에 대한 안내는 FAQ와 이용 가이드에 정리되어
+                있습니다. 전화·카카오톡 상담 없이 바로 확인하세요.
+              </p>
+            </div>
+            <Link
+              className="interactive-button inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-[var(--radius-button)] border border-border-strong bg-surface px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-surface-subtle"
+              href="/faq#studio"
+            >
+              전자책 FAQ 보기
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </Container>
       </section>
     </div>

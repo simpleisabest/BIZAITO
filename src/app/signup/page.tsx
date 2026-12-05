@@ -39,6 +39,14 @@ export default async function SignupPage({ searchParams }: SignupPageProps) {
           로그인
         </Link>
       </p>
+
+      <p className="mt-3 text-center text-xs leading-5 text-text-muted">
+        가입 전에 궁금한 점은{" "}
+        <Link className="font-semibold text-primary hover:text-primary-hover" href="/faq">
+          자주 묻는 질문
+        </Link>
+        에서 바로 확인할 수 있습니다. 전화·카카오톡 상담은 하지 않습니다.
+      </p>
     </AuthPageShell>
   );
 }

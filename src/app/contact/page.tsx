@@ -1,65 +1,92 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ConsultActions } from "@/components/consult/consult-actions";
+import { SelfServeActions } from "@/components/consult/self-serve-actions";
 import { Container } from "@/components/ui";
 import { businessInfoRows, company } from "@/config/company";
 
 const pageDescription =
-  "BIZAITO 입점·도입·제작·광고 상담 채널 안내. 카카오톡 1:1 상담과 전화 상담으로 문의하세요.";
+  "BIZAITO는 100% 셀프 자동화로 운영됩니다. 전화·카카오톡 상담 없이 자주 묻는 질문과 셀프 가이드에서 이용 방법을 확인하고, 개인정보·오류·권리 관련 문의만 이메일로 보내 주세요.";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
-  title: "상담 문의",
+  title: "고객지원",
   description: pageDescription,
 };
 
-const inquiryTypes = [
-  { title: "SaaS 입점", description: "MARKET에 솔루션을 등록하고 판매하려는 경우", href: "/seller" },
-  { title: "기업 도입", description: "솔루션 도입·자동화 구축 상담", href: "/market" },
-  { title: "제작 의뢰", description: "웹·앱·랜딩, 마케팅·SEO 프로젝트", href: "/projects" },
-  { title: "광고·제휴", description: "뉴스·스토어 지면 광고와 콘텐츠 제휴", href: "/news" },
+const supportRoutes = [
+  {
+    title: "이용 방법 · 자주 묻는 질문",
+    description: "회원가입, MARKET, 클라우드템, 전자책, 제휴, 계정까지 스스로 확인합니다.",
+    href: "/faq",
+    cta: "FAQ 보기",
+  },
+  {
+    title: "SaaS 입점 기준",
+    description: "입점 절차, 판매 흐름, 수수료와 정산 기준을 안내 페이지에서 확인합니다.",
+    href: "/seller",
+    cta: "입점 안내",
+  },
+  {
+    title: "계정 · 보안",
+    description: "비밀번호 재설정, 계정 정보, 회원 탈퇴는 로그인 후 화면에서 직접 처리합니다.",
+    href: "/my/settings",
+    cta: "계정 설정",
+  },
+  {
+    title: "이용약관 · 개인정보",
+    description: "약관, 개인정보처리방침, 전자상거래 고지 사항을 한곳에서 확인합니다.",
+    href: "/legal",
+    cta: "법적 고지",
+  },
 ] as const;
 
 export default function ContactPage() {
   return (
-    <div className="min-w-0 bg-background pb-16 sm:pb-20">
+    <div className="min-w-0 bg-background pb-24 sm:pb-20">
       <section className="pt-12 sm:pt-16">
         <Container>
           <div className="max-w-3xl">
-            <p className="text-xs font-bold tracking-[0.18em] text-primary">CONTACT</p>
+            <p className="text-xs font-bold tracking-[0.18em] text-primary">SUPPORT</p>
             <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-              상담 문의
+              고객지원
             </h1>
             <p className="mt-5 text-base leading-7 text-text-secondary sm:text-lg sm:leading-8">
-              입점, 도입, 제작, 광고 문의를 카카오톡과 전화로 받습니다. 정리되지 않은 상태로
-              문의하셔도 괜찮습니다.
+              비자이토는 <strong className="font-bold text-foreground">100% 셀프 자동화</strong>로
+              운영됩니다. 전화 상담과 카카오톡 1:1 상담은 운영하지 않으며, 이용 방법은 자주 묻는
+              질문과 각 서비스 페이지의 가이드에서 바로 확인할 수 있습니다.
             </p>
             <div className="mt-7">
-              <ConsultActions size="lg" />
+              <SelfServeActions
+                primaryHref="/faq"
+                primaryLabel="자주 묻는 질문 보기"
+                secondaryHref="/signup"
+                secondaryLabel="무료 회원가입"
+                size="lg"
+              />
             </div>
           </div>
         </Container>
       </section>
 
-      <section aria-labelledby="inquiry-title" className="mt-12 sm:mt-16">
+      <section aria-labelledby="routes-title" className="mt-12 sm:mt-16">
         <Container>
-          <h2 id="inquiry-title" className="text-2xl font-bold tracking-tight sm:text-3xl">
-            문의 유형
+          <h2 id="routes-title" className="text-2xl font-bold tracking-tight sm:text-3xl">
+            먼저 확인해 주세요
           </h2>
           <ul className="mt-6 grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {inquiryTypes.map((type) => (
+            {supportRoutes.map((route) => (
               <li
-                className="min-w-0 rounded-[var(--radius-card)] border border-border bg-surface p-5"
-                key={type.title}
+                className="flex min-w-0 flex-col rounded-[var(--radius-card)] border border-border bg-surface p-5"
+                key={route.title}
               >
-                <p className="text-base font-bold text-foreground">{type.title}</p>
-                <p className="mt-2 text-sm leading-6 text-text-secondary">{type.description}</p>
+                <p className="text-base font-bold text-foreground">{route.title}</p>
+                <p className="mt-2 flex-1 text-sm leading-6 text-text-secondary">{route.description}</p>
                 <Link
                   className="mt-4 inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-hover"
-                  href={type.href}
+                  href={route.href}
                 >
-                  안내 보기
+                  {route.cta}
                   <span aria-hidden="true">→</span>
                 </Link>
               </li>
@@ -73,39 +100,38 @@ export default function ContactPage() {
           <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div className="min-w-0">
               <h2 id="channel-title" className="text-xl font-bold tracking-tight sm:text-2xl">
-                연락 채널
+                이메일로 남기는 문의
               </h2>
-              <ul className="mt-4 space-y-3">
-                <li className="rounded-xl border border-border bg-background p-4">
-                  <p className="text-sm font-bold text-foreground">카카오톡 1:1 상담</p>
-                  <a
-                    className="mt-1 inline-flex min-h-9 items-center text-sm font-semibold text-primary hover:text-primary-hover"
-                    href={company.kakaoChannelUrl}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    {company.kakaoChannelUrl}
-                  </a>
-                </li>
-                <li className="rounded-xl border border-border bg-background p-4">
-                  <p className="text-sm font-bold text-foreground">전화 상담</p>
-                  <a
-                    className="mt-1 inline-flex min-h-9 items-center text-sm font-semibold text-primary hover:text-primary-hover"
-                    href={company.phoneHref}
-                  >
-                    {company.phone}
-                  </a>
-                </li>
-                <li className="rounded-xl border border-border bg-background p-4">
-                  <p className="text-sm font-bold text-foreground">이메일</p>
-                  <a
-                    className="mt-1 inline-flex min-h-9 items-center text-sm font-semibold text-primary hover:text-primary-hover"
-                    href={`mailto:${company.email}`}
-                  >
-                    {company.email}
-                  </a>
-                </li>
-              </ul>
+              <p className="mt-3 text-sm leading-6 text-text-secondary">
+                화면 오류, 개인정보 열람·정정·삭제 요청, 권리 침해 신고처럼 글로 남겨야 하는
+                문의는 이메일로 보내 주세요. 확인 후 회신하며, 필요한 경우 해당 게시물이나 링크를
+                먼저 내립니다.
+              </p>
+              <div className="mt-4 rounded-xl border border-border bg-background p-4">
+                <p className="text-sm font-bold text-foreground">이메일</p>
+                <a
+                  className="mt-1 inline-flex min-h-9 items-center text-sm font-semibold text-primary hover:text-primary-hover"
+                  href={`mailto:${company.email}`}
+                >
+                  {company.email}
+                </a>
+                <p className="mt-1 text-xs leading-5 text-text-muted">
+                  전화 상담은 운영하지 않습니다. 보내실 때 화면 주소와 발생 시각, 증상을 함께 적어
+                  주시면 확인이 빠릅니다.
+                </p>
+              </div>
+
+              <p className="mt-4 text-sm leading-6 text-text-muted">
+                서비스 이용 방법은{" "}
+                <Link className="font-semibold text-primary hover:text-primary-hover" href="/faq">
+                  자주 묻는 질문
+                </Link>
+                에, 결제·환불 기준은{" "}
+                <Link className="font-semibold text-primary hover:text-primary-hover" href="/legal">
+                  법적 고지
+                </Link>
+                에 정리되어 있습니다.
+              </p>
             </div>
 
             <div className="min-w-0">
