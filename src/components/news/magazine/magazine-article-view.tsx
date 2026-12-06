@@ -103,7 +103,7 @@ export function MagazineArticleView({ article }: { article: MagazineArticle }) {
           </header>
 
           {article.thumbnail ? (
-            <figure className="mt-8 overflow-hidden rounded-3xl border border-slate-200 bg-slate-100">
+            <figure className="mt-8 max-w-3xl overflow-hidden rounded-3xl border border-slate-200 bg-slate-100">
               {/* SVG·정적 자산을 그대로 쓰기 위해 img를 사용한다. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
