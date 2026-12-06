@@ -79,7 +79,7 @@ export default function CloudtemBridgePage() {
           지금 무료로 시작하세요
         </h1>
 
-        <InstallAppButton targetLabel="클라우드템" targetUrl={cloudtemReferralUrl} />
+        <InstallAppButton targetUrl={cloudtemReferralUrl} />
 
         <a
           className="mt-5 text-xs font-semibold text-[#8C94A3] underline decoration-white/25 underline-offset-4 hover:text-white"

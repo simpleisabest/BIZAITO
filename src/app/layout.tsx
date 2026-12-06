@@ -10,6 +10,7 @@ import { GlobalSearch } from "@/components/search/global-search";
 import { PixelTracker } from "@/components/pixel/pixel-tracker";
 import { AutoLanguageRedirect } from "@/components/layout/auto-language-redirect";
 import { DynamicFavicon } from "@/components/layout/dynamic-favicon";
+import { ServiceWorkerRegistrar } from "@/components/pwa/service-sw-registrar";
 import { getCurrentMemberAccess } from "@/lib/auth/member-access";
 
 import "./globals.css";
@@ -75,6 +76,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
+        <ServiceWorkerRegistrar />
         <PixelTracker />
         <DynamicFavicon open="/brand/bizaito-open-256.png" blink="/brand/bizaito-blink-256.png" />
         <AutoLanguageRedirect />
