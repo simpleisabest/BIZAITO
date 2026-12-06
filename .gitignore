@@ -49,3 +49,8 @@ next-env.d.ts
 
 # BIZAITO database backups (schema dumps, data, manifests, and logs)
 /backups/
+
+# Cloudflare Workers (OpenNext)
+.open-next/
+.wrangler/
+.dev.vars*

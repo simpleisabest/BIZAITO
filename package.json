@@ -41,27 +41,33 @@
     "db:deploy:production": "node scripts/supabase/deploy-pipeline.mjs deploy:production --dry-run",
     "test:sponsor-auction": "node --test scripts/test-sponsor-auction.mjs",
     "test:universal-i18n": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-universal-i18n.mjs",
-    "test:seller-selfserve": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-seller-selfserve.mjs"
+    "test:seller-selfserve": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-seller-selfserve.mjs",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare deploy",
+    "cf:upload": "opennextjs-cloudflare upload"
   },
   "dependencies": {
     "@portone/browser-sdk": "0.2.1",
     "@supabase/ssr": "^0.12.4",
     "@supabase/supabase-js": "^2.112.3",
     "global-i18n-70": "file:packages/global-i18n-70",
-    "next": "16.3.2",
+    "next": "16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.20",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.2",
+    "eslint-config-next": "16.4.6",
     "supabase": "^2.115.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.148.0"
   },
   "packageManager": "pnpm@11.23.0"
 }
