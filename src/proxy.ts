@@ -16,7 +16,7 @@ export async function proxy(request: NextRequest) {
     request.nextUrl.pathname === "/admin-preview" ||
     request.nextUrl.pathname.startsWith("/admin-preview/") ||
     request.nextUrl.pathname === "/center-preview" ||
-    request.nextUrl.pathname.startsWith("/center-preview/") ||
+    request.nextUrl.pathname.startsWith("/center-preview/")
   ) {
     requestHeaders.set("x-bizaito-local-admin-preview", "1");
     return NextResponse.next({ request: { headers: requestHeaders } });
