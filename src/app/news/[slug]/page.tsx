@@ -55,13 +55,11 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       modifiedTime: article.updatedAt,
       authors: [article.author],
       tags: [...article.keywords],
-      ...(article.thumbnail ? { images: [{ url: article.thumbnail.src, alt: article.thumbnail.alt }] } : {}),
     },
     twitter: {
-      card: "summary_large_image",
+      card: "summary",
       title: article.title,
       description: article.subtitle,
-      ...(article.thumbnail ? { images: [article.thumbnail.src] } : {}),
     },
   };
 }
