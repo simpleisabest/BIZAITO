@@ -23,6 +23,7 @@ function demoBid(slotId: string, month: string, amountKrw: number, businessName:
     businessName,
     createdAt,
     email: "preview@example.com",
+    firstAdReward: false,
     id: randomUUID(),
     industry: "마케팅 대행",
     landingUrl: "https://example.com/",

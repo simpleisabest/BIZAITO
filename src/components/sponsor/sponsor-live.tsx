@@ -60,6 +60,7 @@ export function SponsorLive({ slot, initialBoard, initialMy, initialServerNow, d
   const bidderKey = submittedKey ?? storedKey;
   const [errors, setErrors] = useState<readonly FieldError[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
+  const [rewardOptIn, setRewardOptIn] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -119,7 +120,9 @@ export function SponsorLive({ slot, initialBoard, initialMy, initialServerNow, d
       amountKrw: Number(data.get("amountKrw")),
       bidderKey: window.localStorage.getItem(storageKey(slot.id)) ?? undefined,
       businessName: String(data.get("businessName") ?? ""),
+      businessNumber: rewardOptIn ? String(data.get("businessNumber") ?? "") : "",
       email: String(data.get("email") ?? ""),
+      firstAdReward: rewardOptIn,
       industry: String(data.get("industry") ?? ""),
       landingUrl: String(data.get("landingUrl") ?? ""),
       managerName: String(data.get("managerName") ?? ""),
@@ -143,6 +146,7 @@ export function SponsorLive({ slot, initialBoard, initialMy, initialServerNow, d
         bid?: { bidderKey: string };
         message?: string;
         errors?: FieldError[];
+        reward?: { accepted: boolean; applicationNo?: string; reason?: string };
       };
       if (!response.ok || !result.board || !result.my) {
         setErrors(result.errors ?? []);
@@ -156,7 +160,17 @@ export function SponsorLive({ slot, initialBoard, initialMy, initialServerNow, d
         setSubmittedKey(result.bid.bidderKey);
       }
       setNotice("입찰을 접수했습니다. 추월되면 이메일로 알려 드립니다.");
+      if (result.reward) {
+        if (result.reward.accepted) {
+          setNotice(
+            `입찰과 첫광고 리워드 신청을 함께 접수했습니다. 신청번호 ${result.reward.applicationNo ?? "-"} — 첫 집행이 확정되면 포인트를 지급합니다.`,
+          );
+        } else {
+          setNotice("입찰은 접수됐지만 첫광고 리워드 신청은 접수되지 않았습니다. 사업자등록번호를 확인해 다시 신청해 주세요.");
+        }
+      }
       form.reset();
+      setRewardOptIn(false);
     } catch {
       setNotice("네트워크 오류로 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.");
     } finally {
@@ -267,6 +281,39 @@ export function SponsorLive({ slot, initialBoard, initialMy, initialServerNow, d
               과 광고 표시(대가성) 고지에 동의합니다. 부가세는 별도입니다.
             </span>
           </label>
+
+          <div className="rounded-lg border border-[#fed7aa] bg-[#fff7ed] p-3">
+            <label className="flex items-start gap-2 text-xs leading-5 text-text-secondary">
+              <input
+                checked={rewardOptIn}
+                className="mt-0.5"
+                disabled={!durable || submitting || closed}
+                onChange={(event) => setRewardOptIn(event.target.checked)}
+                type="checkbox"
+              />
+              <span>
+                <strong className="font-bold text-[#c2410c]">첫광고 리워드 적용 신청</strong> — 비자이토 유상 광고가 처음이라면, 이 입찰 금액의 100%와 보너스 30만 포인트를 다음 캠페인 무상 포인트로 받습니다. 조건은{" "}
+                <Link className="font-semibold text-primary underline" href="/sponsor/first-ad-reward#terms">
+                  첫광고 리워드 약관
+                </Link>
+                을 따르며, 지급된 포인트는 현금 환급·출금이 되지 않습니다. 체크하면 입력한 사업자 정보를 리워드 지급 확인 목적으로도 사용하는 데 동의합니다.
+              </span>
+            </label>
+            {rewardOptIn ? (
+              <label className="mt-2 grid gap-1 text-sm">
+                <span className="font-semibold text-foreground">사업자등록번호 (1사업자 1회 확인용)</span>
+                <input
+                  className="min-h-10 rounded-[var(--radius-button)] border border-border bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-primary"
+                  disabled={!durable || submitting || closed}
+                  inputMode="numeric"
+                  name="businessNumber"
+                  placeholder="123-45-67890"
+                  required
+                  type="text"
+                />
+              </label>
+            ) : null}
+          </div>
 
           <Button disabled={!durable || submitting || closed} size="lg" type="submit" variant="primary">
             {submitting ? "접수 중…" : closed ? "이번 회차 마감" : `${formatKrw(nextMinimum)}부터 입찰`}

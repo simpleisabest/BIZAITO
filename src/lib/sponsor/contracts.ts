@@ -71,6 +71,8 @@ export type SponsorBidInput = Readonly<{
   landingUrl: string;
   industry: string;
   termsAccepted: boolean;
+  /** 첫광고 리워드 적용을 함께 신청할 때 true. 사업자등록번호는 별도 필드로 받는다. */
+  firstAdReward?: boolean;
   /** 기존 입찰자가 금액을 올릴 때 쓰는 키. 처음이면 비운다. */
   bidderKey?: string;
 }>;
@@ -98,6 +100,8 @@ export type SponsorBid = Readonly<{
   bidderKey: string;
   status: SponsorBidStatus;
   termsVersion: string;
+  /** 입찰할 때 '첫광고 리워드 적용 신청'을 함께 체크했는지. */
+  firstAdReward: boolean;
   createdAt: string;
 }>;
 

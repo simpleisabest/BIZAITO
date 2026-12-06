@@ -88,6 +88,7 @@ type BidRow = {
   bidder_key: string;
   status: SponsorBidStatus;
   terms_version: string;
+  first_ad_reward: boolean | null;
   created_at: string;
 };
 
@@ -137,6 +138,7 @@ function toBid(row: BidRow): SponsorBid {
     bidderKey: row.bidder_key,
     status: row.status,
     termsVersion: row.terms_version,
+    firstAdReward: row.first_ad_reward === true,
     createdAt: row.created_at,
   };
 }
@@ -231,6 +233,7 @@ export class SupabaseSponsorStore implements SponsorStore {
       business_name: bid.businessName,
       created_at: bid.createdAt,
       email: bid.email,
+      first_ad_reward: bid.firstAdReward,
       id: bid.id,
       industry: bid.industry,
       landing_url: bid.landingUrl,
