@@ -195,7 +195,7 @@ export function MagazineIndex({
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       alt={featured.thumbnail.alt}
-                      className="absolute inset-0 h-full w-full object-cover"
+                      className="absolute inset-0 h-full w-full object-cover object-left"
                       src={featured.thumbnail.src}
                     />
                     <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-slate-950/10" />
