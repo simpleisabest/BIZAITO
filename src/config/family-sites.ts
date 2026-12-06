@@ -156,7 +156,7 @@ export const familySites: readonly FamilySite[] = [
     id: "kkotbaro",
     name: "꽃바로",
     nameEn: "KKOTBARO",
-    url: "https://kkotbaro.vercel.app",
+    url: "https://kkotbaro.tiny-rice-0de9.workers.dev",
     summary: "동네 꽃집과 고객을 잇는 꽃 주문·배달",
     tag: "커머스",
     status: "live",
