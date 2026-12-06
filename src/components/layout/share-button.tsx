@@ -76,8 +76,8 @@ export function ShareButton({ locale = "ko", title }: { locale?: string; title?:
       >
         <svg
           viewBox="0 0 24 24"
-          width="17"
-          height="17"
+          width="18"
+          height="18"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.9"
@@ -85,11 +85,12 @@ export function ShareButton({ locale = "ko", title }: { locale?: string; title?:
           strokeLinejoin="round"
           aria-hidden="true"
         >
-          <path d="M12 16V4" />
-          <path d="m7.5 8.5 4.5-4.5 4.5 4.5" />
-          <path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5" />
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <path d="m8.6 13.5 6.8 4" />
+          <path d="m15.4 6.5-6.8 4" />
         </svg>
-        <span>{labels.share}</span>
       </button>
       <div className={`share-toast${copied ? " is-visible" : ""}`} role="status" aria-live="polite">
         {copied ? labels.copied : ""}

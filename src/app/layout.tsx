@@ -8,6 +8,7 @@ import { RouteAwareShell } from "@/components/layout/route-aware-shell";
 import { ChatbotLauncher } from "@/components/chat/chatbot-launcher";
 import { GlobalSearch } from "@/components/search/global-search";
 import { PixelTracker } from "@/components/pixel/pixel-tracker";
+import { AutoLanguageRedirect } from "@/components/layout/auto-language-redirect";
 import { DynamicFavicon } from "@/components/layout/dynamic-favicon";
 import { getCurrentMemberAccess } from "@/lib/auth/member-access";
 
@@ -75,7 +76,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <PixelTracker />
-        <DynamicFavicon open="/brand/bizaito-mark-256.png" />
+        <DynamicFavicon open="/brand/bizaito-open-256.png" blink="/brand/bizaito-blink-256.png" />
+        <AutoLanguageRedirect />
         <RouteAwareShell
           header={<Header initialIsAuthenticated={isAuthenticated} />}
           search={<GlobalSearch />}
