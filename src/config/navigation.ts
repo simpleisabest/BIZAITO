@@ -49,6 +49,7 @@ const supportNavigation = [
   { id: "faq", label: "자주 묻는 질문", href: "/faq" },
   { id: "seller", label: "입점·광고 문의", href: "/seller" },
   { id: "sponsor", label: "월간 스폰서 입찰", href: "/sponsor" },
+  { id: "first-ad-reward", label: "첫광고 리워드", href: "/sponsor/first-ad-reward" },
   { id: "contact", label: "고객지원", href: "/contact" },
   { id: "terms", label: "이용약관", href: "/legal#terms" },
   { id: "privacy", label: "개인정보처리방침", href: "/legal#privacy-policy" },

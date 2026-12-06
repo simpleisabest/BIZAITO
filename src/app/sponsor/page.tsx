@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Card, Container } from "@/components/ui";
+import { FirstAdRewardBanner } from "@/components/sponsor/first-ad-reward-banner";
 import { getSponsorOverview } from "@/lib/sponsor/service";
 import { formatKstDateTime, formatKrw, monthLabel, phaseLabel } from "@/lib/sponsor/engine";
 import { company } from "@/config/company";
@@ -44,6 +45,7 @@ export default async function SponsorPage() {
             <p className="mt-3 text-sm leading-6 text-text-muted">
               {monthLabel(overview.round.month)} 게재분 입찰 마감 · {formatKstDateTime(overview.round.closesAt)}
             </p>
+            <FirstAdRewardBanner variant="sponsor" />
           </div>
 
           {!overview.durable ? (

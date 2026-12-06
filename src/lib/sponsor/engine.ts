@@ -168,6 +168,8 @@ export type NormalizedBidInput = Readonly<{
   landingUrl: string;
   industry: string;
   screening: SponsorScreening;
+  /** 입찰서에서 첫광고 리워드 적용을 함께 신청했는지. */
+  firstAdReward: boolean;
 }>;
 
 export type BidValidation =
@@ -206,6 +208,7 @@ export function validateBidInput(
     landingUrl?: unknown;
     industry?: unknown;
     termsAccepted?: unknown;
+    firstAdReward?: unknown;
   },
   context: { slot: SponsorSlot; minimumBidKrw: number },
 ): BidValidation {
@@ -257,6 +260,7 @@ export function validateBidInput(
       landingUrl: landingUrl as string,
       industry,
       screening,
+      firstAdReward: raw.firstAdReward === true,
     },
   };
 }

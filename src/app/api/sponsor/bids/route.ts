@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 
 import { clientAddress, rateLimit } from "@/lib/sponsor/rate-limit";
+import { validateRewardApplication } from "@/lib/sponsor/reward";
+import { submitRewardApplication } from "@/lib/sponsor/reward-delivery";
 import { placeBid } from "@/lib/sponsor/service";
 
 export const dynamic = "force-dynamic";
@@ -38,13 +40,40 @@ export async function POST(request: Request) {
     );
   }
 
+  // 입찰서에서 '첫광고 리워드 적용 신청'을 함께 체크한 경우.
+  // 입찰 자체는 이미 저장됐으므로 리워드 접수 실패가 입찰을 되돌리지는 않는다. 대신 결과를 정확히 알려 준다.
+  const reward = body.firstAdReward === true ? await attachReward(body, result.bid.amountKrw) : undefined;
+
   return NextResponse.json(
     {
       bid: { amountKrw: result.bid.amountKrw, bidderKey: result.bid.bidderKey, id: result.bid.id, month: result.bid.month, status: result.bid.status },
       board: result.board,
       my: result.my,
       ok: true,
+      reward,
     },
     { headers: { "cache-control": "no-store" } },
   );
+}
+
+async function attachReward(body: Record<string, unknown>, amountKrw: number) {
+  const validation = validateRewardApplication({
+    businessName: body.businessName,
+    businessNumber: body.businessNumber,
+    email: body.email,
+    industry: body.industry,
+    landingUrl: body.landingUrl,
+    managerName: body.managerName,
+    phone: body.phone,
+    plannedMonth: "next-month",
+    plannedSpendKrw: amountKrw,
+    // 입찰 약관과 위 체크박스 문구로 동의를 받았다.
+    privacyAccepted: true,
+    termsAccepted: true,
+  });
+  if (!validation.ok) {
+    return { accepted: false, reason: validation.errors[0]?.field ?? "invalid_application" };
+  }
+  const delivery = await submitRewardApplication(validation.value, "sponsor-bid");
+  return { accepted: delivery.accepted, applicationNo: delivery.applicationNo, reason: delivery.accepted ? undefined : "delivery_unavailable" };
 }

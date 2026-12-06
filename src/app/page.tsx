@@ -5,6 +5,7 @@ import { HeroEcosystemVisual } from "@/components/home/hero-ecosystem-visual";
 import { TrackSelector } from "@/components/home/track-selector";
 import { ProductGrid, ProductTeaser } from "@/components/marketplace/product-card";
 import { SponsorBanner } from "@/components/sponsor/sponsor-banner";
+import { FirstAdRewardBanner } from "@/components/sponsor/first-ad-reward-banner";
 import { Card, Container } from "@/components/ui";
 import { company } from "@/config/company";
 import { featuredProducts, marketplaceProducts } from "@/config/marketplace";
@@ -121,6 +122,8 @@ function Home() {
       </section>
 
       <SponsorBanner slotId="home-hero" />
+
+      <FirstAdRewardBanner />
 
       <TrackSelector />
 
