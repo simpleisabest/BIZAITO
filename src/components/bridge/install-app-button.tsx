@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
 /**
@@ -140,8 +141,12 @@ export function InstallAppButton({ targetLabel = "클라우드템", targetUrl }:
     if (deferred) {
       try {
         await deferred.prompt();
-        // 설치 창이 닫힐 때까지 기다린다. 이 순서를 지켜야 설치가 취소되지 않는다.
-        await deferred.userChoice;
+        // 설치 창이 닫힐 때까지 기다린다(설치가 취소되지 않게).
+        // 다만 창을 띄울 수 없는 환경(헤드리스·정책 차단 등)에서 영원히 기다리지 않도록 10초 상한을 둔다.
+        await Promise.race([
+          deferred.userChoice ?? Promise.resolve(),
+          new Promise((resolve) => window.setTimeout(resolve, 10_000)),
+        ]);
       } catch {
         // 프롬프트가 이미 소비된 경우 등. 그래도 이동은 한다.
       }
@@ -160,9 +165,7 @@ export function InstallAppButton({ targetLabel = "클라우드템", targetUrl }:
   if (standalone || installed) {
     return (
       <button className={buttonClass} onClick={goTarget} type="button">
-        <span aria-hidden="true" className="text-xl">
-          🐳
-        </span>
+        <Image alt="" aria-hidden="true" className="size-5 shrink-0" height={40} src="/brand/bizaito-open-256.png" width={40} />
         바로 시작하기
         <span aria-hidden="true">→</span>
       </button>
@@ -172,10 +175,8 @@ export function InstallAppButton({ targetLabel = "클라우드템", targetUrl }:
   return (
     <>
       <button className={buttonClass} disabled={busy} onClick={installThenGo} type="button">
-        <span aria-hidden="true" className="text-xl">
-          🐳
-        </span>
-        <span className="break-keep">고래를 잡으세요! 바탕화면에 설치하고 바로 시작하기</span>
+        <Image alt="" aria-hidden="true" className="size-5 shrink-0" height={40} src="/brand/bizaito-open-256.png" width={40} />
+        <span className="break-keep">{busy ? "설치 창을 확인하는 중…" : "고래를 잡으세요! 바탕화면에 설치하고 바로 시작하기"}</span>
       </button>
 
       {guide ? (
