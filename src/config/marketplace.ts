@@ -194,7 +194,7 @@ export const marketplaceProducts: readonly MarketplaceProduct[] = [
     description:
       "동네 꽃집과 고객을 연결하는 전국 꽃배달 플랫폼입니다. 현재 브랜드 미리보기 단계로 주문 기능은 준비 중입니다.",
     highlights: ["지역 꽃집 네트워크", "꽃 주문·배달", "브랜드 미리보기 공개"],
-    url: "https://kkotbaro.vercel.app",
+    url: "https://kkotbaro.tiny-rice-0de9.workers.dev",
     status: "preparing",
     statusLabel: "준비 중",
     accent: "from-[#db2777] to-[#f43f5e]",
