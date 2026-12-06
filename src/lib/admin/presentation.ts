@@ -1,16 +1,5 @@
 import type { AdminContext } from "@/lib/admin/access-policy";
 
-const roleLabels: Readonly<Record<string, string>> = {
-  super_admin: "최고 관리자",
-  admin: "운영 관리자",
-  finance_admin: "재무 관리자",
-  content_admin: "콘텐츠 관리자",
-  support_admin: "고객지원 관리자",
-  security_admin: "보안 관리자",
-  center_manager: "센터장",
-  center_staff: "센터 운영자",
-};
-
 const rolePriority = [
   "super_admin",
   "admin",
@@ -37,7 +26,8 @@ export function getAdminPresentationContext(
 
   return {
     userId: context.userId,
-    roleLabel: role ? roleLabels[role] : "승인된 관리자",
+    // 커맨드 센터는 대표님 한 분만 들어오므로 역할명은 하나로 고정한다.
+    roleLabel: "대표님",
     centerLabel: null,
     tenantScope: isCenterRole ? "center_unavailable" : "hq",
   };

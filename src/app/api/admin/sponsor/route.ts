@@ -1,19 +1,14 @@
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
-import { adminTokenConfigured, SPONSOR_ADMIN_COOKIE, verifyAdminCookie } from "@/lib/sponsor/admin-auth";
+import { commandCenterApiGuard } from "@/lib/command-center/api";
 import { getAdminData, performAdminAction, type AdminAction } from "@/lib/sponsor/service";
 
 export const dynamic = "force-dynamic";
 
-async function authorized(): Promise<boolean> {
-  if (!adminTokenConfigured()) return false;
-  const store = await cookies();
-  return verifyAdminCookie(store.get(SPONSOR_ADMIN_COOKIE)?.value);
-}
 
 export async function GET() {
-  if (!(await authorized())) return NextResponse.json({ message: "로그인이 필요합니다.", ok: false }, { status: 401 });
+  const denied = await commandCenterApiGuard();
+  if (denied) return denied;
   try {
     return NextResponse.json({ ok: true, ...(await getAdminData()) }, { headers: { "cache-control": "no-store" } });
   } catch {
@@ -42,7 +37,8 @@ function parseAction(body: Record<string, unknown>): AdminAction | null {
 }
 
 export async function POST(request: Request) {
-  if (!(await authorized())) return NextResponse.json({ message: "로그인이 필요합니다.", ok: false }, { status: 401 });
+  const denied = await commandCenterApiGuard();
+  if (denied) return denied;
   let body: Record<string, unknown>;
   try {
     const parsed: unknown = await request.json();

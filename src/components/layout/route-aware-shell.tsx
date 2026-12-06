@@ -22,8 +22,8 @@ export function RouteAwareShell({
   const isProtectedAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
   const isLocalAdminPreview = pathname === "/admin-preview" || pathname.startsWith("/admin-preview/");
   const isCenterPreview = pathname === "/center-preview" || pathname.startsWith("/center-preview/");
-  const isAdminLoginPreview = pathname === "/admin-login-preview" || pathname.startsWith("/admin-login-preview/");
-  const isAdminRoute = isProtectedAdminRoute || isLocalAdminPreview || isCenterPreview || isAdminLoginPreview;
+  const isCommandCenterRoute = pathname === "/command-center" || pathname.startsWith("/command-center/");
+  const isAdminRoute = isProtectedAdminRoute || isLocalAdminPreview || isCenterPreview || isCommandCenterRoute;
   const isMemberWorkspace = pathname === "/my" || pathname.startsWith("/my/");
   // 로그인·가입 화면은 입력창과 체크박스가 화면 끝까지 차므로 챗봇 런처를 띄우지 않는다.
   const isCredentialFormRoute =

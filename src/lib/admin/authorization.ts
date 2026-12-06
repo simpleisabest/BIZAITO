@@ -1,47 +1,43 @@
 import "server-only";
 
-import { cache } from "react";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 
-import {
-  contextHasPermission,
-  parseAdminContext,
-  type AdminContext,
-} from "@/lib/admin/access-policy";
-import type { AdminPermission } from "@/lib/admin/permissions";
-import { createClient } from "@/lib/supabase/server";
+import { adminPermissions, type AdminPermission } from "@/lib/admin/permissions";
+import type { AdminContext } from "@/lib/admin/access-policy";
+import { getCommandCenterActor } from "@/lib/command-center/guard";
 
-export const getCurrentAdminContext = cache(
-  async (): Promise<AdminContext | null> => {
-    const supabase = await createClient();
-    const { data: authData, error: authError } = await supabase.auth.getUser();
+/**
+ * 커맨드 센터(대표님 Google 계정) 단일 운영자 컨텍스트.
+ *
+ * 이전에는 관리자 권한 RPC로 권한을 읽었지만, 운영자 콘솔 로그인을
+ * Google 단일 화이트리스트로 통일하면서 서버 인증은 커맨드 센터가 전담한다.
+ * 화면·API 어디에도 두 번째 진입 수단(비밀번호·데모 계정)은 없다.
+ */
+const OWNER_CONTEXT: AdminContext = {
+  userId: "command-center-owner",
+  accountStatus: "active",
+  roles: ["super_admin"],
+  permissions: [...adminPermissions],
+};
 
-    if (authError || !authData.user) return null;
+export async function getCurrentAdminContext(): Promise<AdminContext | null> {
+  const actor = await getCommandCenterActor();
+  return actor ? OWNER_CONTEXT : null;
+}
 
-    const { data, error } = await supabase.rpc("get_current_admin_context");
-    if (error || !Array.isArray(data) || data.length !== 1) return null;
-
-    return parseAdminContext(data[0], authData.user.id);
-  },
-);
-
-export async function hasPermission(
-  permission: AdminPermission,
-): Promise<boolean> {
-  return contextHasPermission(await getCurrentAdminContext(), permission);
+export async function hasPermission(permission: AdminPermission): Promise<boolean> {
+  const context = await getCurrentAdminContext();
+  return context ? context.permissions.includes(permission) : false;
 }
 
 export async function requireAdminAccess(): Promise<AdminContext> {
   const context = await getCurrentAdminContext();
-  if (!context) notFound();
+  if (!context) redirect("/command-center?next=%2Fadmin");
   return context;
 }
 
-export async function requirePermission(
-  permission: AdminPermission,
-): Promise<AdminContext> {
-  const context = await getCurrentAdminContext();
-  if (!context) notFound();
-  if (!contextHasPermission(context, permission)) notFound();
+export async function requirePermission(permission: AdminPermission): Promise<AdminContext> {
+  const context = await requireAdminAccess();
+  if (!context.permissions.includes(permission)) redirect("/command-center?next=%2Fadmin");
   return context;
 }

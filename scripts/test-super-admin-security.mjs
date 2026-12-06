@@ -12,9 +12,10 @@ test("production admin content has a server authorization boundary", async () =>
   ]);
 
   assert.match(layout, /await requireAdminAccess\(\)/);
-  assert.match(authorization, /supabase\.auth\.getUser\(\)/);
-  assert.match(authorization, /rpc\("get_current_admin_context"\)/);
-  assert.match(authorization, /if \(!context\) notFound\(\)/);
+  // 단일 운영자(대표님) Google 인증: 커맨드 센터가 서버 인증을 전담하고, 다른 진입 수단은 없다.
+  assert.match(authorization, /getCommandCenterActor\(\)/);
+  assert.match(authorization, /redirect\("\/command-center\?next=/);
+  assert.doesNotMatch(authorization, /supabase|SPONSOR_ADMIN_TOKEN|password/i);
   assert.match(policy, /row\.user_id !== authenticatedUserId/);
   assert.match(policy, /admin\.access/);
 });
