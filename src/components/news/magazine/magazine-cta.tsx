@@ -75,7 +75,7 @@ export function MagazineConversionBand() {
         </Link>
         <Link
           className="interactive-button flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-white/20 bg-white/5 px-5 py-3 text-left text-white hover:bg-white/10"
-          href="/cloudtem"
+          href="/cloudtem/trial"
         >
           <span>
             <span className="block text-sm font-black">클라우드템 AI 쇼핑몰</span>

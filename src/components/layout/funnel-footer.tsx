@@ -4,7 +4,7 @@ import { Container } from "@/components/ui";
 import { businessInfoRows, company } from "@/config/company";
 
 /**
- * 전환 퍼널(/cloudtem, /cloudtem/thanks)용 최소 푸터.
+ * 전환 퍼널(/cloudtem/trial, /cloudtem/trial/thanks)용 최소 푸터.
  * 일반 사이트 메뉴·패밀리 사이트 링크 없이, 전자상거래법상 필요한 사업자 정보와
  * 약관·개인정보 안내만 남긴다.
  */

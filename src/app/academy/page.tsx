@@ -70,7 +70,7 @@ export default function AcademyPage() {
             </p>
             <div className="mt-7">
               <SelfServeActions
-                primaryHref="/cloudtem"
+                primaryHref="/cloudtem/trial"
                 primaryLabel="클라우드템 무료 체험"
                 secondaryLabel="교육 FAQ 보기"
               />

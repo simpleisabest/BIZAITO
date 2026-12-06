@@ -11,7 +11,7 @@ const pageDescription =
   "무료 체험 신청이 접수되었습니다. 아래 버튼으로 클라우드템 AI 쇼핑몰 0원 무료 체험을 바로 시작하세요.";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/cloudtem/thanks" },
+  alternates: { canonical: "/cloudtem/trial/thanks" },
   description: pageDescription,
   robots: { follow: false, index: false },
   title: "신청 완료 · 클라우드템 무료 체험",

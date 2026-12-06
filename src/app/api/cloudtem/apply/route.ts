@@ -122,12 +122,12 @@ export async function POST(request: Request) {
     "",
     "개인정보 수집·이용 동의: 예",
     "",
-    "이 메일은 www.bizaito.com/cloudtem 온라인 신청서에서 자동 발송되었습니다.",
+    "이 메일은 www.bizaito.com/cloudtem/trial 온라인 신청서에서 자동 발송되었습니다.",
   ].join("\n");
 
   const htmlBody = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;line-height:1.7;color:#0f172a">
 <h1 style="font-size:20px;margin:0 0 4px">클라우드템 무료 체험 신청</h1>
-<p style="margin:0 0 16px;color:#64748b;font-size:13px">www.bizaito.com/cloudtem 온라인 신청서 · ${escapeHtml(receivedAt)}</p>
+<p style="margin:0 0 16px;color:#64748b;font-size:13px">www.bizaito.com/cloudtem/trial 온라인 신청서 · ${escapeHtml(receivedAt)}</p>
 <table style="border-collapse:collapse;width:100%;max-width:560px">
 ${rows
   .map(

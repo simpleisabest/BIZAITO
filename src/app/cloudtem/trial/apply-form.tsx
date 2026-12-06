@@ -134,7 +134,7 @@ export function CloudtemApplyForm() {
         error?: string;
       };
       if (response.ok && result.ok) {
-        router.push("/cloudtem/thanks");
+        router.push("/cloudtem/trial/thanks");
         return;
       }
       setSubmitError(
