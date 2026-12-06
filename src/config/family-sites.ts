@@ -68,7 +68,7 @@ export const familySites: readonly FamilySite[] = [
     id: "dbtalk",
     name: "디비톡",
     nameEn: "DB TALK",
-    url: "https://dbtalk.vercel.app",
+    url: "https://www.dbtalk.biz",
     summary: "업종별 유입·퍼널·DB 자동화",
     tag: "마케팅",
     status: "live",

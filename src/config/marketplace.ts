@@ -103,7 +103,7 @@ export const marketplaceProducts: readonly MarketplaceProduct[] = [
     description:
       "광고 유입부터 DB 보관, 상담과 계약까지 업종별 퍼널을 자동화하는 서비스입니다. 현재 오픈 준비 중입니다.",
     highlights: ["7대 업종 퍼널 설계", "유입→DB→상담 자동화", "상담·계약 흐름 연결"],
-    url: "https://dbtalk.biz",
+    url: "https://www.dbtalk.biz",
     status: "preparing",
     statusLabel: "오픈 준비 중",
     featured: true,
