@@ -6,8 +6,9 @@ import type { MetadataRoute } from "next";
  * - 홈 화면·바탕화면에 추가했을 때 비자이토 고래 아이콘과 이름이 뜨게 한다.
  * - start_url은 사이트 첫 화면이다. 어떤 화면에서 설치해도 앱은 홈부터 열린다.
  * - 아이콘은 루트 레이아웃 파비콘과 같은 고래 PNG(brand/bizaito-mark-*)를 쓴다.
- * - 서비스 워커는 두지 않는다(오프라인 캐시로 잘못된 화면이 남는 위험을 피한다).
- *   그래서 일부 브라우저는 자동 설치 창 대신 "홈 화면에 추가" 안내를 보여 준다.
+ * - 서비스 워커(public/sw.js)는 캐시 없이 fetch 패스스루로만 둔다.
+ *   캐시를 하지 않으므로 오프라인에 낡은 화면이 남지 않고, 크롬·엣지·삼성 인터넷의
+ *   설치 조건(fetch 핸들러가 있는 워커)만 채워 `beforeinstallprompt`가 뜨게 한다.
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
