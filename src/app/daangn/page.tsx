@@ -17,15 +17,16 @@ const ogImage = {
   alt: "AI·ChatGPT·Codex·Claude 모임장 마도남과 함께하는 실전 AI 커뮤니티 — 당근 모임 초대",
 };
 
-/** 화면에 보여 주고 이동하기까지의 시간(ms). */
-const BRIDGE_DELAY_MS = 1800;
+/** 화면에 보여 주고 이동하기까지의 시간(ms). 0.3초 뒤 바로 당근으로 넘긴다. */
+const BRIDGE_DELAY_MS = 300;
 
 /**
- * 당근 모임 초대 브리지 페이지(당근 오렌지 + 크림 톤).
+ * 당근 모임 초대 브리지(당근 오렌지 + 크림 톤).
  *
  * - bizaito.com/daangn 은 카톡·문자로 돌려 쓰는 짧은 주소다.
- * - 서버 리다이렉트가 아니라 HTTP 200 HTML을 먼저 내려 주고, 화면이 뜬 뒤 클라이언트에서 이동한다.
- *   (OG 미리보기·비자이토 고래 파비콘이 크롤러에 그대로 보이게 하기 위해서다.)
+ * - 서버 리다이렉트가 아니라 HTTP 200 HTML을 먼저 내려 준다(OG 미리보기·비자이토 고래 파비콘이 크롤러에 보이게).
+ * - 화면이 뜬 뒤 0.3초 뒤 클라이언트에서 당근 초대 링크로 이동한다. 늦게 뜨는 환경을 위해
+ *   직접 누를 수 있는 큰 버튼과 <noscript> 즉시 이동을 함께 둔다.
  * - 파비콘은 루트 레이아웃의 비자이토 고래 아이콘(brand/bizaito-mark-*.png)을 물려받는다.
  */
 export const metadata: Metadata = {
@@ -50,7 +51,11 @@ export const metadata: Metadata = {
   },
 };
 
-const proofPoints = ["매일 AI 소식", "실전 프롬프트", "사업 적용 사례", "모임장 마도남"] as const;
+const benefits = [
+  { title: "매일 AI 소식", body: "쏟아지는 AI 뉴스 중 사업에 쓸 것만 골라 정리합니다." },
+  { title: "실전 프롬프트", body: "바로 복사해 쓰는 프롬프트와 자동화 사례를 나눕니다." },
+  { title: "동네 이웃과 질문", body: "막히는 부분을 묻고 답하며 함께 해결합니다." },
+] as const;
 
 export default function DaangnBridgePage() {
   return (
@@ -72,6 +77,7 @@ export default function DaangnBridgePage() {
         className="pointer-events-none absolute -top-44 left-1/2 -z-10 size-[32rem] -translate-x-1/2 rounded-full bg-[#FF6F0F]/18 blur-[120px]"
       />
 
+      {/* 크롤러·자바스크립트 없이 들어온 방문자용 즉시 이동 */}
       <noscript
         dangerouslySetInnerHTML={{
           __html: `<meta http-equiv="refresh" content="0;url=${daangnInviteUrl}" />`,
@@ -117,33 +123,31 @@ export default function DaangnBridgePage() {
           동네 이웃과 묻고 답하며 AI를 실제 매출로 연결해 보세요.
         </p>
 
-        <ul className="mt-6 flex flex-wrap gap-2">
-          {proofPoints.map((point) => (
-            <li
-              className="rounded-full border border-[#F2E3D8] bg-white px-3 py-1 text-[11px] font-semibold text-[#6B5F57]"
-              key={point}
-            >
-              {point}
+        <ul className="mt-6 grid gap-2 sm:grid-cols-3">
+          {benefits.map((benefit) => (
+            <li className="rounded-xl border border-[#F2E3D8] bg-white p-3.5" key={benefit.title}>
+              <p className="flex items-center gap-1.5 text-sm font-bold text-[#1F1A17]">
+                <span aria-hidden="true" className="text-[#FF6F0F]">
+                  ✓
+                </span>
+                {benefit.title}
+              </p>
+              <p className="mt-1 text-xs leading-5 text-[#8A7C73]">{benefit.body}</p>
             </li>
           ))}
         </ul>
 
         <a
-          className="interactive-button mt-8 inline-flex min-h-16 w-full items-center justify-center gap-2 rounded-[1.1rem] bg-[#FF6F0F] px-6 py-4 text-lg font-black text-white shadow-[0_14px_34px_rgba(255,111,15,0.32)] transition hover:brightness-95 sm:w-auto sm:min-w-[22rem]"
+          className="interactive-button mt-8 inline-flex min-h-16 w-full items-center justify-center gap-2 rounded-[1.1rem] bg-[#FF6F0F] px-6 py-4 text-center text-[17px] font-black leading-tight text-white shadow-[0_14px_34px_rgba(255,111,15,0.32)] transition hover:brightness-95 sm:w-auto sm:min-w-[22rem] sm:text-lg"
           href={daangnInviteUrl}
           rel="noopener"
         >
-          지금 바로 당근 모임 참여하기
+          당근 모임 바로 참여하기
           <span aria-hidden="true">→</span>
         </a>
 
-        <p className="mt-3 flex items-center gap-2 text-xs text-[#8A7C73]">
-          <span aria-hidden="true" className="flex gap-1">
-            <span className="size-1 animate-pulse rounded-full bg-[#FF6F0F]" />
-            <span className="size-1 animate-pulse rounded-full bg-[#FF6F0F] [animation-delay:150ms]" />
-            <span className="size-1 animate-pulse rounded-full bg-[#FF6F0F] [animation-delay:300ms]" />
-          </span>
-          약 {Math.round(BRIDGE_DELAY_MS / 100) / 10}초 뒤 자동으로 이동합니다. 이동되지 않으면 위 버튼을 눌러 주세요.
+        <p className="mt-3 text-xs leading-5 text-[#8A7C73]">
+          잠시 뒤 자동으로 이동합니다. 이동되지 않으면 위 버튼을 눌러 주세요.
         </p>
       </main>
 

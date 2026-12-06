@@ -130,20 +130,15 @@ def cloudtem():
 
     whale_tile(img, (72, 58), 62, ring="#D9FF3F")
     text(img, (150, 72), "BIZAITO", 24, "#FFFFFF", bold=1)
-    text(img, (150, 100), "CLOUDTEM 추천 링크", 17, "#8C94A3")
+    text(img, (150, 100), "CLOUDTEM AI 쇼핑몰", 17, "#8C94A3")
 
-    pill(img, (72, 158), "AI SHOPPING AUTOMATION · 지금 이동", 19, "#141821", "#D9FF3F", border="#2A3040", pad_x=44, pad_y=13)
-    # 네온 라임 점
-    d = ImageDraw.Draw(img)
-    d.ellipse([94, 179, 104, 189], fill=hex_rgb("#D9FF3F"))
+    text(img, (72, 176), "직원 월급 0원!", 66, "#FFFFFF", bold=1)
+    gradient_text(img, (72, 262), "내 대신 일하는 AI 쇼핑몰", 52, ["#D9FF3F", "#7DD3FC", "#8B5CF6"], bold=1)
 
-    text(img, (72, 240), "쇼핑몰 일은 AI 직원에게 맡기고,", 49, "#FFFFFF", bold=1)
-    gradient_text(img, (72, 312), "사장님은 하루 10분 감독만 하세요", 49, ["#D9FF3F", "#7DD3FC", "#8B5CF6"], bold=1)
+    text(img, (74, 356), "상품 등록부터 마케팅·홍보까지 100% AI 자동화 · 오늘 0원 무료 체험", 23, "#A6AEBD")
 
-    text(img, (74, 402), "소싱 · 상세페이지 · 중국어 번역 · 쇼츠 마케팅까지 24시간 자동", 24, "#A6AEBD")
-
-    pill(img, (72, 462), "지금 바로 AI 직원 만나기 →", 30, "#D9FF3F", "#0B0C10", pad_x=34, pad_y=22, bold=1, radius=20)
-    text(img, (74, 566), "www.bizaito.com/cloudtem", 20, "#6E7686")
+    pill(img, (72, 414), "고래를 잡으세요! 바탕화면에 설치하고 바로 시작하기", 26, "#D9FF3F", "#0B0C10", pad_x=32, pad_y=22, bold=1, radius=20)
+    text(img, (74, 560), "www.bizaito.com/cloudtem", 20, "#6E7686")
 
     os.makedirs(os.path.join(ROOT, "public/brand"), exist_ok=True)
     img.save(os.path.join(ROOT, "public/brand/cloudtem-bridge-og.png"), optimize=True)
