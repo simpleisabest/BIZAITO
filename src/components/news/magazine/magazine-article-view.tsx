@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { familySites } from "@/config/family-sites";
 import {
   findMagazineCategory,
   formatMagazineDate,
@@ -100,6 +101,20 @@ export function MagazineArticleView({ article }: { article: MagazineArticle }) {
               </div>
             </dl>
           </header>
+
+          {article.thumbnail ? (
+            <figure className="mt-8 overflow-hidden rounded-3xl border border-slate-200 bg-slate-100">
+              {/* SVG·정적 자산을 그대로 쓰기 위해 img를 사용한다. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                alt={article.thumbnail.alt}
+                className="aspect-[16/9] w-full object-cover"
+                height={675}
+                src={article.thumbnail.src}
+                width={1200}
+              />
+            </figure>
+          ) : null}
 
           <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-14">
             <div className="min-w-0">
@@ -203,6 +218,51 @@ export function MagazineArticleView({ article }: { article: MagazineArticle }) {
                         #{tag.replace(/^#/, "")}
                       </li>
                     ))}
+                  </ul>
+                </section>
+              ) : null}
+
+              {article.familySiteIds && article.familySiteIds.length > 0 ? (
+                <section aria-labelledby="magazine-family" className="mt-12 rounded-3xl border border-slate-200 bg-white p-6">
+                  <p className="text-[10px] font-black tracking-[0.2em] text-orange-600">FAMILY SITES</p>
+                  <h2 className="mt-2 text-lg font-black tracking-tight text-slate-950" id="magazine-family">
+                    함께 보면 좋은 패밀리 사이트
+                  </h2>
+                  <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                    {familySites
+                      .filter((site) => article.familySiteIds?.includes(site.id))
+                      .map((site) => (
+                        <li key={site.id}>
+                          {site.status === "live" ? (
+                            <a
+                              className="group flex h-full flex-col rounded-2xl border border-slate-200 p-4 hover:border-orange-300 hover:bg-orange-50/30"
+                              href={site.url}
+                              rel="noopener noreferrer"
+                              target="_blank"
+                            >
+                              <span className="flex items-center justify-between gap-2">
+                                <span className="text-sm font-black text-slate-900 group-hover:text-[var(--brand-primary)]">
+                                  {site.name}
+                                </span>
+                                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-500">
+                                  {site.tag}
+                                </span>
+                              </span>
+                              <span className="mt-1.5 text-xs leading-5 text-slate-500">{site.summary}</span>
+                              {site.sponsored ? (
+                                <span className="mt-2 text-[10px] leading-4 text-slate-400">
+                                  제휴(추천) 링크 · 신청 시 비자이토에 수수료가 지급될 수 있습니다.
+                                </span>
+                              ) : null}
+                            </a>
+                          ) : (
+                            <div className="flex h-full flex-col rounded-2xl border border-dashed border-slate-200 p-4">
+                              <span className="text-sm font-black text-slate-500">{site.name} (준비 중)</span>
+                              <span className="mt-1.5 text-xs leading-5 text-slate-400">{site.summary}</span>
+                            </div>
+                          )}
+                        </li>
+                      ))}
                   </ul>
                 </section>
               ) : null}

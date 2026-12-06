@@ -33,11 +33,23 @@ function ArticleCard({ article, index }: { article: MagazineArticle; index: numb
       className="interactive-card group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-md"
       href={magazinePath(article.slug)}
     >
-      <div className="relative flex h-24 items-end justify-between bg-gradient-to-br from-slate-100 via-white to-orange-50 px-5 pb-3">
-        <span className="text-[10px] font-black tracking-[0.16em] text-orange-600">
+      <div className="relative flex h-36 items-end justify-between overflow-hidden bg-gradient-to-br from-slate-100 via-white to-orange-50 px-5 pb-3">
+        {article.thumbnail ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              alt={article.thumbnail.alt}
+              className="absolute inset-0 h-full w-full object-cover"
+              loading="lazy"
+              src={article.thumbnail.src}
+            />
+            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/10 to-transparent" />
+          </>
+        ) : null}
+        <span className={`relative text-[10px] font-black tracking-[0.16em] ${article.thumbnail ? "text-white" : "text-orange-600"}`}>
           {findMagazineCategory(article.category).shortLabel.toUpperCase()} · {String(index + 2).padStart(2, "0")}
         </span>
-        <span aria-hidden="true" className="text-4xl font-black leading-none text-slate-900/10">
+        <span aria-hidden="true" className={`relative text-4xl font-black leading-none ${article.thumbnail ? "text-white/40" : "text-slate-900/10"}`}>
           {String(index + 2).padStart(2, "0")}
         </span>
       </div>
@@ -177,17 +189,28 @@ export function MagazineIndex({
               className="interactive-card group grid overflow-hidden rounded-3xl border border-slate-200 bg-white hover:border-orange-200 hover:shadow-lg lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]"
               href={magazinePath(featured.slug)}
             >
-              <div className="relative flex min-h-52 flex-col justify-between bg-gradient-to-br from-[#123a8c] via-[#3b2f8f] to-[#7a42e8] p-6 text-white sm:p-8">
-                <div className="flex items-center justify-between">
+              <div className="relative flex min-h-52 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#123a8c] via-[#3b2f8f] to-[#7a42e8] p-6 text-white sm:p-8">
+                {featured.thumbnail ? (
+                  <>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      alt={featured.thumbnail.alt}
+                      className="absolute inset-0 h-full w-full object-cover"
+                      src={featured.thumbnail.src}
+                    />
+                    <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-slate-950/10" />
+                  </>
+                ) : null}
+                <div className="relative flex items-center justify-between">
                   <span className="rounded-full bg-white/15 px-3 py-1 text-[10px] font-black tracking-[0.14em]">
                     {findMagazineCategory(featured.category).label}
                   </span>
                   <span className="text-[10px] font-bold text-white/60">FEATURED</span>
                 </div>
-                <div aria-hidden="true" className="text-[5.5rem] font-black leading-none text-white/15 sm:text-[7rem]">
+                <div aria-hidden="true" className="relative text-[5.5rem] font-black leading-none text-white/15 sm:text-[7rem]">
                   01
                 </div>
-                <p className="text-[11px] font-bold text-white/70">
+                <p className="relative text-[11px] font-bold text-white/70">
                   {featured.readingMinutes}분 읽기 · {formatMagazineDate(featured.publishedAt)}
                 </p>
               </div>
