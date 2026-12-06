@@ -141,7 +141,7 @@ function Home() {
           <div className="mt-6 grid min-w-0 gap-3 lg:grid-cols-3">
             <Link
               className="interactive-card flex min-w-0 flex-col rounded-[var(--radius-card)] border border-[#bae6fd] bg-[linear-gradient(160deg,#f0f9ff_0%,#ffffff_70%)] p-5"
-              href="/cloudtem"
+              href="/cloudtem/trial"
             >
               <span className="w-fit rounded-full bg-[#0284c7] px-2.5 py-1 text-[11px] font-bold text-white">
                 0원 체험

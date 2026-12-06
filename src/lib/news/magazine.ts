@@ -111,7 +111,7 @@ export const magazineCtas: Readonly<Record<MagazineCtaId, MagazineCta>> = {
   },
   cloudtem: {
     label: "클라우드템 AI 쇼핑몰 0원으로 시작",
-    href: "/cloudtem",
+    href: "/cloudtem/trial",
     description: "결제 정보 없이 무료 체험 신청 → 0원 체험 링크",
     sponsored: true,
   },

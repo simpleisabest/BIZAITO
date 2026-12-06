@@ -33,7 +33,12 @@ export function RouteAwareShell({
     pathname.startsWith("/auth/");
 
   // 클라우드템 전환 퍼널은 회사 헤더·메뉴 없이 후킹 화면부터 시작한다.
-  const isFunnelRoute = pathname === "/cloudtem" || pathname === "/cloudtem/thanks";
+  // /cloudtem은 추천 링크 브리지, /cloudtem/trial은 무료 체험 전환 퍼널이다.
+  // 두 화면 모두 회사 헤더·메뉴 없이 보여 준다.
+  const isFunnelRoute =
+    pathname === "/cloudtem" ||
+    pathname === "/cloudtem/trial" ||
+    pathname.startsWith("/cloudtem/trial/");
 
   if (isAdminRoute) {
     return <>{children}</>;

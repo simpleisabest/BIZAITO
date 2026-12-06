@@ -20,7 +20,7 @@ export const publicServiceNavigation = {
   pro: { id: "pro", label: "PRO", href: "/pro" },
   studio: { id: "studio", label: "STUDIO", href: "/studio/ebook" },
   affiliate: { id: "affiliate", label: "AFFILIATE", href: "/affiliate" },
-  cloudtem: { id: "cloudtem", label: "CLOUDTEM", href: "/cloudtem" },
+  cloudtem: { id: "cloudtem", label: "CLOUDTEM", href: "/cloudtem/trial" },
   academy: { id: "academy", label: "ACADEMY", href: "/academy" },
   projects: { id: "projects", label: "PROJECTS", href: "/projects" },
   data: { id: "data", label: "DATA", href: "/data" },
