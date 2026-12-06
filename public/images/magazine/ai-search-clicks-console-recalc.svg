@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="AI 검색 클릭과 서치콘솔 — 비자이토 매거진 커버">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1f44"/>
+      <stop offset="1" stop-color="#2450c8"/>
+    </linearGradient>
+    <linearGradient id="chart" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#7dd3fc" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#bae6fd" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1040" cy="120" r="230" fill="#ffffff" opacity="0.06"/>
+  <circle cx="140" cy="620" r="210" fill="#ffffff" opacity="0.05"/>
+  <g opacity="0.5" stroke="#bae6fd" stroke-width="1">
+    <line x1="760" y1="300" x2="1120" y2="300"/>
+    <line x1="760" y1="380" x2="1120" y2="380"/>
+    <line x1="760" y1="460" x2="1120" y2="460"/>
+  </g>
+  <polyline points="770,470 850,452 930,430 1010,392 1090,330" fill="none" stroke="#bae6fd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="770,470 850,452 930,430 1010,392 1090,330 1090,500 770,500" fill="url(#chart)" opacity="0.35" stroke="none"/>
+  <circle cx="1090" cy="330" r="9" fill="#ffffff"/>
+  <text x="80" y="104" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="7" fill="#bae6fd">BIZAITO MAGAZINE</text>
+  <text x="80" y="286" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="20" font-weight="800" letter-spacing="5" fill="#bae6fd" opacity="0.85">SEARCH DATA</text>
+  <text x="80" y="398" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="80" font-weight="900" fill="#ffffff">AI 검색 클릭</text>
+  <text x="80" y="488" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="46" font-weight="700" fill="#bae6fd">서치콘솔로 다시 계산</text>
+  <line x1="80" y1="548" x2="320" y2="548" stroke="#bae6fd" stroke-width="2" opacity="0.45"/>
+  <text x="80" y="614" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="22" font-weight="700" letter-spacing="2" fill="#ffffff" opacity="0.7">1인 사업자를 위한 실행 가이드 · 2026</text>
+</svg>
