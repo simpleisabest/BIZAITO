@@ -40,11 +40,19 @@ export function RouteAwareShell({
     pathname === "/cloudtem/trial" ||
     pathname.startsWith("/cloudtem/trial/");
 
+  // 외부 링크 브리지(/cloudtem, /daangn)는 짧은 화면 하나로 끝난다.
+  // 메뉴·푸터·챗봇 없이 큰 카피와 CTA만 보여 주고 곧바로 이동한다.
+  const isBridgeRoute = pathname === "/cloudtem" || pathname === "/daangn";
+
   if (isAdminRoute) {
     return <>{children}</>;
   }
 
   if (isMemberWorkspace) {
+    return <>{children}</>;
+  }
+
+  if (isBridgeRoute) {
     return <>{children}</>;
   }
 
