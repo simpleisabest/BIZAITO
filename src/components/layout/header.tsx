@@ -11,6 +11,7 @@ import { DesktopNavigation } from "./desktop-navigation";
 import { Logo } from "./logo";
 import { MobileNavigation } from "./mobile-navigation";
 import { LanguageSelector } from "./language-selector";
+import { ShareButton } from "./share-button";
 
 export type HeaderProps = {
   initialIsAuthenticated: boolean;
@@ -53,6 +54,9 @@ export function Header({ initialIsAuthenticated }: HeaderProps) {
         >
           <LanguageSelector pathname={pathname} />
           {actions ?? <GuestAuthActions />}
+        </div>
+        <div className="shrink-0">
+          <ShareButton />
         </div>
         <div className={isGuest ? "ml-auto lg:ml-0" : "lg:hidden"}>
           <MobileNavigation actions={isGuest ? <GuestAuthActions mobile /> : undefined} />

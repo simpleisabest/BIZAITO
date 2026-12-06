@@ -8,6 +8,7 @@ import { RouteAwareShell } from "@/components/layout/route-aware-shell";
 import { ChatbotLauncher } from "@/components/chat/chatbot-launcher";
 import { GlobalSearch } from "@/components/search/global-search";
 import { PixelTracker } from "@/components/pixel/pixel-tracker";
+import { DynamicFavicon } from "@/components/layout/dynamic-favicon";
 import { getCurrentMemberAccess } from "@/lib/auth/member-access";
 
 import "./globals.css";
@@ -46,7 +47,14 @@ export const metadata: Metadata = {
   // Search Console ownership for bizaito.com. GA4 (G-PNS7S2W46P) is wired through
   // src/lib/pixel/external.ts and still loads only after analytics consent.
   verification: { google: "zbncMKizlw8qpzA_Y7dSGXr01WsHIHtzrh2qY7YMnkE" },
-  icons: { icon: "/icons/bizaito-favicon.svg" },
+  icons: {
+    icon: [
+      { url: "/brand/bizaito-mark-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/brand/bizaito-mark-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/brand/bizaito-mark-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/brand/bizaito-mark-180.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
@@ -67,6 +75,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <PixelTracker />
+        <DynamicFavicon open="/brand/bizaito-mark-256.png" />
         <RouteAwareShell
           header={<Header initialIsAuthenticated={isAuthenticated} />}
           search={<GlobalSearch />}
