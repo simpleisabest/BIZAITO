@@ -162,15 +162,19 @@ export function InstallAppButton({ targetLabel = "클라우드템", targetUrl }:
   }
 
   const buttonClass =
-    "interactive-button mt-8 flex w-full max-w-xl items-center justify-center gap-2 rounded-[1.35rem] bg-[#D9FF3F] px-6 py-5 text-center text-[15px] font-black leading-snug text-[#0B0C10] shadow-[0_0_60px_rgba(217,255,63,0.35)] transition hover:brightness-95 sm:text-[17px]";
+    "interactive-button mt-8 flex w-full max-w-xl items-center justify-center gap-3 rounded-[1.35rem] bg-[#D9FF3F] px-5 py-4 text-center text-[16px] font-black leading-tight text-[#0B0C10] shadow-[0_0_60px_rgba(217,255,63,0.35)] transition hover:brightness-95 sm:px-6 sm:py-5 sm:text-[18px]";
 
   // 이미 앱으로 열려 있으면 설치 대신 바로 이동한다.
   if (standalone || installed) {
     return (
       <button className={buttonClass} onClick={goTarget} type="button">
-        <Image alt="" aria-hidden="true" className="size-5 shrink-0" height={40} src="/brand/bizaito-open-256.png" width={40} />
-        바로 시작하기
-        <span aria-hidden="true">→</span>
+        <Image alt="" aria-hidden="true" className="size-7 shrink-0 rounded-md" height={56} src="/brand/bizaito-open-256.png" width={56} />
+        <span className="break-keep text-left">
+          고래를 잡으세요!
+          <span className="mt-0.5 block text-[12px] font-bold opacity-70 sm:text-[13px]">
+            바탕화면에 설치하고 바로 시작하기
+          </span>
+        </span>
       </button>
     );
   }
@@ -178,8 +182,17 @@ export function InstallAppButton({ targetLabel = "클라우드템", targetUrl }:
   return (
     <>
       <button className={buttonClass} disabled={busy} onClick={installThenGo} type="button">
-        <Image alt="" aria-hidden="true" className="size-5 shrink-0" height={40} src="/brand/bizaito-open-256.png" width={40} />
-        <span className="break-keep">{busy ? "설치 창을 확인하는 중…" : "고래를 잡으세요! 바탕화면에 설치하고 바로 시작하기"}</span>
+        <Image alt="" aria-hidden="true" className="size-7 shrink-0 rounded-md" height={56} src="/brand/bizaito-open-256.png" width={56} />
+        {busy ? (
+          <span className="break-keep">설치 창을 확인하는 중…</span>
+        ) : (
+          <span className="break-keep text-left">
+            고래를 잡으세요!
+            <span className="mt-0.5 block text-[12px] font-bold opacity-70 sm:text-[13px]">
+              바탕화면에 설치하고 바로 시작하기
+            </span>
+          </span>
+        )}
       </button>
 
       {guide ? (

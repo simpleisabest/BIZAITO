@@ -1,7 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-
-import { company } from "@/config/company";
 
 import { CarrotBurst } from "./carrot-burst";
 
@@ -21,9 +18,14 @@ const ogImage = {
 /**
  * 당근 모임 초대 브리지(당근 오렌지 + 크림 톤).
  *
- * 대표님 연출: 큰 당근이 가루가 되어 오른쪽 위로 흩날린 뒤(약 1초) 초대 링크로 넘어간다.
+ * 대표님 지시(2026-12-06): "제일 상단에 로고하고 비자이또가 보이는데, 그거 안 보여도 돼.
+ * 그냥 당근 로고가 … 흩어지면서" — 화면에는 비자이토 로고·이름·메뉴·푸터를 하나도 두지 않고,
+ * 깔끔한 단일 배경 가운데에 선명한 당근 심볼만 띄운 뒤 가루로 흩날리며 사라지게 한다.
+ *
+ * - 공용 상단 헤더·푸터는 RouteAwareShell이 이 경로에서 렌더링하지 않는다(isBridgeRoute).
+ *   이 페이지 자체도 header/footer 요소를 두지 않는다.
  * - 서버 리다이렉트가 아니라 HTTP 200 HTML을 먼저 내려 준다(OG 미리보기·비자이토 고래 파비콘이 크롤러에 보이게).
- * - 화면이 뜬 뒤 연출 → 클라이언트에서 이동. 늦게 뜨는 환경을 위해 직접 누르는 버튼과 <noscript> 즉시 이동을 함께 둔다.
+ * - 화면이 뜬 뒤 연출 → 클라이언트에서 이동. 자동 이동이 막힌 환경을 위해 작은 링크와 <noscript> 즉시 이동을 함께 둔다.
  * - 파비콘은 루트 레이아웃의 비자이토 고래 아이콘(brand/bizaito-mark-*.png)을 물려받는다.
  */
 export const metadata: Metadata = {
@@ -50,22 +52,15 @@ export const metadata: Metadata = {
 
 export default function DaangnBridgePage() {
   return (
-    <div className="relative isolate flex min-h-dvh w-full flex-col overflow-hidden bg-[#FFF8F3] text-[#1F1A17]">
-      {/* 배경: 따뜻한 크림 + 옅은 당근 그리드 */}
+    <div className="relative isolate flex min-h-dvh w-full flex-col overflow-hidden bg-[#FFF8F3]">
+      {/* 배경: 단일 크림 톤 + 가운데 옅은 당근빛 온기 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 opacity-80"
+        className="pointer-events-none absolute inset-0 -z-10"
         style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(255,111,15,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,111,15,0.07) 1px, transparent 1px)",
-          backgroundSize: "44px 44px",
-          maskImage: "radial-gradient(120% 80% at 50% 40%, #000 30%, transparent 100%)",
-          WebkitMaskImage: "radial-gradient(120% 80% at 50% 40%, #000 30%, transparent 100%)",
+          background:
+            "radial-gradient(58% 46% at 50% 46%, rgba(255,111,15,0.10) 0%, rgba(255,111,15,0.04) 42%, rgba(255,248,243,0) 72%)",
         }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 size-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF6F0F]/14 blur-[120px]"
       />
 
       {/* 크롤러·자바스크립트 없이 들어온 방문자용 즉시 이동 */}
@@ -75,46 +70,21 @@ export default function DaangnBridgePage() {
         }}
       />
 
-      <header className="mx-auto flex w-full max-w-3xl items-center justify-center gap-2 pt-6">
-        <Image
-          alt="BIZAITO 고래 마스코트"
-          className="size-7 rounded-[0.5rem] ring-1 ring-[#FF6F0F]/25"
-          height={56}
-          priority
-          src="/brand/bizaito-mark-72.png"
-          width={56}
-        />
-        <span className="text-xs font-black tracking-[0.18em] text-[#1F1A17]">BIZAITO</span>
-      </header>
+      <h1 className="sr-only">
+        마도남의 당근 모임 AI·ChatGPT·Codex·Claude 초대 — 당근 모임으로 이동합니다
+      </h1>
 
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-5 text-center">
-        <CarrotBurst targetUrl={daangnInviteUrl} />
+      <CarrotBurst targetUrl={daangnInviteUrl} />
 
-        <p className="mt-2 break-keep text-[15px] font-bold leading-6 text-[#1F1A17] sm:text-lg">
-          AI·ChatGPT·Codex·Claude 실전 모임으로 이동 중…
-        </p>
-        <p className="mt-1 break-keep text-xs leading-5 text-[#8A7C73] sm:text-sm">
-          모임장 마도남과 함께하는 당근 모임 초대 링크로 넘어갑니다.
-        </p>
-
+      <div className="relative z-20 mt-auto flex w-full justify-center px-5 pb-7">
         <a
-          className="interactive-button mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#FF6F0F] px-7 py-3 text-sm font-black text-white shadow-[0_12px_28px_rgba(255,111,15,0.28)] transition hover:brightness-95"
+          className="text-[11px] font-medium tracking-wide text-[#1F1A17]/35 underline decoration-[#1F1A17]/20 underline-offset-4 transition hover:text-[#1F1A17]/60"
           href={daangnInviteUrl}
           rel="noopener"
         >
-          당근 모임 바로 참여하기
-          <span aria-hidden="true">→</span>
+          바로 참여하기
         </a>
-        <p className="mt-3 text-[11px] leading-5 text-[#A3958B]">
-          자동으로 이동하지 않으면 위 버튼을 눌러 주세요.
-        </p>
-      </main>
-
-      <footer className="mx-auto w-full max-w-2xl px-5 pb-7 text-center">
-        <p className="text-[10px] leading-5 text-[#B3A69C]">
-          © {company.copyrightYear} {company.serviceName}. All rights reserved.
-        </p>
-      </footer>
+      </div>
     </div>
   );
 }
