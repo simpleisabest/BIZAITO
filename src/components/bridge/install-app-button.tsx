@@ -140,12 +140,15 @@ export function InstallAppButton({ targetLabel = "클라우드템", targetUrl }:
     setBusy(true);
     if (deferred) {
       try {
-        await deferred.prompt();
-        // 설치 창이 닫힐 때까지 기다린다(설치가 취소되지 않게).
-        // 다만 창을 띄울 수 없는 환경(헤드리스·정책 차단 등)에서 영원히 기다리지 않도록 10초 상한을 둔다.
+        // 설치 창을 띄우고 사용자의 선택이 끝날 때까지 기다린 뒤 이동한다(설치가 취소되지 않게).
+        // 다만 창을 띄울 수 없는 환경(헤드리스·정책 차단 등)에서 prompt() 자체가 멈추기도 해서
+        // 전체 단계에 8초 상한을 두고, 그 이후에는 무조건 목적지로 간다.
         await Promise.race([
-          deferred.userChoice ?? Promise.resolve(),
-          new Promise((resolve) => window.setTimeout(resolve, 10_000)),
+          (async () => {
+            await deferred.prompt();
+            await (deferred.userChoice ?? Promise.resolve());
+          })(),
+          new Promise<void>((resolve) => window.setTimeout(resolve, 8000)),
         ]);
       } catch {
         // 프롬프트가 이미 소비된 경우 등. 그래도 이동은 한다.
