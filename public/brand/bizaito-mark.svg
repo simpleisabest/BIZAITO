@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bizA" x1="0" y1="0" x2=".4" y2="1">
+      <stop offset="0" stop-color="#FFA13B"/>
+      <stop offset=".5" stop-color="#FF7A00"/>
+      <stop offset="1" stop-color="#F05F00"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bizA)" fill-rule="evenodd" d="M32 9 53 55H42.5l-4.1-9H25.6l-4.1 9H11L32 9Zm0 15.8L28.8 37h6.4L32 24.8Z"/>
+</svg>

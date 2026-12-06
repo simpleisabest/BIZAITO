@@ -1,0 +1,99 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+
+const LABELS: Record<string, { share: string; copied: string }> = {
+  ko: { share: "공유", copied: "링크가 복사되었습니다" },
+  en: { share: "Share", copied: "Link copied" },
+  ja: { share: "共有", copied: "リンクをコピーしました" },
+  zh: { share: "分享", copied: "链接已复制" },
+  es: { share: "Compartir", copied: "Enlace copiado" },
+  fr: { share: "Partager", copied: "Lien copié" },
+  de: { share: "Teilen", copied: "Link kopiert" },
+  ar: { share: "مشاركة", copied: "تم نسخ الرابط" },
+};
+
+function legacyCopy(text: string) {
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.setAttribute("readonly", "");
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+  try {
+    document.execCommand("copy");
+  } finally {
+    document.body.removeChild(area);
+  }
+}
+
+/**
+ * PWA로 실행하면 주소창이 없어 URL을 복사할 수 없다. 헤더 우측 상단에서 항상 보이는 공유 버튼.
+ * OS 공유 시트 → 클립보드 복사 순으로 동작하고, 복사되면 짧은 토스트를 띄운다.
+ */
+export function ShareButton({ locale = "ko", title }: { locale?: string; title?: string }) {
+  const labels = LABELS[locale] ?? LABELS.en;
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+
+  useEffect(
+    () => () => {
+      if (timer.current) window.clearTimeout(timer.current);
+    },
+    [],
+  );
+
+  const share = useCallback(async () => {
+    const url = window.location.href;
+    const shareTitle = title ?? document.title;
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: shareTitle, url });
+        return;
+      } catch (error) {
+        if ((error as DOMException)?.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      legacyCopy(url);
+    }
+    setCopied(true);
+    if (timer.current) window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), 2400);
+  }, [title]);
+
+  return (
+    <>
+      <button
+        type="button"
+        className="share-btn"
+        onClick={share}
+        aria-label={labels.share}
+        title={labels.share}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="17"
+          height="17"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 16V4" />
+          <path d="m7.5 8.5 4.5-4.5 4.5 4.5" />
+          <path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5" />
+        </svg>
+        <span>{labels.share}</span>
+      </button>
+      <div className={`share-toast${copied ? " is-visible" : ""}`} role="status" aria-live="polite">
+        {copied ? labels.copied : ""}
+      </div>
+    </>
+  );
+}

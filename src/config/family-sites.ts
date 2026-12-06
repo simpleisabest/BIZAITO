@@ -20,6 +20,10 @@ export type FamilySite = {
   /** 제휴·추천 링크임을 화면에 표시할 때 쓴다. */
   sponsored?: boolean;
   highlight?: boolean;
+  /** 카드 모노그램(2~3자). 이름이 길어도 한눈에 구분되게. */
+  monogram: string;
+  /** 카드 포인트 색(브랜드 컬러). 교차 홍보 그리드에서 쓴다. */
+  accent: string;
 };
 
 export const cloudtemReferralUrl = "https://cloudtem.co.kr/r/sufPuxSA";
@@ -35,6 +39,8 @@ export const familySites: readonly FamilySite[] = [
     status: "live",
     sponsored: true,
     highlight: true,
+    monogram: "CT",
+    accent: "#0ea5e9",
   },
   {
     id: "bizaito",
@@ -44,6 +50,8 @@ export const familySites: readonly FamilySite[] = [
     summary: "AI 전문 채널 · 디지털 스토어 (지금 보시는 사이트)",
     tag: "본 사이트",
     status: "live",
+    monogram: "BI",
+    accent: "#315dff",
   },
   {
     id: "prime-coding-lab",
@@ -53,6 +61,8 @@ export const familySites: readonly FamilySite[] = [
     summary: "AI 바이브 코딩 교육과 웹·앱·랜딩 제작",
     tag: "교육·제작",
     status: "live",
+    monogram: "PC",
+    accent: "#0b1e3c",
   },
   {
     id: "dbtalk",
@@ -62,6 +72,8 @@ export const familySites: readonly FamilySite[] = [
     summary: "업종별 유입·퍼널·DB 자동화",
     tag: "마케팅",
     status: "live",
+    monogram: "DB",
+    accent: "#7a42e8",
   },
   {
     id: "funding365",
@@ -71,6 +83,8 @@ export const familySites: readonly FamilySite[] = [
     summary: "회원가입 없이 찾는 지원금·지원사업 통합 검색",
     tag: "지원금",
     status: "preparing",
+    monogram: "365",
+    accent: "#16a34a",
   },
   {
     id: "backlink-signal",
@@ -80,6 +94,8 @@ export const familySites: readonly FamilySite[] = [
     summary: "백링크 레이더 · SEO · AI 검색 인용 점검",
     tag: "SEO",
     status: "live",
+    monogram: "BS",
+    accent: "#0d9488",
   },
   {
     id: "winner-trading-x",
@@ -89,6 +105,8 @@ export const familySites: readonly FamilySite[] = [
     summary: "페이퍼 트레이딩과 전략 검증 리그",
     tag: "트레이딩",
     status: "live",
+    monogram: "WX",
+    accent: "#c2870f",
   },
   {
     id: "neos-tools",
@@ -98,6 +116,8 @@ export const familySites: readonly FamilySite[] = [
     summary: "설치 없이 쓰는 무료 온라인 도구 모음",
     tag: "무료 도구",
     status: "live",
+    monogram: "NT",
+    accent: "#4f46e5",
   },
   {
     id: "fix-world",
@@ -107,6 +127,8 @@ export const familySites: readonly FamilySite[] = [
     summary: "프린터·스캐너 오류 해결 가이드",
     tag: "문제 해결",
     status: "live",
+    monogram: "FX",
+    accent: "#ef6c00",
   },
   {
     id: "index-world",
@@ -116,6 +138,19 @@ export const familySites: readonly FamilySite[] = [
     summary: "한국 경제·통계 지표 탐색",
     tag: "데이터",
     status: "live",
+    monogram: "IW",
+    accent: "#0891b2",
+  },
+  {
+    id: "ohmyrental",
+    name: "오마이렌탈",
+    nameEn: "OH MY RENTAL",
+    url: "https://ohmyrental.pages.dev",
+    summary: "가전 렌탈·장기렌트·인터넷 총액 비교",
+    tag: "렌탈 비교",
+    status: "live",
+    monogram: "OR",
+    accent: "#ff6f0f",
   },
   {
     id: "kkotbaro",
@@ -125,5 +160,7 @@ export const familySites: readonly FamilySite[] = [
     summary: "동네 꽃집과 고객을 잇는 꽃 주문·배달",
     tag: "커머스",
     status: "live",
+    monogram: "KB",
+    accent: "#e1266f",
   },
 ] as const;

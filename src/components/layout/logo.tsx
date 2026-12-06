@@ -8,7 +8,7 @@ export function Logo() {
       aria-label="BIZAITO 홈"
       className="inline-flex shrink-0 rounded-md"
     >
-      <span className="relative block h-14 w-[clamp(7.5rem,34vw,12rem)] max-w-full">
+      <span className="brand-logo-breathe relative block h-14 w-[clamp(7.5rem,34vw,12rem)] max-w-full">
         <Image
           src="/bizaito-logo-transparent.png"
           alt="BIZAITO"
