@@ -6,4 +6,5 @@
 export * from "./locales";
 export * from "./engine";
 export * from "./seo";
+export { flagFor } from "./flags";
 export { baseMessages, catalogs, getMessages, translatedLocales } from "./dictionaries";

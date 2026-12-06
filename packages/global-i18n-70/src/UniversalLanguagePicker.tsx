@@ -20,6 +20,7 @@ import {
   searchLocales,
   type LocaleDefinition,
 } from "./locales";
+import { flagFor } from "./flags";
 
 export interface PickerLabels {
   trigger: string;
@@ -156,24 +157,19 @@ export function UniversalLanguagePicker({
     const isCurrent = locale.code === currentLocale;
     const body = (
       <>
-        <span className="flex min-w-0 flex-col gap-0.5 text-start">
-          <bdi lang={locale.code} dir={locale.dir} className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
+        <span className="flex min-w-0 items-center gap-1.5 text-start">
+          <span aria-hidden="true" className="text-[15px] leading-none">{flagFor(locale.code, locale.region)}</span>
+          <bdi lang={locale.code} dir={locale.dir} className="truncate text-[13px] font-semibold text-slate-900 dark:text-slate-100">
             {locale.nativeName}
           </bdi>
-          <span className="truncate text-xs text-slate-500 dark:text-slate-400" dir="ltr">
-            {locale.englishName}
-          </span>
         </span>
-        <span className="ms-2 flex items-center gap-2">
+        <span className="ms-1 flex shrink-0 items-center gap-1">
           {isCurrent ? <CheckIcon /> : null}
-          <bdi dir="ltr" className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] uppercase text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-            {locale.code}
-          </bdi>
         </span>
       </>
     );
     const rowClass =
-      "flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-start transition hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:hover:bg-slate-800/70 " +
+      "flex w-full items-center justify-between gap-1.5 rounded-lg px-2 py-1.5 text-start transition hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:hover:bg-slate-800/70 " +
       (isCurrent ? "bg-blue-50 dark:bg-blue-950/40" : "");
 
     return (
@@ -239,13 +235,13 @@ export function UniversalLanguagePicker({
         ref={dialogRef}
         aria-labelledby={headingId}
         dir={directionOf(currentLocale)}
-        className="m-auto w-[min(94vw,44rem)] max-w-none rounded-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+        className="m-auto w-[min(94vw,32rem)] max-w-none rounded-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
         onClick={(event) => {
           if (event.target === event.currentTarget) close();
         }}
         onClose={() => setQuery("")}
       >
-        <div className="relative flex max-h-[85vh] flex-col">
+        <div className="relative flex max-h-[78vh] flex-col">
           <header className="border-b border-slate-200 px-5 py-4 pe-14 dark:border-slate-700">
             <div>
               <h2 id={headingId} className="text-base font-semibold">
@@ -334,7 +330,7 @@ function LanguageSection({
       {title ? (
         <h3 className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">{title}</h3>
       ) : null}
-      <ul className="grid grid-cols-1 gap-0.5 sm:grid-cols-2">{locales.map(renderRow)}</ul>
+      <ul className="grid grid-cols-2 gap-1">{locales.map(renderRow)}</ul>
     </section>
   );
 }
