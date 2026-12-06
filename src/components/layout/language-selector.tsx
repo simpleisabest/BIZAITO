@@ -1,16 +1,93 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { normalizeLocale, supportedLocales, type Locale } from "@/lib/i18n/config";
-import { findCountry, searchCountries } from "@/lib/i18n/country-registry";
+import { flagFor } from "global-i18n-70";
 import { GlobalLanguagePicker } from "./global-language-picker";
 
 const languageNames: Readonly<Record<string, string>> = { ko: "한국어", en: "English", ja: "日本語", "zh-CN": "简体中文", es: "Español", de: "Deutsch", fr: "Français", vi: "Tiếng Việt", pt: "Português", hi: "हिन्दी", ar: "العربية" };
-function localizedPath(pathname: string, locale: Locale) { const parts = pathname.split("/"); if (normalizeLocale(parts[1])) { parts[1] = locale; return parts.join("/") || `/${locale}`; } return `/${locale}${pathname === "/" ? "" : pathname}`; }
 
+/** 국가·언어 접두사가 붙은 같은 페이지 주소. */
+function localizedPath(pathname: string, locale: Locale) {
+  const parts = pathname.split("/");
+  if (normalizeLocale(parts[1])) {
+    parts[1] = locale;
+    return parts.join("/") || `/${locale}`;
+  }
+  return `/${locale}${pathname === "/" ? "" : pathname}`;
+}
+
+/**
+ * 헤더 언어 선택기.
+ *
+ * 대표님 확정 지시: 화면을 다 덮는 긴 목록이 아니라, 모바일·데스크톱 모두 화면 안에
+ * 들어오는 **컴팩트 2열 그리드 팝오버**로. 국기는 이미지 대신 표준 유니코드 국기 이모지를
+ * 그대로 쓰고, 언어와 국기는 `flagFor()` 한 곳에서만 매칭한다.
+ * 70개 언어 전체 목록은 공통 엔진의 선택기(같은 2열·국기 규칙)로 연다.
+ */
 export function LanguageSelector({ pathname = "/" }: { pathname?: string }) {
-  const [menu, setMenu] = useState({ path: pathname, open: false }); const [query, setQuery] = useState(""); const [countryCode, setCountryCode] = useState("KR"); const country = findCountry(countryCode); const countries = useMemo(() => searchCountries(query).slice(0, 24), [query]); const currentLocale = normalizeLocale(pathname.split("/")[1]) ?? "ko";
-  // 다른 언어 페이지로 이동하면 펼친 선택 창을 닫는다(모바일에서 창이 남지 않게).
-  const open = menu.path === pathname && menu.open;
-  return <details className="relative shrink-0" open={open} onToggle={(event) => setMenu({ path: pathname, open: (event.currentTarget as HTMLDetailsElement).open })}><summary aria-label="국가와 언어 선택" className="flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-bold text-slate-700 shadow-sm transition hover:border-violet-300 hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"><span aria-hidden="true" className="text-sm">🌐</span><span className="hidden sm:inline">{country.flag} {country.nativeName ?? country.englishName}</span><span className="hidden md:inline text-slate-400">·</span><span className="hidden md:inline text-violet-700">{languageNames[currentLocale]}</span><span className="sm:hidden">{currentLocale.toUpperCase()}</span><span aria-hidden="true" className="text-[10px] text-slate-400">⌄</span></summary><div className="absolute right-0 top-12 z-50 w-[min(92vw,22rem)] max-sm:fixed max-sm:inset-x-3 max-sm:top-16 max-sm:w-auto max-sm:max-h-[75vh] max-sm:overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl"><div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3"><div><p className="text-sm font-black text-slate-900">국가 및 언어</p><p className="text-[10px] font-medium text-slate-400">Country &amp; Language</p></div><span className="rounded-full bg-violet-50 px-2 py-1 text-[10px] font-bold text-violet-700">GLOBAL</span></div><div className="mt-3"><p className="px-1 text-[10px] font-bold tracking-[0.12em] text-violet-700">70 LANGUAGES</p><div className="mt-1"><GlobalLanguagePicker onChoose={() => setMenu({ path: pathname, open: false })} variant="menu" /></div></div><label className="mt-3 block text-xs font-bold text-slate-600" htmlFor="country-search">국가 검색<input id="country-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="국가명 또는 코드" className="mt-1 h-10 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100" /></label><div className="mt-2 max-h-56 overflow-y-auto pr-1">{countries.map((item) => <button type="button" key={item.countryCode} onClick={() => { setCountryCode(item.countryCode); setQuery(""); }} className={`flex min-h-11 w-full items-center gap-2 rounded-xl px-2 text-left text-xs transition hover:bg-violet-50 ${item.countryCode === countryCode ? "bg-violet-50 font-bold" : ""}`}><span aria-hidden="true" className="text-base">{item.flag}</span><span className="min-w-0 flex-1 truncate"><span className="block truncate text-slate-800">{item.nativeName ?? item.englishName}</span>{item.nativeName && <span className="block truncate text-[10px] font-normal text-slate-400">{item.englishName}</span>}</span><span className="text-[10px] text-slate-400">{item.supportedLanguages.map((language) => languageNames[language] ?? language).join(" / ")}</span></button>)}</div><div className="mt-3 border-t border-slate-100 pt-3"><p className="text-xs font-bold text-slate-600">언어 선택</p><div className="mt-2 grid grid-cols-2 gap-1">{supportedLocales.map((locale) => <Link key={locale} href={localizedPath(pathname, locale)} onClick={() => setMenu({ path: pathname, open: false })} className={`flex min-h-11 items-center rounded-xl px-3 text-xs font-semibold transition hover:bg-violet-50 ${locale === currentLocale ? "bg-violet-50 text-violet-700" : "text-slate-700"}`}>{languageNames[locale] ?? locale}</Link>)}</div><p className="mt-2 text-[10px] leading-4 text-slate-400">{country.nativeName ?? country.englishName}: {country.supportedLanguages.map((language) => languageNames[language] ?? language).join(" / ")} · 미지원 언어는 English fallback</p></div></div></details>;
+  const [open, setOpen] = useState(false);
+  const currentLocale = normalizeLocale(pathname.split("/")[1]) ?? "ko";
+  const close = () => setOpen(false);
+
+  return (
+    <div className="relative shrink-0">
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-label="국가와 언어 선택"
+        onClick={() => setOpen((prev) => !prev)}
+        className="flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-bold text-slate-700 shadow-sm transition hover:border-violet-300 hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+      >
+        <span aria-hidden="true" className="text-sm leading-none">{flagFor(currentLocale)}</span>
+        <span className="hidden sm:inline">{languageNames[currentLocale] ?? currentLocale}</span>
+        <span className="sm:hidden">{currentLocale.toUpperCase()}</span>
+        <span aria-hidden="true" className="text-[10px] text-slate-400">⌄</span>
+      </button>
+
+      {open ? (
+        <>
+          <button type="button" aria-hidden="true" tabIndex={-1} className="fixed inset-0 z-40 cursor-default bg-transparent" onClick={close} />
+          <div
+            role="dialog"
+            aria-label="국가 및 언어"
+            className="absolute right-0 top-12 z-50 w-[min(92vw,20rem)] max-sm:fixed max-sm:inset-x-3 max-sm:top-16 max-sm:w-auto max-sm:max-h-[75vh] max-sm:overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl dark:border-slate-700 dark:bg-slate-900"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <p className="text-sm font-black text-slate-900 dark:text-slate-100">국가 및 언어</p>
+                <p className="text-[10px] font-medium text-slate-400">Country &amp; Language</p>
+              </div>
+              <span className="rounded-full bg-violet-50 px-2 py-1 text-[10px] font-bold text-violet-700 dark:bg-violet-950/50 dark:text-violet-300">GLOBAL</span>
+            </div>
+
+            <ul className="mt-2.5 grid grid-cols-2 gap-1">
+              {supportedLocales.map((locale) => (
+                <li key={locale}>
+                  <Link
+                    href={localizedPath(pathname, locale)}
+                    onClick={close}
+                    aria-current={locale === currentLocale ? "true" : undefined}
+                    className={`flex min-h-10 items-center gap-1.5 rounded-xl px-2 text-[12.5px] font-semibold transition hover:bg-violet-50 dark:hover:bg-slate-800 ${
+                      locale === currentLocale
+                        ? "bg-violet-50 text-violet-700 dark:bg-slate-800 dark:text-violet-300"
+                        : "text-slate-700 dark:text-slate-200"
+                    }`}
+                  >
+                    <span aria-hidden="true" className="text-[15px] leading-none">{flagFor(locale)}</span>
+                    <span className="truncate">{languageNames[locale] ?? locale}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-2.5 border-t border-slate-100 pt-2 dark:border-slate-800">
+              <GlobalLanguagePicker onChoose={close} variant="menu" />
+            </div>
+          </div>
+        </>
+      ) : null}
+    </div>
+  );
 }
