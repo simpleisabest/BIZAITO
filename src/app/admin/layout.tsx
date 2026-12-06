@@ -6,7 +6,7 @@ import { requireAdminAccess } from "@/lib/admin/authorization";
 import { getAdminPresentationContext } from "@/lib/admin/presentation";
 
 export const metadata: Metadata = {
-  title: "Admin Control Center",
+  title: "Command Center",
   robots: {
     index: false,
     follow: false,

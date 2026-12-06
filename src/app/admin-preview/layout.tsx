@@ -26,7 +26,7 @@ export default function AdminPreviewLayout({
   return (
     <AdminShell
       navigation={getAdminNavigation(previewContext)}
-      roleLabel="데모 최고 관리자"
+      roleLabel="대표님"
       centerLabel="로컬 미리보기 · 데이터베이스 미연결"
       routeBase="/admin-preview"
     >

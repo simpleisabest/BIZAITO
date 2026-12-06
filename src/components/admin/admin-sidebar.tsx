@@ -23,14 +23,14 @@ export function AdminSidebar({ navigation, roleLabel, centerLabel, collapsed, mo
 
   return (
     <>
-      {mobileOpen ? <button type="button" className="fixed inset-0 z-40 rounded-none bg-slate-950/70 backdrop-blur-sm lg:hidden" aria-label="관리자 메뉴 닫기" onClick={onCloseMobile} /> : null}
-      <aside className={`fixed inset-y-0 left-0 z-50 flex border-r border-indigo-300/15 bg-[#151d3a] text-slate-100 shadow-2xl shadow-indigo-950/20 transition-[width,transform] duration-200 ${collapsed ? "lg:w-20" : "lg:w-72"} w-[18rem] ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`} aria-label="관리자 주 메뉴">
+      {mobileOpen ? <button type="button" className="fixed inset-0 z-40 rounded-none bg-slate-950/70 backdrop-blur-sm lg:hidden" aria-label="커맨드 센터 메뉴 닫기" onClick={onCloseMobile} /> : null}
+      <aside className={`fixed inset-y-0 left-0 z-50 flex border-r border-indigo-300/15 bg-[#151d3a] text-slate-100 shadow-2xl shadow-indigo-950/20 transition-[width,transform] duration-200 ${collapsed ? "lg:w-20" : "lg:w-72"} w-[18rem] ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`} aria-label="커맨드 센터 주 메뉴">
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex h-20 items-center gap-3 border-b border-indigo-300/15 px-5">
             <div className={`relative h-11 shrink-0 ${collapsed ? "w-14 lg:w-16" : "w-32 sm:w-36"}`}>
               <Image src="/bizaito-logo-transparent.png" alt="BIZAITO" width={1301} height={479} priority className="size-full object-contain" />
             </div>
-            <button type="button" onClick={onCloseMobile} className="ml-auto grid size-10 place-items-center text-slate-400 hover:text-white lg:hidden" aria-label="관리자 메뉴 닫기"><AdminIcon name="close" className="size-5" /></button>
+            <button type="button" onClick={onCloseMobile} className="ml-auto grid size-10 place-items-center text-slate-400 hover:text-white lg:hidden" aria-label="커맨드 센터 메뉴 닫기"><AdminIcon name="close" className="size-5" /></button>
           </div>
 
           <nav className="min-h-0 flex-1 overflow-y-auto px-3 py-5" aria-label="통합 관제센터 메뉴">
