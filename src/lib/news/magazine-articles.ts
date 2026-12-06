@@ -1,4 +1,6 @@
 import type { MagazineArticle } from "./magazine";
+import { magazineArticles2026A } from "./magazine-articles-2026a";
+import { magazineArticles2026B } from "./magazine-articles-2026b";
 
 /**
  * BIZAITO 매거진 오리지널 글.
@@ -8,7 +10,7 @@ import type { MagazineArticle } from "./magazine";
  * - 숫자는 ① 스토어에 실제로 등록된 가격 ② '가정'을 밝힌 계산 예시만 쓴다.
  * - 법·제도 문장은 확인 가능한 범위로 쓰고, 단정이 필요한 부분은 확인 절차를 안내한다.
  */
-export const magazineArticles: readonly MagazineArticle[] = [
+const baseArticles: readonly MagazineArticle[] = [
   {
     slug: "ad-300k-3step-funnel",
     category: "funnel",
@@ -23,6 +25,10 @@ export const magazineArticles: readonly MagazineArticle[] = [
     updatedAt: "2026-12-05",
     readingMinutes: 9,
     keywords: ["마케팅 퍼널", "1인 사업자 광고", "DB 수집", "랜딩페이지", "전환율"],
+    thumbnail: {
+      src: "/images/magazine/ad-300k-3step-funnel.svg",
+      alt: "광고 30만 원 3단 퍼널 — 비자이토 매거진 커버",
+    },
     keyPoints: [
       "퍼널은 3단(클릭 → DB → 결제)만 있어도 됩니다. 단이 늘어날수록 새는 곳도 늘어납니다.",
       "30만 원은 '테스트 60% · 확장 30% · 예비 10%'로 나누고, 3일마다 한 번만 판단합니다.",
@@ -243,6 +249,10 @@ export const magazineArticles: readonly MagazineArticle[] = [
     updatedAt: "2026-12-05",
     readingMinutes: 8,
     keywords: ["DB 수집", "리드 폼", "자동 발송", "카카오 알림톡", "개인정보 동의"],
+    thumbnail: {
+      src: "/images/magazine/landing-form-5-fields.svg",
+      alt: "랜딩 폼 5칸과 DB 구조 — 비자이토 매거진 커버",
+    },
     keyPoints: [
       "폼 칸을 늘리는 것이 아니라 '다시 닿을 수 있는 최소 정보'만 남깁니다.",
       "첫 연락은 1일, 두 번째는 3일, 마지막은 7일. 이 세 번이면 대부분의 반응이 나옵니다.",
@@ -431,6 +441,10 @@ export const magazineArticles: readonly MagazineArticle[] = [
     updatedAt: "2026-12-05",
     readingMinutes: 10,
     keywords: ["전자책 만들기", "디지털 상품", "1인 창업", "가격 사다리", "청약철회"],
+    thumbnail: {
+      src: "/images/magazine/ebook-first-30-days.svg",
+      alt: "전자책 첫 30일 만들고 파는 순서 — 비자이토 매거진 커버",
+    },
     keyPoints: [
       "목차는 글 목록이 아니라 '고객이 막히는 순서'입니다. 4부 20장이면 충분합니다.",
       "집필은 하루 2장, 2주면 끝납니다. 완벽한 원고를 기다리면 30일이 지나갑니다.",
@@ -635,6 +649,10 @@ export const magazineArticles: readonly MagazineArticle[] = [
     updatedAt: "2026-12-05",
     readingMinutes: 9,
     keywords: ["클라우드템", "AI 쇼핑몰", "상품 자동 등록", "SNS 자동 홍보", "1인 쇼핑몰"],
+    thumbnail: {
+      src: "/images/magazine/cloudtem-first-week.svg",
+      alt: "클라우드템 첫 7일 세팅 — 비자이토 매거진 커버",
+    },
     keyPoints: [
       "자동화는 '반복 작업'을 줄이는 도구입니다. 상품 선택과 마진 계산은 대신하지 않습니다.",
       "첫 주에는 상품을 3개만 올립니다. 30개를 올리면 무엇이 문제인지 보이지 않습니다.",
@@ -819,6 +837,10 @@ export const magazineArticles: readonly MagazineArticle[] = [
     updatedAt: "2026-12-05",
     readingMinutes: 8,
     keywords: ["카카오 채널", "자동응답", "재구매", "퍼널", "광고성 정보"],
+    thumbnail: {
+      src: "/images/magazine/kakao-channel-repurchase.svg",
+      alt: "카카오 채널 재구매 메시지 — 비자이토 매거진 커버",
+    },
     keyPoints: [
       "자동응답은 3개면 충분합니다. 가격·자료·구매 방법, 이 셋이 문의의 대부분입니다.",
       "메시지는 5개(환영·1일·3일·7일·14일)로 끝냅니다. 더 보내면 차단이 먼저 옵니다.",
@@ -1002,6 +1024,10 @@ export const magazineArticles: readonly MagazineArticle[] = [
     updatedAt: "2026-12-05",
     readingMinutes: 10,
     keywords: ["AI 글쓰기", "SEO", "GEO", "AEO", "콘텐츠 마케팅"],
+    thumbnail: {
+      src: "/images/magazine/ai-content-30-days.svg",
+      alt: "AI 콘텐츠 30일 운영 — 비자이토 매거진 커버",
+    },
     keyPoints: [
       "좋은 글은 '무엇을 아는지'가 아니라 '무엇을 먼저 할지'를 알려 줍니다.",
       "한 주제를 7개 질문으로 쪼개면 30일치 콘텐츠가 한 번에 나옵니다.",
@@ -1194,6 +1220,10 @@ export const magazineArticles: readonly MagazineArticle[] = [
     updatedAt: "2026-12-05",
     readingMinutes: 11,
     keywords: ["법적 리스크", "광고성 정보", "개인정보 동의", "청약철회", "표시광고"],
+    thumbnail: {
+      src: "/images/magazine/legal-risk-zero-checklist.svg",
+      alt: "법적 리스크 0 체크리스트 — 비자이토 매거진 커버",
+    },
     keyPoints: [
       "위험은 네 군데입니다. 광고성 정보, 개인정보, 전자상거래 표시, 표시·광고.",
       "문구는 '고지 → 동의 → 기록' 순서로 만들면 나중에 증빙이 남습니다.",
@@ -1388,4 +1418,10 @@ export const magazineArticles: readonly MagazineArticle[] = [
     inlineCta: { afterSectionIndex: 3, cta: "store-ebook" },
     relatedSlugs: ["ebook-first-30-days", "landing-form-5-fields", "ad-300k-3step-funnel"],
   },
+];
+
+export const magazineArticles: readonly MagazineArticle[] = [
+  ...baseArticles,
+  ...magazineArticles2026A,
+  ...magazineArticles2026B,
 ];

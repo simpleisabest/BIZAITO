@@ -48,6 +48,7 @@ export function magazineArticleSchema(
     dateModified: article.updatedAt,
     inLanguage: "ko-KR",
     articleSection: category.label,
+    ...(article.thumbnail ? { image: [absoluteUrl(article.thumbnail.src, siteUrl)] } : {}),
     keywords: article.keywords.join(", "),
     author: {
       "@type": "Person",
