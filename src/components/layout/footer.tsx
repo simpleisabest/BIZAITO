@@ -116,12 +116,6 @@ export function Footer() {
               </li>
             ))}
           </ul>
-
-          <p className="mt-4 border-t border-border pt-3 text-[11px] leading-5 text-text-muted">
-            클라우드템 AI 쇼핑몰 링크는 BIZAITO의 추천(제휴) 링크입니다. 링크를 통해 가입하면
-            BIZAITO에 소정의 수수료가 지급될 수 있습니다. 준비 중으로 표시한 사이트는 공개 후
-            링크가 열립니다.
-          </p>
         </section>
 
         <div className="mt-6 rounded-xl border border-border bg-surface-subtle px-4 py-4">

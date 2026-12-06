@@ -3,25 +3,25 @@
 import { useEffect, useRef } from "react";
 
 /**
- * 당근 모임 브리지의 연출 — 선명한 당근 심볼 하나만 보여 주고 가루로 흩날린 뒤 이동한다.
+ * 당근 모임 브리지의 연출 — 선명한 당근 로고 하나만 보여 주고 가루로 흩날린 뒤 이동한다.
  *
  * 대표님 지시(2026-12-06):
- * - "당근 로고가 깨지면 흩어지면서... 로고가 깨져" → 작은 SVG를 확대해 흐려지던 방식을 버리고,
- *   devicePixelRatio를 반영한 Canvas에 직접 또렷하게 그린다(최대 3배 해상도).
- * - 심볼이 먼저 뚜렷하게 보였다가, 그 심볼의 실제 픽셀을 그대로 입자로 삼아 오른쪽 위로 흩날린다.
- *   (번지는 blur → 입자 순서라 심볼과 가루가 끊기지 않는다.)
- * - 텍스트 없이 심볼과 흩날림만 보이게 하고, 끝나면 당근 모임 초대 링크로 이동한다.
+ * - "당근 로고가 깨지면 흩어지면서... 로고가 깨져" → 직접 그린 도형 대신, 대표님이 보내주신
+ *   로고 이미지를 1024px 투명 PNG(`/brand/daangn-logo.png`)로 정밀하게 다시 만들어 쓴다.
+ *   devicePixelRatio(최대 3배) 캔버스에 그려 어떤 화면에서도 가장자리가 뭉개지지 않는다.
+ * - 로고가 먼저 뚜렷하게 보였다가(0.72초), 로고의 실제 픽셀을 그대로 입자로 삼아 오른쪽 위로
+ *   가루처럼 흩날리고(0.95초), 끝나면(1.78초) 당근 모임 초대 링크로 이동한다.
+ * - 텍스트 없이 로고와 흩날림만 보이게 한다.
  *
  * 이동이 막힌 환경(자동 이동 차단, 아주 느린 기기)을 위해 페이지에는 직접 누르는 링크를 따로 둔다.
  */
 
-const HOLD_MS = 720; // 심볼을 또렷하게 보여 주는 시간
-const BURST_MS = 950; // 가루로 흩날리는 시간
-const ENTER_MS = 240; // 심볼이 나타나는 시간
-const REDIRECT_MS = HOLD_MS + BURST_MS + 110;
+const LOGO_SRC = "/brand/daangn-logo.png";
 
-/** 심볼 원본 좌표계(잎 끝 ~ 몸통 끝). */
-const VIEW = { minX: -90, maxX: 90, minY: -162, maxY: 116 };
+const HOLD_MS = 720; // 로고를 또렷하게 보여 주는 시간
+const BURST_MS = 950; // 가루로 흩날리는 시간
+const ENTER_MS = 240; // 로고가 나타나는 시간
+const REDIRECT_MS = HOLD_MS + BURST_MS + 110; // 1.78초
 
 type Particle = {
   x: number;
@@ -37,128 +37,27 @@ type Particle = {
 
 type Glyph = {
   canvas: HTMLCanvasElement;
+  /** 화면에 그릴 때의 CSS 크기 */
   width: number;
   height: number;
 };
 
-function carrotPaths() {
-  const body = new Path2D();
-  body.moveTo(0, 112);
-  body.bezierCurveTo(-15, 84, -50, 28, -54, -20);
-  body.bezierCurveTo(-56, -48, -33, -64, 0, -64);
-  body.bezierCurveTo(33, -64, 56, -48, 54, -20);
-  body.bezierCurveTo(50, 28, 15, 84, 0, 112);
-  body.closePath();
-
-  const mid = new Path2D();
-  mid.moveTo(-9, -46);
-  mid.bezierCurveTo(-19, -84, -18, -124, -3, -158);
-  mid.bezierCurveTo(15, -124, 13, -82, 9, -46);
-  mid.closePath();
-
-  const left = new Path2D();
-  left.moveTo(-8, -40);
-  left.bezierCurveTo(-30, -58, -56, -82, -84, -92);
-  left.bezierCurveTo(-74, -66, -48, -44, -12, -30);
-  left.closePath();
-
-  const right = new Path2D();
-  right.moveTo(8, -40);
-  right.bezierCurveTo(30, -58, 56, -82, 84, -92);
-  right.bezierCurveTo(74, -66, 48, -44, 12, -30);
-  right.closePath();
-
-  return { body, mid, left, right };
-}
-
-/** 심볼을 (0,0) 중심, 높이 height로 그린다. 호출한 쪽이 translate/scale을 미리 잡아 둔다. */
-function paintCarrot(ctx: CanvasRenderingContext2D, height: number, paths: ReturnType<typeof carrotPaths>) {
-  const scale = height / (VIEW.maxY - VIEW.minY);
-  ctx.save();
-  ctx.translate(0, -((VIEW.minY + VIEW.maxY) / 2));
-  ctx.scale(scale, scale);
-
-  // 잎
-  ctx.fillStyle = "#4E9B33";
-  ctx.fill(paths.left);
-  ctx.fillStyle = "#57A93A";
-  ctx.fill(paths.right);
-  ctx.fillStyle = "#66B94A";
-  ctx.fill(paths.mid);
-  ctx.strokeStyle = "rgba(255,255,255,0.16)";
-  ctx.lineCap = "round";
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.moveTo(-5, -52);
-  ctx.bezierCurveTo(-14, -88, -14, -124, -3, -150);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(-12, -42);
-  ctx.bezierCurveTo(-32, -62, -56, -84, -78, -90);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(12, -42);
-  ctx.bezierCurveTo(32, -62, 56, -84, 78, -90);
-  ctx.stroke();
-
-  // 몸통
-  const bodyGradient = ctx.createLinearGradient(-54, -64, 54, 112);
-  bodyGradient.addColorStop(0, "#FF8A3D");
-  bodyGradient.addColorStop(0.45, "#FF6F0F");
-  bodyGradient.addColorStop(1, "#F0610A");
-  ctx.fillStyle = bodyGradient;
-  ctx.fill(paths.body);
-
-  ctx.save();
-  ctx.clip(paths.body);
-  const highlight = ctx.createLinearGradient(-54, 0, 10, 0);
-  highlight.addColorStop(0, "rgba(255,255,255,0.22)");
-  highlight.addColorStop(1, "rgba(255,255,255,0)");
-  ctx.fillStyle = highlight;
-  ctx.fillRect(-64, -70, 74, 200);
-  const shade = ctx.createLinearGradient(20, 0, 56, 0);
-  shade.addColorStop(0, "rgba(198,72,0,0)");
-  shade.addColorStop(1, "rgba(198,72,0,0.18)");
-  ctx.fillStyle = shade;
-  ctx.fillRect(18, -70, 46, 200);
-  ctx.restore();
-
-  // 결
-  ctx.strokeStyle = "rgba(214,84,3,0.34)";
-  ctx.lineWidth = 7;
-  ctx.lineCap = "round";
-  const ridges: Array<[number, number, number, number, number, number]> = [
-    [-32, -34, -18, -37, -8, -31],
-    [14, -18, 26, -23, 34, -17],
-    [-28, 14, -14, 10, -2, 17],
-    [10, 44, 22, 39, 28, 45],
-    [-14, 70, -4, 66, 2, 71],
-  ];
-  for (const [x0, y0, x1, y1, x2, y2] of ridges) {
-    ctx.beginPath();
-    ctx.moveTo(x0, y0);
-    ctx.quadraticCurveTo(x1, y1, x2, y2);
-    ctx.stroke();
-  }
-
-  ctx.restore();
-}
-
-/** 심볼을 devicePixelRatio(최대 3배)로 그린 오프스크린 캔버스. 화면 표시와 입자 채취에 함께 쓴다. */
-function buildGlyph(height: number, dpr: number, paths: ReturnType<typeof carrotPaths>): Glyph {
-  const width = height * ((VIEW.maxX - VIEW.minX) / (VIEW.maxY - VIEW.minY));
+/** 로고를 devicePixelRatio(최대 3배)로 그린 오프스크린 캔버스. 화면 표시와 입자 채취에 함께 쓴다. */
+function buildGlyph(image: HTMLImageElement, size: number, dpr: number): Glyph {
   const canvas = document.createElement("canvas");
-  canvas.width = Math.max(1, Math.round(width * dpr));
-  canvas.height = Math.max(1, Math.round(height * dpr));
+  canvas.width = Math.max(1, Math.round(size * dpr));
+  canvas.height = Math.max(1, Math.round(size * dpr));
   const ctx = canvas.getContext("2d");
-  if (!ctx) return { canvas, width, height };
-  ctx.scale(dpr, dpr);
-  ctx.translate(width / 2, height / 2);
-  paintCarrot(ctx, height, paths);
-  return { canvas, width, height };
+  if (ctx) {
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    // 원본 PNG는 정사각형이고 로고가 세로를 꽉 채운다(가로는 투명 여백).
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+  }
+  return { canvas, width: size, height: size };
 }
 
-/** 심볼의 실제 픽셀에서 색을 뽑아 입자로 만든다(오른쪽 위로 촤악). */
+/** 로고의 실제 픽셀에서 색을 뽑아 입자로 만든다(오른쪽 위로 촤악). */
 function sampleParticles(glyph: Glyph, centerX: number, centerY: number, dpr: number): Particle[] {
   const ctx = glyph.canvas.getContext("2d");
   if (!ctx) return [];
@@ -217,19 +116,19 @@ export function CarrotBurst({ targetUrl }: { targetUrl: string }) {
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dpr = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
-    const paths = carrotPaths();
 
     let width = 0;
     let height = 0;
-    let logoHeight = 0;
+    let logoSize = 0;
     let glyph: Glyph | null = null;
     let particles: Particle[] = [];
     let frame = 0;
     let started = 0;
     let previous = 0;
     let redirectTimer = 0;
+    let disposed = false;
 
-    const measure = () => {
+    const measure = (image: HTMLImageElement) => {
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = Math.max(1, Math.floor(width * dpr));
@@ -237,8 +136,8 @@ export function CarrotBurst({ targetUrl }: { targetUrl: string }) {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       // 모바일 390px에서도 크게, 데스크톱에서는 과하지 않게.
-      logoHeight = Math.round(Math.min(460, Math.max(168, Math.min(width * 0.66, height * 0.5))));
-      glyph = buildGlyph(logoHeight, dpr, paths);
+      logoSize = Math.round(Math.min(460, Math.max(168, Math.min(width * 0.66, height * 0.5))));
+      glyph = buildGlyph(image, logoSize, dpr);
     };
 
     const drawGlyph = (scale: number, alpha: number, blur: number) => {
@@ -258,20 +157,20 @@ export function CarrotBurst({ targetUrl }: { targetUrl: string }) {
       ctx.clearRect(0, 0, width, height);
 
       if (elapsed < HOLD_MS) {
-        // 1) 뚜렷한 심볼
+        // 1) 뚜렷한 로고
         const enter = Math.min(1, elapsed / ENTER_MS);
         const eased = easeOutCubic(enter);
         drawGlyph(0.88 + 0.12 * eased, eased, 0);
       } else {
         // 2) blur → 가루
         const burst = Math.min(1, (elapsed - HOLD_MS) / BURST_MS);
-        if (particles.length === 0) {
-          particles = sampleParticles(glyph!, width / 2, height / 2, dpr);
+        if (particles.length === 0 && glyph) {
+          particles = sampleParticles(glyph, width / 2, height / 2, dpr);
         }
         const dt = Math.min(0.05, (now - previous) / 1000);
         previous = now;
 
-        // 심볼은 잠깐 그대로 있다가 번지면서 빠르게 사라진다(마지막에는 화면이 비어야 한다).
+        // 로고는 잠깐 그대로 있다가 번지면서 빠르게 사라진다(마지막에는 화면이 비어야 한다).
         const ghostFade = burst < 0.12 ? 1 : Math.max(0, 1 - (burst - 0.12) / 0.58);
         drawGlyph(
           1 + burst * 0.12,
@@ -316,32 +215,54 @@ export function CarrotBurst({ targetUrl }: { targetUrl: string }) {
       }
     };
 
-    measure();
-    previous = performance.now();
-
-    if (reduced) {
-      // 모션 줄이기: 연출 없이 심볼만 또렷하게 두고 잠깐 뒤 이동한다.
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawGlyph(1, 1, 0);
-      redirectTimer = window.setTimeout(() => window.location.replace(targetUrl), 900);
-      return () => window.clearTimeout(redirectTimer);
-    }
-
-    started = performance.now();
-    frame = window.requestAnimationFrame(draw);
-    redirectTimer = window.setTimeout(() => window.location.replace(targetUrl), REDIRECT_MS);
-
     const onResize = () => {
-      measure();
+      measure(image);
       particles = [];
       previous = performance.now();
     };
-    window.addEventListener("resize", onResize);
+
+    const image = new window.Image();
+    let booted = false;
+
+    const boot = () => {
+      if (booted || disposed) return;
+      booted = true;
+      measure(image);
+      previous = performance.now();
+
+      if (reduced) {
+        // 모션 줄이기: 연출 없이 로고만 또렷하게 두고 잠깐 뒤 이동한다.
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawGlyph(1, 1, 0);
+        redirectTimer = window.setTimeout(() => window.location.replace(targetUrl), 900);
+        return;
+      }
+
+      started = performance.now();
+      frame = window.requestAnimationFrame(draw);
+      redirectTimer = window.setTimeout(() => window.location.replace(targetUrl), REDIRECT_MS);
+      window.addEventListener("resize", onResize);
+    };
+
+    const fail = () => {
+      // 로고를 못 받아도 방문자를 붙잡아 두지 않는다.
+      if (disposed) return;
+      redirectTimer = window.setTimeout(() => window.location.replace(targetUrl), 250);
+    };
+
+    image.onload = boot;
+    image.onerror = fail;
+    image.decoding = "async";
+    image.src = LOGO_SRC;
+    if (image.complete && image.naturalWidth > 0) boot();
 
     return () => {
+      disposed = true;
       window.cancelAnimationFrame(frame);
       window.clearTimeout(redirectTimer);
       window.removeEventListener("resize", onResize);
+      image.onload = null;
+      image.onerror = null;
     };
   }, [targetUrl]);
 
