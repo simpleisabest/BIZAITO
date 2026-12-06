@@ -59,6 +59,10 @@ const messages: Record<string, string> = {
   "gis-load-failed": "Google 로그인 스크립트를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.",
 };
 
+function messageFor(key: string | undefined, fallback: string): string {
+  return (key ? messages[key] : undefined) ?? fallback;
+}
+
 export function CommandCenterLogin({ clientId, nextPath }: { clientId: string; nextPath: string }) {
   const buttonRef = useRef<HTMLDivElement | null>(null);
   const [error, setError] = useState("");
@@ -83,7 +87,7 @@ export function CommandCenterLogin({ clientId, nextPath }: { clientId: string; n
           window.location.assign(nextPath);
           return;
         }
-        setError(messages[body.error ?? ""] ?? "로그인에 실패했습니다. 다시 시도해 주세요.");
+        setError(messageFor(body.error, "로그인에 실패했습니다. 다시 시도해 주세요."));
       } catch {
         setError("네트워크 오류로 로그인하지 못했습니다. 다시 시도해 주세요.");
       } finally {
@@ -113,7 +117,7 @@ export function CommandCenterLogin({ clientId, nextPath }: { clientId: string; n
           locale: "ko",
         });
       })
-      .catch(() => setError(messages["gis-load-failed"]));
+      .catch(() => setError(messageFor("gis-load-failed", "Google 로그인 스크립트를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.")));
 
     return () => {
       cancelled = true;
