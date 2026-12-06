@@ -53,7 +53,12 @@ test("모든 글에 표와 체크리스트가 있고, 스토어·클라우드템
       hrefs.some((href) => href.startsWith("/store")),
       `${article.slug}: 스토어 CTA 없음`,
     );
-    assert.ok(hrefs.includes("/cloudtem"), `${article.slug}: 클라우드템 CTA 없음`);
+    // 클라우드템 CTA는 전환 퍼널(/cloudtem/trial)로 연결된다. 경로가 바뀌어도
+    // '클라우드템 CTA가 있다'는 의도를 검사하도록 접두사로 확인한다.
+    assert.ok(
+      hrefs.some((href) => href.startsWith("/cloudtem")),
+      `${article.slug}: 클라우드템 CTA 없음`,
+    );
   }
 });
 
