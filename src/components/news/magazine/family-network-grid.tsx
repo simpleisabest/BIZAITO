@@ -42,7 +42,7 @@ export function FamilyNetworkGrid({ relatedIds = [] }: { relatedIds?: readonly s
                 target="_blank"
               >
                 <span className="flex items-start gap-2.5">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white ring-1 ring-black/5 shadow-[0_2px_8px_-3px_rgba(15,23,42,0.25)] dark:bg-white/10 dark:ring-white/20">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={`/family-icons/${site.id}.png`}
@@ -87,7 +87,7 @@ export function FamilyNetworkGrid({ relatedIds = [] }: { relatedIds?: readonly s
           <li className="min-w-0" key={site.id}>
             <div className="flex h-full flex-col rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 p-4">
               <span className="flex items-start gap-2.5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white ring-1 ring-black/5 opacity-60 dark:bg-white/10 dark:ring-white/20">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center opacity-60">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`/family-icons/${site.id}.png`}

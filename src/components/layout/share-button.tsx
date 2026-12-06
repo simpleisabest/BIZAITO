@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { buildShareText } from "@/lib/i18n/share-copy";
 
 const LABELS: Record<string, { share: string; copied: string }> = {
   ko: { share: "공유", copied: "링크가 복사되었습니다" },
@@ -47,23 +48,25 @@ export function ShareButton({ locale = "ko", title }: { locale?: string; title?:
   const share = useCallback(async () => {
     const url = window.location.href;
     const shareTitle = title ?? document.title;
+    const lang = (typeof document !== "undefined" ? document.documentElement.lang : "") || locale;
+    const text = buildShareText(lang, url);
     if (typeof navigator.share === "function") {
       try {
-        await navigator.share({ title: shareTitle, url });
+        await navigator.share({ title: shareTitle, text, url });
         return;
       } catch (error) {
         if ((error as DOMException)?.name === "AbortError") return;
       }
     }
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(text);
     } catch {
-      legacyCopy(url);
+      legacyCopy(text);
     }
     setCopied(true);
     if (timer.current) window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setCopied(false), 2400);
-  }, [title]);
+  }, [locale, title]);
 
   return (
     <>
