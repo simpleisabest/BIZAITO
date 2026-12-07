@@ -19,7 +19,7 @@ BIZAITO는 글로벌 서비스라서 `packages/global-i18n-70`(표준 30개 언�
   - 홈(`/{locale}`)과 뉴스(`/{locale}/news`, `/{locale}/news/{slug}`)만 번역 페이지가 있다.
   - `/store`처럼 번역 페이지가 없는 화면에서 언어를 바꾸면 그 언어의 **홈**으로 보낸다.
     존재하지 않는 `/{locale}/store`를 만들어 404를 내지 않는다.
-- **나머지 62개 언어**는 선택만 기억하고(`localStorage: bizaito.language`) "번역은 준비 중입니다" 안내를 띄운다.
+- **나머지 22개 언어**는 선택만 기억하고(`localStorage: bizaito.language`) "번역은 준비 중입니다" 안내를 띄운다.
   번역되지 않은 화면을 번역본처럼 보여 주지 않는다.
 
 ## 언어를 더 번역하려면

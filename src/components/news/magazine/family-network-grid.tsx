@@ -25,7 +25,7 @@ export function FamilyNetworkGrid({ relatedIds = [] }: { relatedIds?: readonly s
         비자이토가 직접 만들고 운영하는 서비스
       </h2>
       <p className="mt-1.5 text-[13px] leading-6 text-slate-500">
-        지금 보고 계신 비자이토를 포함해, 렌탈 비교·제작 스튜디오·마케팅 자동화·SEO 진단·무료 도구·트레이딩까지
+        지금 보고 계신 비자이토를 포함해, 렌탈 비교·제작 스튜디오·마케팅 자동화·SEO 진단·무료 도구·트레이딩·게임까지
         같은 운영사가 기획·개발·운영합니다. 필요한 서비스로 바로 이동하세요.
       </p>
 
