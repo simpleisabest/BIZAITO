@@ -49,6 +49,8 @@ export const metadata: Metadata = {
   // Search Console ownership for bizaito.com. GA4 (G-PNS7S2W46P) is wired through
   // src/lib/pixel/external.ts and still loads only after analytics consent.
   verification: { google: "zbncMKizlw8qpzA_Y7dSGXr01WsHIHtzrh2qY7YMnkE" },
+  // Google AdSense 사이트 소유권 확인용 메타 태그. publisher ID는 public/ads.txt와 같다.
+  other: { "google-adsense-account": "ca-pub-6775676862232694" },
   icons: {
     icon: [
       { url: "/brand/bizaito-mark-32.png", sizes: "32x32", type: "image/png" },
@@ -76,6 +78,14 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
+        {/* AdSense 자동 광고. 소유권 확인과 광고 로딩에 함께 쓰인다.
+            next/script는 런타임에 주입되므로, 초기 HTML에 그대로 실려
+            크롤러가 바로 읽도록 script 태그를 직접 렌더한다. */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6775676862232694"
+          crossOrigin="anonymous"
+        />
         <ServiceWorkerRegistrar />
         <PixelTracker />
         <DynamicFavicon open="/brand/bizaito-open-256.png" blink="/brand/bizaito-blink-256.png" />
