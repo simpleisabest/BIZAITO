@@ -24,11 +24,16 @@ export type FamilySite = {
   monogram: string;
   /** 카드 포인트 색(브랜드 컬러). 교차 홍보 그리드에서 쓴다. */
   accent: string;
+  /**
+   * 노출 금지(비공개) 서비스. 데이터는 남겨 두고 목록에서만 뺀다.
+   * 다시 열 때는 이 줄만 지우면 된다. (2026-12-07 대표님 "아직 노출금지")
+   */
+  hidden?: boolean;
 };
 
 export const cloudtemReferralUrl = "https://cloudtem.co.kr/r/sufPuxSA";
 
-export const familySites: readonly FamilySite[] = [
+const allFamilySites: readonly FamilySite[] = [
   {
     id: "cloudtem",
     name: "클라우드템 AI 쇼핑몰",
@@ -83,6 +88,7 @@ export const familySites: readonly FamilySite[] = [
     summary: "회원가입 없이 찾는 지원금·지원사업 통합 검색",
     tag: "지원금",
     status: "preparing",
+    hidden: true, // 노출 금지 — 다시 열 때 이 줄 삭제
     monogram: "365",
     accent: "#16a34a",
   },
@@ -160,7 +166,11 @@ export const familySites: readonly FamilySite[] = [
     summary: "동네 꽃집과 고객을 잇는 꽃 주문·배달",
     tag: "커머스",
     status: "live",
+    hidden: true, // 노출 금지 — 다시 열 때 이 줄 삭제
     monogram: "KB",
     accent: "#e1266f",
   },
 ] as const;
+
+/** 화면·푸터에 노출하는 패밀리 사이트. `hidden`은 빼고 내보낸다. */
+export const familySites: readonly FamilySite[] = allFamilySites.filter((site) => !site.hidden);

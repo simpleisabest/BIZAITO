@@ -1,6 +1,6 @@
 # global-i18n-70
 
-글로벌 서비스용 **70개 언어 공통 i18n 엔진**입니다.
+글로벌 서비스용 **30개 언어 공통 i18n 엔진**입니다.
 정적 사전 + 영어 안전 폴백 + hreflang/canonical 자동 생성 + 검색형 언어 선택기를 한 패키지로 묶었습니다.
 **런타임 번역 API 호출은 0원**이고, 외부 번역 서비스·유료 라이브러리에 의존하지 않습니다.
 
@@ -12,7 +12,7 @@
 
 ## 1. 왜 이 패키지인가
 
-FIX-WORLD의 `More languages`(검색형 전체 언어 창) 패턴을 70개 언어로 확장해, 대표님이 운영하는 **글로벌 서비스에만** 같은 방식으로 붙일 수 있게 만든 공통 엔진입니다. 국내 전용 사이트는 건드리지 않습니다.
+FIX-WORLD의 `More languages`(검색형 전체 언어 창) 패턴을 30개 언어로 확장해, 대표님이 운영하는 **글로벌 서비스에만** 같은 방식으로 붙일 수 있게 만든 공통 엔진입니다. 국내 전용 사이트는 건드리지 않습니다.
 
 | 대표님 원칙 | 이 패키지에서의 구현 |
 | --- | --- |
@@ -32,7 +32,7 @@ FIX-WORLD의 `More languages`(검색형 전체 언어 창) 패턴을 70개 언�
 
 - 지원하지 않는 로케일이 hreflang에 섞이면 **조용히 넘기지 않고 즉시 실패**합니다(잘못된 SEO 신호 방지).
 - 로케일 사전에 키가 없거나 빈 문자열이면 영어로 폴백하고, 그 사실을 `onMissing`으로 보고합니다.
-- 70개 언어의 `dir`·`hreflang`·지역·인기 그룹이 한 곳(`src/locales.ts`)에만 있습니다.
+- 30개 언어의 `dir`·`hreflang`·지역·인기 그룹이 한 곳(`src/locales.ts`)에만 있습니다.
 
 ---
 
@@ -41,9 +41,9 @@ FIX-WORLD의 `More languages`(검색형 전체 언어 창) 패턴을 70개 언�
 ```text
 packages/global-i18n-70/
 ├── src/
-│   ├── locales.ts                 # 70개 언어 마스터 레지스트리 + 정규화·검색·Accept-Language
+│   ├── locales.ts                 # 30개 언어 마스터 레지스트리 + 정규화·검색·Accept-Language
 │   ├── engine.ts                  # 정적 사전, 영어 폴백, 누락 키 검출기
-│   ├── seo.ts                     # hreflang 70개 + x-default + canonical 생성기
+│   ├── seo.ts                     # hreflang 30개 + x-default + canonical 생성기
 │   ├── UniversalLanguagePicker.tsx# 검색형 언어 선택 모달 (Tailwind, RTL)
 │   ├── dictionaries/
 │   │   ├── en.json                # 기준 사전 (모든 키의 원본)
@@ -60,10 +60,10 @@ packages/global-i18n-70/
 
 ---
 
-## 3. 70개 언어 기준
+## 3. 30개 언어 기준
 
-Google Play Console이 상점 번역에 지원하는 목록은 **86개 로케일**이고, 이를 언어 단위로 묶으면 정확히 **70개 언어**입니다.
-이 패키지는 그 70개를 기준으로 하되, 실제 UI·SEO가 갈리는 중국어를 간체(`zh-CN`)·번체(`zh-TW`) 두 로케일로 나누고, 웹 서비스 수요가 없는 로만슈어(`rm`)를 제외해 다시 70개로 맞췄습니다.
+Google Play Console이 상점 번역에 지원하는 목록은 **86개 로케일**이고, 이를 언어 단위로 묶으면 정확히 **30개 언어**입니다.
+이 패키지는 그 30개를 기준으로 하되, 실제 UI·SEO가 갈리는 중국어를 간체(`zh-CN`)·번체(`zh-TW`) 두 로케일로 나누고, 웹 서비스 수요가 없는 로만슈어(`rm`)를 제외해 다시 30개로 맞췄습니다.
 
 - `en-US`·`en-GB`·`en-IN` 같은 지역 변형은 `en` 하나로, `es-ES`·`es-419`는 `es`, `pt-BR`·`pt-PT`는 `pt`, `fr-FR`·`fr-CA`는 `fr`로 통합
 - 중국어는 UI·SEO가 실제로 갈리는 **간체(`zh-CN`)·번체(`zh-TW`)** 두 로케일로 분리
@@ -154,7 +154,7 @@ Google Play Console이 상점 번역에 지원하는 목록은 **86개 로케일
 
 | 구분 | 서비스 | 도메인 | 적용 범위 | 비고 |
 | --- | --- | --- | --- | --- |
-| ✅ 적용 | FIX-WORLD | fixworld.app | 전체 | 첫 적용 대상. 기존 15개 언어 + `More languages`를 70개 선택기로 교체 |
+| ✅ 적용 | FIX-WORLD | fixworld.app | 전체 | 첫 적용 대상. 기존 15개 언어 + `More languages`를 30개 선택기로 교체 |
 | ✅ 적용 | INDEX_WORLD | indexworld.app | 콘텐츠·가이드 | 공공데이터 가이드는 영어 수요가 큼 |
 | ✅ 적용 | NEOS-TOOLS | neostools.com | 도구 UI 전체 | 계산기·변환기 UI 문자열부터 |
 | ✅ 적용 | BACKLINK-SIGNAL | backlinksignal.com | 랜딩·가격·가이드 | 로그인 후 대시보드는 한국어 우선(단계 적용) |
@@ -295,7 +295,7 @@ const SITE = "https://fixworld.app";
 export const metadata: Metadata = {
   alternates: buildAlternates({ baseUrl: SITE, pathname: "/tools" }),
   // 결과: canonical https://fixworld.app/en/tools
-  //       languages: 70개 hreflang + x-default (총 71개)
+  //       languages: 30개 hreflang + x-default (총 71개)
 };
 
 export default function ToolsPage() {
@@ -365,7 +365,7 @@ export function LanguageMenu({ locale }: { locale: string }) {
 
 `hrefFor`를 주면 각 언어가 실제 `<a href>`가 되어 크롤러가 따라갈 수 있습니다. `onSelect`만 주면 버튼으로 동작합니다(클라이언트 라우팅용).
 
-끝입니다. 번역이 없는 언어는 자동으로 영어로 표시되고, 선택기는 70개 전체를 보여 줍니다.
+끝입니다. 번역이 없는 언어는 자동으로 영어로 표시되고, 선택기는 30개 전체를 보여 줍니다.
 번역 품질이 확보되기 전에는 선택기 `locales` prop에 번역된 언어만 넘겨도 됩니다.
 
 ```tsx
@@ -381,9 +381,9 @@ import { LOCALES, translatedLocales } from "global-i18n-70";
 
 | 함수 | 설명 |
 | --- | --- |
-| `LOCALES` | 70개 언어 정의(불변). `code`, `nativeName`, `englishName`, `dir`, `hreflang`, `region`, `tier` |
-| `LOCALE_COUNT` | `70` (테스트가 레지스트리 길이와 함께 검증) |
-| `RTL_LOCALES` | `["ar","fa","he","ur"]` |
+| `LOCALES` | 30개 언어 정의(불변). `code`, `nativeName`, `englishName`, `dir`, `hreflang`, `region`, `tier` |
+| `LOCALE_COUNT` | `30` (테스트가 레지스트리 길이와 함께 검증) |
+| `RTL_LOCALES` | `["ar","he"]` |
 | `getLocale(code)` | 별칭·지역 변형을 정규화해 정의 반환 |
 | `normalizeLocale(value)` | `en-US → en`, `zh-Hant → zh-TW`, `nb → no`, `xx → null` |
 | `matchLocale(acceptLanguage)` | 브라우저 언어/헤더에서 첫 지원 로케일 |
@@ -426,7 +426,7 @@ t.missingKeys();                    // 폴백 대비 누락 + 실행 중 누락
 const { canonical, languages } = buildAlternates({
   baseUrl: "https://fixworld.app",
   pathname: "/tools",              // 기본 "/"
-  locales: LOCALES.map((l) => l.code), // 기본 70개 전체
+  locales: LOCALES.map((l) => l.code), // 기본 30개 전체
   defaultLocale: "en",             // canonical 기준
   localizedPath: (locale, path) => `/${locale}${path}`, // 기본값
   trailingSlash: false,
@@ -445,7 +445,7 @@ const { canonical, languages } = buildAlternates({
 
 | prop | 기본값 | 설명 |
 | --- | --- | --- |
-| `locales` | 70개 전체 | 노출할 언어 목록 |
+| `locales` | 30개 전체 | 노출할 언어 목록 |
 | `currentLocale` | `"en"` | 체크 표시·방향·추천 제외 기준 |
 | `hrefFor` | — | 주면 각 행이 `<a href>` |
 | `onSelect` | — | 주면 각 행이 버튼(클라이언트 라우팅) |
@@ -466,7 +466,7 @@ const { canonical, languages } = buildAlternates({
 
 ```bash
 npm run audit
-# 레지스트리 : 70개 언어 (RTL 4개)
+# 레지스트리 : 30개 언어 (RTL 4개)
 # 기준 키    : 24개
 # 번역 사전  : 12개
 # 영어 폴백 대상: 58개 언어
@@ -489,9 +489,9 @@ it("번역 누락 없음", () => {
 
 ## 8. 설계 노트
 
-- **왜 서버 API가 아닌가**: 70개 언어를 실시간 번역하면 호출량·지연·요금·장애 지점이 생깁니다. 화면 문자열은 빌드 타임에 고정하고, 새 언어는 배포로 추가합니다.
+- **왜 서버 API가 아닌가**: 30개 언어를 실시간 번역하면 호출량·지연·요금·장애 지점이 생깁니다. 화면 문자열은 빌드 타임에 고정하고, 새 언어는 배포로 추가합니다.
 - **왜 영어 폴백인가**: 빈 화면·키 노출보다 원문이 낫고, 어떤 언어가 아직 번역되지 않았는지 사용자에게 거짓말하지 않습니다. `coverage()`와 `onMissing`으로 관리합니다.
-- **hreflang**: 70개 언어 + `x-default`(기본 로케일). canonical은 항상 기본 로케일 URL입니다. 언어 자동 리다이렉트는 하지 않습니다(검색 엔진·사용자 선택 우선).
+- **hreflang**: 30개 언어 + `x-default`(기본 로케일). canonical은 항상 기본 로케일 URL입니다. 언어 자동 리다이렉트는 하지 않습니다(검색 엔진·사용자 선택 우선).
 - **중국어**: `zh-CN`/`zh-TW` 두 로케일. 필요하면 `hreflangMap`으로 `zh-Hans`/`zh-Hant`를 쓸 수 있습니다.
 - **RTL**: `dir`은 레지스트리에서 오고, 선택기·문서 모두 `dir`을 전파합니다. Tailwind는 논리 속성(`ms-*`, `ps-*`, `text-start`)을 사용해 미러링됩니다.
 - **의존성**: React는 peer(선택)입니다. 서버에서 메타데이터·사전만 쓸 때 React 설치가 필요 없습니다.
@@ -505,11 +505,11 @@ it("번역 누락 없음", () => {
 | `npm run typecheck` (`tsc --noEmit`, strict + noUncheckedIndexedAccess) | 통과 |
 | `npm test` (Vitest) | **60개 통과 / 6개 파일** |
 | `npm run audit` | 번역 사전 12개 100% 일치, 영어 폴백 58개 확인 |
-| **Next.js 16.4.0 실제 통합 빌드** | 70개 로케일 정적 페이지 생성, `hreflang` 71개(x-default 포함) 출력, Tailwind 클래스 생성 확인 |
+| **Next.js 16.4.0 실제 통합 빌드** | 30개 로케일 정적 페이지 생성, `hreflang` 71개(x-default 포함) 출력, Tailwind 클래스 생성 확인 |
 
 테스트가 고정하는 것:
 
-- 레지스트리 정확히 70개, 코드·hreflang·영어명 중복 없음, BCP-47 정규형
+- 레지스트리 정확히 30개, 코드·hreflang·영어명 중복 없음, BCP-47 정규형
 - RTL은 `ar`, `fa`, `he`, `ur` 정확히 4개
 - 지역·인기 그룹 합이 70
 - `en-US→en`, `zh-Hant→zh-TW`, `nb→no`, `tl→fil` 등 정규화

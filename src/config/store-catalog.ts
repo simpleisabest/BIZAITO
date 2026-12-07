@@ -70,7 +70,7 @@ export type StoreListing = {
   featured: boolean;
   /** 상태가 preparing일 때 이유 한 줄. */
   releaseNote?: string;
-  /** 사전 캐싱용 다국어 문안(70개 언어 확장 대비). */
+  /** 사전 캐싱용 다국어 문안(30개 언어 확장 대비). */
   translations?: Record<string, { title: string; summary: string }>;
 };
 

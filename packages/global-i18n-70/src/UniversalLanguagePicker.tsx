@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * UniversalLanguagePicker — FIX-WORLD의 `More languages` 패턴을 계승한 70개 언어 선택기.
+ * UniversalLanguagePicker — FIX-WORLD의 `More languages` 패턴을 계승한 30개 언어 선택기.
  *
  * - 자국명·영어명·코드 실시간 검색 (NFKD 정규화로 발음기호 무시)
  * - 인기 언어 → 전체 언어, RTL 로케일은 행 단위로 방향 처리
@@ -47,7 +47,7 @@ export const defaultPickerLabels: PickerLabels = {
 };
 
 export interface UniversalLanguagePickerProps {
-  /** 기본: 70개 전체 */
+  /** 기본: 표준 30개 전체 */
   readonly locales?: readonly LocaleDefinition[];
   /** 현재 화면 로케일 (체크 표시·추천 제외 기준) */
   readonly currentLocale?: string;

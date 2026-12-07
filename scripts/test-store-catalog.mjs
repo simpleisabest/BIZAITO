@@ -187,7 +187,7 @@ test("스토어 링크는 빈 값을 빼고 필요한 값만 담는다", () => {
   assert.equal(storeListHref({ sort: "recommended" }), "/store");
 });
 
-test("70개 언어 대비: 사전 캐싱 문안이 있으면 쓰고 없으면 한국어로 폴백한다", () => {
+test("30개 언어 대비: 사전 캐싱 문안이 있으면 쓰고 없으면 한국어로 폴백한다", () => {
   const master = findStoreListing("autodb-master");
   assert.ok(master);
   const en = localizeStoreListing(master, "en");
