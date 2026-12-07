@@ -44,7 +44,7 @@
 `status: "preparing"` 상품은 링크를 만들지 않고 "출시 준비 중"으로만 보여 준다(깨진 링크 금지 원칙).
 배포 도메인이 확정되면 `freeAppListings`의 `status`·`linkKind`·`href`만 채우면 카드가 바로 "무료로 체험"으로 바뀐다.
 
-## 5. 70개 언어 확장 대비
+## 5. 30개 언어 확장 대비
 
 - 상품 스키마(`StoreProduct`, `StoreListing`)에 `translations?: Record<string, { title; summary }>`를 둔다.
 - 조회는 `localizeStoreProduct()` / `localizeStoreListing()`이 사전 캐싱된 값을 꺼내고,
