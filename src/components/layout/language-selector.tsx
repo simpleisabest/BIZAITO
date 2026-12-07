@@ -33,11 +33,8 @@ function localizedPath(pathname: string, locale: Locale) {
  */
 export function LanguageSelector({ pathname = "/" }: { pathname?: string }) {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const currentLocale = normalizeLocale(pathname.split("/")[1]) ?? "ko";
   const close = () => setOpen(false);
-
-  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (!open) return;
@@ -108,7 +105,7 @@ export function LanguageSelector({ pathname = "/" }: { pathname?: string }) {
         <span aria-hidden="true" className="text-[10px] text-slate-400">⌄</span>
       </button>
 
-      {open && mounted ? createPortal(panel, document.body) : null}
+      {open && typeof document !== "undefined" ? createPortal(panel, document.body) : null}
     </div>
   );
 }
