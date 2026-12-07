@@ -5,6 +5,7 @@ import {
   formatMagazineDate,
   formatMagazineDateKo,
   magazineAuthor,
+  magazineFamilyExcludedIds,
   magazinePath,
   relatedMagazineArticles,
   type MagazineArticle,
@@ -222,7 +223,10 @@ export function MagazineArticleView({ article }: { article: MagazineArticle }) {
                 </section>
               ) : null}
 
-              <FamilyNetworkGrid relatedIds={article.familySiteIds ?? []} />
+              <FamilyNetworkGrid
+                excludeIds={magazineFamilyExcludedIds}
+                relatedIds={article.familySiteIds ?? []}
+              />
 
               {related.length > 0 && (
                 <section aria-labelledby="magazine-related" className="mt-14">

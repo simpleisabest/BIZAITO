@@ -8,6 +8,7 @@ import {
   listMagazineArticles,
   magazineCategories,
   magazineCtas,
+  magazineFamilyExcludedIds,
   relatedMagazineArticles,
   sponsoredDisclosure,
   validateMagazineArticle,
@@ -158,6 +159,21 @@ test("관련 글은 자기 자신을 포함하지 않고 최대 3편이다", () 
     assert.ok(related.length <= 3);
     assert.ok(related.every((item) => item.slug !== article.slug));
     assert.ok(related.every((item) => findMagazineArticle(item.slug) !== undefined));
+  }
+});
+
+test("매거진 글 하단 추천 카드에는 오마이렌탈을 넣지 않는다", () => {
+  assert.ok(
+    magazineFamilyExcludedIds.includes("ohmyrental"),
+    "매거진 추천 카드 제외 목록에 오마이렌탈이 있어야 한다",
+  );
+  for (const article of allMagazineArticles) {
+    for (const id of article.familySiteIds ?? []) {
+      assert.ok(
+        !magazineFamilyExcludedIds.includes(id),
+        `${article.slug}: 추천 카드에 제외 대상 ${id}`,
+      );
+    }
   }
 });
 

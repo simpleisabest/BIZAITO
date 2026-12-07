@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="AI 비서를 갈아타도 남는 업무 자산 — 비자이토 매거진 커버">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111a3a"/>
+      <stop offset="1" stop-color="#1f7a6b"/>
+    </linearGradient>
+    <linearGradient id="folder" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8fbec" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#8ee7c9" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1050" cy="110" r="240" fill="#ffffff" opacity="0.06"/>
+  <circle cx="120" cy="640" r="220" fill="#ffffff" opacity="0.05"/>
+
+  <!-- 폴더 뭉치: 도구가 바뀌어도 남는 자산 -->
+  <g transform="translate(770 210)">
+    <path d="M0 40h300a14 14 0 0 1 14 14v196a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14V40z" fill="#ffffff" opacity="0.10"/>
+    <path d="M0 40h120l22 28h158a14 14 0 0 1 14 14v168a14 14 0 0 1-14 14H14A14 14 0 0 1 0 250V40z" fill="url(#folder)" opacity="0.9"/>
+    <g stroke="#0f5132" stroke-width="3" stroke-opacity="0.55">
+      <line x1="34" y1="112" x2="270" y2="112"/>
+      <line x1="34" y1="150" x2="232" y2="150"/>
+      <line x1="34" y1="188" x2="256" y2="188"/>
+      <line x1="34" y1="226" x2="196" y2="226"/>
+    </g>
+    <!-- 화살표: 다른 도구로 옮겨도 같은 파일 -->
+    <g stroke="#d8fbec" stroke-width="4" fill="none" opacity="0.85" stroke-linecap="round">
+      <path d="M-120 90h-70"/>
+      <path d="M-190 90l16-14M-190 90l16 14"/>
+      <path d="M-120 230h-70"/>
+      <path d="M-190 230l16-14M-190 230l16 14"/>
+    </g>
+    <g fill="#d8fbec" opacity="0.7">
+      <circle cx="-120" cy="90" r="7"/>
+      <circle cx="-120" cy="230" r="7"/>
+    </g>
+  </g>
+
+  <text x="80" y="104" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="7" fill="#a7f3d0">BIZAITO MAGAZINE</text>
+  <text x="80" y="286" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="20" font-weight="800" letter-spacing="5" fill="#a7f3d0" opacity="0.85">AGENT CONTEXT</text>
+  <text x="80" y="398" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="78" font-weight="900" fill="#ffffff">비서를 바꿔도</text>
+  <text x="80" y="488" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="78" font-weight="900" fill="#ffffff">일은 남는다</text>
+  <line x1="80" y1="534" x2="320" y2="534" stroke="#a7f3d0" stroke-width="2" opacity="0.45"/>
+  <text x="80" y="588" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="26" font-weight="700" letter-spacing="1" fill="#ffffff" opacity="0.82">지시 · 사실 · 절차를 내 폴더로</text>
+  <text x="80" y="632" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="20" font-weight="700" letter-spacing="2" fill="#ffffff" opacity="0.6">1인 사업자를 위한 실행 가이드 · 2026.12.08</text>
+</svg>
