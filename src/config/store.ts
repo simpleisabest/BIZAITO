@@ -17,7 +17,7 @@ import type { StoreCategoryId } from "./store-categories";
 export type StoreProductKind = "ebook" | "coaching" | "service" | "academy";
 
 /**
- * 사전 캐싱용 다국어 문안(70개 언어 확장 대비).
+ * 사전 캐싱용 다국어 문안(30개 언어 확장 대비).
  *
  * 조회 시 번역 API를 부르지 않고, 언어 코드 키로 꺼내 쓴다(런타임 비용 0원).
  * 값이 없는 언어는 한국어(title·shortTitle·subtitle·summary)로 폴백한다.
@@ -465,7 +465,7 @@ export function findStoreProductBySku(sku: string): StoreProduct | undefined {
 export const storeProductSlugs = storeProducts.map((product) => product.slug);
 
 /**
- * 언어 코드에 맞는 문안을 돌려준다(70개 언어 확장 대비).
+ * 언어 코드에 맞는 문안을 돌려준다(30개 언어 확장 대비).
  *
  * 사전 캐싱된 `translations`에 값이 없으면 한국어 원문을 그대로 쓴다.
  * 조회 시 번역 API를 호출하지 않으므로 언어를 늘려도 런타임 비용은 0원이다.

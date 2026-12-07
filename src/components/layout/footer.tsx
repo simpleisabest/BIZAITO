@@ -58,7 +58,7 @@ export function Footer() {
               Language · 언어
             </h2>
             <p className="mt-1 text-xs leading-5 text-text-secondary">
-              70개 언어로 열립니다. 언어별 페이지가 있는 8개 언어는 해당 언어 페이지로 이동하고, 나머지는 번역 준비 안내를 보여 줍니다.
+              30개 언어로 열립니다. 언어별 페이지가 있는 8개 언어는 해당 언어 페이지로 이동하고, 나머지는 번역 준비 안내를 보여 줍니다.
             </p>
           </div>
           <GlobalLanguagePicker variant="footer" />

@@ -2,7 +2,7 @@
   "name": "global-i18n-70",
   "version": "1.0.0",
   "private": true,
-  "description": "70개 언어 공통 i18n 엔진 — 정적 사전·영문 폴백·hreflang·언어 선택기 (Google Play 70개 언어 기준)",
+  "description": "30개 언어 공통 i18n 엔진 — 정적 사전·영문 폴백·hreflang·언어 선택기 (대표님 표준 30개 언어)",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,

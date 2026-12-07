@@ -18,16 +18,16 @@ import {
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("공통 엔진 레지스트리는 70개 언어·RTL 4개다", () => {
-  assert.equal(LOCALE_COUNT, 70);
-  assert.equal(LOCALES.length, 70);
+test("공통 엔진 레지스트리는 표준 30개 언어·RTL 2개다", () => {
+  assert.equal(LOCALE_COUNT, 30);
+  assert.equal(LOCALES.length, 30);
   const codes = LOCALES.map((locale) => locale.code);
-  assert.equal(new Set(codes).size, 70, "언어 코드 중복");
+  assert.equal(new Set(codes).size, 30, "언어 코드 중복");
   assert.deepEqual(
     LOCALES.filter((locale) => locale.dir === "rtl").map((locale) => locale.code).sort(),
     [...RTL_LOCALES].sort(),
   );
-  assert.deepEqual([...RTL_LOCALES].sort(), ["ar", "fa", "he", "ur"]);
+  assert.deepEqual([...RTL_LOCALES].sort(), ["ar", "he"]);
   for (const locale of LOCALES) {
     assert.ok(locale.nativeName.length > 0, `${locale.code} 자국명 없음`);
     assert.ok(locale.englishName.length > 0, `${locale.code} 영어명 없음`);
@@ -53,7 +53,8 @@ test("언어 코드 정규화는 별칭·지역 변형을 받아들인다", () =
   assert.equal(normalizeLocale("zh-Hant"), "zh-TW");
   assert.equal(normalizeLocale("iw"), "he");
   assert.equal(normalizeLocale("in"), "id");
-  assert.equal(normalizeLocale("tl"), "fil");
+  assert.equal(normalizeLocale("fil"), null);
+  assert.equal(normalizeLocale("fa"), null, "30개 목록에서 뺀 언어");
   assert.equal(normalizeLocale("xx-YY"), null);
   assert.equal(normalizeSiteLocale("zh-cn"), "zh-CN");
   assert.equal(normalizeSiteLocale("ar"), null, "번역 페이지가 없는 언어는 BIZAITO 로케일이 아니다");
@@ -123,7 +124,7 @@ test("언어 선택은 저장되고, 깨진 값은 무시한다", () => {
   );
 });
 
-test("헤더·푸터가 같은 70개국어 선택기를 쓰고, 엔진은 file: 의존성으로 연결된다", () => {
+test("헤더·푸터가 같은 30개 언어 선택기를 쓰고, 엔진은 file: 의존성으로 연결된다", () => {
   const header = read("src/components/layout/language-selector.tsx");
   const footer = read("src/components/layout/footer.tsx");
   const picker = read("src/components/layout/global-language-picker.tsx");

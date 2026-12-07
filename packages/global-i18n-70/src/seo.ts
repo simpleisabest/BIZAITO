@@ -1,7 +1,7 @@
 /**
  * SEO / GEO / AEO 메타 헬퍼
  *
- * Next.js `Metadata.alternates.languages`(hreflang 70개 + x-default)와 canonical을
+ * Next.js `Metadata.alternates.languages`(hreflang 30개 + x-default)와 canonical을
  * 한 번에 만든다. Next에 의존하지 않으므로 다른 프레임워크에서도 같은 객체를 쓸 수 있다.
  *
  *   export const metadata: Metadata = { alternates: buildAlternates({ baseUrl, pathname: "/tools" }) };
@@ -12,7 +12,7 @@ import { DEFAULT_LOCALE, LOCALES, getLocale } from "./locales";
 export interface AlternateUrls {
   /** 기본 로케일(기본 en) URL */
   readonly canonical: string;
-  /** hreflang → 절대 URL. 70개 언어 + x-default */
+  /** hreflang → 절대 URL. 30개 언어 + x-default */
   readonly languages: Record<string, string>;
 }
 
@@ -27,7 +27,7 @@ export interface LocalizedUrlOptions {
 }
 
 export interface AlternatesOptions extends Omit<LocalizedUrlOptions, "locale"> {
-  /** 대상 로케일. 기본: 70개 전체 */
+  /** 대상 로케일. 기본: 표준 30개 전체 */
   readonly locales?: readonly string[];
   /** canonical 기준 로케일. 기본: en */
   readonly defaultLocale?: string;
@@ -79,7 +79,7 @@ export function localizedUrl(options: LocalizedUrlOptions): string {
 }
 
 /**
- * 70개 언어 hreflang + x-default + canonical.
+ * 30개 언어 hreflang + x-default + canonical.
  * 지원하지 않는 로케일이 섞이면 잘못된 hreflang을 내보내지 않도록 즉시 실패한다.
  */
 export function buildAlternates(options: AlternatesOptions): AlternateUrls {

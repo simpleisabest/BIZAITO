@@ -34,6 +34,11 @@ export type MarketplaceProduct = {
   statusLabel: string;
   featured?: boolean;
   accent: string;
+  /**
+   * 노출 금지(비공개) 솔루션. 스토어·홈·검색·제휴 목록에서 자동으로 빠진다.
+   * 다시 열 때는 이 줄만 지우면 된다. (2026-12-07 대표님 "아직 노출금지")
+   */
+  hidden?: boolean;
 };
 
 export const marketplaceCategories: readonly MarketplaceCategory[] = [
@@ -44,7 +49,7 @@ export const marketplaceCategories: readonly MarketplaceCategory[] = [
   { id: "utility", label: "유틸리티", description: "무료 도구와 문제 해결 가이드" },
 ] as const;
 
-export const marketplaceProducts: readonly MarketplaceProduct[] = [
+const allMarketplaceProducts: readonly MarketplaceProduct[] = [
   {
     slug: "prime-coding-lab",
     name: "프라임코딩랩",
@@ -122,6 +127,7 @@ export const marketplaceProducts: readonly MarketplaceProduct[] = [
     url: "https://jiwon365.com",
     status: "preparing",
     statusLabel: "오픈 준비 중",
+    hidden: true, // 노출 금지 — 다시 열 때 이 줄 삭제
     accent: "from-[#059669] to-[#0f766e]",
   },
   {
@@ -197,9 +203,15 @@ export const marketplaceProducts: readonly MarketplaceProduct[] = [
     url: "https://kkotbaro.tiny-rice-0de9.workers.dev",
     status: "preparing",
     statusLabel: "준비 중",
+    hidden: true, // 노출 금지 — 다시 열 때 이 줄 삭제
     accent: "from-[#db2777] to-[#f43f5e]",
   },
 ] as const;
+
+/** 스토어·홈·검색에 노출하는 상품. `hidden`은 빼고 내보낸다. */
+export const marketplaceProducts: readonly MarketplaceProduct[] = allMarketplaceProducts.filter(
+  (product) => !product.hidden,
+);
 
 export const featuredProducts = marketplaceProducts.filter((product) => product.featured);
 

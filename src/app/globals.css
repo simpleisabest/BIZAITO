@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* 공통 70개국어 엔진은 TSX 안에 Tailwind 클래스를 직접 쓴다. 스캔 대상에 포함한다. */
+/* 공통 30개 언어 엔진은 TSX 안에 Tailwind 클래스를 직접 쓴다. 스캔 대상에 포함한다. */
 @source "../../packages/global-i18n-70/src";
 
 :root {
