@@ -52,7 +52,11 @@ export function Header({ initialIsAuthenticated }: HeaderProps) {
         <div
           className={`ml-auto shrink-0 items-center gap-2 ${isGuest ? "hidden lg:flex" : "flex"}`}
         >
-          <LanguageSelector pathname={pathname} />
+          {/* 390px 폰에서는 로고·계정·공유·메뉴만으로도 한 줄이 꽉 차서 언어 버튼이 화면을 밀어냈다.
+              폰에서는 ☰ 메뉴 안의 언어 선택기를 쓰고, 태블릿(sm)부터 헤더에 함께 보여 준다. */}
+          <div className="hidden sm:block">
+            <LanguageSelector pathname={pathname} />
+          </div>
           {actions ?? <GuestAuthActions />}
         </div>
         <div className="shrink-0">
