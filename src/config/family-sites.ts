@@ -4,7 +4,7 @@
  * 원칙
  * - 푸터 `Family Sites`와 사이트 소개 화면에서 같은 목록을 쓴다.
  * - 실제로 접속되는 주소만 링크로 건다. 아직 공개 전인 서비스는 `preparing`으로 표시하고
- *   눌러도 열리지 않는 링크를 만들지 않는다. (2026-12-05 HTTP 응답 확인)
+ *   눌러도 열리지 않는 링크를 만들지 않는다. (2026-12-05 · 2026-12-07 HTTP 응답 확인)
  * - 클라우드템은 BIZAITO 제휴(추천) 링크로 연결한다. 링크임은 화면에서 함께 밝힌다.
  */
 export type FamilySiteStatus = "live" | "preparing";
@@ -151,12 +151,23 @@ const allFamilySites: readonly FamilySite[] = [
     id: "ohmyrental",
     name: "오마이렌탈",
     nameEn: "OH MY RENTAL",
-    url: "https://ohmyrental.pages.dev",
+    url: "https://rental.bizaito.com",
     summary: "가전 렌탈·장기렌트·인터넷 총액 비교",
     tag: "렌탈 비교",
     status: "live",
     monogram: "OR",
     accent: "#ff6f0f",
+  },
+  {
+    id: "play",
+    name: "비자이토 플레이",
+    nameEn: "BIZAITO PLAY",
+    url: "https://play.bizaito.com",
+    summary: "가입 없이 바로 하는 눈썰미 게임 CHALLENZIA",
+    tag: "게임",
+    status: "live",
+    monogram: "PL",
+    accent: "#e0a100",
   },
   {
     id: "kkotbaro",
