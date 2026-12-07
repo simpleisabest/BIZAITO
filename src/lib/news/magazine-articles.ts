@@ -2,6 +2,7 @@ import type { MagazineArticle } from "./magazine";
 import { magazineArticles2026A } from "./magazine-articles-2026a";
 import { magazineArticles2026B } from "./magazine-articles-2026b";
 import { magazineArticles2026C } from "./magazine-articles-2026c";
+import { magazineArticles2026D } from "./magazine-articles-2026d";
 
 /**
  * BIZAITO 매거진 오리지널 글.
@@ -1426,4 +1427,5 @@ export const magazineArticles: readonly MagazineArticle[] = [
   ...magazineArticles2026A,
   ...magazineArticles2026B,
   ...magazineArticles2026C,
+  ...magazineArticles2026D,
 ];

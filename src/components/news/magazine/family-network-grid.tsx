@@ -7,11 +7,19 @@ import { familySites, type FamilySite } from "@/config/family-sites";
  * - 모든 카드는 실제로 운영 중인 서비스만 링크로 건다. (status === "live")
  * - 색은 각 서비스의 브랜드 컬러(family-sites.ts)를 쓴다.
  */
-export function FamilyNetworkGrid({ relatedIds = [] }: { relatedIds?: readonly string[] }) {
+export function FamilyNetworkGrid({
+  relatedIds = [],
+  excludeIds = [],
+}: {
+  relatedIds?: readonly string[];
+  /** 이 목록에 있는 사이트는 카드에서 뺀다. (매거진 글 하단은 오마이렌탈 제외) */
+  excludeIds?: readonly string[];
+}) {
   const related = new Set(relatedIds);
-  const ordered: FamilySite[] = [...familySites].sort(
-    (a, b) => Number(related.has(b.id)) - Number(related.has(a.id)),
-  );
+  const excluded = new Set(excludeIds);
+  const ordered: FamilySite[] = [...familySites]
+    .filter((site) => !excluded.has(site.id))
+    .sort((a, b) => Number(related.has(b.id)) - Number(related.has(a.id)));
   const live = ordered.filter((site) => site.status === "live");
   const preparing = ordered.filter((site) => site.status !== "live");
 

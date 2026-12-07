@@ -121,6 +121,13 @@ export const magazineCtas: Readonly<Record<MagazineCtaId, MagazineCta>> = {
 export const sponsoredDisclosure =
   "클라우드템은 비자이토의 제휴(추천) 링크로 연결됩니다. 신청 시 비자이토에 수수료가 지급될 수 있고, 무료 체험 단계에서는 결제가 발생하지 않습니다.";
 
+/**
+ * 매거진 글 하단 '패밀리 생태계 추천 카드'에서 빼는 사이트.
+ * (2026-12-08 대표님 지시: 오마이렌탈은 매거진 추천 카드에 넣지 않는다)
+ * 푸터 등 다른 지면의 패밀리 목록은 그대로 둔다.
+ */
+export const magazineFamilyExcludedIds: readonly string[] = ["ohmyrental"];
+
 export type MagazineBlock =
   | Readonly<{ type: "paragraph"; text: string }>
   | Readonly<{ type: "list"; ordered?: boolean; items: readonly string[] }>
