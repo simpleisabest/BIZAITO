@@ -177,8 +177,8 @@ const marketplaceListingMeta: Record<
   },
   dbtalk: {
     category: "agent",
-    price: { kind: "quote", label: "요금제 별도" },
-    formLabel: "SaaS · 퍼널·DB 자동화",
+    price: { kind: "quote", label: "월 29,700원" },
+    formLabel: "SaaS · AI 모객 관리",
     publishedAt: "2026-11-22",
     popularity: 70,
   },

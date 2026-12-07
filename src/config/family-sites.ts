@@ -69,7 +69,7 @@ export const familySites: readonly FamilySite[] = [
     name: "디비톡",
     nameEn: "DB TALK",
     url: "https://www.dbtalk.biz",
-    summary: "업종별 유입·퍼널·DB 자동화",
+    summary: "상품·상담·계약을 잇는 AI 모객 관리",
     tag: "마케팅",
     status: "live",
     monogram: "DB",
