@@ -12,6 +12,8 @@
     "check:lint": "eslint",
     "check:build": "next build",
     "check:diff": "git diff --check",
+    "radar:data": "node --experimental-strip-types scripts/data-radar.mjs",
+    "test:data-radar": "node --experimental-strip-types --test scripts/test-data-radar.mjs",
     "test:auth-consent": "node --experimental-strip-types --test scripts/test-auth-consent.mjs",
     "test:admin-authorization": "node --experimental-strip-types --test scripts/test-admin-authorization.mjs",
     "test:admin-preview": "node --experimental-strip-types --test scripts/test-admin-preview.mjs",
