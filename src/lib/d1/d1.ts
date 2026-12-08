@@ -217,6 +217,29 @@ export async function resolveD1(options: D1LocatorOptions = {}): Promise<D1Datab
   );
 }
 
+/**
+ * 이름이 붙은 D1 바인딩(예: 다른 프로젝트의 DB)을 찾는다.
+ * `resolveD1()`은 BIZAITO 자신의 `DB`만 보므로, 다른 DB를 읽기 전용으로
+ * 참조할 때는 이 함수를 쓴다. 없으면 null. 오류를 밖으로 던지지 않는다.
+ */
+export async function resolveD1Binding(bindingName: string): Promise<D1Database | null> {
+  const env = readProcessEnv();
+  const direct = env?.[bindingName];
+  if (isD1Database(direct)) return direct;
+
+  try {
+    const mod = await import("@opennextjs/cloudflare" as string);
+    const ctx = (mod as { getCloudflareContext?: (o?: unknown) => { env?: Record<string, unknown> } }).getCloudflareContext?.({ async: true });
+    const resolved = ctx instanceof Promise ? await ctx : ctx;
+    const db = resolved?.env?.[bindingName];
+    if (isD1Database(db)) return db;
+  } catch {
+    // Cloudflare 밖 런타임이거나 그 바인딩이 없다.
+  }
+
+  return null;
+}
+
 function readProcessEnv(): Record<string, unknown> | undefined {
   // Node 타입 정의가 없는 프로젝트에서도 컴파일되도록 globalThis로 접근한다.
   const globalObject = globalThis as { process?: { env?: Record<string, unknown> } };

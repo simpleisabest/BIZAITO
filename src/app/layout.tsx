@@ -8,6 +8,7 @@ import { RouteAwareShell } from "@/components/layout/route-aware-shell";
 import { ChatbotLauncher } from "@/components/chat/chatbot-launcher";
 import { GlobalSearch } from "@/components/search/global-search";
 import { PixelTracker } from "@/components/pixel/pixel-tracker";
+import { TrafficBeacon } from "@/components/traffic/traffic-beacon";
 import { AutoLanguageRedirect } from "@/components/layout/auto-language-redirect";
 import { DynamicFavicon } from "@/components/layout/dynamic-favicon";
 import { ServiceWorkerRegistrar } from "@/components/pwa/service-sw-registrar";
@@ -88,6 +89,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         />
         <ServiceWorkerRegistrar />
         <PixelTracker />
+        <TrafficBeacon />
         <DynamicFavicon open="/brand/bizaito-open-256.png" blink="/brand/bizaito-blink-256.png" />
         <AutoLanguageRedirect />
         <RouteAwareShell

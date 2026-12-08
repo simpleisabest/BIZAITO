@@ -21,6 +21,7 @@ export default function robots(): MetadataRoute.Robots {
           "/ai-sales",
         ],
         disallow: [
+          "/command",
           "/admin",
           "/admin-preview",
           "/center-preview",

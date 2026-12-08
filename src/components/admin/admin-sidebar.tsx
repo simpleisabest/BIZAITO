@@ -13,7 +13,7 @@ type AdminSidebarProps = Readonly<{
   centerLabel: string | null;
   collapsed: boolean;
   mobileOpen: boolean;
-  routeBase: "/admin" | "/admin-preview";
+  routeBase: "/command" | "/admin-preview";
   onCloseMobile: () => void;
   onToggleCollapsed: () => void;
 }>;
@@ -33,13 +33,13 @@ export function AdminSidebar({ navigation, roleLabel, centerLabel, collapsed, mo
             <button type="button" onClick={onCloseMobile} className="ml-auto grid size-10 place-items-center text-slate-400 hover:text-white lg:hidden" aria-label="커맨드 센터 메뉴 닫기"><AdminIcon name="close" className="size-5" /></button>
           </div>
 
-          <nav className="min-h-0 flex-1 overflow-y-auto px-3 py-5" aria-label="통합 관제센터 메뉴">
+          <nav className="min-h-0 flex-1 overflow-y-auto px-3 py-5" aria-label="커맨드 센터 메뉴">
             {navigation.map((group) => (
               <section className="mb-5" key={group.label} aria-labelledby={`nav-${group.label.toLowerCase()}`}>
                 <h2 id={`nav-${group.label.toLowerCase()}`} className={`mb-2 px-3 text-[10px] font-semibold tracking-[0.16em] text-indigo-200/55 ${collapsed ? "lg:sr-only" : ""}`}>{group.label}</h2>
                 <ul className="space-y-1">
                   {group.items.map((item) => {
-                    const href = routeBase === "/admin" ? item.href : item.href.replace(/^\/admin/, routeBase);
+                    const href = routeBase === "/command" ? item.href : item.href.replace(/^\/command/, routeBase);
                     const active = href === routeBase ? pathname === href : pathname.startsWith(href);
                     const content = <><span className={`grid size-8 shrink-0 place-items-center rounded-xl ${item.priority === "primary" ? "bg-gradient-to-br from-emerald-300/16 to-blue-400/14 text-emerald-200" : active ? "bg-violet-300/20 text-violet-100" : "bg-blue-300/[.08] text-blue-200/70"}`}><AdminIcon name={item.icon} className="size-4" /></span><span className={`min-w-0 flex-1 whitespace-normal break-keep ${collapsed ? "lg:sr-only" : ""}`}>{item.label}</span>{item.availability === "coming_soon" ? <span className={`rounded-full border border-violet-300/15 bg-violet-400/[.08] px-1.5 py-0.5 text-[8px] font-bold text-violet-200/75 ${collapsed ? "lg:hidden" : ""}`}>준비 중</span> : null}</>;
 

@@ -39,8 +39,8 @@ test("preview presentation imports no Supabase or authorization helper", async (
 
 test("existing admin guards remain intact", async () => {
   const [layout, campaigns] = await Promise.all([
-    read("src/app/admin/layout.tsx"),
-    read("src/app/admin/campaigns/page.tsx"),
+    read("src/app/command/layout.tsx"),
+    read("src/app/command/campaigns/page.tsx"),
   ]);
   assert.match(layout, /await requireAdminAccess\(\)/);
   assert.match(campaigns, /await requirePermission\("data\.read"\)/);
@@ -52,14 +52,14 @@ test("preview navigation stays inside the preview route", async () => {
     read("src/components/admin/admin-sidebar.tsx"),
     read("src/components/admin/admin-header.tsx"),
   ]);
-  assert.match(shell, /routeBase = "\/admin"/);
-  assert.match(sidebar, /replace\(\/\^\\\/admin\//);
-  assert.match(header, /replace\(\/\^\\\/admin\//);
+  assert.match(shell, /routeBase = "\/command"/);
+  assert.match(sidebar, /replace\(\/\^\\\/command\//);
+  assert.match(header, /replace\(\/\^\\\/command\//);
 });
 
 test("dashboard presents Korean demo business intelligence with responsive fallbacks", async () => {
   const files = await Promise.all([
-    read("src/app/admin/page.tsx"),
+    read("src/app/command/page.tsx"),
     read("src/components/admin/admin-executive-brief.tsx"),
     read("src/components/admin/admin-center-overview.tsx"),
     read("src/components/admin/admin-growth-pipeline.tsx"),

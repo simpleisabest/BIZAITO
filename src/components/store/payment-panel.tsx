@@ -31,7 +31,9 @@ export function PaymentPanel({
 }: Props) {
   const startedRef = useRef(false);
   const router = useRouter();
-  const [payMethod, setPayMethod] = useState<"CARD" | "EASY_PAY">("CARD");
+  const [payMethod, setPayMethod] = useState<"CARD" | "EASY_PAY" | "TRANSFER" | "VIRTUAL_ACCOUNT">("CARD");
+  // 5만 원 이상 카드 결제는 할부(일시불~12개월)를 막지 않는다. 개월·무이자 여부는 카드사 기준으로 결제창에서 고른다.
+  const installmentAllowed = payMethod === "CARD" && order.amountKrw >= 50_000;
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
 
@@ -81,6 +83,7 @@ export function PaymentPanel({
         email: order.buyerEmail,
         ...(order.buyerPhone ? { phoneNumber: order.buyerPhone } : {}),
       },
+      ...(installmentAllowed ? { card: { useInstallment: true } } : {}),
       redirectUrl: `${window.location.origin}/store/complete/${order.orderNo}`,
       windowType: { pc: "IFRAME", mobile: "REDIRECTION" },
       noticeUrls: [`${window.location.origin}/api/store/webhook`],
@@ -191,6 +194,8 @@ export function PaymentPanel({
             [
               { value: "CARD", label: "신용·체크카드" },
               { value: "EASY_PAY", label: "간편결제" },
+              { value: "TRANSFER", label: "실시간 계좌이체" },
+              { value: "VIRTUAL_ACCOUNT", label: "가상계좌(무통장)" },
             ] as const
           ).map((option) => (
             <button
@@ -210,7 +215,14 @@ export function PaymentPanel({
         </div>
         <p className="mt-2 text-[11px] leading-5 text-[#8290a8]">
           간편결제는 계약된 PG 채널에서 지원하는 수단(카카오페이·토스페이 등)만 표시됩니다.
+          실시간 계좌이체·가상계좌는 결제대행사(KG이니시스) 계약에서 활성화된 경우에 열리며, 입금 확인 후 현금영수증을 발급합니다.
         </p>
+        {installmentAllowed ? (
+          <p className="mt-2 rounded-xl bg-[#fbfcfe] px-4 py-3 text-[11px] leading-5 text-[#697386]">
+            <strong className="font-bold text-[#18243a]">할부 안내</strong> · 5만 원 이상 카드 결제는 일시불부터 12개월까지 할부를 고를 수 있습니다.
+            카드사별 무이자 할부가 적용될 수 있고, 개월 수와 무이자 여부는 결제창에서 확인하실 수 있습니다.
+          </p>
+        ) : null}
       </section>
 
       {error ? (

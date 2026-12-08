@@ -27,7 +27,7 @@ export default async function CommandCenterPage({
 }) {
   const status = commandCenterStatus();
   const { next } = await searchParams;
-  const target = safeNext(next, "/admin");
+  const target = safeNext(next, "/command");
   const actor = await getCommandCenterActor();
   if (actor) redirect(target);
 

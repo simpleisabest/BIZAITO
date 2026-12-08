@@ -94,20 +94,20 @@ test("rollback is compensating and preserves evidence", async () => {
 });
 
 test("admin pages preserve server authorization boundaries", async () => {
-  const layout = await readFile(new URL("../src/app/admin/layout.tsx", import.meta.url), "utf8");
-  const campaignPage = await readFile(new URL("../src/app/admin/campaigns/page.tsx", import.meta.url), "utf8");
+  const layout = await readFile(new URL("../src/app/command/layout.tsx", import.meta.url), "utf8");
+  const campaignPage = await readFile(new URL("../src/app/command/campaigns/page.tsx", import.meta.url), "utf8");
   const shell = await readFile(new URL("../src/components/layout/route-aware-shell.tsx", import.meta.url), "utf8");
 
   assert.match(layout, /await requireAdminAccess\(\)/);
   assert.match(campaignPage, /await requirePermission\("data\.read"\)/);
-  assert.match(shell, /pathname === "\/admin" \|\| pathname\.startsWith\("\/admin\/"\)/);
+  assert.match(shell, /pathname === "\/command" \|\|\s*pathname\.startsWith\("\/command\/"\)/);
   assert.match(shell, /if \(isAdminRoute\)/);
 });
 
 test("admin UI does not introduce service-role or raw database controls", async () => {
   const files = [
-    "../src/app/admin/page.tsx",
-    "../src/app/admin/campaigns/page.tsx",
+    "../src/app/command/page.tsx",
+    "../src/app/command/campaigns/page.tsx",
     "../src/components/admin/admin-shell.tsx",
     "../src/config/admin/navigation.ts",
   ];

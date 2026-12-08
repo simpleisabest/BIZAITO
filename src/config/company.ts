@@ -21,6 +21,8 @@ export const company = {
   mailOrderNumber: "제2026-서울강서-3402호",
   address: "서울특별시 강서구 금낭화로23길 25, 604-403",
   email: "simpleisabest@gmail.com",
+  /** 카카오톡 채널 ‘비자이토’ — 클릭하면 바로 채팅 상담으로 연결된다. */
+  kakaoChannelUrl: "https://pf.kakao.com/_TxhpeX",
   phone: "010-8040-7997",
   groupDescription: "AI 기반 종합 홍보·마케팅 · 웹서비스 그룹 비자이토",
   copyrightYear: 2026,

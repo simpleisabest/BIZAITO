@@ -8,6 +8,18 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bizaito-traffic",
+      "database_id": "a63633e7-b2c7-4a87-99b4-fea117227f94"
+    },
+    {
+      "binding": "NEORA_DB",
+      "database_name": "neora-shop",
+      "database_id": "e654cd10-0962-41df-9eec-a6050eb6ff09"
+    }
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

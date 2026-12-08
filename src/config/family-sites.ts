@@ -33,7 +33,8 @@ export type FamilySite = {
 
 export const cloudtemReferralUrl = "https://cloudtem.co.kr/r/sufPuxSA";
 
-const allFamilySites: readonly FamilySite[] = [
+/** 커맨드 센터·내부 화면까지 포함한 전체 목록. 공개 화면은 아래 `familySites`를 쓴다. */
+export const allFamilySites: readonly FamilySite[] = [
   {
     id: "cloudtem",
     name: "클라우드템 AI 쇼핑몰",

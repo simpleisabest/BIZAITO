@@ -32,12 +32,12 @@ export async function hasPermission(permission: AdminPermission): Promise<boolea
 
 export async function requireAdminAccess(): Promise<AdminContext> {
   const context = await getCurrentAdminContext();
-  if (!context) redirect("/command-center?next=%2Fadmin");
+  if (!context) redirect("/command-center?next=%2Fcommand");
   return context;
 }
 
 export async function requirePermission(permission: AdminPermission): Promise<AdminContext> {
   const context = await requireAdminAccess();
-  if (!context.permissions.includes(permission)) redirect("/command-center?next=%2Fadmin");
+  if (!context.permissions.includes(permission)) redirect("/command-center?next=%2Fcommand");
   return context;
 }

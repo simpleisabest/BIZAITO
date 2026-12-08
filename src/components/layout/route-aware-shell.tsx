@@ -19,7 +19,11 @@ export function RouteAwareShell({
   assistant,
 }: RouteAwareShellProps) {
   const pathname = usePathname();
-  const isProtectedAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isProtectedAdminRoute =
+    pathname === "/command" ||
+    pathname.startsWith("/command/") ||
+    pathname === "/admin" ||
+    pathname.startsWith("/admin/");
   const isLocalAdminPreview = pathname === "/admin-preview" || pathname.startsWith("/admin-preview/");
   const isCenterPreview = pathname === "/center-preview" || pathname.startsWith("/center-preview/");
   const isCommandCenterRoute = pathname === "/command-center" || pathname.startsWith("/command-center/");
@@ -42,7 +46,9 @@ export function RouteAwareShell({
 
   // 외부 링크 브리지(/cloudtem, /daangn)는 짧은 화면 하나로 끝난다.
   // 메뉴·푸터·챗봇 없이 큰 카피와 CTA만 보여 주고 곧바로 이동한다.
-  const isBridgeRoute = pathname === "/cloudtem" || pathname === "/daangn";
+  const isBridgeRoute = pathname === "/cloudtem" || pathname === "/daangn" || pathname === "/neora";
+  // 니오라 분양 안내(/neora)는 사업자에게 링크로 보내는 한 장짜리 세일즈 페이지다.
+  // 일반 쇼핑 고객용 머리말·푸터·챗봇 없이 페이지 안의 안내만 보여 준다.
 
   if (isAdminRoute) {
     return <>{children}</>;

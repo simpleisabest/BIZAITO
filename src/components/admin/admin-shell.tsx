@@ -6,7 +6,7 @@ import { AdminHeader } from "@/components/admin/admin-header";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
 import type { AdminNavigationGroup } from "@/config/admin/navigation";
 
-export function AdminShell({ children, navigation, roleLabel, centerLabel, routeBase = "/admin" }: { children: ReactNode; navigation: readonly AdminNavigationGroup[]; roleLabel: string; centerLabel: string | null; routeBase?: "/admin" | "/admin-preview" }) {
+export function AdminShell({ children, navigation, roleLabel, centerLabel, routeBase = "/command" }: { children: ReactNode; navigation: readonly AdminNavigationGroup[]; roleLabel: string; centerLabel: string | null; routeBase?: "/command" | "/admin-preview" }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
