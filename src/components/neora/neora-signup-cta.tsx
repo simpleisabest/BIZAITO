@@ -3,11 +3,12 @@
 import { useState } from "react";
 
 /**
- * 원스톱 분양 신청 — 사업자 스튜디오 계정 등록 → 즉시 오픈 결제 → 스튜디오 로그인.
+ * 원스톱 전용몰 개설 신청 — 사업자 스튜디오 계정 등록 → 즉시 오픈 결제 → 스튜디오 로그인.
  *
  * 결제 구조 (2026-12-08 대표님 확정)
- *   - 초기 분양·구축비 550,000원 (공급가 500,000 + VAT 50,000)
+ *   - 초기 개설비 550,000원 (공급가 500,000 + VAT 50,000)
  *   - 블로그 요금제가 기본 관리비: 기본 33,000원 / 부스터 55,000원 / 파워 77,000원 (VAT 포함)
+ *     세 요금제 모두 쇼핑몰 자동 발행 + 티스토리 원고 + 네이버 원고 3종을 똑같이 제공하고, 차이는 하루 편수(1·3·5세트)뿐이다 (2026-12-09 대표님 확정).
  *   - 쇼츠 옵션: 0 / 33,000 / 55,000 / 77,000원 (VAT 포함)
  *   - 연간 선납: 월 금액 × 10개월 (두 달 무료)
  *   - 니오라 추천 ID는 받지 않는다. 필요하면 나중에 스튜디오에서 입력한다.
@@ -29,9 +30,9 @@ const PROVISION_FEE = 550_000;
 const YEARLY_FEE = 330_000;
 
 const blogPlans = [
-  { value: "3", label: "기본 · 33,000원 (내 블로그에 발행)" },
-  { value: "5", label: "부스터 · 55,000원 (+ 티스토리 원고)" },
-  { value: "7", label: "파워 · 77,000원 (+ 티스토리·네이버 원고)" },
+  { value: "3", label: "기본 · 33,000원 · 하루 1세트 (3개)" },
+  { value: "5", label: "부스터 · 55,000원 · 하루 3세트 (9개)" },
+  { value: "7", label: "파워 · 77,000원 · 하루 5세트 (15개)" },
 ] as const;
 
 const shortsPlans = [
@@ -63,7 +64,7 @@ const emptyForm: FormState = {
   secret: "",
   secretConfirm: "",
   blog: "3",
-  shorts: "",
+  shorts: "3",
   plan: "monthly",
 };
 
@@ -88,14 +89,14 @@ function EyeIcon({ open }: { open: boolean }) {
 }
 
 const bigButton =
-  "inline-flex min-h-[56px] items-center justify-center rounded-2xl bg-[#3B93A1] px-6 text-[18px] font-bold text-white shadow-[0_6px_0_#2b7280,0_10px_22px_rgba(59,147,161,.28)] transition active:translate-y-[3px] active:shadow-[0_3px_0_#2b7280]";
+  "inline-flex min-h-[56px] items-center justify-center rounded-2xl bg-[#111418] px-6 text-[18px] font-bold text-white shadow-[0_10px_24px_rgba(17,20,24,.22)] transition hover:bg-black active:translate-y-[2px] active:shadow-[0_4px_12px_rgba(17,20,24,.24)]";
 const whiteButton =
-  "inline-flex min-h-[56px] items-center justify-center rounded-2xl border-2 border-[#3B93A1] bg-white px-5 text-[17px] font-bold text-[#2b7280] shadow-[0_4px_0_rgba(59,147,161,.18)] transition active:translate-y-[2px]";
+  "inline-flex min-h-[56px] items-center justify-center rounded-2xl border-2 border-[#111418] bg-white px-5 text-[17px] font-bold text-[#111418] transition hover:bg-[#F5F7F6] active:translate-y-[2px]";
 const kakaoButton =
   "inline-flex min-h-[56px] items-center justify-center rounded-2xl bg-[#FEE500] px-5 text-[17px] font-bold text-[#191919] shadow-[0_6px_0_#e0c800] transition active:translate-y-[2px]";
 const field =
-  "mt-2 min-h-[56px] w-full rounded-2xl border-2 border-[#d7e9eb] bg-white px-4 text-[17px] font-medium text-[#1F2A2E] outline-none transition focus:border-[#4EA8B6] focus:ring-4 focus:ring-[#4EA8B6]/15";
-const label = "block text-[16px] font-bold text-[#2b3437]";
+  "mt-2 min-h-[56px] w-full rounded-2xl border-2 border-[#E1EAE7] bg-white px-4 text-[17px] font-medium text-[#111418] outline-none transition focus:border-[#2ED3BE] focus:ring-4 focus:ring-[#2ED3BE]/20";
+const label = "block text-[16px] font-bold text-[#111418]";
 
 export function NeoraSignupCta() {
   const [form, setForm] = useState<FormState>(emptyForm);
@@ -117,7 +118,7 @@ export function NeoraSignupCta() {
 
   function clientError(): string | null {
     if (!ID_PATTERN.test(form.id)) return "아이디는 영문 소문자·숫자·하이픈 3~24자입니다. (처음과 끝은 영문/숫자)";
-    if (form.name.trim().length < 2) return "성함을 2자 이상 적어 주세요.";
+    if (form.name.trim().length < 2) return "성명을 2자 이상 적어 주세요.";
     if (form.phone.replace(/[^0-9]/g, "").length < 9) return "전화번호를 정확히 적어 주세요.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email)) return "이메일 주소를 확인해 주세요.";
     if (form.secret.length < 8 && !/^\d{4}$/.test(form.secret)) return "비밀번호는 8자 이상이거나 숫자 4자리입니다.";
@@ -200,40 +201,40 @@ export function NeoraSignupCta() {
     return (
       <section id="apply" className="bg-white px-4 py-12">
         <div className="mx-auto w-full max-w-3xl">
-          <div className="rounded-3xl bg-[#F4FAFA] p-6 ring-2 ring-[#4EA8B6] sm:p-8">
-            <p className="text-[16px] font-bold text-[#2b7280]">가입 완료 · 다음은 결제입니다</p>
+          <div className="rounded-3xl bg-[#F5FFFC] p-6 ring-2 ring-[#2ED3BE] sm:p-8">
+            <p className="text-[16px] font-bold text-[#0A6B5E]">가입 완료 · 다음은 결제입니다</p>
             <h2 className="mt-2 break-keep text-[24px] font-black leading-snug sm:text-[28px]">
               쇼핑몰이 열렸습니다 · {result.id}
             </h2>
             <p className="mt-2 break-keep text-[16px] leading-7 text-[#4a5b60]">{result.notice}</p>
             {!result.emailVerified ? (
-              <p className="mt-3 break-keep rounded-2xl bg-white p-4 text-[15px] leading-7 text-[#6b7a7f] ring-1 ring-[#e6eff0]">
+              <p className="mt-3 break-keep rounded-2xl bg-white p-4 text-[15px] leading-7 text-[#6b7a7f] ring-1 ring-[#EDF0EF]">
                 이메일 인증은 나중에 안내드립니다. 지금 바로 로그인하실 수 있습니다.
               </p>
             ) : null}
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl bg-white p-4 ring-1 ring-[#e6eff0]">
+              <div className="rounded-2xl bg-white p-4 ring-1 ring-[#EDF0EF]">
                 <p className="text-[14px] font-bold text-[#8a979b]">내 쇼핑몰 주소</p>
                 <p className="mt-1 break-all text-[17px] font-bold">{result.shopUrl}</p>
               </div>
-              <div className="rounded-2xl bg-white p-4 ring-1 ring-[#e6eff0]">
+              <div className="rounded-2xl bg-white p-4 ring-1 ring-[#EDF0EF]">
                 <p className="text-[14px] font-bold text-[#8a979b]">첫 결제 합계</p>
                 <p className="mt-1 text-[17px] font-bold">{money(firstPaymentTotal)}</p>
               </div>
             </div>
 
             <div className="mt-3 space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 ring-1 ring-[#e6eff0]">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 ring-1 ring-[#EDF0EF]">
                 <div>
-                  <p className="text-[17px] font-bold">① 초기 분양·구축비</p>
+                  <p className="text-[17px] font-bold">① 초기 개설비</p>
                   <p className="text-[15px] text-[#6b7a7f]">550,000원 (부가세 포함)</p>
                 </div>
                 <a href={PROVISION_URL} className={`${bigButton} min-h-[52px] px-4 text-[16px]`}>
                   카드로 결제
                 </a>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 ring-1 ring-[#e6eff0]">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 ring-1 ring-[#EDF0EF]">
                 <div>
                   <p className="text-[17px] font-bold">② {form.plan === "monthly" ? "이번 달 관리비" : "1년 관리비"}</p>
                   <p className="text-[15px] text-[#6b7a7f]">
@@ -250,7 +251,7 @@ export function NeoraSignupCta() {
               </div>
             </div>
 
-            <div className="mt-3 rounded-2xl bg-white p-4 ring-1 ring-[#e6eff0]">
+            <div className="mt-3 rounded-2xl bg-white p-4 ring-1 ring-[#EDF0EF]">
               <p className="text-[17px] font-bold">무통장으로 한 번에</p>
               <p className="mt-1 break-all text-[16px] text-[#4a5b60]">{ACCOUNT_TEXT}</p>
               <p className="mt-1 text-[15px] text-[#6b7a7f]">입금자명을 아이디({result.id})와 같게 적어 주세요.</p>
@@ -279,10 +280,7 @@ export function NeoraSignupCta() {
   return (
     <section id="apply" className="bg-white px-4 py-12">
       <div className="mx-auto w-full max-w-3xl">
-        <h2 className="break-keep text-[24px] font-black leading-snug sm:text-[30px]">분양 신청서</h2>
-        <p className="mt-2 break-keep text-[16px] leading-7 text-[#6b7a7f]">
-          적으신 아이디로 쇼핑몰이 바로 열립니다. 2분이면 끝납니다.
-        </p>
+        <h2 className="break-keep text-[24px] font-black leading-snug sm:text-[30px]">전용몰 개설 신청</h2>
 
         <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
           <label className="block">
@@ -293,9 +291,9 @@ export function NeoraSignupCta() {
                 onChange={(event) => update("id", event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))}
                 placeholder="예: hongskin"
                 autoComplete="off"
-                className="min-h-[56px] min-w-0 flex-1 rounded-2xl border-2 border-[#d7e9eb] bg-white px-4 text-[17px] outline-none focus:border-[#4EA8B6] focus:ring-4 focus:ring-[#4EA8B6]/15"
+                className="min-h-[56px] min-w-0 flex-1 rounded-2xl border-2 border-[#E1EAE7] bg-white px-4 text-[17px] outline-none focus:border-[#2ED3BE] focus:ring-4 focus:ring-[#2ED3BE]/20"
               />
-              <span className="shrink-0 rounded-2xl bg-[#F4FAFA] px-3 py-3.5 text-[15px] font-bold text-[#2b7280]">.bizaito.com</span>
+              <span className="shrink-0 rounded-2xl bg-[#F5FFFC] px-3 py-3.5 text-[15px] font-bold text-[#0A6B5E]">.bizaito.com</span>
             </div>
             <span className="mt-1.5 block text-[15px] text-[#8a979b]">
               {form.id ? `${form.id}.bizaito.com 으로 열립니다.` : "영문 소문자·숫자 3~24자"}
@@ -304,7 +302,7 @@ export function NeoraSignupCta() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className={label}>성함</span>
+              <span className={label}>성명</span>
               <input value={form.name} onChange={(event) => update("name", event.target.value)} placeholder="홍길동" autoComplete="name" className={field} />
             </label>
             <label className="block">
@@ -337,7 +335,7 @@ export function NeoraSignupCta() {
                   onClick={() => setShowSecret((value) => !value)}
                   aria-label={showSecret ? "비밀번호 가리기" : "비밀번호 보기"}
                   aria-pressed={showSecret}
-                  className="absolute right-2 top-1/2 mt-1 grid size-12 -translate-y-1/2 place-items-center rounded-xl text-[#2b7280] transition hover:bg-[#F4FAFA]"
+                  className="absolute right-2 top-1/2 mt-1 grid size-12 -translate-y-1/2 place-items-center rounded-xl text-[#0A6B5E] transition hover:bg-[#F5FFFC]"
                 >
                   <EyeIcon open={showSecret} />
                 </button>
@@ -361,7 +359,7 @@ export function NeoraSignupCta() {
                   onClick={() => setShowConfirm((value) => !value)}
                   aria-label={showConfirm ? "비밀번호 가리기" : "비밀번호 보기"}
                   aria-pressed={showConfirm}
-                  className="absolute right-2 top-1/2 mt-1 grid size-12 -translate-y-1/2 place-items-center rounded-xl text-[#2b7280] transition hover:bg-[#F4FAFA]"
+                  className="absolute right-2 top-1/2 mt-1 grid size-12 -translate-y-1/2 place-items-center rounded-xl text-[#0A6B5E] transition hover:bg-[#F5FFFC]"
                 >
                   <EyeIcon open={showConfirm} />
                 </button>
@@ -378,6 +376,17 @@ export function NeoraSignupCta() {
                 </option>
               ))}
             </select>
+            <div className="mt-2 break-keep rounded-2xl bg-[#F5FFFC] p-4 text-[15px] leading-7 text-[#4a5b60] ring-1 ring-[#E1EAE7]">
+              <p>
+                세 요금제 모두 <strong className="font-bold text-[#111418]">쇼핑몰 자동 발행 + 티스토리 원고 + 네이버 원고</strong> 3종을
+                똑같이 드립니다. 차이는 하루 편수뿐입니다.
+              </p>
+              <p className="mt-1">· 내 쇼핑몰: 자동 발행 (30초 진단·상품 연결)</p>
+              <p>· 티스토리·네이버: 복사해 붙여넣는 원고 (내 쇼핑몰·상품 링크 포함)</p>
+              <p className="mt-1 font-semibold text-[#111418]">
+                1세트 = 3개 글 · 기본 하루 1세트(3개) / 부스터 하루 3세트(9개) / 파워 하루 5세트(15개)
+              </p>
+            </div>
           </label>
 
           <label className="block">
@@ -406,7 +415,7 @@ export function NeoraSignupCta() {
                     onClick={() => update("plan", option.value)}
                     aria-pressed={active}
                     className={`min-h-[74px] rounded-2xl border-2 p-4 text-left transition ${
-                      active ? "border-[#4EA8B6] bg-[#F4FAFA] ring-4 ring-[#4EA8B6]/12" : "border-[#e6eff0] bg-white"
+                      active ? "border-[#111418] bg-[#F5FFFC] ring-4 ring-[#2ED3BE]/25" : "border-[#EDF0EF] bg-white"
                     }`}
                   >
                     <span className="block text-[17px] font-bold">{option.title}</span>
@@ -417,18 +426,18 @@ export function NeoraSignupCta() {
             </div>
           </fieldset>
 
-          <div className="rounded-2xl bg-[#F4FAFA] p-5 ring-1 ring-[#d7e9eb]">
+          <div className="rounded-2xl bg-[#F5FFFC] p-5 ring-1 ring-[#E1EAE7]">
             <div className="flex justify-between gap-2 text-[16px] text-[#4a5b60]">
-              <span>초기 분양·구축비</span>
-              <span className="font-bold text-[#1F2A2E]">{money(PROVISION_FEE)}</span>
+              <span>초기 개설비</span>
+              <span className="font-bold text-[#111418]">{money(PROVISION_FEE)}</span>
             </div>
             <div className="mt-1 flex justify-between gap-2 text-[16px] text-[#4a5b60]">
               <span>{form.plan === "monthly" ? "이번 달 관리비" : "1년 관리비"}</span>
-              <span className="font-bold text-[#1F2A2E]">{money(planTotal)}</span>
+              <span className="font-bold text-[#111418]">{money(planTotal)}</span>
             </div>
-            <div className="mt-3 flex items-baseline justify-between gap-2 border-t border-[#d7e9eb] pt-3">
+            <div className="mt-3 flex items-baseline justify-between gap-2 border-t border-[#E1EAE7] pt-3">
               <span className="text-[17px] font-bold">첫 결제 합계</span>
-              <span className="text-[26px] font-black text-[#3B93A1]">{money(firstPaymentTotal)}</span>
+              <span className="text-[26px] font-black text-[#111418]">{money(firstPaymentTotal)}</span>
             </div>
             <p className="mt-1 text-[14px] text-[#8a979b]">부가세 포함 · 카드 할부(5만 원 이상, 최대 12개월) 가능</p>
           </div>
@@ -458,8 +467,6 @@ export function NeoraSignupCta() {
           </button>
           <p className="break-keep text-center text-[15px] leading-7 text-[#6b7a7f]">
             가입하면 쇼핑몰이 바로 열리고, 이어서 결제 화면으로 넘어갑니다.
-            <br />
-            궁금하시면 전화 {PHONE_DISPLAY} 로 물어보세요.
           </p>
         </form>
       </div>

@@ -41,7 +41,7 @@ function PartnerRowView({ partner, masked }: { partner: NeoraPartnerRow; masked:
     <tr className="border-b border-slate-100 last:border-0">
       <td className="py-3 pr-3 align-top">
         <span className="block text-[12.5px] font-black text-slate-800">{partner.id}</span>
-        <span className="mt-0.5 block text-[10px] font-medium text-slate-400">{partner.name || "성함 미등록"}</span>
+        <span className="mt-0.5 block text-[10px] font-medium text-slate-400">{partner.name || "성명 미등록"}</span>
       </td>
       <td className="px-2 py-3 align-top text-[11px] font-semibold tabular-nums text-slate-600">
         {partner.phone ? (masked ? maskedPhone(partner.phone) : partner.phone) : "—"}
@@ -174,7 +174,7 @@ export function AdminNeoraPartners({ overview }: { overview: NeoraPartnersOvervi
         <table className="w-full min-w-[860px] table-fixed border-collapse text-left">
           <thead>
             <tr className="sticky top-0 z-10 border-b border-slate-200 bg-white text-[9px] font-black tracking-[.1em] text-slate-400">
-              <th scope="col" className="w-[13%] pb-2 pr-3 text-left">아이디 · 성함</th>
+              <th scope="col" className="w-[13%] pb-2 pr-3 text-left">아이디 · 성명</th>
               <th scope="col" className="w-[14%] px-2 pb-2 text-left">전화번호</th>
               <th scope="col" className="w-[20%] px-2 pb-2 text-left">이메일</th>
               <th scope="col" className="w-[10%] px-2 pb-2 text-left">추천 ID</th>

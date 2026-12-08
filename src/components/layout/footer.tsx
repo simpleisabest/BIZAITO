@@ -120,49 +120,21 @@ export function Footer() {
 
         <div className="mt-6 rounded-xl border border-border bg-surface-subtle px-4 py-4">
           <h2 className="text-xs font-bold tracking-[0.14em] text-text-muted">사업자 정보</h2>
-          <dl className="mt-3 grid gap-x-6 gap-y-1.5 text-xs leading-5 text-text-secondary sm:grid-cols-2 lg:grid-cols-3">
-            <div className="flex min-w-0 gap-2">
-              <dt className="shrink-0 font-semibold text-text-muted">상호</dt>
-              <dd className="min-w-0">{company.legalName}</dd>
-            </div>
-            <div className="flex min-w-0 gap-2">
-              <dt className="shrink-0 font-semibold text-text-muted">대표</dt>
-              <dd className="min-w-0">{company.representative}</dd>
-            </div>
-            <div className="flex min-w-0 gap-2">
-              <dt className="shrink-0 font-semibold text-text-muted">사업자등록번호</dt>
-              <dd className="min-w-0">{company.businessNumber}</dd>
-            </div>
-            <div className="flex min-w-0 gap-2">
-              <dt className="shrink-0 font-semibold text-text-muted">통신판매업 신고</dt>
-              <dd className="min-w-0">{company.mailOrderNumber}</dd>
-            </div>
-            <div className="flex min-w-0 gap-2 sm:col-span-2 lg:col-span-1">
-              <dt className="shrink-0 font-semibold text-text-muted">사업장 주소</dt>
-              <dd className="min-w-0">{company.address}</dd>
-            </div>
-            <div className="flex min-w-0 gap-2">
-              <dt className="shrink-0 font-semibold text-text-muted">이메일</dt>
-              <dd className="min-w-0">
-                <a className="hover:text-primary" href={`mailto:${company.email}`}>
-                  {company.email}
-                </a>
-              </dd>
-            </div>
-            <div className="flex min-w-0 gap-2">
-              <dt className="shrink-0 font-semibold text-text-muted">전화</dt>
-              <dd className="min-w-0">{company.phone}</dd>
-            </div>
-            <div className="flex min-w-0 gap-2">
-              <dt className="shrink-0 font-semibold text-text-muted">고객지원</dt>
-              <dd className="min-w-0">
-                <Link className="hover:text-primary" href="/faq">
-                  자주 묻는 질문 · 셀프 가이드
-                </Link>
-              </dd>
-            </div>
-          </dl>
-          <div className="mt-3 border-t border-border pt-3">
+          <div className="mt-3 space-y-0.5 text-[13px] leading-6 text-text-secondary">
+            <p className="font-bold text-foreground">{company.legalName}</p>
+            <p>대표 {company.representative}</p>
+            <p className="break-keep">
+              <span className="whitespace-nowrap">사업자등록번호 {company.businessNumber}</span> ·{" "}
+              <span className="whitespace-nowrap">통신판매업신고 {company.mailOrderNumber}</span>
+            </p>
+            <p className="break-keep">{company.address}</p>
+            <p>
+              <a className="break-all hover:text-primary" href={`mailto:${company.email}`}>
+                {company.email}
+              </a>
+            </p>
+          </div>
+          <div className="mt-3">
             <a
               href={company.kakaoChannelUrl}
               target="_blank"
@@ -173,7 +145,7 @@ export function Footer() {
             </a>
             <p className="mt-2 text-[11px] leading-5 text-text-muted">
               고객 문의는 이메일 · 카카오톡 채널 ‘비자이토’ · 상품의 1:1 채팅으로만 받습니다. 전화 상담은
-              운영하지 않으며, 위 전화번호는 법적 고지용 표시입니다.
+              운영하지 않으며, 법적 고지용 전화번호는 {company.phone}입니다.
             </p>
           </div>
         </div>
