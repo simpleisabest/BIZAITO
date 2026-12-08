@@ -6,8 +6,8 @@ import { notFound } from "next/navigation";
 import {
   StoreAddToCartButton,
   StoreBuyBar,
-  StoreBuyButton,
 } from "@/components/store/purchase-provider";
+import { StoreCopyPayLink, StorePayLink } from "@/components/store/pay-link";
 import { SellerInquiryChat } from "@/components/store/seller-inquiry-chat";
 import { SellerProductDetail } from "@/components/store/seller-product-detail";
 import { StoreBusinessInfo } from "@/components/store/store-business-info";
@@ -141,10 +141,20 @@ export default async function StoreProductPage({ params }: PageProps) {
             <dl className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-2">
               <div>
                 <dt className="text-[11px] font-bold tracking-[0.12em] text-[#8290a8]">판매가</dt>
-                <dd className="mt-0.5 flex items-baseline gap-2">
+                <dd className="mt-0.5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  {product.listPriceKrw && product.listPriceKrw > product.priceKrw ? (
+                    <span className="text-[15px] font-semibold text-[#9aa6b8] line-through">
+                      {formatKrw(product.listPriceKrw)}
+                    </span>
+                  ) : null}
                   <span className="text-[30px] font-black leading-none text-[#18243a]">{formatKrw(product.priceKrw)}</span>
                   <span className="text-[12px] font-semibold text-[#8290a8]">VAT 포함</span>
                 </dd>
+                {product.discountLabel ? (
+                  <dd className="mt-2 inline-flex rounded-full bg-[#fff1e6] px-2.5 py-1 text-[11px] font-black text-[#c2410c]">
+                    {product.discountLabel}
+                  </dd>
+                ) : null}
               </div>
               <div className="text-[12px] leading-5 text-[#8290a8]">
                 공급가액 {formatKrw(vat.supply)} · 부가세 {formatKrw(vat.vat)}
@@ -162,11 +172,15 @@ export default async function StoreProductPage({ params }: PageProps) {
               ))}
             </div>
 
-            <div className="mt-6 hidden gap-2 sm:flex">
-              <StoreBuyButton className="min-w-[180px] px-6 py-3.5 text-[15px]" slug={product.slug}>
-                구매하기
-              </StoreBuyButton>
+            <div className="mt-6 hidden flex-wrap gap-2 sm:flex">
+              <StorePayLink
+                className="interactive-button inline-flex min-w-[180px] items-center justify-center rounded-xl bg-[#FF6F0F] px-6 py-3.5 text-[15px] font-black text-white shadow-[0_6px_16px_rgba(255,111,15,0.28)] hover:brightness-95"
+                slug={product.slug}
+              >
+                바로 결제하기
+              </StorePayLink>
               <StoreAddToCartButton className="px-5 py-3.5 text-[14px]" slug={product.slug} />
+              <StoreCopyPayLink className="interactive-button inline-flex items-center justify-center rounded-xl border border-[#d5dce7] bg-white px-4 py-3.5 text-[13px] font-bold text-[#18243a] hover:bg-[#f7f9fc]" slug={product.slug} />
               <a
                 className="interactive-button inline-flex items-center justify-center rounded-xl border border-[#d5dce7] bg-white px-5 py-3.5 text-[14px] font-bold text-[#18243a] hover:bg-[#f7f9fc]"
                 href={`mailto:${storeMeta.supportEmail}`}
@@ -181,7 +195,14 @@ export default async function StoreProductPage({ params }: PageProps) {
               <p className="text-[12px] font-bold tracking-[0.12em] text-[#8290a8]">주문 요약</p>
               <p className="mt-2 flex items-baseline justify-between gap-2">
                 <span className="text-[13px] font-semibold text-[#697386]">{product.shortTitle}</span>
-                <span className="text-[19px] font-black text-[#18243a]">{formatKrw(product.priceKrw)}</span>
+                <span className="text-right">
+                  {product.listPriceKrw && product.listPriceKrw > product.priceKrw ? (
+                    <span className="block text-[11px] font-semibold text-[#9aa6b8] line-through">
+                      {formatKrw(product.listPriceKrw)}
+                    </span>
+                  ) : null}
+                  <span className="text-[19px] font-black text-[#18243a]">{formatKrw(product.priceKrw)}</span>
+                </span>
               </p>
               <div className="mt-2 grid gap-1 border-t border-[#eef1f5] pt-2 text-[12px] text-[#8290a8]">
                 <p className="flex justify-between">
@@ -196,10 +217,14 @@ export default async function StoreProductPage({ params }: PageProps) {
               <p className="mt-3 rounded-lg bg-[#fbfcfe] px-3 py-2 text-[12px] leading-5 text-[#697386]">{product.delivery}</p>
 
               <div className="mt-4 grid gap-2">
-                <StoreBuyButton className="w-full py-3.5 text-[15px]" slug={product.slug}>
-                  구매하기
-                </StoreBuyButton>
+                <StorePayLink
+                  className="interactive-button inline-flex w-full items-center justify-center rounded-xl bg-[#FF6F0F] px-6 py-3.5 text-[15px] font-black text-white shadow-[0_6px_16px_rgba(255,111,15,0.28)] hover:brightness-95"
+                  slug={product.slug}
+                >
+                  바로 결제하기
+                </StorePayLink>
                 <StoreAddToCartButton className="w-full py-3 text-[13px]" slug={product.slug} />
+                <StoreCopyPayLink className="interactive-button inline-flex w-full items-center justify-center rounded-xl border border-[#d5dce7] bg-white px-4 py-3 text-[12px] font-bold text-[#4b5563] hover:bg-[#f7f9fc]" slug={product.slug} />
               </div>
 
               <ul className="mt-4 grid gap-1.5 text-[11px] leading-4 text-[#8290a8]">
@@ -373,9 +398,12 @@ export default async function StoreProductPage({ params }: PageProps) {
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <StoreBuyButton className="px-6 py-3.5 text-[15px]" slug={product.slug}>
-                {formatKrw(product.priceKrw)} 구매하기
-              </StoreBuyButton>
+              <StorePayLink
+                className="interactive-button inline-flex items-center justify-center rounded-xl bg-[#FF6F0F] px-6 py-3.5 text-[15px] font-black text-white hover:brightness-95"
+                slug={product.slug}
+              >
+                {formatKrw(product.priceKrw)} 바로 결제하기
+              </StorePayLink>
               <a
                 className="interactive-button inline-flex items-center justify-center rounded-xl border border-white/25 bg-white/5 px-5 py-3.5 text-[14px] font-bold text-white hover:bg-white/10"
                 href={`mailto:${storeMeta.supportEmail}`}

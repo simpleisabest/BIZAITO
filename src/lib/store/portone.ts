@@ -33,7 +33,16 @@ export function getStorePaymentMode(): StorePaymentMode {
 
 export function publicPaymentConfig() {
   const { storeId, channelKey } = getStorePaymentEnv();
-  return { storeId, channelKey };
+  return { storeId, channelKey, testChannel: isTestChannel() };
+}
+
+/**
+ * 채널이 "테스트 환경" 채널인지. PG 심사 전 사전검수용 채널을 실제 도메인에
+ * 연결할 때 `PORTONE_CHANNEL_TEST=1` 로 표시한다. 화면에는 테스트 결제 안내를 띄우고,
+ * 실제 카드 승인은 일어나지 않는다.
+ */
+export function isTestChannel(): boolean {
+  return process.env.PORTONE_CHANNEL_TEST === "1";
 }
 
 export type PortOnePayment = {

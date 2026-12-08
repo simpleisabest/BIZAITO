@@ -84,6 +84,13 @@ export type StoreProduct = {
    * '추천 링크 복사하고 N% 수익 받기' 버튼을 띄우는 기준이다.
    */
   affiliateRate?: number;
+  /**
+   * 정가(원, VAT 포함). 할인 판매할 때만 채운다. 화면에서는 `priceKrw` 위에
+   * 취소선으로만 표시되고, 결제 금액은 항상 `priceKrw` 다.
+   */
+  listPriceKrw?: number;
+  /** 할인 배지 문구. 예: "2개월 무료 할인 (10개월치만 결제)" */
+  discountLabel?: string;
   /** 미리 캐싱된 다국어 문안. 없으면 한국어로 폴백한다. */
   translations?: Record<string, StoreTranslation>;
 };
@@ -180,6 +187,15 @@ const ebookToc: StoreTocGroup[] = [
     ],
   },
 ];
+
+const serviceNote = "전자상거래법상 용역 상품입니다. 착수 전에는 전액 환불되고, 착수 후에는 진행분을 공제하고 환불합니다.";
+
+/**
+ * 니오라 · 프라임 코딩 랩 · 프랜차이즈 패키지 공통 안내.
+ * 대표님 지시(2026-12-08): 기본 수정 3회 포함, 3회 초과 추가 수정은 건당 제작비의 10% 별도 청구.
+ */
+const revisionPolicy =
+  "기본 수정 3회 포함 (3회 초과 추가 수정 시 사이트 규모/제작비에 따라 건당 10% 별도 청구)";
 
 export const storeProducts: readonly StoreProduct[] = [
   {
@@ -429,6 +445,547 @@ export const storeProducts: readonly StoreProduct[] = [
           "4週間のライブ講義と1対1の構築コーチングで、自分の商品の広告・DB・ストア・自動配信の流れを完成させます。",
       },
     },
+  },
+  /* ─────────────────────────────────────────────────────────────
+   * 니오라 사업자 마케팅 쇼핑몰 (2026-12-08 대표님 지시)
+   * 결제 링크: /store/checkout?product=<slug>
+   * ───────────────────────────────────────────────────────────── */
+  {
+    sku: "NEORA-SHOP-FULL",
+    slug: "neora-shop-full",
+    title: "니오라 사업자 마케팅 쇼핑몰 (일시불)",
+    shortTitle: "니오라 쇼핑몰 일시불",
+    subtitle: "본사 제품 카탈로그와 30초 진단 퍼널을 내 이름·내 도메인으로",
+    kind: "service",
+    category: "automation",
+    badge: "일시불",
+    highlight: true,
+    priceKrw: 550000,
+    summary:
+      "니오라 본사 제품 53종 카탈로그와 30초 맞춤 진단 퍼널을 사업자 고유 분양 ID·개인 도메인에 세팅합니다. 사업자별 포트원(PG) 직접 결제, 자체 블로그 자동 발행, 관리비 알림 웹푸시까지 한 번에 열립니다.",
+    includes: [
+      "사업자 전용 마케팅 쇼핑몰 1개 (고유 분양 ID · 개인 도메인 연결)",
+      "본사 공식 제품 카탈로그 53종 + 공식 갤러리 이미지",
+      "30초 맞춤 진단 DB 퍼널 (훅 → 설명 → CTA → 동의 제출 → 5초 입장)",
+      "사업자별 포트원(PG) 직접 결제 · 택배 배송지 관리자 전달",
+      "자체 블로그 자동 발행 · 비공개 티스토리·네이버 홍보 도우미",
+      "관리비 알림 웹푸시 (D-3 · D-1 · D-0 · 연체 · 14일 일시중지)",
+      revisionPolicy,
+    ],
+    delivery: "결제 후 1영업일 내 개설 안내 · 도메인 연결 3~5영업일",
+    fulfillment:
+      "결제가 확인되면 1영업일 안에 개설 일정과 준비 자료를 안내합니다. 사업자 정보·도메인·계좌 정보를 받은 뒤 3~5영업일 안에 쇼핑몰을 열고, 개설 후 사용법을 안내합니다.",
+    toc: [
+      {
+        label: "진행 순서",
+        items: [
+          "1. 결제 · 개설 안내 (1영업일)",
+          "2. 사업자 정보·도메인·정산 정보 확인",
+          "3. 쇼핑몰 세팅 (제품 카탈로그·진단 퍼널·결제 연동)",
+          "4. 검수 · 수정 3회",
+          "5. 오픈 · 관리비 알림 설정",
+        ],
+      },
+    ],
+    preview: [],
+    audience: {
+      forWhom: [
+        "니오라 제품을 자기 이름·자기 도메인으로 판매하려는 사업자",
+        "상담 폼·결제·배송 안내를 손으로 처리하던 분",
+        "월 관리비와 결제 알림까지 자동으로 돌리고 싶은 분",
+      ],
+      notForWhom: [
+        "이미 자체 쇼핑몰과 결제 시스템이 완성되어 있는 경우",
+        "본사 제품을 취급하지 않고 다른 상품만 판매하려는 경우",
+      ],
+    },
+    refundPolicy: serviceRefund,
+    purchaseNote: `${serviceNote} 도메인·문자·PG 수수료 같은 실비는 별도입니다.`,
+    consultationRecommended: false,
+    translations: {
+      en: {
+        title: "Neora Business Marketing Mall (one-time)",
+        summary:
+          "A ready-to-sell marketing mall on your own domain: the 53-product catalog, a 30-second diagnostic funnel, your own PortOne checkout, blog auto-publishing and billing push alerts.",
+      },
+      ja: {
+        title: "ニオラ事業者マーケティングモール（一括）",
+        summary:
+          "本社製品53種のカタログと30秒診断ファネルを自分の名前とドメインで開設。事業者ごとのPortOne決済、ブログ自動投稿、管理費プッシュ通知まで含みます。",
+      },
+    },
+    publishedAt: "2026-12-08",
+    popularity: 88,
+  },
+  {
+    sku: "NEORA-SHOP-DEPOSIT",
+    slug: "neora-shop-deposit",
+    title: "니오라 사업자 마케팅 쇼핑몰 (계약금 / 잔금 50%)",
+    shortTitle: "니오라 쇼핑몰 계약금",
+    subtitle: "일시불 550,000원의 50% 계약금 — 착수 후 잔금 50%",
+    kind: "service",
+    category: "automation",
+    badge: "계약금 50%",
+    highlight: false,
+    priceKrw: 275000,
+    summary:
+      "니오라 사업자 마케팅 쇼핑몰(일시불 550,000원)을 계약금·잔금으로 나누어 진행합니다. 이 상품은 계약금 50%(275,000원)이며, 오픈 검수 후 잔금 50%를 결제합니다.",
+    includes: [
+      "일시불 상품과 동일한 구성 (쇼핑몰 개설 · 카탈로그 53종 · 진단 퍼널)",
+      "사업자별 포트원(PG) 직접 결제 · 배송지 전달",
+      "자체 블로그 자동 발행 · 홍보 도우미",
+      "관리비 알림 웹푸시",
+      "계약금 275,000원 + 잔금 275,000원 (합계 550,000원)",
+      revisionPolicy,
+    ],
+    delivery: "계약금 결제 후 1영업일 내 착수 · 잔금은 오픈 검수 후",
+    fulfillment:
+      "계약금이 확인되면 1영업일 안에 착수 일정과 준비 자료를 안내합니다. 쇼핑몰 검수 후 잔금 결제 링크를 보내 드리고, 잔금 확인 후 오픈합니다.",
+    toc: [
+      {
+        label: "분납 일정",
+        items: [
+          "1. 계약금 275,000원 결제 · 착수",
+          "2. 쇼핑몰 세팅 (카탈로그 · 퍼널 · 결제)",
+          "3. 검수 · 수정 3회",
+          "4. 잔금 275,000원 결제",
+          "5. 오픈",
+        ],
+      },
+    ],
+    preview: [],
+    audience: {
+      forWhom: [
+        "초기 비용을 나누어 진행하려는 사업자",
+        "검수 후 잔금을 내는 조건으로 계약하려는 분",
+      ],
+      notForWhom: ["일시불 결제를 원하는 경우(일시불 상품 이용)"],
+    },
+    refundPolicy: serviceRefund,
+    purchaseNote: `${serviceNote} 이 상품은 계약금 50%이며, 잔금은 오픈 검수 후 결제합니다.`,
+    consultationRecommended: false,
+    translations: {
+      en: {
+        title: "Neora Marketing Mall — 50% Deposit",
+        summary:
+          "Half of the one-time build (550,000 KRW) paid up front; the balance is paid after the pre-launch review.",
+      },
+      ja: {
+        title: "ニオラ マーケティングモール（着手金50%）",
+        summary:
+          "一括550,000ウォンの50%を着手金としてお支払い。残金はオープン前の検収後に決済します。",
+      },
+    },
+    publishedAt: "2026-12-08",
+    popularity: 70,
+  },
+  {
+    sku: "NEORA-SHOP-MONTHLY",
+    slug: "neora-shop-monthly",
+    title: "니오라 사업자 마케팅 쇼핑몰 월 관리비 (1개월)",
+    shortTitle: "니오라 월 관리비",
+    subtitle: "쇼핑몰 운영·호스팅·결제·알림을 월 33,000원으로",
+    kind: "service",
+    category: "automation",
+    badge: "월 33,000원",
+    highlight: false,
+    priceKrw: 33000,
+    summary:
+      "개설된 니오라 사업자 쇼핑몰의 운영 관리비 1개월분입니다. 호스팅·도메인 연결 유지, 결제 연동, 관리비 알림 웹푸시 운영을 포함합니다.",
+    includes: [
+      "쇼핑몰 운영·호스팅 유지 (1개월)",
+      "포트원(PG) 결제 연동 운영",
+      "관리비 알림 웹푸시 (D-3 · D-1 · D-0 · 연체 안내)",
+      "제품 카탈로그·가격 변경 반영",
+      "운영 문의 대응",
+    ],
+    delivery: "결제 즉시 1개월 적용",
+    fulfillment:
+      "결제가 확인되면 해당 사업자 쇼핑몰의 관리비 납부월이 1개월 연장됩니다. 미납이 14일을 넘기면 쇼핑몰 운영이 잠시 멈추고, 납부 확인 시 바로 다시 열립니다.",
+    toc: [
+      {
+        label: "관리비 안내",
+        items: [
+          "월 관리비 33,000원 (VAT 포함)",
+          "결제 3일 전·1일 전·당일 웹푸시 안내",
+          "연체 시 안내 후 14일 뒤 운영 일시 정지",
+          "납부 확인 즉시 재개",
+        ],
+      },
+    ],
+    preview: [],
+    audience: {
+      forWhom: ["니오라 쇼핑몰을 운영 중인 사업자", "월 관리비를 카드로 납부하려는 분"],
+      notForWhom: ["아직 쇼핑몰을 개설하지 않은 경우"],
+    },
+    refundPolicy: serviceRefund,
+    purchaseNote: "관리비는 월 단위 서비스입니다. 사용을 시작한 달의 환불은 잔여 일수를 기준으로 계산합니다.",
+    consultationRecommended: false,
+    translations: {
+      en: {
+        title: "Neora Mall Monthly Maintenance (1 month)",
+        summary:
+          "One month of hosting, checkout operations and billing notifications for an existing Neora storefront.",
+      },
+      ja: {
+        title: "ニオラ モール月額管理費（1か月）",
+        summary:
+          "開設済みストアのホスティング・決済運用・管理費通知を1か月分。",
+      },
+    },
+    publishedAt: "2026-12-08",
+    popularity: 82,
+  },
+  {
+    sku: "NEORA-SHOP-YEARLY",
+    slug: "neora-shop-yearly",
+    title: "니오라 사업자 마케팅 쇼핑몰 연간 관리비 (12개월)",
+    shortTitle: "니오라 연간 관리비",
+    subtitle: "12개월치를 10개월치 금액으로 — 2개월 무료",
+    kind: "service",
+    category: "automation",
+    badge: "2개월 무료",
+    highlight: true,
+    priceKrw: 330000,
+    listPriceKrw: 396000,
+    discountLabel: "2개월 무료 할인 (10개월치만 결제)",
+    summary:
+      "월 관리비 33,000원 × 12개월(정가 396,000원)을 10개월치인 330,000원에 이용합니다. 2개월분(66,000원)이 할인됩니다.",
+    includes: [
+      "쇼핑몰 운영·호스팅 12개월",
+      "포트원(PG) 결제 연동 운영",
+      "관리비 알림 웹푸시 12개월",
+      "제품 카탈로그·가격 변경 반영",
+      "2개월 무료 (정가 396,000원 → 330,000원)",
+    ],
+    delivery: "결제 즉시 12개월 적용",
+    fulfillment:
+      "결제가 확인되면 해당 사업자 쇼핑몰의 관리비 납부월이 12개월 연장됩니다. 기간 중 추가 결제는 없습니다.",
+    toc: [
+      {
+        label: "요금 계산",
+        items: [
+          "월 관리비 33,000원 × 12개월 = 396,000원 (정가)",
+          "2개월 무료 할인 -66,000원",
+          "결제 금액 330,000원 (VAT 포함)",
+          "납부월 12개월 일괄 연장",
+        ],
+      },
+    ],
+    preview: [],
+    audience: {
+      forWhom: ["1년 이상 운영할 예정인 사업자", "매달 결제 번거로움을 줄이고 싶은 분"],
+      notForWhom: ["단기 운영만 예정된 경우(월 관리비 이용)"],
+    },
+    refundPolicy: serviceRefund,
+    purchaseNote:
+      "연간 관리비는 12개월 일괄 결제 상품입니다. 중도 해지 시 사용한 개월(월 33,000원 기준)을 공제하고 환불합니다.",
+    consultationRecommended: false,
+    translations: {
+      en: {
+        title: "Neora Mall Annual Maintenance (12 months)",
+        summary:
+          "Twelve months of maintenance for the price of ten: 396,000 KRW list, 330,000 KRW paid (two months free).",
+      },
+      ja: {
+        title: "ニオラ モール年間管理費（12か月）",
+        summary:
+          "12か月分を10か月分の料金で。定価396,000ウォン→330,000ウォン（2か月無料）。",
+      },
+    },
+    publishedAt: "2026-12-08",
+    popularity: 90,
+  },
+  /* ─────────────────────────────────────────────────────────────
+   * 프라임 코딩 랩 (primecodinglab.com) — 2026-12-08 대표님 지시
+   * ───────────────────────────────────────────────────────────── */
+  {
+    sku: "PRIME-STARTER",
+    slug: "prime-coding-lab-starter",
+    title: "프라임 코딩 랩 · 기본형 (스타터)",
+    shortTitle: "프라임 기본형",
+    subtitle: "회사·매장 소개 페이지 + 상담 연결, 3~5일 완성",
+    kind: "service",
+    category: "saas",
+    badge: "3~5일 완성",
+    highlight: false,
+    priceKrw: 770000,
+    summary:
+      "회사·매장을 소개하는 홈페이지를 모바일·PC 반응형으로 제작합니다. 전화·카카오톡 상담 연결과 월 서버 유지비 0원 세팅을 기본으로 넣고, 자료 준비가 끝나면 3~5일 안에 완성합니다.",
+    includes: [
+      "회사·매장 소개 페이지 구성 (메인·소개·오시는 길)",
+      "전화·카카오톡 상담 연결",
+      "휴대폰·PC 반응형 최적화",
+      "월 서버 유지비 0원 세팅",
+      "자료 준비 시 3~5일 완성",
+      "월 관리비 별도",
+      revisionPolicy,
+    ],
+    delivery: "자료 준비 후 3~5일 · 도메인 실비 별도",
+    fulfillment:
+      "결제 후 1영업일 안에 준비 자료 목록과 일정을 안내합니다. 자료가 준비되면 3~5일 안에 페이지를 전달하고, 검수·수정 3회를 거쳐 오픈합니다.",
+    toc: [
+      {
+        label: "진행 순서",
+        items: [
+          "1. 결제 · 자료 요청 (로고·사진·소개 문구)",
+          "2. 디자인 시안 확인",
+          "3. 제작 (3~5일)",
+          "4. 검수 · 수정 3회",
+          "5. 도메인 연결 · 오픈",
+        ],
+      },
+    ],
+    preview: [],
+    audience: {
+      forWhom: [
+        "회사·매장 소개 홈페이지가 없는 사업자",
+        "전화·카카오톡 상담으로 이어지는 페이지가 필요한 분",
+        "빠르게 3~5일 안에 오픈하고 싶은 분",
+      ],
+      notForWhom: [
+        "다국어·회원·결제까지 필요한 경우(비즈니스·확장형 이용)",
+        "이미 홈페이지가 있고 문구만 고치면 되는 경우",
+      ],
+    },
+    refundPolicy: serviceRefund,
+    purchaseNote:
+      "도메인 구매·갱신 실비는 별도입니다. 대규모 DB·결제 연동은 범위 협의 후 별도 견적입니다. 오픈 후 운영 관리는 월 관리비 별도로 진행합니다.",
+    consultationRecommended: false,
+    translations: {
+      en: {
+        title: "Prime Coding Lab — Starter Website",
+        summary:
+          "A company or store introduction site with phone and KakaoTalk contact, mobile and PC responsive, zero monthly server cost, delivered in 3-5 days once materials are ready.",
+      },
+      ja: {
+        title: "プライムコーディングラボ 基本型（スターター）",
+        summary:
+          "会社・店舗紹介ページに電話・カカオトーク相談を接続。スマホ・PC対応、月サーバー費0円、資料が揃ってから3〜5日で完成。",
+      },
+    },
+    publishedAt: "2026-12-08",
+    popularity: 74,
+  },
+  {
+    sku: "PRIME-BUSINESS",
+    slug: "prime-coding-lab-business",
+    title: "프라임 코딩 랩 · 추천형 (비즈니스)",
+    shortTitle: "프라임 비즈니스",
+    subtitle: "스타터 전체 + 게시판·다국어·포트폴리오·신청 폼",
+    kind: "service",
+    category: "saas",
+    badge: "추천",
+    highlight: true,
+    priceKrw: 1320000,
+    summary:
+      "스타터 구성을 모두 포함하고 블로그·소식 게시판, 다국어(영어·중국어 등), 제품·포트폴리오 소개, 신청·문의 폼을 더합니다. 문의를 받고 실제 상담으로 이어지는 구조까지 만드는 추천 패키지입니다.",
+    includes: [
+      "스타터 구성 전체 (소개 페이지 · 상담 연결 · 반응형 · 서버비 0원)",
+      "블로그·소식 게시판",
+      "다국어 지원 (영어·중국어 등)",
+      "제품·포트폴리오 소개 페이지",
+      "신청·문의 폼 (관리자 메일 수신)",
+      "월 관리비 별도",
+      revisionPolicy,
+    ],
+    delivery: "자료 준비 후 5~7일 · 도메인 실비 별도",
+    fulfillment:
+      "결제 후 1영업일 안에 준비 자료 목록과 일정을 안내합니다. 자료가 준비되면 5~7일 안에 제작하고, 검수·수정 3회를 거쳐 오픈합니다.",
+    toc: [
+      {
+        label: "진행 순서",
+        items: [
+          "1. 결제 · 자료 요청 (로고·사진·제품 정보)",
+          "2. 구조 설계 · 디자인 시안",
+          "3. 제작 (5~7일)",
+          "4. 게시판·다국어·문의 폼 세팅",
+          "5. 검수 · 수정 3회 → 도메인 연결 · 오픈",
+        ],
+      },
+    ],
+    preview: [],
+    audience: {
+      forWhom: [
+        "제품·포트폴리오를 보여 주고 문의를 받아야 하는 사업자",
+        "외국인 고객을 위해 영어·중국어 페이지가 필요한 분",
+        "게시판으로 소식을 계속 올려야 하는 분",
+      ],
+      notForWhom: [
+        "회원 로그인·예약·결제까지 필요한 경우(확장형 이용)",
+        "한 페이지 소개만 필요한 경우(스타터 이용)",
+      ],
+    },
+    refundPolicy: serviceRefund,
+    purchaseNote:
+      "도메인 구매·갱신 실비는 별도입니다. 결제·예약 연동은 확장형에서 진행합니다. 오픈 후 운영 관리는 월 관리비 별도로 진행합니다.",
+    consultationRecommended: false,
+    translations: {
+      en: {
+        title: "Prime Coding Lab — Business Website",
+        summary:
+          "Everything in Starter plus a blog and news board, multilingual pages, product and portfolio sections, and an inquiry form that reaches your inbox.",
+      },
+      ja: {
+        title: "プライムコーディングラボ 推奨型（ビジネス）",
+        summary:
+          "スターター一式にブログ・お知らせ掲示板、多言語（英語・中国語など）、製品・ポートフォリオ紹介、申込・問い合わせフォームを追加。",
+      },
+    },
+    publishedAt: "2026-12-08",
+    popularity: 86,
+  },
+  {
+    sku: "PRIME-AI",
+    slug: "prime-coding-lab-ai",
+    title: "프라임 코딩 랩 · 확장형 (맞춤 AI·결제형)",
+    shortTitle: "프라임 확장형",
+    subtitle: "회원·예약·결제·AI 자동화 + 70개국어 글로벌 다국어",
+    kind: "service",
+    category: "saas",
+    badge: "AI·결제형",
+    highlight: false,
+    priceKrw: 2970000,
+    summary:
+      "비즈니스 구성을 모두 포함하고 회원 DB·로그인, 예약·주문·결제 연동, AI 자동화(상담·콘텐츠), 70개국어 글로벌 다국어 지원을 기본으로 넣습니다. 범위 협의 후 일정을 확정합니다.",
+    includes: [
+      "비즈니스 구성 전체",
+      "회원 DB·로그인",
+      "예약·주문·결제 연동 (포트원 PG)",
+      "AI 자동화 (상담 응대 · 콘텐츠 생성)",
+      "70개국어 글로벌 다국어 지원 기본 포함",
+      "범위 협의 후 일정 확정",
+      "월 관리비 별도",
+      revisionPolicy,
+    ],
+    delivery: "요구사항 협의 후 일정 확정 · 도메인 실비 별도",
+    fulfillment:
+      "결제 후 1영업일 안에 요구사항 협의 일정을 잡습니다. 범위가 확정되면 일정을 정하고 제작에 들어가며, 검수·수정 3회 후 오픈합니다.",
+    toc: [
+      {
+        label: "진행 순서",
+        items: [
+          "1. 결제 · 요구사항 협의 (기능·범위 확정)",
+          "2. 구조 설계 · 일정 확정",
+          "3. 제작 (회원 · 예약 · 결제 · AI)",
+          "4. 70개국어 다국어 세팅 · 검수 · 수정 3회",
+          "5. 오픈 · 운영 인수인계",
+        ],
+      },
+    ],
+    preview: [],
+    audience: {
+      forWhom: [
+        "회원·예약·결제가 있는 플랫폼을 만들려는 사업자",
+        "해외 고객을 위해 다국어가 기본으로 필요한 분",
+        "상담·콘텐츠를 AI로 줄이고 싶은 분",
+      ],
+      notForWhom: [
+        "단순 소개 페이지가 필요한 경우(스타터·비즈니스 이용)",
+        "범위 협의 없이 고정 금액·고정 일정만 원하는 경우",
+      ],
+    },
+    refundPolicy: serviceRefund,
+    purchaseNote:
+      "도메인 구매·갱신 실비, PG 결제 수수료, 대규모 DB·트래픽 비용은 별도입니다. 범위는 착수 전 협의로 확정합니다. 오픈 후 운영 관리는 월 관리비 별도로 진행합니다.",
+    consultationRecommended: true,
+    translations: {
+      en: {
+        title: "Prime Coding Lab — AI & Payments Platform",
+        summary:
+          "Business plus member accounts, booking and payments through PortOne, AI automation for support and content, and 70-language global support as standard.",
+      },
+      ja: {
+        title: "プライムコーディングラボ 拡張型（AI・決済）",
+        summary:
+          "ビジネス一式に会員DB・ログイン、予約・注文・PortOne決済連携、AI自動化、70言語のグローバル多言語対応を標準搭載。",
+      },
+    },
+    publishedAt: "2026-12-08",
+    popularity: 80,
+  },
+  /* ─────────────────────────────────────────────────────────────
+   * 프랜차이즈·네트워크 그룹 전용 (2026-12-08 대표님 지시)
+   * ───────────────────────────────────────────────────────────── */
+  {
+    sku: "FRANCHISE-MALL",
+    slug: "franchise-network-mall",
+    title: "프랜차이즈·네트워크 그룹 전용 마케팅 쇼핑몰 구축 패키지 (100인 이상 기준)",
+    shortTitle: "프랜차이즈 그룹 패키지",
+    subtitle: "본사가 그룹 전체를 열고, 소속 사업자마다 자기 쇼핑몰을 받는 구조",
+    kind: "service",
+    category: "automation",
+    badge: "그룹 100명 이상",
+    highlight: true,
+    priceKrw: 3300000,
+    summary:
+      "프랜차이즈·네트워크 그룹이 본사 플랫폼을 열고 소속 사업자에게 개별 쇼핑몰을 나눠 주는 구조를 구축합니다. 30초 진단 퍼널, 본사 제품 카탈로그, 사업자별 분양 ID·개인 도메인, 사업자별 PG 직접 결제, 블로그 자동 발행, 관리비 알림 웹푸시를 그룹 단위로 세팅합니다. 70개 언어 자동 번역·현지화로 해외 마케팅까지 지원하고, 초기 그룹 구축비 + 사업자별 분양비 + 월 관리비의 3단계 수익 구조로 수익을 설계합니다.",
+    includes: [
+      "30초 맞춤 진단 DB 퍼널 (훅 → 설명 → CTA → 건너뛰기/동의 제출 → 5초 입장)",
+      "본사 제품 카탈로그 + 사업자별 고유 분양 ID·개인 도메인 연결",
+      "사업자별 포트원(PG) 직접 결제 & 택배 주소 관리자 전달",
+      "자체 블로그 자동 발행 + 비공개 티스토리·네이버 홍보 도우미 (사진 3장·순수 텍스트·추천 링크·해시태그)",
+      "관리비 알림 웹푸시 (D-3 · D-1 · D-0 · 연체 · 14일 일시중지)",
+      "70개 언어 자동 번역·현지화로 글로벌 마케팅 지원",
+      "초기 그룹 구축비 + 사업자별 분양비 + 월 관리비의 3단계 수익 구조",
+      revisionPolicy,
+    ],
+    delivery: "계약 후 그룹 규모·범위 협의 · 일정 확정",
+    fulfillment:
+      "결제 후 1영업일 안에 그룹 규모와 요구사항 협의 일정을 잡습니다. 본사 플랫폼을 먼저 열고, 소속 사업자 쇼핑몰을 순차 개설합니다.",
+    toc: [
+      {
+        label: "요금 구조",
+        items: [
+          "최초 그룹 전용 플랫폼 구축비 3,000,000원 (VAT 별도 · 최소 사업자 100명 이상 그룹 기준)",
+          "소속 사업자당 개별 쇼핑몰 제작비 50,000원~ (VAT 별도 · 그룹 규모 협의)",
+          "소속 사업자당 월 관리비 30,000원 (VAT 별도)",
+          "이 상품 결제 금액 3,300,000원 (구축비 300만 원 + 부가세 300,000원)",
+          "3단계 수익 구조 — ① 초기 그룹 구축비 ② 사업자별 분양비(제작비) ③ 월 관리비",
+          "70개 언어 자동 번역·현지화로 해외 고객 응대·마케팅 지원",
+        ],
+      },
+      {
+        label: "진행 순서",
+        items: [
+          "1. 결제 · 그룹 규모 협의 (1영업일)",
+          "2. 본사 플랫폼·카탈로그 설계",
+          "3. 진단 퍼널·사업자 분양 구조 세팅",
+          "4. 사업자별 도메인·PG 연결",
+          "5. 검수 · 수정 3회 → 오픈 · 운영 인수인계",
+        ],
+      },
+    ],
+    preview: [],
+    audience: {
+      forWhom: [
+        "100명 이상 사업자를 가진 프랜차이즈·네트워크 그룹 본사",
+        "소속 사업자에게 개별 쇼핑몰을 나눠 주려는 본사",
+        "본사 제품을 그룹 전체 채널로 유통하려는 기업",
+      ],
+      notForWhom: [
+        "사업자 100명 미만의 소규모 그룹(별도 견적 협의)",
+        "개인 사업자 1인의 쇼핑몰만 필요한 경우(니오라 일시불 이용)",
+      ],
+    },
+    refundPolicy: serviceRefund,
+    purchaseNote:
+      "최초 구축비 3,000,000원 + 부가세 10%(300,000원)입니다. 소속 사업자당 쇼핑몰 제작비(50,000원~)와 월 관리비(30,000원)는 구축 후 그룹 규모에 맞춰 별도 청구됩니다.",
+    consultationRecommended: true,
+    translations: {
+      en: {
+        title: "Franchise & Network Group Marketing Mall (100+ operators)",
+        summary:
+          "A head-office platform that issues each member operator their own storefront on their own domain, with per-operator PortOne checkout, catalog, blog publishing and billing push alerts.",
+      },
+      ja: {
+        title: "フランチャイズ・ネットワークグループ向けモール構築（100事業者以上）",
+        summary:
+          "本部プラットフォームから加盟事業者ごとに個別モールを発行。事業者別PortOne決済、カタログ、ブログ自動投稿、管理費プッシュ通知まで構築します。",
+      },
+    },
+    publishedAt: "2026-12-08",
+    popularity: 60,
   },
 ] as const;
 

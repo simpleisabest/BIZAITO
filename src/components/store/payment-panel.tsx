@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as PortOne from "@portone/browser-sdk/v2";
@@ -14,9 +14,22 @@ type Props = {
   mode: StorePaymentMode;
   storeId: string;
   channelKey: string;
+  /** 주문서에서 넘어오면 결제창을 한 번 자동으로 연다. */
+  autoStart?: boolean;
+  /** 테스트 환경 채널로 연결되어 있으면 화면에 알린다. */
+  testChannel?: boolean;
 };
 
-export function PaymentPanel({ order, orderName, mode, storeId, channelKey }: Props) {
+export function PaymentPanel({
+  order,
+  orderName,
+  mode,
+  storeId,
+  channelKey,
+  autoStart = false,
+  testChannel = false,
+}: Props) {
+  const startedRef = useRef(false);
   const router = useRouter();
   const [payMethod, setPayMethod] = useState<"CARD" | "EASY_PAY">("CARD");
   const [pending, setPending] = useState(false);
@@ -93,6 +106,19 @@ export function PaymentPanel({ order, orderName, mode, storeId, channelKey }: Pr
     }
   }
 
+  // 주문서에서 넘어온 경우 결제창을 한 번 자동으로 연다(브라우저가 막으면 버튼으로 진행).
+  // 효과 본문에서는 상태를 바꾸지 않도록 다음 틱으로 미룬다.
+  useEffect(() => {
+    if (!autoStart || mode === "unavailable") return;
+    const timer = window.setTimeout(() => {
+      if (startedRef.current) return;
+      startedRef.current = true;
+      void handlePay();
+    }, 0);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 최초 1회만 자동 실행한다.
+  }, [autoStart, mode]);
+
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
       <p className="text-[11px] font-bold tracking-[0.16em] text-[#c2410c]">PAYMENT</p>
@@ -101,6 +127,12 @@ export function PaymentPanel({ order, orderName, mode, storeId, channelKey }: Pr
         주문번호 <strong className="font-bold text-[#18243a]">{order.orderNo}</strong>
       </p>
 
+      {testChannel ? (
+        <p className="mt-4 rounded-xl border border-[#f0c9a8] bg-[#fff7ef] px-4 py-3 text-[12px] leading-5 text-[#8a5a2b]">
+          <strong className="text-[#b64b00]">테스트 결제 채널</strong>입니다. 카드사 결제창은 실제로 열리지만
+          청구되지 않는 사전검수용 테스트 결제입니다.
+        </p>
+      ) : null}
       {mode === "test" ? (
         <p className="mt-4 rounded-xl border border-[#f0c9a8] bg-[#fff7ef] px-4 py-3 text-[12px] leading-5 text-[#8a5a2b]">
           <strong className="text-[#b64b00]">테스트 모드</strong>입니다. 실제 결제가 발생하지 않으며, 흐름
