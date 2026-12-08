@@ -107,11 +107,15 @@ export function PaymentPanel({
   }
 
   // 주문서에서 넘어온 경우 결제창을 한 번 자동으로 연다(브라우저가 막으면 버튼으로 진행).
+  // 효과 본문에서는 상태를 바꾸지 않도록 다음 틱으로 미룬다.
   useEffect(() => {
-    if (!autoStart || startedRef.current) return;
-    if (mode === "unavailable") return;
-    startedRef.current = true;
-    void handlePay();
+    if (!autoStart || mode === "unavailable") return;
+    const timer = window.setTimeout(() => {
+      if (startedRef.current) return;
+      startedRef.current = true;
+      void handlePay();
+    }, 0);
+    return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 최초 1회만 자동 실행한다.
   }, [autoStart, mode]);
 
