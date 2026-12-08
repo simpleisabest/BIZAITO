@@ -58,7 +58,7 @@ export function DataRadarHero({
           </div>
 
           <p className="mt-4 text-[11px] leading-5 text-text-muted sm:text-xs">
-            마지막 수집 {formatDateTime(snapshot.generatedAt)} · 공고 원문의 제목·기관·기간만 요약합니다. 신청 전 공고문 원문을 확인하세요.
+            마지막 수집 {formatDateTime(snapshot.generatedAt)} · 공고 원문의 제목, 기관, 기간만 요약합니다. 신청 전 공고문 원문을 확인하세요.
           </p>
           {failed > 0 ? (
             <p className="mx-auto mt-2 max-w-2xl rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-semibold leading-5 text-amber-900 sm:text-xs">

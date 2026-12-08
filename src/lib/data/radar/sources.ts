@@ -34,7 +34,7 @@ export const radarSources: readonly RadarSourceConfig[] = [
     operator: "중소벤처기업부 · 중소기업유통센터",
     pages: 4,
     url: "https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do",
-    usage: "공고명·분야·신청기간·소관기관만 요약하고 신청은 원문에서 합니다",
+    usage: "공고명, 분야, 신청기간, 소관기관만 요약하고 신청은 원문에서 합니다",
   },
   {
     feedUrl: "https://mss.go.kr/rss/smba/board/310.do",
@@ -45,7 +45,7 @@ export const radarSources: readonly RadarSourceConfig[] = [
     note: "부처가 직접 배포하는 RSS입니다. 공고 제목과 원문 링크만 읽습니다.",
     operator: "중소벤처기업부",
     url: "https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=310",
-    usage: "제목·발행일 요약, 원문 링크 연결",
+    usage: "제목과 발행일만 요약하고 원문 링크로 연결합니다",
   },
   {
     feedUrl: "https://mss.go.kr/rss/smba/board/86.do",
@@ -56,7 +56,7 @@ export const radarSources: readonly RadarSourceConfig[] = [
     note: "지원제도 변경·신설 발표를 빠르게 확인하는 피드입니다. 본문은 복제하지 않습니다.",
     operator: "중소벤처기업부",
     url: "https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=86",
-    usage: "제목·발행일 요약, 원문 링크 연결",
+    usage: "제목과 발행일만 요약하고 원문 링크로 연결합니다",
   },
 ] as const;
 
