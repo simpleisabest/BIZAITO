@@ -520,16 +520,16 @@ export const storeProducts: readonly StoreProduct[] = [
   {
     sku: "NEORA-SHOP-DEPOSIT",
     slug: "neora-shop-deposit",
-    title: "니오라 사업자 마케팅 쇼핑몰 (계약금 / 잔금 50%)",
-    shortTitle: "니오라 쇼핑몰 계약금",
-    subtitle: "일시불 550,000원의 50% 계약금 — 착수 후 잔금 50%",
+    title: "니오라 쇼핑몰 계약금·잔금 (50%)",
+    shortTitle: "니오라 쇼핑몰 계약금·잔금",
+    subtitle: "일시불 550,000원의 50% — 계약할 때도, 납품할 때도 같은 275,000원 링크",
     kind: "service",
     category: "automation",
-    badge: "계약금 50%",
+    badge: "계약금·잔금 50%",
     highlight: false,
     priceKrw: 275000,
     summary:
-      "니오라 사업자 마케팅 쇼핑몰(일시불 550,000원)을 계약금·잔금으로 나누어 진행합니다. 이 상품은 계약금 50%(275,000원)이며, 오픈 검수 후 잔금 50%를 결제합니다.",
+      "니오라 사업자 마케팅 쇼핑몰(일시불 550,000원)을 50%씩 두 번에 나누어 결제합니다. 계약할 때 계약금 50%(275,000원), 납품(오픈 검수) 단계에서 잔금 50%(275,000원)를 같은 결제 링크로 냅니다.",
     includes: [
       "일시불 상품과 동일한 구성 (쇼핑몰 개설 · 카탈로그 53종 · 진단 퍼널)",
       "사업자별 포트원(PG) 직접 결제 · 배송지 전달",
@@ -538,18 +538,19 @@ export const storeProducts: readonly StoreProduct[] = [
       "계약금 275,000원 + 잔금 275,000원 (합계 550,000원)",
       revisionPolicy,
     ],
-    delivery: "계약금 결제 후 1영업일 내 착수 · 잔금은 오픈 검수 후",
+    delivery: "계약금 결제 후 1영업일 내 착수 · 납품 시 잔금도 같은 링크",
     fulfillment:
-      "계약금이 확인되면 1영업일 안에 착수 일정과 준비 자료를 안내합니다. 쇼핑몰 검수 후 잔금 결제 링크를 보내 드리고, 잔금 확인 후 오픈합니다.",
+      "결제가 확인되면 1영업일 안에 일정과 준비 자료를 안내합니다. 계약 단계의 결제는 계약금, 납품(오픈 검수) 단계의 결제는 잔금으로 처리하며, 어느 쪽이든 이 상품의 결제 링크 하나로 결제합니다. 계약금과 잔금을 합치면 일시불 550,000원과 같은 금액입니다.",
     toc: [
       {
-        label: "분납 일정",
+        label: "결제 일정",
         items: [
-          "1. 계약금 275,000원 결제 · 착수",
+          "1. 계약 — 계약금 275,000원 결제 · 착수",
           "2. 쇼핑몰 세팅 (카탈로그 · 퍼널 · 결제)",
           "3. 검수 · 수정 3회",
-          "4. 잔금 275,000원 결제",
+          "4. 납품 — 잔금 275,000원 결제 (같은 링크)",
           "5. 오픈",
+          "합계 550,000원 (일시불 550,000원과 동일)",
         ],
       },
     ],
@@ -557,23 +558,24 @@ export const storeProducts: readonly StoreProduct[] = [
     audience: {
       forWhom: [
         "초기 비용을 나누어 진행하려는 사업자",
-        "검수 후 잔금을 내는 조건으로 계약하려는 분",
+        "계약금과 잔금을 같은 링크 하나로 관리하려는 분",
+        "납품(오픈 검수)을 확인한 뒤 잔금을 내는 조건으로 계약하려는 분",
       ],
-      notForWhom: ["일시불 결제를 원하는 경우(일시불 상품 이용)"],
+      notForWhom: ["일시불 한 번에 결제하려는 경우(일시불 상품 이용)"],
     },
     refundPolicy: serviceRefund,
-    purchaseNote: `${serviceNote} 이 상품은 계약금 50%이며, 잔금은 오픈 검수 후 결제합니다.`,
+    purchaseNote: `${serviceNote} 이 상품은 50% 분납 단위(275,000원)이며, 계약 시에는 계약금, 납품 시에는 잔금으로 같은 링크에서 결제합니다.`,
     consultationRecommended: false,
     translations: {
       en: {
-        title: "Neora Marketing Mall — 50% Deposit",
+        title: "Neora Marketing Mall — 50% Deposit or Balance",
         summary:
-          "Half of the one-time build (550,000 KRW) paid up front; the balance is paid after the pre-launch review.",
+          "Pay the 550,000 KRW build in two halves: 50% as the deposit at contract and 50% as the balance on delivery, both through the same 275,000 KRW checkout link.",
       },
       ja: {
-        title: "ニオラ マーケティングモール（着手金50%）",
+        title: "ニオラ マーケティングモール（着手金・残金50%）",
         summary:
-          "一括550,000ウォンの50%を着手金としてお支払い。残金はオープン前の検収後に決済します。",
+          "一括550,000ウォンの構築費を50%ずつ2回でお支払い。契約時は着手金、納品時は残金として、同じ275,000ウォンの決済リンクをご利用いただけます。",
       },
     },
     publishedAt: "2026-12-08",

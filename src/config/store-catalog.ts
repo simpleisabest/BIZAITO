@@ -145,9 +145,9 @@ const storeProductListingMeta: Record<
     featured: true,
   },
   "neora-shop-deposit": {
-    formLabel: "마케팅 쇼핑몰 · 계약금 50%",
+    formLabel: "마케팅 쇼핑몰 · 계약금·잔금 50%",
     monogram: "N50",
-    nameEn: "NEORA DEPOSIT",
+    nameEn: "NEORA 50%",
     accent: "from-[#38bdf8] to-[#0284c7]",
   },
   "neora-shop-monthly": {

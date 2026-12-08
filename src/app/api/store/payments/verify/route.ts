@@ -29,6 +29,8 @@ export async function POST(request: Request) {
     ok: true,
     order: publicOrder(result.order),
     alreadyPaid: result.alreadyPaid,
+    testPayment: result.testPayment,
+    message: result.testPayment ? "테스트 결제 완료 — 실제 청구·실상품 발송 없음" : undefined,
     download: result.download ? { url: result.download.url, expiresAt: result.download.expiresAt, maxUses: result.download.maxUses } : null,
     emailSent: result.emailSent,
   });

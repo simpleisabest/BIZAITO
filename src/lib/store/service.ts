@@ -13,7 +13,7 @@ import {
   type StoreOrder,
   type StorePaymentMode,
 } from "./domain";
-import { fetchPortOnePayment, getStorePaymentMode, paymentMatchesOrder } from "./portone";
+import { fetchPortOnePayment, getStorePaymentMode, isTestChannel, paymentMatchesOrder } from "./portone";
 import { getStoreRepository } from "./repository";
 
 export type CreateOrderResult =
@@ -56,7 +56,9 @@ export async function createStoreOrder(input: {
       consentMarketing: buyer.value.consentMarketing,
       consentWithdrawalLimited: buyer.value.consentWithdrawalLimited,
       consentPrivacy: buyer.value.consentPrivacy,
-      isTest: mode === "test",
+      // 테스트 환경 채널(PORTONE_CHANNEL_TEST=1)로 들어온 주문도 결제 모드가 live로
+      // 계산되지만 실제 청구가 아니다. 생성 시점에 테스트 주문으로 못 박아 둔다.
+      isTest: mode === "test" || isTestChannel(),
       createdAt: now.toISOString(),
       updatedAt: now.toISOString(),
     };
@@ -70,6 +72,7 @@ export async function createStoreOrder(input: {
           items: saved.items.map((item) => ({ sku: item.sku, quantity: item.quantity })),
           amountKrw: saved.amountKrw,
           isTest: saved.isTest,
+          testChannel: isTestChannel(),
         },
         createdAt: now.toISOString(),
       });
@@ -128,6 +131,8 @@ export type ConfirmPaymentResult =
       alreadyPaid: boolean;
       download: IssuedDownloadLink | null;
       emailSent: boolean;
+      /** 테스트 결제(테스트 채널 포함)로 확인됨 — 실매출·실상품 발송 대상이 아니다. */
+      testPayment: boolean;
     }
   | { ok: false; error: string };
 
@@ -141,10 +146,16 @@ export async function confirmStorePayment(input: {
   const order = await repository.findOrderByNo(input.orderNo);
   if (!order) return { ok: false, error: "order_not_found" };
 
+  // 테스트 주문은 결제 확인만 기록하고 실제 상품 다운로드·메일은 내보내지 않는다.
+  const testPayment = order.isTest || isTestChannel();
+
   if (order.status === "PAID") {
+    if (testPayment) {
+      return { ok: true, order, alreadyPaid: true, download: null, emailSent: false, testPayment: true };
+    }
     const existingLinks = await repository.listDownloadsByOrder(order.id);
     const download = existingLinks.length > 0 ? null : await issueDownloadLink(order, { ip: input.ip });
-    return { ok: true, order, alreadyPaid: true, download, emailSent: false };
+    return { ok: true, order, alreadyPaid: true, download, emailSent: false, testPayment: false };
   }
   if (mode === "unavailable") return { ok: false, error: "payment_not_configured" };
 
@@ -185,21 +196,33 @@ export async function confirmStorePayment(input: {
     status: "PAID",
     pgPaymentId: paymentId,
     pgProvider: mode === "live" ? "portone" : null,
+    // 결제 확인 시점에 테스트 결제 여부를 다시 기록한다(이 변경 이전에 생성된 주문 보정 포함).
+    isTest: testPayment,
     paidAt,
     updatedAt: new Date().toISOString(),
   });
   await repository.addEvent({
     orderId: order.id,
-    event: "paid",
-    payload: { paymentId, mode, amountKrw: order.amountKrw, isTest: order.isTest },
+    event: testPayment ? "test_paid" : "paid",
+    payload: {
+      paymentId,
+      mode,
+      amountKrw: order.amountKrw,
+      isTest: testPayment,
+      testChannel: isTestChannel(),
+    },
     createdAt: new Date().toISOString(),
   });
+
+  if (testPayment) {
+    return { ok: true, order: updated, alreadyPaid: false, download: null, emailSent: false, testPayment: true };
+  }
 
   const download = await issueDownloadLink(updated, { ip: input.ip });
   let emailSent = false;
   if (download) emailSent = await sendPaidEmail(updated, download);
 
-  return { ok: true, order: updated, alreadyPaid: false, download, emailSent };
+  return { ok: true, order: updated, alreadyPaid: false, download, emailSent, testPayment: false };
 }
 
 export type CancelResult = { ok: true; order: StoreOrder } | { ok: false; error: string };
