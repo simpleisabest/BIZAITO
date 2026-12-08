@@ -9,7 +9,7 @@ export function DataMethod({ snapshot }: { snapshot: RadarSnapshot }) {
       <p className="text-xs font-bold tracking-[0.14em] text-primary">METHOD &amp; SOURCES</p>
       <h2 className="mt-1 text-xl font-bold text-foreground sm:text-2xl" id="data-method-heading">수집 기준과 출처</h2>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-text-secondary">
-        인증키가 필요 없는 공식 공개 피드만 읽습니다. 매일 06:30·18:30(한국시간)에 자동 수집하며, 실패한 출처는 숨기지 않고 표시합니다.
+        인증키가 필요 없는 공식 공개 피드만 읽습니다. 마지막 수집 시각과 출처별 상태를 아래에 표시하고, 수집에 실패한 출처는 숨기지 않습니다.
       </p>
 
       <div className="mt-4 grid gap-3 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
