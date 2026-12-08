@@ -1,5 +1,0 @@
-import Link from "next/link";
-
-export function DataValueGate() {
-  return <section className="interactive-card rounded-2xl border border-primary/15 bg-white p-6 shadow-sm" aria-labelledby="data-value-gate-heading"><p className="text-xs font-bold tracking-[0.12em] text-primary">VALUE FIRST</p><h2 className="mt-2 text-xl font-bold text-foreground" id="data-value-gate-heading">탐색은 열고, 중요한 자산은 안전하게</h2><p className="mt-3 text-sm leading-6 text-text-secondary">향후 상세 Intelligence, Lead 저장, Similar Leads, AI 분석과 Funnel은 기존 회원 인증과 권한을 사용합니다.</p><div className="mt-5 flex flex-col gap-2 sm:flex-row"><Link className="interactive-button inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-bold text-white" href="/signup?next=%2Fdata">3초 회원가입</Link><Link className="interactive-button inline-flex min-h-11 items-center justify-center rounded-xl border border-border-strong bg-white px-4 text-sm font-bold text-foreground" href="/login?next=%2Fdata">로그인</Link></div><p className="mt-3 text-xs text-text-muted">현재 DATA 회원전용 분석 기능이 활성화됐다는 의미는 아닙니다.</p></section>;
-}

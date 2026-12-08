@@ -1,3 +1,0 @@
-export function DataOpportunityTeaser() {
-  return <section className="interactive-card rounded-2xl border border-orange-200/70 bg-white p-6 shadow-sm" aria-labelledby="data-opportunity-heading"><p className="text-xs font-bold tracking-[0.12em] text-orange-700">MY LEAD BOX &amp; OPPORTUNITY</p><h2 className="mt-2 text-xl font-bold text-foreground" id="data-opportunity-heading">내 잠재고객과 오늘의 기회</h2><p className="mt-3 text-sm leading-6 text-text-secondary">향후 MY BIZAITO에서 검증된 Lead를 저장하고 실제 변경과 새로운 기회를 확인할 수 있습니다.</p><div className="mt-5 rounded-xl border border-dashed border-border-strong bg-surface p-4 text-sm text-text-muted">현재 Save 기능과 Opportunity Engine이 없어 업체, 숫자 또는 알림을 표시하지 않습니다.</div></section>;
-}

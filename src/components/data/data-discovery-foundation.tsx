@@ -1,8 +1,0 @@
-export function DataDiscoveryFoundation() {
-  return (
-    <section className="grid gap-5 md:grid-cols-2" aria-label="DATA Intelligence UI Foundation">
-      <article className="interactive-card rounded-2xl border border-blue-200/70 bg-white p-6 shadow-sm"><p className="text-xs font-bold tracking-[0.12em] text-blue-700">PROVENANCE UI</p><h2 className="mt-2 text-xl font-bold text-foreground">확인된 정보와 AI 분석</h2><div className="mt-5 grid gap-3 sm:grid-cols-2"><div className="rounded-xl border border-blue-200 bg-blue-50 p-4"><span className="text-xs font-bold text-blue-700">확인된 정보</span><p className="mt-2 text-xs leading-5 text-blue-900">출처와 갱신일이 확인된 사실을 표시할 영역</p></div><div className="rounded-xl border border-purple-200 bg-purple-50 p-4"><span className="text-xs font-bold text-purple-700">AI 분석</span><p className="mt-2 text-xs leading-5 text-purple-900">근거와 제한을 함께 표시할 추론 영역</p></div></div></article>
-      <article className="interactive-card rounded-2xl border border-orange-200/70 bg-white p-6 shadow-sm"><p className="text-xs font-bold tracking-[0.12em] text-orange-700">EXPLAINABLE SCORE</p><h2 className="mt-2 text-xl font-bold text-foreground">Score는 근거와 함께</h2><div className="mt-5 rounded-xl border border-dashed border-orange-200 bg-orange-50/60 p-4"><p className="font-bold text-foreground">Fit · Opportunity · Digital Score</p><p className="mt-2 text-xs leading-5 text-text-secondary">실제 Scoring Engine과 Explanation이 준비되기 전에는 숫자를 표시하지 않습니다.</p><span className="mt-3 inline-flex rounded-full bg-white px-2.5 py-1 text-xs font-bold text-orange-700">ROADMAP</span></div></article>
-    </section>
-  );
-}
