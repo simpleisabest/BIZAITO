@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { daysUntil, entryStatus, type RadarEntry } from "@/lib/data/catalog";
 
 import { formatDate } from "./format";
@@ -52,7 +54,7 @@ export function DataDeadlineBoard({ entries, today }: { entries: readonly RadarE
       </ul>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-1">
         <p className="text-[11px] leading-4 text-text-muted">표시한 D-day는 공고문 신청기간 마지막 날 기준입니다. 기관 사정으로 조기 마감될 수 있어 원문을 확인하세요.</p>
-        <a className="text-xs font-bold text-primary" href="/data?status=closing">마감 임박 전체 보기 →</a>
+        <Link className="text-xs font-bold text-primary" href="/data?status=closing">마감 임박 전체 보기 →</Link>
       </div>
     </section>
   );
