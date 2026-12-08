@@ -1916,13 +1916,13 @@
     }
   ],
   "failures": [],
-  "generatedAt": "2026-12-07T23:36:48.660Z",
+  "generatedAt": "2026-12-08T00:04:32.534Z",
   "schema": "bizaito-data-radar/1",
   "sources": [
     {
       "entries": 60,
       "feedUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do?cpage={page}",
-      "fetchedAt": "2026-12-07T23:36:48.660Z",
+      "fetchedAt": "2026-12-08T00:04:32.534Z",
       "id": "bizinfo-grant",
       "licence": "정부·지자체 공개 공고(사실 정보). 본문·첨부는 복제하지 않음",
       "name": "기업마당 지원사업 공고",
@@ -1930,12 +1930,12 @@
       "ok": true,
       "operator": "중소벤처기업부 · 중소기업유통센터",
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do",
-      "usage": "공고명·분야·신청기간·소관기관만 요약하고 신청은 원문에서 합니다"
+      "usage": "공고명, 분야, 신청기간, 소관기관만 요약하고 신청은 원문에서 합니다"
     },
     {
       "entries": 20,
       "feedUrl": "https://mss.go.kr/rss/smba/board/310.do",
-      "fetchedAt": "2026-12-07T23:36:56.405Z",
+      "fetchedAt": "2026-12-08T00:04:41.135Z",
       "id": "mss-biz",
       "licence": "중소벤처기업부 공개 RSS. 제목·링크·발행일만 사용",
       "name": "중소벤처기업부 사업공고",
@@ -1943,12 +1943,12 @@
       "ok": true,
       "operator": "중소벤처기업부",
       "url": "https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=310",
-      "usage": "제목·발행일 요약, 원문 링크 연결"
+      "usage": "제목과 발행일만 요약하고 원문 링크로 연결합니다"
     },
     {
       "entries": 20,
       "feedUrl": "https://mss.go.kr/rss/smba/board/86.do",
-      "fetchedAt": "2026-12-07T23:36:56.974Z",
+      "fetchedAt": "2026-12-08T00:04:41.586Z",
       "id": "mss-press",
       "licence": "중소벤처기업부 공개 RSS. 제목·링크·발행일만 사용",
       "name": "중소벤처기업부 보도자료",
@@ -1956,7 +1956,7 @@
       "ok": true,
       "operator": "중소벤처기업부",
       "url": "https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=86",
-      "usage": "제목·발행일 요약, 원문 링크 연결"
+      "usage": "제목과 발행일만 요약하고 원문 링크로 연결합니다"
     }
   ],
   "status": "ok"

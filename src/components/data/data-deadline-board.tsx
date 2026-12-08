@@ -19,7 +19,7 @@ export function DataDeadlineBoard({ entries, today }: { entries: readonly RadarE
 
   return (
     <section aria-labelledby="data-deadline-heading">
-      <div className="flex flex-wrap items-end justify-between gap-2">
+      <div className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-2">
         <div>
           <p className="text-xs font-bold tracking-[0.14em] text-amber-700">CLOSING SOON</p>
           <h2 className="mt-1 text-xl font-bold text-foreground sm:text-2xl" id="data-deadline-heading">이번 주 마감</h2>
