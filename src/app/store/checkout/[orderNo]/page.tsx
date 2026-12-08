@@ -14,10 +14,15 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-type PageProps = { params: Promise<{ orderNo: string }> };
+type PageProps = {
+  params: Promise<{ orderNo: string }>;
+  searchParams: Promise<{ auto?: string | string[] }>;
+};
 
-export default async function StoreOrderCheckoutPage({ params }: PageProps) {
+export default async function StoreOrderCheckoutPage({ params, searchParams }: PageProps) {
   const { orderNo } = await params;
+  const query = await searchParams;
+  const auto = Array.isArray(query.auto) ? query.auto[0] : query.auto;
   const repository = await getStoreRepository();
   const order = await repository.findOrderByNo(decodeURIComponent(orderNo).trim().toUpperCase());
 
@@ -38,7 +43,7 @@ export default async function StoreOrderCheckoutPage({ params }: PageProps) {
     );
   }
 
-  const { storeId, channelKey } = publicPaymentConfig();
+  const { storeId, channelKey, testChannel } = publicPaymentConfig();
   const firstProduct = order.items[0] ? findStoreProductBySku(order.items[0].sku) : undefined;
   const orderName =
     order.items.length === 1 && firstProduct
@@ -47,9 +52,11 @@ export default async function StoreOrderCheckoutPage({ params }: PageProps) {
 
   return (
     <PaymentPanel
+      autoStart={auto === "1"}
       channelKey={channelKey}
       mode={getStorePaymentMode()}
       orderName={orderName}
+      testChannel={testChannel}
       order={{
         orderNo: order.orderNo,
         amountKrw: order.amountKrw,

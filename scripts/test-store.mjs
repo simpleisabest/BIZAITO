@@ -45,8 +45,22 @@ test("확정 가격 사다리와 VAT 분리가 일치한다", () => {
       ["AUTODB-2026-COACH", 99000],
       ["AUTODB-2026-FUNNEL", 600000],
       ["AUTODB-2026-ACADEMY", 1900000],
+      ["NEORA-SHOP-FULL", 550000],
+      ["NEORA-SHOP-DEPOSIT", 275000],
+      ["NEORA-SHOP-MONTHLY", 33000],
+      ["NEORA-SHOP-YEARLY", 330000],
+      ["PRIME-STARTER", 770000],
+      ["PRIME-BUSINESS", 1320000],
+      ["PRIME-AI", 2970000],
+      ["FRANCHISE-MALL", 3300000],
     ],
   );
+  const yearly = storeProducts.find((product) => product.sku === "NEORA-SHOP-YEARLY");
+  assert.ok(yearly, "연간 관리비 상품 누락");
+  assert.equal(yearly.priceKrw, 330000);
+  assert.equal(yearly.listPriceKrw, 396000, "정가는 12개월분 396,000원");
+  assert.equal(yearly.priceKrw, 33000 * 10, "10개월치만 결제한다");
+  assert.deepEqual(vatBreakdown(330000), { supply: 300000, vat: 30000, total: 330000 });
   assert.deepEqual(vatBreakdown(39000), { supply: 35455, vat: 3545, total: 39000 });
   assert.deepEqual(vatBreakdown(99000), { supply: 90000, vat: 9000, total: 99000 });
   for (const product of storeProducts) {

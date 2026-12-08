@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { formatListingPrice, type StoreListing } from "@/config/store-catalog";
 
-import { StoreBuyButton } from "./purchase-provider";
+import { StoreCopyPayLink, StorePayLink } from "./pay-link";
 
 const statusStyles: Record<StoreListing["status"], string> = {
   live: "bg-[#e8f7ee] text-[#15803d]",
@@ -47,6 +47,11 @@ export function StoreListingCard({ listing }: { listing: StoreListing }) {
           </p>
         </div>
         <p className="shrink-0 text-right">
+          {listing.listPriceKrw && listing.listPriceKrw > (listing.price.kind === "paid" ? listing.price.priceKrw : 0) ? (
+            <span className="block text-[11px] font-semibold leading-4 text-[#9aa6b8] line-through">
+              {new Intl.NumberFormat("ko-KR").format(listing.listPriceKrw)}원
+            </span>
+          ) : null}
           <span className="block text-[15px] font-black leading-5 text-[#18243a]">
             {formatListingPrice(listing.price)}
           </span>
@@ -61,6 +66,12 @@ export function StoreListingCard({ listing }: { listing: StoreListing }) {
       <p className="mt-3 line-clamp-2 min-h-[44px] text-[13px] leading-[22px] text-[#5b6779]">
         {listing.summary}
       </p>
+
+      {listing.discountLabel ? (
+        <p className="mt-2 inline-flex w-fit rounded-full bg-[#fff1e6] px-2.5 py-1 text-[11px] font-black text-[#c2410c]">
+          {listing.discountLabel}
+        </p>
+      ) : null}
 
       <ul className="mt-3 flex flex-wrap gap-1.5">
         {listing.highlights.slice(0, 3).map((highlight) => (
@@ -90,9 +101,15 @@ export function StoreListingCard({ listing }: { listing: StoreListing }) {
                 구매 문의
               </Link>
             ) : listing.price.kind === "paid" ? (
-              <StoreBuyButton className="min-h-10 flex-1 px-4 py-2 text-[13px]" slug={listing.slug}>
-                구매하기
-              </StoreBuyButton>
+              <>
+                <StorePayLink
+                  className="interactive-button inline-flex min-h-10 flex-1 items-center justify-center rounded-xl bg-[#FF6F0F] px-4 py-2 text-[13px] font-black text-white hover:brightness-95"
+                  slug={listing.slug}
+                >
+                  바로 결제하기
+                </StorePayLink>
+                <StoreCopyPayLink className="interactive-button inline-flex min-h-10 items-center justify-center rounded-xl border border-[#e6eaf0] bg-white px-2.5 py-2 text-[12px] font-bold text-[#4b5563] hover:border-[#FF6F0F] hover:text-[#c2410c]" label="링크" slug={listing.slug} />
+              </>
             ) : (
               <Link
                 className="interactive-button inline-flex min-h-10 flex-1 items-center justify-center rounded-xl bg-[#FF6F0F] px-4 py-2 text-[13px] font-black text-white hover:brightness-95"

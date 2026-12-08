@@ -18,12 +18,14 @@ type SubmitState = "idle" | "submitting" | "error";
 export function CheckoutForm({
   defaultSlug,
   paymentMode,
+  testChannel = false,
 }: {
   defaultSlug?: string;
   paymentMode: StorePaymentMode;
+  testChannel?: boolean;
 }) {
   const router = useRouter();
-  const { cart, addToCart, setCartQuantity, removeFromCart } = useStorePurchase();
+  const { cart, replaceCart, setCartQuantity, removeFromCart, ready } = useStorePurchase();
   const seeded = useRef(false);
 
   const [name, setName] = useState("");
@@ -36,10 +38,11 @@ export function CheckoutForm({
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (seeded.current || cart.length > 0 || !defaultSlug) return;
+    if (!ready || seeded.current || !defaultSlug) return;
     seeded.current = true;
-    addToCart(defaultSlug);
-  }, [addToCart, cart.length, defaultSlug]);
+    // 결제 링크(?product=)로 들어오면 그 상품 1건만 결제한다(다른 장바구니 항목은 정리).
+    replaceCart(defaultSlug);
+  }, [defaultSlug, ready, replaceCart]);
 
   const lines = cart.flatMap((line) => {
     const product = findStoreProductBySku(line.sku);
@@ -47,6 +50,10 @@ export function CheckoutForm({
   });
   const total = lines.reduce((sum, line) => sum + line.product.priceKrw * line.quantity, 0);
   const vat = vatBreakdown(total).vat;
+  const listPriceTotal = lines.reduce(
+    (sum, line) => sum + (line.product.listPriceKrw ?? line.product.priceKrw) * line.quantity,
+    0,
+  );
   const canSubmit =
     lines.length > 0 &&
     paymentMode !== "unavailable" &&
@@ -84,7 +91,7 @@ export function CheckoutForm({
         setSubmitState("error");
         return;
       }
-      router.push(`/store/checkout/${payload.order.orderNo}`);
+      router.push(`/store/checkout/${payload.order.orderNo}?auto=1`);
     } catch {
       setError("네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
       setSubmitState("error");
@@ -114,6 +121,18 @@ export function CheckoutForm({
         <p className="mt-2 text-[13px] text-[#697386]">
           비회원으로 주문합니다. 결제·다운로드 안내를 받을 이메일을 정확히 입력해 주세요.
         </p>
+
+        {defaultSlug ? (
+          <p className="mt-4 rounded-xl border border-[#d6e4f7] bg-[#f4f9ff] px-4 py-3 text-[12px] leading-5 text-[#1d4ed8]">
+            결제 링크로 들어왔습니다. 아래 상품 1건만 결제됩니다.
+          </p>
+        ) : null}
+        {testChannel ? (
+          <p className="mt-3 rounded-xl border border-[#f0c9a8] bg-[#fff7ef] px-4 py-3 text-[12px] leading-5 text-[#8a5a2b]">
+            <strong className="text-[#b64b00]">테스트 결제 채널</strong>로 연결되어 있습니다. 결제창은 실제
+            카드사 화면에서 열리지만 청구되지 않는 테스트 결제입니다.
+          </p>
+        ) : null}
 
         {paymentMode === "test" ? (
           <p className="mt-4 rounded-xl border border-[#f0c9a8] bg-[#fff7ef] px-4 py-3 text-[12px] leading-5 text-[#8a5a2b]">
@@ -307,9 +326,22 @@ export function CheckoutForm({
                 </div>
                 <div className="mt-1 flex justify-between border-t border-[#eef1f5] pt-2">
                   <dt className="text-[14px] font-bold text-[#18243a]">총 결제금액</dt>
-                  <dd className="text-[20px] font-black text-[#18243a]">{formatKrw(total)}</dd>
+                  <dd className="text-right">
+                    {listPriceTotal > total ? (
+                      <span className="block text-[11px] font-semibold text-[#9aa6b8] line-through">
+                        {formatKrw(listPriceTotal)}
+                      </span>
+                    ) : null}
+                    <span className="text-[20px] font-black text-[#18243a]">{formatKrw(total)}</span>
+                  </dd>
                 </div>
               </dl>
+
+              {lines.length === 1 && lines[0].product.discountLabel ? (
+                <p className="mt-2 rounded-lg bg-[#fff1e6] px-3 py-2 text-[11px] font-black text-[#c2410c]">
+                  {lines[0].product.discountLabel}
+                </p>
+              ) : null}
 
               {error ? (
                 <p className="mt-3 rounded-lg bg-[#fef2f2] px-3 py-2 text-[12px] leading-5 text-[#b91c1c]" role="alert">
@@ -322,7 +354,7 @@ export function CheckoutForm({
                 disabled={!canSubmit}
                 type="submit"
               >
-                {submitState === "submitting" ? "주문 생성 중…" : "결제 화면으로"}
+                {submitState === "submitting" ? "주문 생성 중…" : "결제하기"}
               </button>
               <p className="mt-2 text-center text-[11px] leading-4 text-[#8290a8]">
                 다음 단계에서 카드·간편결제로 결제합니다. 결제는 포트원 V2를 통해 처리됩니다.

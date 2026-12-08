@@ -65,6 +65,10 @@ export type StoreListing = {
   purchaseMode?: "cart" | "inquiry" | "free-download";
   /** 최신순 정렬 기준(YYYY-MM-DD). */
   publishedAt: string;
+  /** 정가(원). 할인 상품일 때만 채우고, 화면에서는 취소선으로만 보여 준다. */
+  listPriceKrw?: number;
+  /** 할인 배지 문구. */
+  discountLabel?: string;
   /** 인기순 정렬 기준(0~100). 사람이 정한 큐레이션 점수이며 판매량이 아니다. */
   popularity: number;
   featured: boolean;
@@ -132,6 +136,57 @@ const storeProductListingMeta: Record<
     monogram: "4W",
     nameEn: "ACADEMY",
     accent: "from-[#0f766e] to-[#064e3b]",
+  },
+  "neora-shop-full": {
+    formLabel: "마케팅 쇼핑몰 · 일시불",
+    monogram: "NI",
+    nameEn: "NEORA MALL",
+    accent: "from-[#0ea5e9] to-[#0369a1]",
+    featured: true,
+  },
+  "neora-shop-deposit": {
+    formLabel: "마케팅 쇼핑몰 · 계약금 50%",
+    monogram: "N50",
+    nameEn: "NEORA DEPOSIT",
+    accent: "from-[#38bdf8] to-[#0284c7]",
+  },
+  "neora-shop-monthly": {
+    formLabel: "월 관리비 · 1개월",
+    monogram: "NM",
+    nameEn: "NEORA MONTHLY",
+    accent: "from-[#22d3ee] to-[#0891b2]",
+  },
+  "neora-shop-yearly": {
+    formLabel: "연 관리비 · 12개월",
+    monogram: "NY",
+    nameEn: "NEORA YEARLY",
+    accent: "from-[#818cf8] to-[#4338ca]",
+  },
+  "prime-coding-lab-starter": {
+    formLabel: "홈페이지 제작 · 3~5일",
+    monogram: "PS",
+    nameEn: "PRIME STARTER",
+    accent: "from-[#a3e635] to-[#4d7c0f]",
+  },
+  "prime-coding-lab-business": {
+    formLabel: "홈페이지 제작 · 게시판·다국어",
+    monogram: "PB",
+    nameEn: "PRIME BUSINESS",
+    accent: "from-[#34d399] to-[#047857]",
+    featured: true,
+  },
+  "prime-coding-lab-ai": {
+    formLabel: "플랫폼 제작 · AI·결제·70개국어",
+    monogram: "PA",
+    nameEn: "PRIME AI",
+    accent: "from-[#c084fc] to-[#6d28d9]",
+  },
+  "franchise-network-mall": {
+    formLabel: "그룹 플랫폼 · 100명 이상",
+    monogram: "FG",
+    nameEn: "FRANCHISE GROUP",
+    accent: "from-[#f59e0b] to-[#b45309]",
+    featured: true,
   },
 };
 
@@ -254,6 +309,8 @@ function storeProductToListing(product: StoreProduct): StoreListing {
     publishedAt: product.publishedAt,
     popularity: product.popularity,
     featured: meta?.featured ?? false,
+    listPriceKrw: product.listPriceKrw,
+    discountLabel: product.discountLabel,
     translations: product.translations,
   };
 }

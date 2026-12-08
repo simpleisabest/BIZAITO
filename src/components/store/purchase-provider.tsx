@@ -28,9 +28,13 @@ export type CartLine = { sku: string; quantity: number };
 type PurchaseContextValue = {
   cart: CartLine[];
   cartCount: number;
+  /** localStorage 복원이 끝났는지. 복원 전에 장바구니를 바꾸면 덮어써진다. */
+  ready: boolean;
   openSheet: (slug?: string) => void;
   closeSheet: () => void;
   addToCart: (slug: string) => void;
+  /** 그 상품 1건만 담은 상태로 바꿉니다(결제 링크·바로 결제 진입). */
+  replaceCart: (slug: string) => void;
   setCartQuantity: (sku: string, quantity: number) => void;
   removeFromCart: (sku: string) => void;
 };
@@ -57,6 +61,7 @@ export function StorePurchaseProvider({
 }) {
   const router = useRouter();
   const [cart, setCart] = useState<CartLine[]>([]);
+  const [ready, setReady] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [draft, setDraft] = useState<CartLine[]>([]);
   const [toast, setToast] = useState("");
@@ -94,6 +99,7 @@ export function StorePurchaseProvider({
     // 마운트 시 1회: localStorage는 서버 렌더 시점에 읽을 수 없어 하이드레이션 후 복원한다.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setCart(next);
+    setReady(true);
   }, [bySku]);
 
   useEffect(() => {
@@ -136,6 +142,7 @@ export function StorePurchaseProvider({
     () => ({
       cart,
       cartCount: cart.reduce((count, line) => count + line.quantity, 0),
+      ready,
       openSheet,
       closeSheet,
       addToCart: (slug: string) => {
@@ -151,6 +158,11 @@ export function StorePurchaseProvider({
         persist(next);
         setToast("장바구니에 담았습니다.");
       },
+      replaceCart: (slug: string) => {
+        const product = catalog.find((item) => item.slug === slug);
+        if (!product) return;
+        persist([{ sku: product.sku, quantity: 1 }]);
+      },
       setCartQuantity: (sku: string, quantity: number) => {
         persist(
           cart.map((line) => (line.sku === sku ? { ...line, quantity: clampQuantity(quantity) } : line)),
@@ -160,7 +172,7 @@ export function StorePurchaseProvider({
         persist(cart.filter((line) => line.sku !== sku));
       },
     }),
-    [cart, catalog, closeSheet, openSheet, persist],
+    [cart, catalog, closeSheet, openSheet, persist, ready],
   );
 
   const total = draft.reduce((sum, line) => sum + (bySku.get(line.sku)?.priceKrw ?? 0) * line.quantity, 0);
@@ -447,16 +459,14 @@ export function StoreAddToCartButton({
 }
 
 export function StoreBuyBar({ slug }: { slug: string }) {
-  const { openSheet } = useStorePurchase();
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e6eaf0] bg-white/95 px-4 py-3 backdrop-blur sm:hidden">
-      <button
+      <Link
         className="flex w-full items-center justify-center gap-2 touch-manipulation rounded-xl bg-[#FF6F0F] py-3.5 text-[16px] font-black text-white shadow-[0_6px_16px_rgba(255,111,15,0.3)]"
-        onClick={() => openSheet(slug)}
-        type="button"
+        href={`/store/checkout?product=${encodeURIComponent(slug)}`}
       >
-        구매하기
-      </button>
+        바로 결제하기
+      </Link>
     </div>
   );
 }

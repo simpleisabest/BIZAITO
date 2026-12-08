@@ -90,7 +90,7 @@ test("전자책·세팅 상품은 상세 페이지와 같은 slug로 연결된�
   // 대표님이 확정한 4단 사다리가 그대로 진열된다.
   assert.deepEqual(
     storeProducts.map((product) => product.priceKrw),
-    [39000, 99000, 600000, 1900000],
+    [39000, 99000, 600000, 1900000, 550000, 275000, 33000, 330000, 770000, 1320000, 2970000, 3300000],
   );
 });
 
@@ -174,7 +174,7 @@ test("개수 집계는 전체 = 무료 + 유료 + 별도 견적이다", () => {
   const counts = countStoreListings(storeListings);
   assert.equal(counts.total, storeListings.length);
   assert.equal(counts.free + counts.paid + counts.quote, counts.total);
-  assert.equal(counts.paid, 4, "유료는 확정된 전자책·세팅 사다리 4개");
+  assert.equal(counts.paid, 12, "유료는 확정된 12개 상품(전자책·세팅 4 + 니오라 4 + 프라임 3 + 프랜차이즈 1)");
 });
 
 test("스토어 링크는 빈 값을 빼고 필요한 값만 담는다", () => {
