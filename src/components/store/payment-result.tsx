@@ -21,6 +21,8 @@ type Props = {
   paymentId?: string;
   redirectError?: string;
   initialDownload?: DownloadInfo | null;
+  /** 테스트 결제(테스트 채널 포함) — 실제 청구·실상품 발송 없음. */
+  isTest?: boolean;
   /** 결제 완료 화면에서 '추천 링크 복사'를 띄울 상품·요율. */
   affiliate?: { slug: string; rate: number } | null;
 };
@@ -36,6 +38,7 @@ export function PaymentResult({
   paymentId,
   redirectError,
   initialDownload = null,
+  isTest = false,
   affiliate = null,
 }: Props) {
   const verified = useRef(false);
@@ -76,8 +79,7 @@ export function PaymentResult({
         }
         setPhase("paid");
         setDownload(payload.download ?? null);
-        setEmailSent(Boolean(payload.emailSent));
-      } catch {
+        setEmailSent(Boolean(payload.emailSent));      } catch {
         if (!cancelled) {
           setPhase("waiting");
           setMessage("결제 확인 중 오류가 발생했습니다. 잠시 후 주문조회에서 확인해 주세요.");
@@ -127,19 +129,37 @@ export function PaymentResult({
     return (
       <div className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6 sm:py-14">
         <div className="rounded-[22px] border border-[#e6eaf0] bg-white p-6 sm:p-8">
-          <span className="inline-flex rounded-full bg-[#eaf8ee] px-3 py-1 text-[11px] font-black text-[#15803d]">
-            결제 완료
+          <span
+            className={`inline-flex rounded-full px-3 py-1 text-[11px] font-black ${
+              isTest ? "bg-[#fff7e6] text-[#b45309]" : "bg-[#eaf8ee] text-[#15803d]"
+            }`}
+          >
+            {isTest ? "테스트 결제" : "결제 완료"}
           </span>
           <h1 className="mt-3 text-2xl font-black tracking-tight text-[#18243a]">
-            {hasDownload ? "결제가 완료되었습니다" : "신청이 접수되었습니다"}
+            {isTest
+              ? "테스트 결제가 완료되었습니다"
+              : hasDownload
+                ? "결제가 완료되었습니다"
+                : "신청이 접수되었습니다"}
           </h1>
           <p className="mt-2 text-[13px] leading-6 text-[#697386]">
             주문번호 <strong className="font-bold text-[#18243a]">{orderNo}</strong> · {buyerEmail}
             <br />
-            {hasDownload
-              ? "아래 버튼으로 전자책을 바로 받으세요. 링크는 24시간 동안 3회까지 열립니다."
-              : "1영업일 안에 일정 안내를 보내 드립니다. 문의는 주문조회 또는 이메일로 접수해 주세요."}
+            {isTest
+              ? "사전검수용 테스트 결제입니다. 실제 카드 청구와 상품 발송은 이루어지지 않습니다."
+              : hasDownload
+                ? "아래 버튼으로 전자책을 바로 받으세요. 링크는 24시간 동안 3회까지 열립니다."
+                : "1영업일 안에 일정 안내를 보내 드립니다. 문의는 주문조회 또는 이메일로 접수해 주세요."}
           </p>
+
+          {isTest ? (
+            <p className="mt-4 rounded-xl border border-[#f0c9a8] bg-[#fff7ef] px-4 py-3 text-[12px] leading-5 text-[#8a5a2b]">
+              <strong className="text-[#b64b00]">테스트 결제 완료 — 실제 청구·실상품 발송 없음</strong>
+              <br />
+              실매출 집계와 자동 다운로드·메일 발송에서 제외됩니다. 실채널 전환 전까지는 이 화면만 확인하세요.
+            </p>
+          ) : null}
 
           <dl className="mt-5 grid gap-1.5 rounded-xl bg-[#fbfcfe] px-4 py-3 text-[13px]">
             {items.map((item) => (
@@ -156,7 +176,7 @@ export function PaymentResult({
             </div>
           </dl>
 
-          {hasDownload ? (
+          {hasDownload && !isTest ? (
             <div className="mt-5">
               {download ? (
                 <a
@@ -190,7 +210,7 @@ export function PaymentResult({
             </p>
           ) : null}
 
-          {affiliate && affiliate.rate > 0 ? (
+          {!isTest && affiliate && affiliate.rate > 0 ? (
             <div className="mt-4">
               <AffiliateCopyButton rate={affiliate.rate} slug={affiliate.slug} />
             </div>

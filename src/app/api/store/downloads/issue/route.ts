@@ -28,6 +28,9 @@ export async function POST(request: Request) {
   if (order.status !== "PAID") {
     return jsonError(409, "order_not_payable", "결제가 확인된 주문만 다운로드할 수 있습니다.");
   }
+  if (order.isTest) {
+    return jsonError(409, "test_payment_no_download", "테스트 결제 주문은 실제 상품을 발송하지 않습니다.");
+  }
 
   const download = await issueDownloadLink(order, { ip });
   if (!download) {

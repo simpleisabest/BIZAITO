@@ -156,6 +156,7 @@ export class SupabaseStoreRepository implements StoreRepository {
     if (patch.pgPaymentId !== undefined) row.pg_payment_id = patch.pgPaymentId;
     if (patch.paidAt !== undefined) row.paid_at = patch.paidAt;
     if (patch.refundReason !== undefined) row.refund_reason = patch.refundReason;
+    if (patch.isTest !== undefined) row.is_test = patch.isTest;
     if (patch.updatedAt !== undefined) row.updated_at = patch.updatedAt;
 
     const { data, error } = await this.db()

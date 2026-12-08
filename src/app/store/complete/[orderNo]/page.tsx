@@ -5,7 +5,7 @@ import { PaymentResult } from "@/components/store/payment-result";
 import { findStoreProductBySku, storeMeta } from "@/config/store";
 import { StoreBusinessInfo } from "@/components/store/store-business-info";
 import { Container } from "@/components/ui";
-import { getStorePaymentMode } from "@/lib/store/portone";
+import { getStorePaymentMode, isTestChannel } from "@/lib/store/portone";
 import { getStoreRepository } from "@/lib/store/repository";
 
 export const dynamic = "force-dynamic";
@@ -31,6 +31,7 @@ export default async function StoreCompletePage({ params, searchParams }: PagePr
   const rawCode = Array.isArray(query.code) ? query.code[0] : query.code;
   const rawMessage = Array.isArray(query.message) ? query.message[0] : query.message;
   const redirectError = rawCode ? rawMessage || `결제가 완료되지 않았습니다. (${rawCode})` : undefined;
+  const testPayment = order.isTest || isTestChannel();
   const hasDownload = order.items.some((item) => Boolean(findStoreProductBySku(item.sku)?.filePath));
   // 결제·다운로드 완료 = 마케터 전환 지점. 요율이 있는 상품만 버튼을 띄운다.
   const affiliateItem = order.items.find((item) => (findStoreProductBySku(item.sku)?.affiliateRate ?? 0) > 0);
@@ -44,10 +45,11 @@ export default async function StoreCompletePage({ params, searchParams }: PagePr
   return (
     <div className="min-w-0 bg-[#f7f9fc] pb-16">
       <PaymentResult
-        affiliate={affiliate}
+        affiliate={testPayment ? null : affiliate}
         amountKrw={order.amountKrw}
         buyerEmail={order.buyerEmail}
         hasDownload={hasDownload}
+        isTest={testPayment}
         items={order.items.map((item) => ({
           sku: item.sku,
           title: item.title,

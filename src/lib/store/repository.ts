@@ -1,7 +1,7 @@
 import type { StoreDownload, StoreOrder, StoreOrderEvent } from "./domain";
 
 export type StoreOrderPatch = Partial<
-  Pick<StoreOrder, "status" | "pgProvider" | "pgPaymentId" | "paidAt" | "refundReason" | "updatedAt">
+  Pick<StoreOrder, "status" | "pgProvider" | "pgPaymentId" | "paidAt" | "refundReason" | "isTest" | "updatedAt">
 >;
 
 /**

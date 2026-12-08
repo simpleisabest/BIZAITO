@@ -12,7 +12,7 @@ import {
   priceOrderLines,
   sumItems,
 } from "../src/lib/store/domain.ts";
-import { consumeDownloadToken, hashDownloadToken } from "../src/lib/store/downloads.ts";
+import { consumeDownloadToken, hashDownloadToken, issueDownloadLink } from "../src/lib/store/downloads.ts";
 import { MemoryStoreRepository, setStoreRepository } from "../src/lib/store/repository.ts";
 import { confirmStorePayment, createStoreOrder, prepareStorePayment } from "../src/lib/store/service.ts";
 
@@ -146,13 +146,19 @@ test("테스트 결제는 한 번만 PAID가 되고 다운로드 링크는 24시
   const confirmed = await confirmStorePayment({ orderNo, paymentId: prepared.paymentId });
   assert.equal(confirmed.ok, true);
   assert.equal(confirmed.order.status, "PAID");
-  assert.ok(confirmed.download);
-  const expires = new Date(confirmed.download.expiresAt).getTime() - Date.now();
-  assert.ok(expires > 23.9 * 60 * 60 * 1000 && expires <= 24 * 60 * 60 * 1000);
-  assert.equal(confirmed.download.maxUses, 3);
-  assert.match(confirmed.download.url, /^https:\/\/www\.bizaito\.com\/store\/download\?token=/);
+  assert.equal(confirmed.testPayment, true, "테스트 결제로 확인된다");
+  assert.equal(confirmed.download, null, "테스트 결제는 실제 상품 링크를 만들지 않는다");
 
-  const token = decodeURIComponent(new URL(confirmed.download.url).searchParams.get("token"));
+  // 다운로드 링크 규칙(24시간·3회·재발급)은 실결제 주문으로 검증한다.
+  const paidOrder = { ...confirmed.order, isTest: false };
+  const link = await issueDownloadLink(paidOrder, { ip: "127.0.0.1" });
+  assert.ok(link, "실결제 PAID 주문에는 링크를 발급한다");
+  const expires = new Date(link.expiresAt).getTime() - Date.now();
+  assert.ok(expires > 23.9 * 60 * 60 * 1000 && expires <= 24 * 60 * 60 * 1000);
+  assert.equal(link.maxUses, 3);
+  assert.match(link.url, /^https:\/\/www\.bizaito\.com\/store\/download\?token=/);
+
+  const token = decodeURIComponent(new URL(link.url).searchParams.get("token"));
   const first = await consumeDownloadToken(token, "127.0.0.1");
   assert.equal(first.ok, true);
   assert.equal(first.download.usedCount, 1);
@@ -163,7 +169,8 @@ test("테스트 결제는 한 번만 PAID가 되고 다운로드 링크는 24시
   assert.equal(again.download, null, "이미 링크가 있으면 새로 발급하지 않는다");
 
   const events = await repository.listEvents(created.order.id);
-  assert.equal(events.filter((event) => event.event === "paid").length, 1);
+  assert.equal(events.filter((event) => event.event === "test_paid").length, 1);
+  assert.equal(events.filter((event) => event.event === "paid").length, 0);
   assert.equal(events.filter((event) => event.event === "download_issued").length, 1);
 
   const second = await consumeDownloadToken(token, "127.0.0.1");
@@ -216,6 +223,56 @@ test("파일이 없는 주문(세팅·창업반)은 다운로드 링크를 만�
   assert.equal(confirmed.ok, true);
   assert.equal(confirmed.order.status, "PAID");
   assert.equal(confirmed.download, null);
+});
+
+test("테스트 결제는 실상품 다운로드·메일 없이 test_paid로만 남는다", async () => {
+  const repository = freshRepository();
+  const created = await createStoreOrder({
+    lines: [{ sku: "AUTODB-2026-SET", quantity: 1 }],
+    buyer,
+    mode: "test",
+  });
+  assert.equal(created.ok, true);
+  assert.equal(created.order.isTest, true);
+
+  const prepared = await prepareStorePayment(created.order.orderNo);
+  assert.equal(prepared.ok, true);
+  const confirmed = await confirmStorePayment({
+    orderNo: created.order.orderNo,
+    paymentId: prepared.paymentId,
+  });
+  assert.equal(confirmed.ok, true);
+  assert.equal(confirmed.order.status, "PAID");
+  assert.equal(confirmed.testPayment, true);
+  assert.equal(confirmed.download, null, "테스트 결제는 다운로드 링크를 만들지 않는다");
+  assert.equal(confirmed.emailSent, false, "테스트 결제는 메일을 보내지 않는다");
+  assert.equal((await repository.listDownloadsByOrder(created.order.id)).length, 0);
+
+  const events = await repository.listEvents(created.order.id);
+  assert.ok(events.some((event) => event.event === "test_paid"), "test_paid 이벤트로 남는다");
+  assert.equal(events.some((event) => event.event === "paid"), false, "실결제 이벤트로 남지 않는다");
+});
+
+test("테스트 채널(PORTONE_CHANNEL_TEST=1)에서 만든 주문은 실결제 모드여도 isTest다", async () => {
+  process.env.PORTONE_STORE_ID = "store-test";
+  process.env.PORTONE_CHANNEL_KEY = "channel-key-test";
+  process.env.PORTONE_API_SECRET = "api-secret-test";
+  process.env.PORTONE_CHANNEL_TEST = "1";
+  try {
+    freshRepository();
+    const created = await createStoreOrder({
+      lines: [{ sku: "NEORA-SHOP-DEPOSIT", quantity: 1 }],
+      buyer,
+    });
+    assert.equal(created.ok, true);
+    assert.equal(created.order.isTest, true, "테스트 채널 주문은 실매출로 잡히지 않는다");
+    assert.equal(created.order.amountKrw, 275000);
+  } finally {
+    delete process.env.PORTONE_STORE_ID;
+    delete process.env.PORTONE_CHANNEL_KEY;
+    delete process.env.PORTONE_API_SECRET;
+    delete process.env.PORTONE_CHANNEL_TEST;
+  }
 });
 
 test("주문번호와 paymentId는 왕복 복원된다", () => {
