@@ -2,7 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bizaito",
   "vars": {
-    "COMMAND_CENTER_GOOGLE_CLIENT_ID": "16624837259-mu2ct9umjbilf8sbo1ruhbbasuha78n3.apps.googleusercontent.com"
+    "COMMAND_CENTER_GOOGLE_CLIENT_ID": "16624837259-mu2ct9umjbilf8sbo1ruhbbasuha78n3.apps.googleusercontent.com",
+    "NEXT_PUBLIC_SITE_URL": "https://www.bizaito.com"
   },
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
