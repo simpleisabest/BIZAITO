@@ -3,16 +3,18 @@ import Link from "next/link";
 
 import { NeoraShareButton } from "@/components/neora/neora-share-button";
 import { NeoraSignupCta } from "@/components/neora/neora-signup-cta";
+import { company } from "@/config/company";
 
 /**
- * 니오라 사업자 마케팅 쇼핑몰 — 분양 전용 페이지 (2026-12-08 대표님 지시)
+ * 니오라 사업자 마케팅 쇼핑몰 — 전용몰 오픈 페이지
  *
- * 50대 이상 사업자용: 순백 + 니오라 민트/티얼, 큰 글씨, 한 카드에 한두 줄, 큰 버튼.
- * 전문용어·긴 설명 없음. 일반 쇼핑 고객에게는 노출하지 않는다(noindex).
+ * 2026-12-09 대표님 확정: 니오라 본사(neorakr.com) 톤 — 순백 + charcoal/black 버튼 + 밝은 민트 포인트.
+ * 짧은 카피·중앙정렬·큰 타이포로 스크롤이 이어지는 퍼널. 50대 이상 사업자가 읽기 쉽게.
+ * 일반 쇼핑 고객에게는 노출하지 않는다(noindex).
  */
 
 export const metadata: Metadata = {
-  title: "니오라 사업자 마케팅 쇼핑몰 분양",
+  title: "니오라 사업자 전용몰 오픈",
   description: "내 이름·내 주소로 바로 열리는 니오라 쇼핑몰. 본사 53종 상품과 30초 맞춤 진단, 블로그·쇼츠까지 한 번에.",
   robots: { index: false, follow: false, noarchive: true, nocache: true },
 };
@@ -25,25 +27,25 @@ const SHORTS_SAMPLE_URL = "/media/neora-shorts-v3-sample.mp4";
 const highlights = [
   { value: "69종", label: "제품 53 + 렌탈 16" },
   { value: "30초", label: "맞춤 진단 전용몰" },
-  { value: "30~150건", label: "블로그 한 달" },
-  { value: "최대 30편", label: "유튜브 쇼츠 매달" },
+  { value: "하루 3개", label: "쇼핑몰 + 티스토리 + 네이버" },
+  { value: "매달 30편", label: "유튜브 쇼츠" },
 ] as const;
 
 const before = ["본사 링크만 보냄", "설명이 길어짐", "연락할 명단 없음"] as const;
 const after = ["내 주소로 고객 저장", "30초 진단이 설명", "매달 글·영상 자동"] as const;
 
 const features = [
-  { no: "1", title: "내 쇼핑몰", body: "69종(제품 53 + 렌탈 16) 그대로, 가격도 자동" },
-  { no: "2", title: "30초 맞춤 진단", body: "세 가지만 고르면 맞는 구성" },
+  { no: "1", title: "내 쇼핑몰", body: "69종 그대로, 가격도 자동" },
+  { no: "2", title: "30초 진단", body: "세 가지만 고르면 맞는 구성" },
   { no: "3", title: "사업자 스튜디오", body: "고객 이름·전화번호·접속 통계" },
-  { no: "4", title: "블로그 자동", body: "매일 새 글, 티스토리·네이버 원고까지" },
+  { no: "4", title: "블로그 3종", body: "쇼핑몰 자동 + 티스토리·네이버 원고" },
   { no: "5", title: "유튜브 쇼츠", body: "매달 10·20·30편 제작" },
 ] as const;
 
 const journey = ["내 주소 방문", "30초 진단", "연락처 남김", "내 명단 도착", "본사 정품 주문", "다시 방문"] as const;
 
 const faqs = [
-  { q: "본사 공식몰과 다른가요?", a: "다릅니다. 내 이름으로 운영하는 별도 쇼핑몰입니다." },
+  { q: "본사 공식몰과 다른가요?", a: "내 이름으로 운영하는 별도 쇼핑몰입니다." },
   { q: "가입하면 바로 열리나요?", a: "네. 가입과 동시에 내 주소가 열립니다." },
   { q: "컴퓨터를 잘 못해도 되나요?", a: "됩니다. 세팅은 저희가 다 합니다." },
   { q: "할부 되나요?", a: "카드 5만 원 이상이면 최대 12개월까지 됩니다." },
@@ -51,21 +53,25 @@ const faqs = [
   { q: "그만두면 어떻게 되나요?", a: "추가 결제 없고, 받은 영상은 계속 쓰십니다." },
 ] as const;
 
+const ink = "#111418";
+const mint = "#2ED3BE";
+
 const bigButton =
-  "inline-flex min-h-[56px] items-center justify-center rounded-2xl bg-[#3B93A1] px-6 text-[18px] font-bold text-white shadow-[0_6px_0_#2b7280,0_10px_22px_rgba(59,147,161,.28)] transition active:translate-y-[3px] active:shadow-[0_3px_0_#2b7280]";
-const sampleButton =
-  "inline-flex min-h-[58px] items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-[#5cbccb] to-[#3B93A1] px-5 text-[18px] font-bold text-white shadow-[0_7px_0_#2b7280,0_14px_26px_rgba(59,147,161,.30)] transition active:translate-y-[3px] active:shadow-[0_4px_0_#2b7280]";
+  "inline-flex min-h-[58px] items-center justify-center rounded-2xl bg-[#111418] px-7 text-[18px] font-bold text-white shadow-[0_10px_24px_rgba(17,20,24,.22)] transition hover:bg-black active:translate-y-[2px] active:shadow-[0_4px_12px_rgba(17,20,24,.24)]";
 const kakaoButton =
-  "inline-flex min-h-[56px] items-center justify-center rounded-2xl bg-[#FEE500] px-6 text-[18px] font-bold text-[#191919] shadow-[0_6px_0_#e0c800,0_10px_22px_rgba(254,229,0,.30)] transition active:translate-y-[3px] active:shadow-[0_3px_0_#e0c800]";
+  "inline-flex min-h-[58px] items-center justify-center rounded-2xl bg-[#FEE500] px-7 text-[18px] font-bold text-[#191919] shadow-[0_8px_20px_rgba(254,229,0,.35)] transition hover:bg-[#F5DC00] active:translate-y-[2px]";
+
+const sectionTitle = "break-keep text-center text-[30px] font-black leading-[1.2] tracking-[-.03em] text-[#111418] sm:text-[40px]";
+const sectionLead = "mt-3 break-keep text-center text-[17px] font-semibold leading-[1.6] text-[#5A6169] sm:text-[19px]";
 
 export default function NeoraLandingPage() {
   return (
-    <div className="min-h-dvh bg-white text-[#1F2A2E]">
-      <header className="sticky top-0 z-30 border-b border-[#e6eff0] bg-white/95 backdrop-blur">
+    <div className="min-h-dvh overflow-x-hidden bg-white text-[#111418]">
+      <header className="sticky top-0 z-30 border-b border-[#EDF0EF] bg-white/90 backdrop-blur">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 py-3">
           <Link href="/" className="flex items-center gap-2">
-            <span className="grid size-9 place-items-center rounded-xl bg-[#4EA8B6] text-[15px] font-bold text-white">N</span>
-            <span className="text-[17px] font-bold">니오라 사업자 분양</span>
+            <span className="grid size-9 place-items-center rounded-xl bg-[#111418] text-[15px] font-bold text-white">N</span>
+            <span className="text-[17px] font-bold tracking-[-.02em]">니오라 사업자 전용몰</span>
           </Link>
           <NeoraShareButton />
         </div>
@@ -73,216 +79,331 @@ export default function NeoraLandingPage() {
 
       <main>
         {/* 첫 화면 */}
-        <section className="bg-white">
-          <div className="mx-auto grid w-full max-w-5xl gap-8 px-4 py-12 md:grid-cols-[1.05fr_.95fr] md:items-center md:py-16">
-            <div>
-              <h1 className="break-keep text-[33px] font-black leading-[1.24] tracking-[-.035em] sm:text-[46px]">
-                아직도 본사 링크만
-                <br />
-                보내시나요?
-              </h1>
-              <p className="mt-4 break-keep text-[21px] font-bold leading-[1.55] sm:text-[24px]">
-                이제 고객이 먼저 상담을 남기는
-                <br className="hidden sm:block" />{" "}
-                <span className="bg-gradient-to-r from-[#4EA8B6] via-[#3B93A1] to-[#2b7280] bg-clip-text text-transparent">내 전용 쇼핑몰</span>
-              </p>
-              <p className="mt-3 break-keep text-[16px] leading-7 text-[#5b6b70]">
-                내 아이디.bizaito.com · 69종 상품 · 30초 맞춤 진단
-              </p>
-              <a
-                href="#samples"
-                className="mt-7 inline-flex min-h-[58px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-[#5cbccb] to-[#3B93A1] px-6 text-[18px] font-bold text-white shadow-[0_7px_0_#2b7280,0_14px_26px_rgba(59,147,161,.30)] transition active:translate-y-[3px] active:shadow-[0_4px_0_#2b7280] sm:w-auto"
-              >
-                실제 데모 · 블로그 · 쇼츠 구경하기
-                <span aria-hidden className="text-[16px]">↓</span>
+        <section className="relative overflow-hidden bg-white">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full opacity-60 blur-3xl"
+            style={{ background: `radial-gradient(closest-side, ${mint}55, transparent 70%)` }}
+          />
+          <div className="relative mx-auto w-full max-w-4xl px-4 pt-14 pb-10 text-center sm:pt-20">
+            <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-[#CBEFE9] bg-[#F1FFFC] px-4 py-1.5 text-[14px] font-bold text-[#0A6B5E]">
+              <span className="size-1.5 rounded-full" style={{ background: mint }} aria-hidden />
+              니오라 사업자 마케팅 쇼핑몰
+            </p>
+            <h1 className="mt-5 break-keep text-[42px] font-black leading-[1.12] tracking-[-.045em] sm:text-[64px]">
+              본사 링크 말고,
+              <br />
+              <span className="relative inline-block">
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 bottom-[6px] h-[16px] rounded-full opacity-80 sm:h-[22px]"
+                  style={{ background: mint }}
+                />
+                <span className="relative">내 쇼핑몰.</span>
+              </span>
+            </h1>
+            <p className="mt-5 break-keep text-[20px] font-bold leading-[1.5] text-[#3B4248] sm:text-[24px]">
+              내 이름 · 내 주소로
+              <br className="sm:hidden" /> 바로 열립니다
+            </p>
+            <p className="mt-3 break-keep text-[16px] leading-7 text-[#6A7176]">69종 상품 · 30초 맞춤 진단 · 블로그·쇼츠까지</p>
+
+            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+              <a href="#samples" className={bigButton}>
+                실제 데모 구경하기
               </a>
-            </div>
-            <div className="overflow-hidden rounded-3xl bg-white shadow-[0_20px_50px_rgba(31,42,46,.12)] ring-1 ring-[#e6eff0]">
-              {/* eslint-disable-next-line @next/next/no-img-element -- 니오라 원본 사진을 그대로 쓴다. */}
-              <img src="/media/neora/hero-1.webp" alt="니오라 제품" className="h-full w-full object-cover" />
+              <a href={KAKAO_URL} target="_blank" rel="noopener noreferrer" className={kakaoButton}>
+                카카오톡으로 물어보기
+              </a>
             </div>
           </div>
 
-          <div className="mx-auto grid w-full max-w-5xl grid-cols-2 gap-3 px-4 pb-12 sm:grid-cols-4">
+          {/* 비주얼 */}
+          <div className="relative mx-auto w-full max-w-5xl px-4 pb-12">
+            <div className="relative rounded-[28px] bg-[#F7FAF9] p-2 ring-1 ring-[#E7ECEA]">
+              <div className="overflow-hidden rounded-[22px] bg-white shadow-[0_24px_60px_rgba(17,20,24,.14)]">
+                {/* eslint-disable-next-line @next/next/no-img-element -- 니오라 원본 사진을 그대로 쓴다. */}
+                <img src="/media/neora/hero-1.webp" alt="니오라 제품" className="aspect-[16/10] w-full object-cover" />
+              </div>
+              <div className="mt-2 grid grid-cols-3 gap-2">
+                {["/media/neora/hero-2.webp", "/media/neora/1160F_KR_2.webp", "/media/neora/7628_KR_2.webp"].map((src) => (
+                  <div key={src} className="overflow-hidden rounded-2xl bg-white ring-1 ring-[#E7ECEA]">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- 니오라 원본 사진을 그대로 쓴다. */}
+                    <img src={src} alt="니오라 제품" loading="lazy" className="aspect-square w-full object-cover" />
+                  </div>
+                ))}
+              </div>
+              <div className="absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#111418] px-5 py-2.5 text-[14px] font-bold text-white shadow-[0_12px_24px_rgba(17,20,24,.28)] whitespace-nowrap">
+                <span className="inline-block size-2 rounded-full" style={{ background: mint }} aria-hidden />
+                30초 맞춤 진단 탑재
+              </div>
+            </div>
+          </div>
+
+          <div className="mx-auto grid w-full max-w-5xl grid-cols-2 gap-2 px-4 pb-14 sm:grid-cols-4">
             {highlights.map((item) => (
-              <div key={item.label} className="rounded-2xl bg-white p-4 text-center shadow-[0_6px_18px_rgba(31,42,46,.05)] ring-1 ring-[#e6eff0]">
-                <p className="text-[24px] font-black text-[#3B93A1]">{item.value}</p>
-                <p className="mt-1 text-[15px] font-semibold text-[#4a5b60]">{item.label}</p>
+              <div key={item.label} className="rounded-2xl bg-white p-5 text-center ring-1 ring-[#E7ECEA]">
+                <p className="text-[26px] font-black tracking-[-.03em] text-[#111418]">{item.value}</p>
+                <p className="mt-1 break-keep text-[14px] font-semibold leading-5 text-[#6A7176]">{item.label}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* 전 / 후 */}
-        <section className="mx-auto w-full max-w-5xl px-4 py-10">
-          <div className="grid gap-3 md:grid-cols-2">
-            <div className="rounded-3xl border border-[#e6eff0] bg-white p-5">
-              <p className="text-[16px] font-bold text-[#9db3b6]">지금</p>
-              <ul className="mt-2 space-y-2">
-                {before.map((item) => (
-                  <li key={item} className="break-keep text-[17px] leading-7 text-[#6b7a7f]">· {item}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-3xl bg-white p-5 ring-2 ring-[#4EA8B6] shadow-[0_8px_24px_rgba(31,42,46,.06)]">
-              <p className="text-[16px] font-bold text-[#2b7280]">바뀌면</p>
-              <ul className="mt-2 space-y-2">
-                {after.map((item) => (
-                  <li key={item} className="break-keep text-[17px] font-semibold leading-7">· {item}</li>
-                ))}
-              </ul>
+        <section className="bg-[#F7FAF9] py-16">
+          <div className="mx-auto w-full max-w-4xl px-4">
+            <h2 className={sectionTitle}>
+              같은 링크,
+              <br />
+              <span className="relative inline-block px-1">
+                <span aria-hidden className="absolute inset-x-0 bottom-[3px] h-[14px] rounded-full opacity-80 sm:h-[18px]" style={{ background: mint }} />
+                <span className="relative">다른 결과</span>
+              </span>
+            </h2>
+            <p className={sectionLead}>고객이 내 주소로 들어옵니다</p>
+
+            <div className="mt-8 grid gap-3 md:grid-cols-2">
+              <div className="rounded-3xl bg-white p-6 ring-1 ring-[#E7ECEA]">
+                <p className="text-center text-[15px] font-bold text-[#9AA1A5]">지금</p>
+                <ul className="mt-4 space-y-3">
+                  {before.map((item) => (
+                    <li key={item} className="flex items-center justify-center gap-2 break-keep text-center text-[17px] leading-7 text-[#7A8186]">
+                      <span aria-hidden className="text-[#C3C8CB]">—</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="relative rounded-3xl bg-[#111418] p-6 text-white shadow-[0_18px_40px_rgba(17,20,24,.22)]">
+                <p className="text-center text-[15px] font-bold" style={{ color: mint }}>
+                  바뀌면
+                </p>
+                <ul className="mt-4 space-y-3">
+                  {after.map((item) => (
+                    <li key={item} className="flex items-center justify-center gap-2 break-keep text-center text-[18px] font-bold leading-7">
+                      <span aria-hidden className="text-[15px]" style={{ color: mint }}>
+                        ✓
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </section>
 
         {/* 기능 */}
-        <section id="samples" className="bg-white py-12">
+        <section className="bg-white py-16">
           <div className="mx-auto w-full max-w-5xl px-4">
-            <h2 className="break-keep text-[26px] font-black leading-snug sm:text-[32px]">다 들어 있습니다</h2>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              {features.map((feature) => (
-                <div key={feature.no} className="flex items-start gap-3 rounded-3xl bg-white p-5 ring-1 ring-[#e6eff0]">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#4EA8B6] text-[16px] font-bold text-white">{feature.no}</span>
-                  <div>
-                    <p className="break-keep text-[19px] font-black">{feature.title}</p>
-                    <p className="mt-1 break-keep text-[16px] leading-7 text-[#4a5b60]">{feature.body}</p>
-                  </div>
+            <h2 className={sectionTitle}>다 들어 있습니다</h2>
+            <p className={sectionLead}>하나씩 붙일 필요 없습니다</p>
+            <div className="mt-9 grid gap-3 sm:grid-cols-2">
+              {features.map((feature, index) => (
+                <div
+                  key={feature.no}
+                  className={`rounded-3xl p-6 text-center ring-1 ${
+                    index === 0
+                      ? "bg-[#111418] text-white ring-[#111418] sm:col-span-2"
+                      : "bg-white text-[#111418] ring-[#E7ECEA]"
+                  }`}
+                >
+                  <span
+                    className="mx-auto grid size-9 place-items-center rounded-full text-[15px] font-black"
+                    style={
+                      index === 0
+                        ? { background: mint, color: ink }
+                        : { background: "#F1FFFC", color: "#0A6B5E" }
+                    }
+                  >
+                    {feature.no}
+                  </span>
+                  <p className={`mt-3 break-keep text-[23px] font-black tracking-[-.03em] ${index === 0 ? "sm:text-[28px]" : ""}`}>
+                    {feature.title}
+                  </p>
+                  <p className={`mt-1 break-keep text-[16px] leading-7 ${index === 0 ? "text-white/75" : "text-[#5A6169]"}`}>
+                    {feature.body}
+                  </p>
                 </div>
               ))}
             </div>
+          </div>
+        </section>
 
-            <div className="mt-4 grid gap-3 sm:grid-cols-3">
-              <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className={`${sampleButton} w-full`}>
-                데모 쇼핑몰 보기
-                <span aria-hidden className="text-[17px]">↗</span>
+        {/* 샘플 */}
+        <section id="samples" className="relative overflow-hidden bg-[#111418] py-16 text-white">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-24 right-[-120px] h-[380px] w-[380px] rounded-full opacity-30 blur-3xl"
+            style={{ background: mint }}
+          />
+          <div className="relative mx-auto w-full max-w-5xl px-4">
+            <h2 className={`${sectionTitle} text-white`}>먼저 눈으로 보세요</h2>
+            <p className={`${sectionLead} text-white/70`}>지금 열려 있는 실제 화면입니다</p>
+
+            <div className="mt-8 grid gap-3 sm:grid-cols-3">
+              <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-[58px] items-center justify-center gap-2 rounded-2xl bg-white px-5 text-[17px] font-bold text-[#111418] transition hover:bg-[#F1FFFC]">
+                데모 쇼핑몰
+                <span aria-hidden className="text-[16px]" style={{ color: "#0A6B5E" }}>↗</span>
               </a>
-              <a href={BLOG_SAMPLE_URL} target="_blank" rel="noopener noreferrer" className={`${sampleButton} w-full`}>
-                블로그 샘플 보기
-                <span aria-hidden className="text-[17px]">↗</span>
+              <a href={BLOG_SAMPLE_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-[58px] items-center justify-center gap-2 rounded-2xl bg-white px-5 text-[17px] font-bold text-[#111418] transition hover:bg-[#F1FFFC]">
+                블로그 샘플
+                <span aria-hidden className="text-[16px]" style={{ color: "#0A6B5E" }}>↗</span>
               </a>
-              <a href={SHORTS_SAMPLE_URL} target="_blank" rel="noopener noreferrer" className={`${sampleButton} w-full`}>
-                쇼츠 영상 샘플 보기
-                <span aria-hidden className="text-[17px]">↗</span>
+              <a href={SHORTS_SAMPLE_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-[58px] items-center justify-center gap-2 rounded-2xl px-5 text-[17px] font-bold text-[#111418] transition hover:brightness-95" style={{ background: mint }}>
+                쇼츠 영상
+                <span aria-hidden className="text-[16px]">↗</span>
               </a>
             </div>
 
-            <div className="mt-5 overflow-hidden rounded-3xl bg-black shadow-[0_18px_40px_rgba(31,42,46,.16)]">
-              <video
-                className="aspect-[9/16] w-full max-h-[78vh] bg-black object-cover"
-                src={SHORTS_SAMPLE_URL}
-                poster="/media/neora-shorts-poster.jpg"
-                controls
-                playsInline
-                preload="metadata"
-                aria-label="쇼츠 샘플 영상"
+            <div className="relative mx-auto mt-9 w-full max-w-[380px]">
+              <div
+                aria-hidden
+                className="absolute inset-0 -z-10 rounded-[40px] opacity-40 blur-2xl"
+                style={{ background: mint }}
               />
+              <div className="overflow-hidden rounded-[32px] bg-black ring-1 ring-white/15">
+                <video
+                  className="aspect-[9/16] w-full max-h-[76vh] bg-black object-cover"
+                  src={SHORTS_SAMPLE_URL}
+                  poster="/media/neora-shorts-poster.jpg"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  aria-label="쇼츠 샘플 영상"
+                />
+              </div>
             </div>
           </div>
         </section>
 
         {/* 고객 동선 */}
-        <section className="mx-auto w-full max-w-5xl px-4 py-10">
-          <h2 className="break-keep text-[26px] font-black leading-snug sm:text-[32px]">고객은 이렇게 옵니다</h2>
-          <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {journey.map((label, index) => (
-              <div key={label} className="flex items-center gap-2 rounded-2xl bg-white p-4 ring-1 ring-[#e6eff0]">
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#3B93A1] text-[15px] font-bold text-white">{index + 1}</span>
-                <p className="break-keep text-[16px] font-semibold">{label}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="mx-auto w-full max-w-4xl px-4 py-10">
-          <h2 className="break-keep text-[26px] font-black leading-snug sm:text-[32px]">자주 묻는 질문</h2>
-          <div className="mt-4 divide-y divide-[#e6eff0] overflow-hidden rounded-3xl bg-white ring-1 ring-[#e6eff0]">
-            {faqs.map((faq) => (
-              <details key={faq.q} className="group px-5 py-4">
-                <summary className="flex cursor-pointer list-none items-start gap-3 break-keep text-[17px] font-bold leading-7">
-                  <span className="text-[#3B93A1]">Q</span>
-                  <span className="flex-1">{faq.q}</span>
-                  <span aria-hidden className="text-[20px] leading-6 text-[#9db3b6] transition group-open:rotate-45">+</span>
-                </summary>
-                <p className="mt-1 break-keep pl-7 text-[16px] leading-[1.8] text-[#4a5b60]">{faq.a}</p>
-              </details>
-            ))}
+        <section className="bg-white py-16">
+          <div className="mx-auto w-full max-w-4xl px-4">
+            <h2 className={sectionTitle}>고객은 이렇게 옵니다</h2>
+            <p className={sectionLead}>한 번 들어온 고객이 내 명단에 남습니다</p>
+            <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {journey.map((label, index) => (
+                <div key={label} className="rounded-2xl bg-[#F7FAF9] p-4 text-center ring-1 ring-[#EDF0EF]">
+                  <span
+                    className="mx-auto grid size-8 place-items-center rounded-full text-[14px] font-black"
+                    style={{ background: "#111418", color: mint }}
+                  >
+                    {index + 1}
+                  </span>
+                  <p className="mt-2 break-keep text-[16px] font-bold leading-6">{label}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* 가격 */}
-        <section className="bg-white py-12">
-          <div className="mx-auto w-full max-w-5xl px-4">
-            <h2 className="break-keep text-[26px] font-black leading-snug sm:text-[32px]">비용은 세 가지</h2>
-            <div className="mt-5 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-white p-6 ring-2 ring-[#4EA8B6]">
-                <div>
-                  <p className="text-[17px] font-bold">처음 한 번 · 분양·구축비</p>
-                  <p className="mt-1 text-[15px] text-[#6b7a7f]">쇼핑몰 · 69종 · 30초 진단</p>
-                </div>
-                <p className="text-[30px] font-black text-[#3B93A1]">550,000원</p>
+        <section className="bg-[#F7FAF9] py-16">
+          <div className="mx-auto w-full max-w-4xl px-4">
+            <h2 className={sectionTitle}>비용은 세 가지</h2>
+            <p className={sectionLead}>숨은 비용 없습니다</p>
+
+            <div className="mt-9 space-y-3">
+              <div className="rounded-3xl bg-white p-6 text-center ring-1 ring-[#E7ECEA]">
+                <p className="text-[16px] font-bold text-[#5A6169]">처음 한 번 · 초기 개설비</p>
+                <p className="mt-1 text-[38px] font-black tracking-[-.04em] text-[#111418]">550,000원</p>
+                <p className="mt-1 text-[15px] text-[#7A8186]">전용몰 · 69종 · 30초 진단</p>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-white p-6 ring-1 ring-[#e6eff0]">
-                <div>
-                  <p className="text-[17px] font-bold">매달 · 관리비</p>
-                  <p className="mt-1 text-[15px] text-[#6b7a7f]">블로그 기본 포함</p>
-                </div>
-                <p className="text-[30px] font-black text-[#3B93A1]">33,000원~</p>
+
+              <div className="rounded-3xl bg-white p-6 text-center ring-1 ring-[#E7ECEA]">
+                <p className="text-[16px] font-bold text-[#5A6169]">매달 · 관리비</p>
+                <p className="mt-1 text-[38px] font-black tracking-[-.04em] text-[#111418]">33,000원~</p>
+                <p className="mt-1 text-[15px] text-[#7A8186]">블로그 3종 기본 포함</p>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-[#FFFFFF] p-6 ring-1 ring-[#cfe6e8]">
-                <div>
-                  <p className="text-[17px] font-bold">1년 한 번에 <span className="ml-1 rounded-full bg-[#4EA8B6] px-2 py-0.5 text-[13px] font-bold text-white">두 달 무료</span></p>
-                  <p className="mt-1 text-[15px] text-[#6b7a7f]">12개월을 10개월 가격으로</p>
-                </div>
-                <p className="text-[30px] font-black text-[#3B93A1]">330,000원</p>
+
+              <div className="relative rounded-3xl bg-[#111418] p-6 text-center text-white shadow-[0_18px_40px_rgba(17,20,24,.22)]">
+                <span className="absolute right-4 top-4 rounded-full px-3 py-1 text-[13px] font-black" style={{ background: mint, color: ink }}>
+                  두 달 무료
+                </span>
+                <p className="text-[16px] font-bold text-white/70">1년 한 번에</p>
+                <p className="mt-1 text-[38px] font-black tracking-[-.04em]">330,000원</p>
+                <p className="mt-1 text-[15px] text-white/70">12개월을 10개월 가격으로</p>
               </div>
-              <p className="break-keep text-[16px] leading-7 text-[#6b7a7f]">
-                블로그 기본 33,000원 · 부스터 55,000원 · 파워 77,000원 / 쇼츠 10편 33,000원~30편 77,000원 (모두 부가세 포함)
-              </p>
-              <p className="break-keep text-[15px] leading-7 text-[#8a979b]">
-                카드(5만 원 이상 할부) · 계좌이체 · 무통장 모두 같은 금액입니다.
-              </p>
             </div>
-            <a href="#apply" className={`${bigButton} mt-5 w-full sm:w-auto`}>
-              지금 신청하기
-            </a>
+
+            <div className="mx-auto mt-6 max-w-2xl space-y-1 break-keep text-center text-[15px] leading-7 text-[#6A7176]">
+              <p>블로그 기본 33,000원 · 부스터 55,000원 · 파워 77,000원</p>
+              <p>하루 1·3·5세트 · 모두 쇼핑몰 자동 + 티스토리·네이버 원고 3종</p>
+              <p>쇼츠 10편 33,000원~30편 77,000원 · 모두 부가세 포함</p>
+              <p>카드(5만 원 이상 할부) · 계좌이체 · 무통장 같은 금액</p>
+            </div>
           </div>
         </section>
 
-        {/* 마무리 + 신청 폼 */}
-        <section className="bg-[#3B93A1] px-4 py-10 text-center text-white">
-          <h2 className="break-keep text-[26px] font-black leading-snug sm:text-[32px]">설명은 여기까지입니다</h2>
-          <p className="mt-2 break-keep text-[18px] text-white/90">아이디만 정하면 끝납니다</p>
+        {/* 신청 폼 */}
+        <section className="bg-white px-4 py-16 text-center">
+          <div className="mx-auto w-full max-w-3xl">
+            <h2 className={sectionTitle}>아이디만 정하면 끝</h2>
+            <p className={sectionLead}>2분이면 내 쇼핑몰이 열립니다</p>
+          </div>
         </section>
 
         <NeoraSignupCta />
 
+        {/* FAQ */}
+        <section className="bg-[#F7FAF9] py-16">
+          <div className="mx-auto w-full max-w-4xl px-4">
+            <h2 className={sectionTitle}>자주 묻는 질문</h2>
+            <div className="mt-8 divide-y divide-[#E7ECEA] overflow-hidden rounded-3xl bg-white ring-1 ring-[#E7ECEA]">
+              {faqs.map((faq) => (
+                <details key={faq.q} className="group px-6 py-5">
+                  <summary className="flex cursor-pointer list-none items-start gap-3 break-keep text-[17px] font-bold leading-7">
+                    <span style={{ color: "#0A6B5E" }}>Q</span>
+                    <span className="flex-1">{faq.q}</span>
+                    <span aria-hidden className="text-[20px] leading-6 text-[#9AA1A5] transition group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="mt-1 break-keep pl-7 text-[16px] leading-[1.8] text-[#5A6169]">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* 상담 */}
-        <section className="bg-white px-4 py-12">
-          <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-3 text-center">
-            <h2 className="break-keep text-[24px] font-black">전화로 물어보셔도 됩니다</h2>
-            <a href="tel:01080407997" className={`${bigButton} w-full sm:w-auto`}>
+        <section className="bg-white px-4 py-14">
+          <div className="mx-auto flex w-full max-w-3xl flex-col items-stretch gap-3 sm:flex-row sm:justify-center">
+            <a href="tel:01080407997" className={bigButton}>
               도입·결제 상담 010-8040-7997
             </a>
-            <a href={KAKAO_URL} target="_blank" rel="noopener noreferrer" className={`${kakaoButton} w-full sm:w-auto`}>
+            <a href={KAKAO_URL} target="_blank" rel="noopener noreferrer" className={kakaoButton}>
               카카오톡 채널 바로 문의
             </a>
           </div>
         </section>
       </main>
 
-      <footer className="bg-white px-4 py-8 text-[#6b7a7f]">
-        <div className="mx-auto w-full max-w-5xl border-t border-[#e6eff0] pt-6">
-          <p className="break-keep text-[15px] leading-7">
-            <strong className="font-bold text-[#1F2A2E]">비자이토(BIZAITO)</strong> · 대표 유광호 · 사업자등록번호 496-11-03655 ·
-            통신판매업신고 제2026-서울강서-3410호 · 서울특별시 강서구 금낭화로23길 25, 604동 403호
-            <br />
-            simpleisabest@gmail.com ·{" "}
-            <a href={KAKAO_URL} target="_blank" rel="noopener noreferrer" className="font-bold text-[#191919] underline underline-offset-2">
-              카카오톡 채널 바로 문의
-            </a>
-          </p>
-          <p className="mt-2 break-keep text-[14px] leading-7 text-[#8a979b]">
+      <footer className="bg-white px-4 py-8 text-[#6A7176]">
+        <div className="mx-auto w-full max-w-5xl border-t border-[#EDF0EF] pt-6">
+          <div className="space-y-0.5 break-keep text-[14px] leading-6 sm:text-[15px]">
+            <p className="font-bold text-[#111418]">{company.legalName}</p>
+            <p>대표 {company.representative}</p>
+            <p>
+              <span className="whitespace-nowrap">사업자등록번호 {company.businessNumber}</span> ·{" "}
+              <span className="whitespace-nowrap">통신판매업신고 {company.mailOrderNumber}</span>
+            </p>
+            <p>{company.address}</p>
+            <p>
+              <a className="break-all hover:text-[#111418] hover:underline" href={`mailto:${company.email}`}>
+                {company.email}
+              </a>
+            </p>
+          </div>
+          <a
+            href={KAKAO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#FEE500] px-4 text-[13px] font-bold text-[#191919] shadow-[0_6px_0_#e0c800,0_10px_20px_rgba(254,229,0,.28)] transition active:translate-y-[2px] active:shadow-[0_3px_0_#e0c800]"
+          >
+            카카오톡 채널 바로 문의
+          </a>
+          <p className="mt-3 break-keep text-[13px] leading-6 text-[#9AA1A5]">
             본사 공식몰(neorakr.com)과 별개로 운영되는 사업자 쇼핑몰입니다. 일반 쇼핑 고객에게 노출하지 않습니다.
           </p>
         </div>
