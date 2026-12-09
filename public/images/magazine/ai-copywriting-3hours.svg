@@ -66,7 +66,7 @@
 <ellipse cx="948" cy="1267.0" rx="63.0" ry="16.8" fill="#000" fill-opacity="0.28"/><circle cx="930" cy="1210" r="60" fill="url(#sph_ff8a3d)"/>
 <path d="M0 1500 L1080 1330 L1080 1390 L0 1560 Z" fill="#ff8a3d" fill-opacity="0.14"/>
 <path d="M0 420 L1080 300 L1080 316 L0 436 Z" fill="#63d2ff" fill-opacity="0.18"/>
-<g transform="translate(540 700) rotate(-6)">
+<g transform="translate(540 660) rotate(-6)">
 <rect x="-360" y="-360" width="720" height="720" rx="64" fill="#000" fill-opacity="0.35" filter="url(#soft)" transform="translate(24 46)"/>
 <rect x="-360" y="-360" width="720" height="720" rx="64" fill="url(#panel)" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
 <rect x="-360" y="-360" width="720" height="26" rx="13" fill="url(#bar)" fill-opacity="0.9"/>
@@ -84,9 +84,9 @@
 <line x1="0" y1="0" x2="125" y2="-217" stroke="#63d2ff" stroke-width="8" stroke-opacity="0.6"/>
 <circle cx="125.00000000000003" cy="-216.50635094610965" r="26" fill="url(#sph_63d2ff)"/>
 </g>
-<text x="540" y="1090" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="34" letter-spacing="10" fill="#ff8a3d" fill-opacity="0.95">BIZAITO NEWS · AI</text>
-<text x="540" y="1170" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="150" font-weight="800" letter-spacing="2" fill="#ffffff">AI COPY</text>
-<text x="540" y="1235" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="38" fill="#ffffff" fill-opacity="0.72">3 hours</text>
+<text x="540" y="1075" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="34" letter-spacing="10" fill="#ff8a3d" fill-opacity="0.95">BIZAITO NEWS · AI</text>
+<text x="540" y="1160" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="124" font-weight="800" letter-spacing="2" fill="#ffffff">AI COPY</text>
+<text x="540" y="1225" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="38" fill="#ffffff" fill-opacity="0.72">3 hours</text>
 <text x="64" y="110" font-family="Inter, Helvetica, Arial, sans-serif" font-size="30" letter-spacing="8" fill="#ffffff" fill-opacity="0.72">BIZAITO NEWS</text>
 <text x="1016" y="110" text-anchor="end" font-family="Inter, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="2" fill="#63d2ff">01</text>
 <rect x="64" y="1760" width="200" height="12" rx="6" fill="url(#bar)"/>
