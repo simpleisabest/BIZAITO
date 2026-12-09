@@ -158,7 +158,16 @@ export const magazineArticles2026G: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: simpleisabest@gmail.com",
+            text: "문의: asizio@naver.com",
+          },
+          {
+            type: "list",
+            items: [
+              "온라인 세일즈맨 365 — 프랜차이즈·청소·에어컨·전국 지점 전용몰 + 365일 자동 블로그·숏폼 (https://www.bizaito.com)",
+              "비자이토 스토어 — 실전 전자책·비즈니스 도구 (https://www.bizaito.com/store)",
+              "디비톡 — 매일 발행·DB 수집 (https://www.dbtalk.biz)",
+              "백링크시그널 — 검색·AI 인용 점검 (https://backlinksignal.com)",
+            ],
           },
         ],
       },
@@ -317,11 +326,20 @@ export const magazineArticles2026G: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: simpleisabest@gmail.com",
+            text: "문의: asizio@naver.com",
           },
           {
             type: "paragraph",
-            text: "문의: simpleisabest@gmail.com",
+            text: "문의: asizio@naver.com",
+          },
+          {
+            type: "list",
+            items: [
+              "온라인 세일즈맨 365 — 프랜차이즈·청소·에어컨·전국 지점 전용몰 + 365일 자동 블로그·숏폼 (https://www.bizaito.com)",
+              "비자이토 스토어 — 실전 전자책·비즈니스 도구 (https://www.bizaito.com/store)",
+              "NEOS TOOLS — 설치 없이 쓰는 문서 도구 (https://neostools.com)",
+              "FIX WORLD — 기기·프린터 문제 해결 (https://fixworld.app)",
+            ],
           },
         ],
       },
@@ -478,11 +496,20 @@ export const magazineArticles2026G: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: simpleisabest@gmail.com",
+            text: "문의: asizio@naver.com",
           },
           {
             type: "paragraph",
-            text: "문의: simpleisabest@gmail.com",
+            text: "문의: asizio@naver.com",
+          },
+          {
+            type: "list",
+            items: [
+              "온라인 세일즈맨 365 — 프랜차이즈·청소·에어컨·전국 지점 전용몰 + 365일 자동 블로그·숏폼 (https://www.bizaito.com)",
+              "비자이토 스토어 — 실전 전자책·비즈니스 도구 (https://www.bizaito.com/store)",
+              "디비톡 — 매일 발행·DB 수집 (https://www.dbtalk.biz)",
+              "쇼핑 비자이토 — 매장 상품 온라인 판매 (https://shopping.bizaito.com)",
+            ],
           },
         ],
       },
@@ -642,11 +669,20 @@ export const magazineArticles2026G: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: simpleisabest@gmail.com",
+            text: "문의: asizio@naver.com",
           },
           {
             type: "paragraph",
-            text: "문의: simpleisabest@gmail.com",
+            text: "문의: asizio@naver.com",
+          },
+          {
+            type: "list",
+            items: [
+              "온라인 세일즈맨 365 — 프랜차이즈·청소·에어컨·전국 지점 전용몰 + 365일 자동 블로그·숏폼 (https://www.bizaito.com)",
+              "비자이토 스토어 — 실전 전자책·비즈니스 도구 (https://www.bizaito.com/store)",
+              "지원금365 — 정부지원·공고 확인 (https://fund.bizaito.com)",
+              "인보이스툴 — 견적·세금계산서 (https://invoice.neostools.com)",
+            ],
           },
         ],
       },
@@ -803,11 +839,20 @@ export const magazineArticles2026G: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: simpleisabest@gmail.com",
+            text: "문의: asizio@naver.com",
           },
           {
             type: "paragraph",
-            text: "문의: simpleisabest@gmail.com",
+            text: "문의: asizio@naver.com",
+          },
+          {
+            type: "list",
+            items: [
+              "온라인 세일즈맨 365 — 프랜차이즈·청소·에어컨·전국 지점 전용몰 + 365일 자동 블로그·숏폼 (https://www.bizaito.com)",
+              "비자이토 스토어 — 실전 전자책·비즈니스 도구 (https://www.bizaito.com/store)",
+              "지원금365 — 난방비 지원 공고 (https://fund.bizaito.com)",
+              "오마이렌탈 — 가전 렌탈 비교 (https://rental.bizaito.com)",
+            ],
           },
         ],
       },
@@ -971,7 +1016,11 @@ export const magazineArticles2026G: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: simpleisabest@gmail.com",
+            text: "문의: asizio@naver.com",
+          },
+          {
+            type: "paragraph",
+            text: "함께 보면 좋은 곳 — 비자이토 스토어는 실전 전자책과 비즈니스 도구를 모아 두었고(https://www.bizaito.com/store), 지점 가전·청소장비는 오마이렌탈(https://rental.bizaito.com)에서 비교할 수 있습니다. 본사 지원 공고는 지원금365(https://fund.bizaito.com), 고객 응대 게임형 이벤트는 챌린지아(https://play.bizaito.com)를 참고하세요.",
           },
         ],
       },
