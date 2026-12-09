@@ -76,7 +76,7 @@ export function ArticleCard({ article, index }: { article: MagazineArticle; inde
 function DirectoryTabs({ activeCategory }: { activeCategory: MagazineCategoryId | null }) {
   return (
     <nav aria-label="매거진 디렉토리" className="mt-7">
-      <div className="flex gap-1.5 overflow-x-auto pb-1">
+      <div className="flex flex-wrap gap-1.5">
         <Link
           aria-current={activeCategory ? undefined : "page"}
           className={`inline-flex min-h-10 shrink-0 items-center rounded-full border px-4 text-[13px] font-bold ${
