@@ -211,7 +211,8 @@ test("디렉토리 화면 메타데이터는 canonical·설명·로봇 설정을
     const metadata = magazineDirectoryMetadata(category.id);
     assert.equal(metadata.alternates?.canonical, `/news/${category.id}`);
     assert.equal(metadata.robots?.index, true);
-    assert.ok(String(metadata.description).includes(category.description), `${category.id}: 설명 불일치`);
+    assert.ok(String(metadata.description).length >= 60, `${category.id}: 설명이 부족`);
+    assert.ok(!String(metadata.description).includes(`${category.description}. ${category.description}`), `${category.id}: 설명 중복`);
     assert.ok(String(metadata.title).includes(category.label));
     assert.equal(metadata.openGraph?.url, `/news/${category.id}`);
   }

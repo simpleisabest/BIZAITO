@@ -175,7 +175,7 @@ export function magazineDirectoryMetadata(id: MagazineCategoryId): Metadata {
   const category = findMagazineCategory(id);
   const canonical = magazineDirectoryPath(id);
   const title = `${category.label} — 비자이토 매거진`;
-  const description = `${category.description}. ${category.intro}`;
+  const description = category.metaDescription;
   return {
     title,
     description,
