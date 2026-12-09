@@ -282,7 +282,7 @@ export function NeoraSignupCta() {
   return (
     <section id="apply" className="bg-white px-5 pb-16 pt-8 sm:pb-20 sm:pt-10">
       <div className="mx-auto w-full max-w-3xl">
-        <h2 className="sr-only">전용몰 개설 신청서</h2>
+        <h2 className="sr-only">내 쇼핑몰 개설 신청서</h2>
 
         <form onSubmit={submit} className="space-y-4" noValidate>
           <label className="block">
