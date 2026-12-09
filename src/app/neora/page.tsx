@@ -94,7 +94,7 @@ const plans = [
     tag: "1년 한 번",
     title: "연간 선납",
     price: "330,000원",
-    note: "12개월을 10개월 가격으로 · 두 달 무료",
+    note: "12개월을 10개월 가격으로 계산했습니다",
     detail: "매달 내는 금액 × 10개월, 같은 혜택 그대로",
     badge: "두 달 무료",
   },
@@ -117,8 +117,6 @@ const ctaPrimary =
   "mx-auto flex min-h-[58px] w-2/3 max-w-[420px] items-center justify-center rounded-full bg-[#111418] px-6 text-center text-[18px] font-bold text-white shadow-[0_10px_24px_rgba(17,20,24,.18)] transition hover:bg-black active:translate-y-[2px] active:shadow-[0_4px_12px_rgba(17,20,24,.2)]";
 const ctaKakao =
   "mx-auto flex min-h-[58px] w-2/3 max-w-[420px] items-center justify-center rounded-full bg-[#FEE500] px-6 text-center text-[18px] font-bold text-[#191919] shadow-[0_8px_20px_rgba(254,229,0,.35)] transition hover:bg-[#F5DC00] active:translate-y-[2px]";
-const ctaGhost =
-  "mx-auto flex min-h-[58px] w-2/3 max-w-[420px] items-center justify-center rounded-full border-2 border-[#111418] bg-white px-6 text-center text-[17px] font-bold text-[#111418] transition hover:bg-[#F8FAFC] active:translate-y-[2px]";
 
 const kicker = "text-[15px] font-black tracking-[-.01em] text-[#0A6B5E]";
 const h2 = "mt-3 break-keep text-[32px] font-black leading-[1.16] tracking-[-.04em] text-[#111418] sm:text-[48px]";
@@ -170,15 +168,15 @@ export default function NeoraLandingPage() {
               69종 상품 · 30초 맞춤 진단 · 매일 자동으로 올라가는 블로그
             </p>
 
-            <div className="mt-8 flex flex-col gap-3">
-              <a href="#samples" className={ctaPrimary}>
+            <div className="mt-8 flex flex-col gap-3 sm:items-start">
+              <a href="#samples" className={`${ctaPrimary} sm:mx-0`}>
                 실제 화면 먼저 보기
               </a>
-              <a href={KAKAO_URL} target="_blank" rel="noopener noreferrer" className={ctaKakao}>
+              <a href={KAKAO_URL} target="_blank" rel="noopener noreferrer" className={`${ctaKakao} sm:mx-0`}>
                 카카오톡으로 물어보기
               </a>
             </div>
-            <p className="mt-3 break-keep text-center text-[15px] leading-6 text-[#8A979B]">
+            <p className="mt-3 break-keep text-center text-[15px] leading-6 text-[#8A979B] sm:text-left">
               결제하면 쇼핑몰이 즉시 열립니다.
             </p>
           </div>
@@ -298,7 +296,7 @@ export default function NeoraLandingPage() {
                   className={`border-t-2 border-[#111418] pt-5 ${index === 1 ? "sm:ml-10" : ""} ${index === 2 ? "sm:ml-20" : ""}`}
                 >
                   <div className="flex items-baseline gap-4">
-                    <span className="text-[26px] font-black tracking-[-.04em]" style={{ color: mint }}>
+                    <span className="text-[26px] font-black tracking-[-.04em]" style={{ color: "#0A6B5E" }}>
                       {step.no}
                     </span>
                     <div>
@@ -310,8 +308,8 @@ export default function NeoraLandingPage() {
               ))}
             </div>
 
-            <div className="mt-10 flex flex-col gap-3">
-              <a href="#apply" className={ctaPrimary}>
+            <div className="mt-10 flex flex-col gap-3 sm:items-start">
+              <a href="#apply" className={`${ctaPrimary} sm:mx-0`}>
                 내 쇼핑몰 만들기
               </a>
             </div>
@@ -336,11 +334,17 @@ export default function NeoraLandingPage() {
                   <div className="mt-2 space-y-1.5">
                     <p className="flex items-start gap-2 break-keep text-[17px] leading-7 text-[#8A979B]">
                       <span aria-hidden className="mt-[10px] block size-[7px] shrink-0 rounded-full bg-[#D7DDE2]" />
-                      <span>본사 링크에서 {row.before}</span>
+                      <span>
+                        <span className="mr-2 text-[14px] font-bold text-[#9AA1A5]">본사 링크</span>
+                        {row.before}
+                      </span>
                     </p>
                     <p className="flex items-start gap-2 break-keep text-[17px] font-bold leading-7 text-[#0A6B5E]">
                       <span aria-hidden className="mt-[9px] block size-[8px] shrink-0 rounded-full" style={{ background: mint }} />
-                      <span>내 쇼핑몰에서 {row.after}</span>
+                      <span>
+                        <span className="mr-2 text-[14px] font-bold text-[#0A6B5E]/70">내 쇼핑몰</span>
+                        {row.after}
+                      </span>
                     </p>
                   </div>
                 </div>
@@ -591,8 +595,8 @@ export default function NeoraLandingPage() {
               <a href={KAKAO_URL} target="_blank" rel="noopener noreferrer" className={ctaKakao}>
                 카카오톡 채널 바로 문의
               </a>
-              <a href="tel:01080407997" className={ctaGhost}>
-                도입·결제 상담 010-8040-7997
+              <a href="tel:01080407997" className="mt-1 break-keep text-center text-[17px] font-semibold text-[#5A6169] underline decoration-[#C9D2D8] underline-offset-4">
+                전화 상담 010-8040-7997
               </a>
             </div>
             <p className="mt-3 break-keep text-center text-[15px] leading-6 text-[#8A979B]">결제하면 쇼핑몰이 즉시 열립니다.</p>
@@ -605,10 +609,8 @@ export default function NeoraLandingPage() {
           <div className="space-y-0.5 break-keep text-[14px] leading-6 sm:text-[15px]">
             <p className="font-bold text-[#111418]">{company.legalName}</p>
             <p>대표 {company.representative}</p>
-            <p>
-              <span className="whitespace-nowrap">사업자등록번호 {company.businessNumber}</span> ·{" "}
-              <span className="whitespace-nowrap">통신판매업신고 {company.mailOrderNumber}</span>
-            </p>
+            <p className="whitespace-nowrap">사업자등록번호 {company.businessNumber}</p>
+            <p className="whitespace-nowrap">통신판매업신고 {company.mailOrderNumber}</p>
             <p>{company.address}</p>
             <p>
               <a className="break-all hover:text-[#111418] hover:underline" href={`mailto:${company.email}`}>
