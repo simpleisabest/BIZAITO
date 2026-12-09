@@ -36,12 +36,12 @@ const CSS = `
 .bzt-banner__hit{position:absolute;inset:0;z-index:1;display:block;color:inherit;text-decoration:none}
 .bzt-banner__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .bzt-banner__hit:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-.bzt-banner__inner{position:relative;z-index:2;pointer-events:none;display:flex;align-items:center;gap:8px;min-height:40px;max-width:1680px;margin-inline:auto;padding-block:5px;padding-inline:12px 40px}
-.bzt-banner__badge{flex:none;display:inline-flex;align-items:center;height:18px;padding-inline:6px;border-radius:5px;background:rgba(128,128,128,.22);background:color-mix(in srgb,currentColor 16%,transparent);font-size:10px;font-weight:800;letter-spacing:.06em}
+.bzt-banner__inner{color:inherit;position:relative;z-index:2;pointer-events:none;display:flex;align-items:center;gap:8px;min-height:40px;max-width:1680px;margin-inline:auto;padding-block:5px;padding-inline:12px 40px}
+.bzt-banner__badge{color:inherit;flex:none;display:inline-flex;align-items:center;height:18px;padding-inline:6px;border-radius:5px;background:rgba(128,128,128,.22);background:color-mix(in srgb,currentColor 16%,transparent);font-size:10px;font-weight:800;letter-spacing:.06em}
 .bzt-banner__text{display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0;flex:1 1 auto}
-.bzt-banner__title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:12.5px}
-.bzt-banner__sub{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;opacity:.82}
-.bzt-banner__cta{flex:none;display:none;align-items:center;gap:4px;font-weight:700;font-size:12px;white-space:nowrap;opacity:.95}
+.bzt-banner__title{color:inherit;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:12.5px}
+.bzt-banner__sub{color:inherit;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;opacity:.82}
+.bzt-banner__cta{color:inherit;flex:none;display:none;align-items:center;gap:4px;font-weight:700;font-size:12px;white-space:nowrap;opacity:.95}
 .bzt-banner__close{position:absolute;inset-inline-end:5px;top:50%;transform:translateY(-50%);z-index:3;display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:999px;background:transparent;color:inherit;opacity:.62;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
 .bzt-banner__close:hover,.bzt-banner__close:focus-visible{opacity:1;background:rgba(128,128,128,.24);background:color-mix(in srgb,currentColor 18%,transparent);outline:none}
 @media (min-width:768px){

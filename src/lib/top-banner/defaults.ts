@@ -147,20 +147,8 @@ export const defaultSlot: TopBannerSlot = {
   slot: TOP_BANNER_SLOT,
   enabled: true,
   rotationEnabled: true,
-  banner: {
-    id: "custom",
-    active: true,
-    badge: defaultBannerInput.badge,
-    title: defaultBannerInput.title,
-    subtitle: defaultBannerInput.subtitle,
-    ctaLabel: defaultBannerInput.ctaLabel,
-    href: defaultBannerInput.href,
-    bgColor: defaultBannerInput.bgColor,
-    textColor: defaultBannerInput.textColor,
-    sponsorType: defaultBannerInput.sponsorType,
-    startsAt: null,
-    endsAt: null,
-  },
+  // 기본값도 영어 화면용 문구를 함께 가진다(영어 사이트에 한국어가 새지 않게).
+  banner: { ...defaultRotation[0], id: "custom" },
   updatedAt: null,
   updatedBy: null,
 };
