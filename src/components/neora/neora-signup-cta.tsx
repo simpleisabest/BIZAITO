@@ -9,7 +9,7 @@ import { useState } from "react";
  *   - 초기 개설비 550,000원 (공급가 500,000 + VAT 50,000)
  *   - 블로그 요금제가 기본 관리비: 기본 33,000원 / 부스터 55,000원 / 파워 77,000원 (VAT 포함)
  *     세 요금제 모두 쇼핑몰 자동 발행 + 티스토리 원고 + 네이버 원고 3종을 똑같이 제공하고, 차이는 월 편수(30·90·150편)뿐이다 (2026-12-10 대표님 확정).
- *   - 쇼츠 옵션: 0 / 33,000 / 55,000 / 77,000원 (VAT 포함)
+ *   - 숏폼 옵션: 0 / 33,000 / 55,000 / 77,000원 (VAT 포함)
  *   - 연간 선납: 월 금액 × 10개월 (두 달 무료)
  *   - 니오라 추천 ID는 받지 않는다. 필요하면 나중에 스튜디오에서 입력한다.
  *
@@ -36,7 +36,7 @@ const blogPlans = [
 ] as const;
 
 const shortsPlans = [
-  { value: "", label: "쇼츠 없음" },
+  { value: "", label: "숏폼 없음" },
   { value: "3", label: "월 10편 · 33,000원" },
   { value: "5", label: "월 20편 · 55,000원" },
   { value: "7", label: "월 30편 · 77,000원" },
@@ -388,11 +388,22 @@ export function NeoraSignupCta() {
               <p className="mt-1 font-semibold text-[#14121A]">
                 기본 월 30편 / 부스터 월 90편 / 파워 월 150편
               </p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                <span className="rounded-full bg-white px-2.5 py-1 text-[13.5px] font-semibold text-[#4a5b60] ring-1 ring-[#E4DFF7]">
+                  내 쇼핑몰(/blog)에만 매일 자동
+                </span>
+                <span className="rounded-full bg-white px-2.5 py-1 text-[13.5px] font-semibold text-[#4a5b60] ring-1 ring-[#E4DFF7]">
+                  네이버 블로그·티스토리·구글 블로거는 직접 올리는 유입용
+                </span>
+                <span className="rounded-full bg-white px-2.5 py-1 text-[13.5px] font-semibold text-[#4a5b60] ring-1 ring-[#E4DFF7]">
+                  사업자·회차별 개별 제작 → 유사 문서 걱정 없음
+                </span>
+              </div>
             </div>
           </label>
 
           <label className="block">
-            <span className={label}>쇼츠 (선택)</span>
+            <span className={label}>숏폼 (선택)</span>
             <select value={form.shorts} onChange={(event) => update("shorts", event.target.value)} className={field}>
               {shortsPlans.map((plan) => (
                 <option key={plan.value} value={plan.value}>
@@ -400,6 +411,17 @@ export function NeoraSignupCta() {
                 </option>
               ))}
             </select>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              <span className="rounded-full bg-[#F6F3FF] px-2.5 py-1 text-[13.5px] font-semibold text-[#4a5b60] ring-1 ring-[#E4DFF7]">
+                자동 업로드 아님 · 완성 영상을 직접 올리는 유입 도구
+              </span>
+              <span className="rounded-full bg-[#F6F3FF] px-2.5 py-1 text-[13.5px] font-semibold text-[#4a5b60] ring-1 ring-[#E4DFF7]">
+                카톡 프로필·인스타 릴스·유튜브 쇼츠·틱톡·페이스북 릴스·네이버 클립·스레드
+              </span>
+              <span className="rounded-full bg-[#F6F3FF] px-2.5 py-1 text-[13.5px] font-semibold text-[#4a5b60] ring-1 ring-[#E4DFF7]">
+                사업자·날마다 다른 구성 → 유사 영상 걱정 없음
+              </span>
+            </div>
           </label>
 
           <fieldset>
