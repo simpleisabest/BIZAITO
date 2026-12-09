@@ -42,7 +42,7 @@ const shortsPlans = [
   { value: "7", label: "30편 · 77,000원" },
 ] as const;
 
-const ID_PATTERN = /^[a-z0-9](?:[a-z0-9-]{1,22})[a-z0-9]$/;
+const ID_PATTERN = /^[a-z0-9-]{3,63}$/;
 
 type FormState = {
   id: string;
@@ -89,11 +89,11 @@ function EyeIcon({ open }: { open: boolean }) {
 }
 
 const bigButton =
-  "inline-flex min-h-[56px] items-center justify-center rounded-2xl bg-[#111418] px-6 text-[18px] font-bold text-white shadow-[0_10px_24px_rgba(17,20,24,.22)] transition hover:bg-black active:translate-y-[2px] active:shadow-[0_4px_12px_rgba(17,20,24,.24)]";
+  "inline-flex min-h-[56px] items-center justify-center rounded-full bg-[#111418] px-6 text-[18px] font-bold text-white shadow-[0_10px_24px_rgba(17,20,24,.22)] transition hover:bg-black active:translate-y-[2px] active:shadow-[0_4px_12px_rgba(17,20,24,.24)]";
 const whiteButton =
   "inline-flex min-h-[56px] items-center justify-center rounded-2xl border-2 border-[#111418] bg-white px-5 text-[17px] font-bold text-[#111418] transition hover:bg-[#F5F7F6] active:translate-y-[2px]";
 const kakaoButton =
-  "inline-flex min-h-[56px] items-center justify-center rounded-2xl bg-[#FEE500] px-5 text-[17px] font-bold text-[#191919] shadow-[0_6px_0_#e0c800] transition active:translate-y-[2px]";
+  "inline-flex min-h-[56px] items-center justify-center rounded-full bg-[#FEE500] px-5 text-[17px] font-bold text-[#191919] shadow-[0_6px_0_#e0c800] transition active:translate-y-[2px]";
 const field =
   "mt-2 min-h-[56px] w-full rounded-2xl border-2 border-[#E1EAE7] bg-white px-4 text-[17px] font-medium text-[#111418] outline-none transition focus:border-[#2ED3BE] focus:ring-4 focus:ring-[#2ED3BE]/20";
 const label = "block text-[16px] font-bold text-[#111418]";
@@ -117,11 +117,11 @@ export function NeoraSignupCta() {
   }
 
   function clientError(): string | null {
-    if (!ID_PATTERN.test(form.id)) return "아이디는 영문 소문자·숫자·하이픈 3~24자입니다. (처음과 끝은 영문/숫자)";
+    if (!ID_PATTERN.test(form.id)) return "아이디는 3자 이상 영문 소문자·숫자로 입력해 주세요.";
     if (form.name.trim().length < 2) return "성명을 2자 이상 적어 주세요.";
     if (form.phone.replace(/[^0-9]/g, "").length < 9) return "전화번호를 정확히 적어 주세요.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email)) return "이메일 주소를 확인해 주세요.";
-    if (form.secret.length < 8 && !/^\d{4}$/.test(form.secret)) return "비밀번호는 8자 이상이거나 숫자 4자리입니다.";
+    if (form.secret.length < 4) return "비밀번호는 4자리 이상으로 정해 주세요.";
     if (form.secret !== form.secretConfirm) return "비밀번호가 서로 다릅니다. 한 번 더 확인해 주세요.";
     return null;
   }
@@ -265,9 +265,11 @@ export function NeoraSignupCta() {
               </div>
             </div>
 
-            <a href={STUDIO_URL} className={`${bigButton} mt-4 w-full`}>
-              만든 아이디로 스튜디오 로그인
-            </a>
+            <div className="mt-4 flex justify-center">
+              <a href={STUDIO_URL} className={`${bigButton} w-2/3`}>
+                만든 아이디로 스튜디오 로그인
+              </a>
+            </div>
             <p className="mt-3 break-keep text-[15px] leading-7 text-[#6b7a7f]">
               비밀번호는 이 화면에 저장되지 않습니다. 따로 적어 두세요. 문의 {PHONE_DISPLAY}
             </p>
@@ -296,7 +298,7 @@ export function NeoraSignupCta() {
               <span className="shrink-0 rounded-2xl bg-[#F5FFFC] px-3 py-3.5 text-[15px] font-bold text-[#0A6B5E]">.bizaito.com</span>
             </div>
             <span className="mt-1.5 block text-[15px] text-[#8a979b]">
-              {form.id ? `${form.id}.bizaito.com 으로 열립니다.` : "영문 소문자·숫자 3~24자"}
+              {form.id ? `${form.id}.bizaito.com 으로 열립니다.` : "영문 소문자·숫자 3자 이상"}
             </span>
           </label>
 
@@ -319,7 +321,7 @@ export function NeoraSignupCta() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="block">
               <label className="block" htmlFor="neora-secret">
-                <span className={label}>비밀번호 (8자 이상 또는 숫자 4자리)</span>
+                <span className={label}>비밀번호 (4자리 이상)</span>
               </label>
               <div className="relative">
                 <input
@@ -452,21 +454,23 @@ export function NeoraSignupCta() {
             <div role="alert" className="rounded-2xl bg-[#FFF9EC] p-4">
               <p className="break-keep text-[16px] font-semibold leading-7 text-[#8a6a1f]">{result.message}</p>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                <a href={STUDIO_URL} target="_blank" rel="noopener noreferrer" className={`${bigButton} min-h-[52px] text-[16px]`}>
+                <a href={STUDIO_URL} target="_blank" rel="noopener noreferrer" className={`${bigButton} mx-auto min-h-[52px] w-2/3 text-[16px] sm:w-full`}>
                   스튜디오에서 가입
                 </a>
-                <a href={KAKAO_URL} target="_blank" rel="noopener noreferrer" className={`${kakaoButton} min-h-[52px] text-[16px]`}>
+                <a href={KAKAO_URL} target="_blank" rel="noopener noreferrer" className={`${kakaoButton} mx-auto min-h-[52px] w-2/3 text-[16px] sm:w-full`}>
                   카카오톡 채널 바로 문의
                 </a>
               </div>
             </div>
           ) : null}
 
-          <button type="submit" disabled={sending} className={`${bigButton} w-full text-[19px] disabled:opacity-70`}>
-            {sending ? "가입 중입니다…" : "가입하고 결제하기"}
-          </button>
+          <div className="flex justify-center">
+            <button type="submit" disabled={sending} className={`${bigButton} w-2/3 text-[19px] disabled:opacity-70`}>
+              {sending ? "가입 중입니다…" : "가입하고 결제하기"}
+            </button>
+          </div>
           <p className="break-keep text-center text-[15px] leading-7 text-[#6b7a7f]">
-            가입하면 쇼핑몰이 바로 열리고, 이어서 결제 화면으로 넘어갑니다.
+            결제하면 쇼핑몰이 즉시 열립니다.
           </p>
         </form>
       </div>
