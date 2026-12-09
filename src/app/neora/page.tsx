@@ -38,10 +38,10 @@ const SHORTS_SAMPLE_URL = "/media/neora-shorts-v3-sample.mp4";
 const SHOP_ADDRESS = "yourname.bizaito.com";
 
 const stats = [
-  { value: "69", unit: "종", label: "니오라 셀렉션" },
+  { value: "69", unit: "종", label: "니오라 라인업" },
   { value: "4", unit: "개", label: "카테고리" },
   { value: "30", unit: "초", label: "맞춤 진단" },
-  { value: "30", unit: "편", label: "월 숏폼" },
+  { value: "30", unit: "편", label: "월 블로그 자동 포스팅" },
 ] as const;
 
 /** 숫자 밴드 — 네 개 숫자에 서로 다른 선명한 그라데이션을 입힌다. */
@@ -61,20 +61,20 @@ const studioTones = [
 
 const selections = [
   {
+    en: "WELLNESS · HEALTH",
+    ko: "건강기능식품 · 웰니스",
+    note: "유스팩터 · 메모리 포뮬러 · 니오라핏",
+    from: "43,000원부터",
+    image: "/media/neora/select/wellness.webp",
+    alt: "니오라 건강기능식품",
+  },
+  {
     en: "SKINCARE",
     ko: "스킨케어",
     note: "세럼 · 크림 · 클렌징 · 선케어",
     from: "44,000원부터",
     image: "/media/neora/select/skincare.webp",
     alt: "니오라 스킨케어 제품",
-  },
-  {
-    en: "WELLNESS",
-    ko: "웰니스",
-    note: "타블렛 · 파우더 · 티",
-    from: "43,000원부터",
-    image: "/media/neora/select/wellness.webp",
-    alt: "니오라 웰니스 제품",
   },
   {
     en: "PERSONAL CARE",
@@ -168,8 +168,6 @@ const accent = "#6D4AFF";
 
 const ctaPrimary =
   "mx-auto flex min-h-[60px] w-2/3 max-w-[420px] items-center justify-center rounded-full bg-[#14121A] px-6 text-center text-[19px] font-bold text-white shadow-[0_12px_26px_rgba(20,18,26,.18)] transition hover:bg-black active:translate-y-[2px] active:shadow-[0_4px_12px_rgba(20,18,26,.2)] sm:mx-auto sm:w-auto sm:min-w-[240px]";
-const ctaGhost =
-  "mx-auto flex min-h-[56px] w-2/3 max-w-[420px] items-center justify-center rounded-full border border-[#DCD7CF] bg-white px-6 text-center text-[17px] font-bold text-[#14121A] transition hover:border-[#14121A] hover:bg-[#FAF9F7] active:translate-y-[1px] sm:mx-auto sm:w-auto sm:min-w-[220px]";
 const kicker =
   "text-center text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6D4AFF] sm:text-[12px] sm:tracking-[0.36em]";
 /** 랜딩 전용 섹션 타이틀 — 사업자용 세일즈 랜딩이라 크게·가운데·대담하게. */
@@ -233,30 +231,19 @@ export default function NeoraLandingPage() {
           />
           <div className="relative mx-auto w-full max-w-6xl px-5 pt-12 sm:pt-16 lg:pt-20">
             <p className={kicker}>
-              NEORA <span className="mx-1.5 text-[#C9C3B8]">·</span> BEAUTY &amp; WELLNESS
+              NEORA <span className="mx-1.5 text-[#C9C3B8]">·</span> HEALTH &amp; WELLNESS
             </p>
 
             <h1 className="mt-6 break-keep text-center text-[42px] font-extrabold leading-[1.05] tracking-[-.055em] text-[#14121A] sm:text-[74px] lg:text-[82px]">
-              좋은 뷰티에,
+              매일 챙기는 건강에,
               <br />
               <span className={gradText}>내 이름</span>을 더합니다
             </h1>
 
-            <p className="mx-auto mt-7 max-w-[26ch] break-keep text-center text-[19px] font-semibold leading-[1.6] tracking-[-.02em] text-[#14121A] sm:max-w-[34ch] sm:text-[24px]">
-              니오라 정품 69종을 내 이름의 쇼핑몰로.
-              <br className="hidden sm:block" /> 30초 진단까지, 오늘 바로.
-            </p>
-
-            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <a href="#apply" className={ctaPrimary}>
-                내 쇼핑몰 열기
-              </a>
-              <a href="#samples" className={ctaGhost}>
-                실제 화면 보기
-              </a>
-            </div>
-            <p className="mt-4 break-keep text-center text-[15px] leading-6 text-[#8B8F99]">
-              아이디만 정하면 오늘 바로 열립니다 · 초기 개설비 550,000원 (부가세 포함)
+            <p className="mx-auto mt-7 max-w-[28ch] break-keep text-center text-[19px] font-semibold leading-[1.65] tracking-[-.02em] text-[#5F6470] sm:max-w-[40ch] sm:text-[23px]">
+              니오라의 중심은 <strong className="font-bold text-[#14121A]">건강기능식품과 웰니스</strong>입니다.
+              매일의 루틴을 채우는 제품을 내 이름으로 소개하고, 스킨케어와 리빙은 손님이 먼저 찾아오는
+              입구가 됩니다.
             </p>
           </div>
 
@@ -315,21 +302,24 @@ export default function NeoraLandingPage() {
             <div className="text-center">
               <p className={kicker}>THE BRAND</p>
               <h2 className={h2}>
-                피부와 생활을
+                매일의 건강을
                 <br />
-                <span className={gradText}>함께 보는 브랜드</span>
+                <span className={gradText}>먼저 보는 브랜드</span>
               </h2>
               <div className="mx-auto mt-6 max-w-[34ch] space-y-3 sm:max-w-[46ch]">
-                <p className={body}>스킨케어 · 웰니스 · 퍼스널케어 · 헬스&amp;리빙, 네 가지로 일상의 아름다움을 제안합니다.</p>
                 <p className={body}>
-                  본사 공식몰의 상품과 가격 그대로, <strong className="font-bold text-[#14121A]">내 이름의 쇼핑몰</strong>에서 소개합니다.
+                  유스팩터 · 메모리 포뮬러 · 니오라핏처럼 매일 챙기는 건강기능식품이 니오라의 중심입니다.
+                </p>
+                <p className={body}>
+                  스킨케어와 리빙은 손님이 가게를 처음 찾아오게 하는 입구. 건강 루틴으로 이어지도록
+                  진열합니다.
                 </p>
               </div>
               <ul className="mt-8 flex flex-wrap justify-center gap-2">
                 {[
-                  { text: "본사 정품 그대로", tone: "border-[#DDD1FE] bg-[#F5F0FF] text-[#5B34D6]" },
-                  { text: "공식몰과 같은 가격", tone: "border-[#BFE0FE] bg-[#EAF4FF] text-[#1D6FB8]" },
-                  { text: "4개 카테고리 69종", tone: "border-[#F8CFE2] bg-[#FDF2F8] text-[#B0607F]" },
+                  { text: "건강기능식품 중심", tone: "border-[#DDD1FE] bg-[#F5F0FF] text-[#5B34D6]" },
+                  { text: "뷰티·리빙은 유입 통로", tone: "border-[#BFE0FE] bg-[#EAF4FF] text-[#1D6FB8]" },
+                  { text: "본사 정품 그대로", tone: "border-[#F8CFE2] bg-[#FDF2F8] text-[#B0607F]" },
                 ].map((tag) => (
                   <li
                     key={tag.text}
@@ -381,7 +371,7 @@ export default function NeoraLandingPage() {
             <h2 className={h2}>
               오늘의 <span className={gradText}>셀렉션</span>
             </h2>
-            <p className={sectionLead}>매일 쓰는 것부터, 선물하고 싶은 것까지.</p>
+            <p className={sectionLead}>매일의 건강 루틴부터, 함께 쓰는 생활까지.</p>
 
             <div className="mt-9 grid grid-cols-2 gap-x-3 gap-y-8 sm:mt-12 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4">
               {selections.map((item) => (
@@ -407,8 +397,111 @@ export default function NeoraLandingPage() {
               ))}
             </div>
             <p className="mt-8 break-keep text-center text-[14px] leading-6 text-[#8B8F99]">
-              단품 53종 · 렌탈 16종, 합계 69종 · 가격은 본사 공식몰 소비자가 기준
+              건강기능식품을 중심으로 뷰티·리빙까지 69종 · 가격은 본사 공식몰 소비자가 기준
             </p>
+          </div>
+        </section>
+
+        {/* ───────── 30초 진단 ───────── */}
+        <section className={`${hairlines} bg-[#FAF9F7] py-16 sm:py-20`}>
+          <div className="mx-auto w-full max-w-6xl px-5">
+            <div className="text-center">
+              <p className={kicker}>30-SECOND DIAGNOSIS</p>
+              <h2 className={h2}>
+                설명은 <span className={gradText}>30초 진단</span>이 대신합니다
+              </h2>
+            </div>
+            <div className="mt-9 grid gap-6 sm:grid-cols-3 sm:gap-8">
+              {diagnosisSteps.map((step, index) => (
+                <div key={step.no} className="border-t-2 border-[#E4DFD6] pt-5 text-center sm:text-center">
+                  <p className={`bg-clip-text text-[15px] font-extrabold tracking-[0.14em] text-transparent ${studioTones[index % studioTones.length]}`}>{step.no}</p>
+                  <p className="mt-2 break-keep text-[20px] font-bold tracking-[-.02em] text-[#14121A] sm:text-[22px]">
+                    {step.title}
+                  </p>
+                  <p className="mt-2 break-keep text-[15.5px] leading-[1.8] text-[#5F6470]">{step.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ───────── 브랜드 스튜디오 ───────── */}
+        <section className={`${hairlines} bg-white py-16 sm:py-24`}>
+          <div className="mx-auto w-full max-w-6xl px-5">
+            <p className={kicker}>BRAND STUDIO</p>
+            <h2 className={h2}>
+              <span className={gradText}>나만의 스튜디오</span>가
+              <br className="hidden sm:block" /> 함께합니다
+            </h2>
+            <p className={sectionLead}>주소, 상품 소개, 매일의 글까지. 챙길 일은 줄였습니다.</p>
+
+            <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-3 sm:gap-6">
+              {studioSteps.map((step, index) => (
+                <div key={step.no} className="rounded-[22px] border border-[#EFECE7] bg-white p-6 sm:p-7">
+                  <p className={`bg-clip-text text-[30px] font-extrabold leading-none tracking-[-.05em] text-transparent ${studioTones[index % studioTones.length]}`}>
+                    {step.no}
+                  </p>
+                  <p className="mt-4 break-keep text-[19px] font-bold tracking-[-.03em] text-[#14121A]">{step.title}</p>
+                  <p className="mt-2 break-keep text-[15.5px] leading-[1.85] text-[#5F6470]">{step.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ───────── 콘텐츠 ───────── */}
+        <section className={`${hairlines} bg-white py-16 sm:py-24`}>
+          <div className="mx-auto w-full max-w-6xl px-5">
+            <p className={kicker}>BLOG &amp; SHORT-FORM</p>
+            <h2 className={h2}>
+              <span className={gradText}>매일의 콘텐츠</span>가
+              <br className="hidden sm:block" /> 가게를 채웁니다
+            </h2>
+            <p className={sectionLead}>매달 블로그 30편은 기본. 숏폼은 필요한 만큼.</p>
+
+            <div className="mt-10 grid gap-8 sm:mt-14 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:gap-12">
+              <div className="flex justify-center lg:justify-start">
+                <div className="w-full max-w-[320px] rounded-[36px] border-[6px] border-[#F0EDE8] bg-white p-1 shadow-[0_24px_50px_rgba(20,18,26,.09)]">
+                  <div className="overflow-hidden rounded-[28px] bg-black">
+                    <video
+                      className="aspect-[9/16] max-h-[74vh] w-full bg-black object-cover"
+                      src={SHORTS_SAMPLE_URL}
+                      poster="/media/neora-shorts-poster.jpg"
+                      controls
+                      playsInline
+                      preload="metadata"
+                      aria-label="숏폼 샘플 영상"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div className="space-y-7">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B8F99]">BLOG · 매일</p>
+                  <p className="mt-2 break-keep text-[19px] font-bold tracking-[-.02em] text-[#14121A] sm:text-[21px]">
+                    내 쇼핑몰에는 자동 발행, 티스토리와 네이버에는 복사해 붙이는 원고가 도착합니다.
+                  </p>
+                  <p className="mt-2 break-keep text-[15.5px] leading-[1.85] text-[#5F6470]">
+                    세 요금제 모두 쇼핑몰 자동 + 티스토리·네이버 원고 3종을 똑같이 드립니다. 차이는 월
+                    편수뿐입니다.
+                  </p>
+                  <ul className="mt-3 space-y-1.5 break-keep text-[14px] leading-6 text-[#6B7280]">
+                    <li>· 내 쇼핑몰(/blog)에만 매일 자동 발행 · 네이버 블로그·티스토리·구글 블로거는 직접 올리는 유입용</li>
+                    <li>· 사업자·회차별 개별 제작 → 유사 문서 걱정 없음</li>
+                  </ul>
+                </div>
+                <div className="border-t border-[#EFECE7] pt-6">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B8F99]">SHORT-FORM · 매달</p>
+                  <p className="mt-2 break-keep text-[19px] font-bold tracking-[-.02em] text-[#14121A] sm:text-[21px]">
+                    매번 새로 찍지 않습니다. 본사 재료로 사장님 몫을 다시 조립해 드립니다.
+                  </p>
+                  <ul className="mt-3 space-y-1.5 break-keep text-[14px] leading-6 text-[#6B7280]">
+                    <li>· 자동 업로드 아님 · 카톡 프로필·인스타·유튜브 쇼츠·틱톡·페이스북 릴스·네이버 클립·스레드에 직접</li>
+                    <li>· 사업자·날마다 다른 구성 → 유사 영상 걱정 없음</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -484,115 +577,6 @@ export default function NeoraLandingPage() {
             <div className="mt-8 flex items-center justify-center gap-2 text-[14px] text-[#6B7280]">
               <span className="size-1.5 rounded-full" style={{ background: accent }} aria-hidden />
               <span>방금 본 화면의 주소만 바뀝니다 · {SHOP_ADDRESS}</span>
-            </div>
-          </div>
-        </section>
-
-        {/* ───────── 30초 진단 ───────── */}
-        <section className={`${hairlines} bg-[#FAF9F7] py-16 sm:py-20`}>
-          <div className="mx-auto w-full max-w-6xl px-5">
-            <div className="text-center">
-              <p className={kicker}>30-SECOND DIAGNOSIS</p>
-              <h2 className={h2}>
-                설명은 <span className={gradText}>30초 진단</span>이 대신합니다
-              </h2>
-            </div>
-            <div className="mt-9 grid gap-6 sm:grid-cols-3 sm:gap-8">
-              {diagnosisSteps.map((step, index) => (
-                <div key={step.no} className="border-t-2 border-[#E4DFD6] pt-5 text-center sm:text-center">
-                  <p className={`bg-clip-text text-[15px] font-extrabold tracking-[0.14em] text-transparent ${studioTones[index % studioTones.length]}`}>{step.no}</p>
-                  <p className="mt-2 break-keep text-[20px] font-bold tracking-[-.02em] text-[#14121A] sm:text-[22px]">
-                    {step.title}
-                  </p>
-                  <p className="mt-2 break-keep text-[15.5px] leading-[1.8] text-[#5F6470]">{step.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ───────── 브랜드 스튜디오 ───────── */}
-        <section className={`${hairlines} bg-white py-16 sm:py-24`}>
-          <div className="mx-auto w-full max-w-6xl px-5">
-            <p className={kicker}>BRAND STUDIO</p>
-            <h2 className={h2}>
-              <span className={gradText}>나만의 스튜디오</span>가
-              <br className="hidden sm:block" /> 함께합니다
-            </h2>
-            <p className={sectionLead}>주소, 상품 소개, 매일의 글까지. 챙길 일은 줄였습니다.</p>
-
-            <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-3 sm:gap-6">
-              {studioSteps.map((step, index) => (
-                <div key={step.no} className="rounded-[22px] border border-[#EFECE7] bg-white p-6 sm:p-7">
-                  <p className={`bg-clip-text text-[30px] font-extrabold leading-none tracking-[-.05em] text-transparent ${studioTones[index % studioTones.length]}`}>
-                    {step.no}
-                  </p>
-                  <p className="mt-4 break-keep text-[19px] font-bold tracking-[-.03em] text-[#14121A]">{step.title}</p>
-                  <p className="mt-2 break-keep text-[15.5px] leading-[1.85] text-[#5F6470]">{step.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ───────── 콘텐츠 ───────── */}
-        <section className={`${hairlines} bg-white py-16 sm:py-24`}>
-          <div className="mx-auto w-full max-w-6xl px-5">
-            <p className={kicker}>BLOG &amp; SHORT-FORM</p>
-            <h2 className={h2}>
-              <span className={gradText}>매일의 콘텐츠</span>가
-              <br className="hidden sm:block" /> 가게를 채웁니다
-            </h2>
-            <p className={sectionLead}>매달 글 30편, 숏폼 30편. 오늘 올릴 것이 늘 준비되어 있습니다.</p>
-
-            <div className="mt-10 grid gap-8 sm:mt-14 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:gap-12">
-              <div className="flex justify-center lg:justify-start">
-                <div className="w-full max-w-[320px] rounded-[36px] border-[6px] border-[#F0EDE8] bg-white p-1 shadow-[0_24px_50px_rgba(20,18,26,.09)]">
-                  <div className="overflow-hidden rounded-[28px] bg-black">
-                    <video
-                      className="aspect-[9/16] max-h-[74vh] w-full bg-black object-cover"
-                      src={SHORTS_SAMPLE_URL}
-                      poster="/media/neora-shorts-poster.jpg"
-                      controls
-                      playsInline
-                      preload="metadata"
-                      aria-label="숏폼 샘플 영상"
-                    />
-                  </div>
-                </div>
-              </div>
-              <div className="space-y-7">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B8F99]">BLOG · 매일</p>
-                  <p className="mt-2 break-keep text-[19px] font-bold tracking-[-.02em] text-[#14121A] sm:text-[21px]">
-                    내 쇼핑몰에는 자동 발행, 티스토리와 네이버에는 복사해 붙이는 원고가 도착합니다.
-                  </p>
-                  <p className="mt-2 break-keep text-[15.5px] leading-[1.85] text-[#5F6470]">
-                    세 요금제 모두 쇼핑몰 자동 + 티스토리·네이버 원고 3종을 똑같이 드립니다. 차이는 월
-                    편수뿐입니다.
-                  </p>
-                  <p className="mt-2 text-[14.5px] font-semibold text-[#14121A]">
-                    월 30편 33,000원 · 90편 55,000원 · 150편 77,000원
-                  </p>
-                  <ul className="mt-3 space-y-1.5 break-keep text-[14px] leading-6 text-[#6B7280]">
-                    <li>· 내 쇼핑몰(/blog)에만 매일 자동 발행 · 네이버 블로그·티스토리·구글 블로거는 직접 올리는 유입용</li>
-                    <li>· 사업자·회차별 개별 제작 → 유사 문서 걱정 없음</li>
-                  </ul>
-                </div>
-                <div className="border-t border-[#EFECE7] pt-6">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B8F99]">SHORT-FORM · 매달</p>
-                  <p className="mt-2 break-keep text-[19px] font-bold tracking-[-.02em] text-[#14121A] sm:text-[21px]">
-                    매번 새로 찍지 않습니다. 본사 재료로 사장님 몫을 다시 조립해 드립니다.
-                  </p>
-                  <p className="mt-2 text-[14.5px] font-semibold text-[#14121A]">
-                    월 10편 33,000원 · 20편 55,000원 · 30편 77,000원
-                  </p>
-                  <ul className="mt-3 space-y-1.5 break-keep text-[14px] leading-6 text-[#6B7280]">
-                    <li>· 자동 업로드 아님 · 카톡 프로필·인스타·유튜브 쇼츠·틱톡·페이스북 릴스·네이버 클립·스레드에 직접</li>
-                    <li>· 사업자·날마다 다른 구성 → 유사 영상 걱정 없음</li>
-                  </ul>
-                </div>
-              </div>
             </div>
           </div>
         </section>
