@@ -11,6 +11,7 @@ import { useCallback, useEffect, useState } from "react";
  * - 닫으면 그 탭 세션 동안 다시 뜨지 않는다(sessionStorage).
  * - 클릭하면 새 탭으로 이동한다. 외부 유료 스폰서는 `rel="sponsored"`를 붙인다.
  * - 스타일은 인라인 CSS 한 벌로 끝낸다. 사이트마다 다른 Tailwind 설정에 기대지 않는다.
+ * - 화면 언어는 <html lang>을 따른다. 한국어 페이지만 한국어, 나머지는 영어 문구.
  */
 
 const ENDPOINT = "https://www.bizaito.com/api/top-banner";
@@ -44,7 +45,7 @@ const CSS = `
 .bzt-banner__close:hover,.bzt-banner__close:focus-visible{opacity:1;background:rgba(128,128,128,.24);background:color-mix(in srgb,currentColor 18%,transparent);outline:none}
 @media (min-width:768px){
 .bzt-banner__inner{min-height:36px;gap:10px;padding-block:4px;padding-inline:16px 42px}
-.bzt-banner__text{flex-direction:row;align-items:baseline;gap:6px}
+.bzt-banner__text{flex-direction:row;align-items:baseline;justify-content:flex-start;gap:6px}
 .bzt-banner__title{font-size:13px}
 .bzt-banner__sub{font-size:12px}
 .bzt-banner__sub::before{content:"·";margin-inline-end:6px;opacity:.6}
@@ -67,8 +68,14 @@ export function TopBanner({ lang = "ko" }: { lang?: string } = {}) {
 
   useEffect(() => {
     const controller = new AbortController();
-    const url = `${ENDPOINT}?lang=${encodeURIComponent(lang)}`;
-    fetch(url, { signal: controller.signal, credentials: "omit", cache: "no-store" })
+    const documentLang = typeof document === "undefined" ? "" : document.documentElement.lang;
+    const screenLang = (documentLang || lang).toLowerCase();
+    const query = screenLang.startsWith("ko") ? "ko" : "en";
+    fetch(`${ENDPOINT}?lang=${encodeURIComponent(query)}`, {
+      signal: controller.signal,
+      credentials: "omit",
+      cache: "no-store",
+    })
       .then((response) => (response.ok ? response.json() : null))
       .then((data: unknown) => {
         if (!data || typeof data !== "object") return;
@@ -115,11 +122,7 @@ export function TopBanner({ lang = "ko" }: { lang?: string } = {}) {
   const color = banner.textColor || "#FFFFFF";
 
   return (
-    <aside
-      className="bzt-banner"
-      data-top-banner={banner.id}
-      style={{ background, color }}
-    >
+    <aside className="bzt-banner" data-top-banner={banner.id} style={{ background, color }}>
       <a
         className="bzt-banner__hit"
         href={banner.href}
