@@ -21,6 +21,11 @@ export function RouteAwareShell({
   assistant,
 }: RouteAwareShellProps) {
   const pathname = usePathname();
+  // /en · /ja 처럼 첫 칸이 2자리 언어 코드면 그 언어로 배너를 띄운다.
+  // (/news·/store 같은 일반 경로는 한국어로 본다.)
+  const firstSegment = pathname.split("/")[1] ?? "";
+  const bannerLang = /^[a-z]{2}(-[A-Za-z]{2})?$/.test(firstSegment) ? firstSegment : "ko";
+
   const isProtectedAdminRoute =
     pathname === "/command" ||
     pathname.startsWith("/command/") ||
@@ -84,7 +89,7 @@ export function RouteAwareShell({
   return (
     <>
       {/* 전 사이트 통합 상단 배너. 관리·결제·니오라 화면은 위에서 일찍 빠지므로 붙지 않는다. */}
-      {isCheckoutRoute ? null : <TopBanner />}
+      {isCheckoutRoute ? null : <TopBanner lang={bannerLang} />}
       {header}
       {search}
       <main className="flex min-w-0 w-full flex-1 flex-col">{children}</main>

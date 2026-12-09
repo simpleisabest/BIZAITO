@@ -177,3 +177,12 @@ test("기본 슬롯은 켜져 있고 니오라 전용몰을 가리킨다", () =>
   assert.equal(defaultSlot.rotationEnabled, true);
   assert.equal(defaultSlot.banner.href, "https://www.bizaito.com/neora");
 });
+
+test("기본 슬롯도 영어 화면에서는 영어 문구로 내려간다", () => {
+  const en = resolveBanner(defaultSlot, defaultRotation, new Date("2026-12-09T12:00:00+09:00"), "en");
+  assert.ok(en.active);
+  assert.match(en.active.title, /[A-Za-z]/);
+  assert.notEqual(en.active.title, defaultSlot.banner.title);
+  const ko = resolveBanner(defaultSlot, defaultRotation, new Date("2026-12-09T12:00:00+09:00"), "ko");
+  assert.equal(ko.active?.title, defaultSlot.banner.title);
+});
