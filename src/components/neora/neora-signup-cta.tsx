@@ -6,8 +6,8 @@ import { useState } from "react";
  * 원스톱 전용몰 개설 신청 — 사업자 스튜디오 계정 등록 → 즉시 오픈 결제 → 스튜디오 로그인.
  *
  * 결제 구조 (2026-12-08 대표님 확정)
- *   - 초기 개설비 550,000원 (공급가 500,000 + VAT 50,000)
- *   - 블로그 요금제가 기본 관리비: 기본 33,000원 / 부스터 55,000원 / 파워 77,000원 (VAT 포함)
+ *   - 라이프타임 제작비 550,000원 (공급가 500,000 + VAT 50,000) — 1회 결제
+ *   - 블로그 요금제가 기본 월 유지비: 기본 33,000원 / 부스터 55,000원 / 파워 77,000원 (VAT 포함)
  *     세 요금제 모두 쇼핑몰 자동 발행 + 티스토리 원고 + 네이버 원고 3종을 똑같이 제공하고, 차이는 월 편수(30·90·150편)뿐이다 (2026-12-10 대표님 확정).
  *   - 숏폼 옵션: 0 / 33,000 / 55,000 / 77,000원 (VAT 포함)
  *   - 연간 선납: 월 금액 × 10개월 (두 달 무료)
@@ -227,7 +227,7 @@ export function NeoraSignupCta() {
             <div className="mt-3 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 ring-1 ring-[#EFECE7]">
                 <div>
-                  <p className="text-[17px] font-bold">① 초기 개설비</p>
+                  <p className="text-[17px] font-bold">① 라이프타임 제작비</p>
                   <p className="text-[15px] text-[#6b7a7f]">550,000원 (부가세 포함)</p>
                 </div>
                 <a href={PROVISION_URL} className={`${bigButton} min-h-[52px] px-4 text-[16px]`}>
@@ -236,7 +236,7 @@ export function NeoraSignupCta() {
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 ring-1 ring-[#EFECE7]">
                 <div>
-                  <p className="text-[17px] font-bold">② {form.plan === "monthly" ? "이번 달 관리비" : "1년 관리비"}</p>
+                  <p className="text-[17px] font-bold">② {form.plan === "monthly" ? "이번 달 유지비" : "1년 유지비"}</p>
                   <p className="text-[15px] text-[#6b7a7f]">
                     {money(planTotal)} · {form.plan === "monthly" ? "매월 같은 날 결제" : "두 달 무료 적용"}
                     {form.plan === "yearly" && planTotal !== YEARLY_FEE ? " · 차액은 입금으로 안내" : ""}
@@ -425,7 +425,7 @@ export function NeoraSignupCta() {
           </label>
 
           <fieldset>
-            <legend className={label}>관리비 결제 방식</legend>
+            <legend className={label}>유지비 결제 방식</legend>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               {([
                 { value: "monthly", title: "매달 내기", detail: `매월 ${money(monthlyTotal)}` },
@@ -452,11 +452,11 @@ export function NeoraSignupCta() {
 
           <div className="rounded-2xl bg-[#F6F3FF] p-5 ring-1 ring-[#E4DFF7]">
             <div className="flex justify-between gap-2 text-[16px] text-[#4a5b60]">
-              <span>초기 개설비</span>
+              <span>라이프타임 제작비</span>
               <span className="font-bold text-[#14121A]">{money(PROVISION_FEE)}</span>
             </div>
             <div className="mt-1 flex justify-between gap-2 text-[16px] text-[#4a5b60]">
-              <span>{form.plan === "monthly" ? "이번 달 관리비" : "1년 관리비"}</span>
+              <span>{form.plan === "monthly" ? "이번 달 유지비" : "1년 유지비"}</span>
               <span className="font-bold text-[#14121A]">{money(planTotal)}</span>
             </div>
             <div className="mt-3 flex items-baseline justify-between gap-2 border-t border-[#E4DFF7] pt-3">
