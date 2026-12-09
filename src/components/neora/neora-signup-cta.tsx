@@ -403,7 +403,7 @@ export function NeoraSignupCta() {
               <p>· 티스토리·네이버: 복사해 붙여넣는 원고 (내 쇼핑몰·상품 링크 포함)</p>
               <p className="mt-1 font-semibold text-[#14121A]">
                 {NEORA_BLOG_PLANS.map((plan) => `${plan.name} ${plan.postsPerMonth}편`).join(" · ")}
-                {TOP_NEORA_BLOG_PLAN.postsPerDay ? ` (맥스는 하루 ${TOP_NEORA_BLOG_PLAN.postsPerDay}편)` : ""}
+                {TOP_NEORA_BLOG_PLAN.postsPerDay ? ` (하루 ${TOP_NEORA_BLOG_PLAN.postsPerDay}편)` : ""}
               </p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 <span className="rounded-full bg-white px-2.5 py-1 text-[13.5px] font-semibold text-[#4a5b60] ring-1 ring-[#E4DFF7]">
