@@ -63,7 +63,7 @@ const selections = [
   {
     en: "WELLNESS · HEALTH",
     ko: "건강기능식품 · 웰니스",
-    note: "유스팩터 · 메모리 포뮬러 · 니오라핏",
+    note: "메모리 포뮬러 · 유스팩터 · 니오라핏",
     from: "43,000원부터",
     image: "/media/neora/select/wellness.webp",
     alt: "니오라 건강기능식품",
@@ -162,6 +162,10 @@ const faqs = [
     q: "그만두면 어떻게 되나요?",
     a: "추가 결제 없고, 그동안 받은 글과 영상은 계속 쓰실 수 있습니다.",
   },
+  {
+    q: "개인 도메인(예: 내이름.com)도 연결할 수 있나요?",
+    a: "기본으로 {아이디}.bizaito.com 주소가 즉시 열립니다. 추후 개인 도메인을 쓰고 싶으시면 직접 구매하지 마시고 별도로 의뢰해 주세요. 구매부터 연결까지 함께 진행해 드립니다.",
+  },
 ] as const;
 
 const accent = "#6D4AFF";
@@ -241,9 +245,8 @@ export default function NeoraLandingPage() {
             </h1>
 
             <p className="mx-auto mt-7 max-w-[28ch] break-keep text-center text-[19px] font-semibold leading-[1.65] tracking-[-.02em] text-[#5F6470] sm:max-w-[40ch] sm:text-[23px]">
-              니오라의 중심은 <strong className="font-bold text-[#14121A]">건강기능식품과 웰니스</strong>입니다.
-              매일의 루틴을 채우는 제품을 내 이름으로 소개하고, 스킨케어와 리빙은 손님이 먼저 찾아오는
-              입구가 됩니다.
+              주력은 <strong className="font-bold text-[#14121A]">메모리 포뮬러</strong>를 비롯한 건강기능식품·웰니스.
+              매일의 루틴을 내 이름으로 소개하고, 스킨케어와 리빙은 손님이 먼저 찾아오는 입구가 됩니다.
             </p>
           </div>
 
@@ -308,7 +311,7 @@ export default function NeoraLandingPage() {
               </h2>
               <div className="mx-auto mt-6 max-w-[34ch] space-y-3 sm:max-w-[46ch]">
                 <p className={body}>
-                  유스팩터 · 메모리 포뮬러 · 니오라핏처럼 매일 챙기는 건강기능식품이 니오라의 중심입니다.
+                  메모리 포뮬러(은행잎추출물·멀티비타민·무기질)를 비롯한 건강기능식품이 니오라의 주력입니다.
                 </p>
                 <p className={body}>
                   스킨케어와 리빙은 손님이 가게를 처음 찾아오게 하는 입구. 건강 루틴으로 이어지도록
@@ -329,6 +332,7 @@ export default function NeoraLandingPage() {
                   </li>
                 ))}
               </ul>
+
             </div>
             <div className="space-y-3 sm:space-y-4">
               <div className="overflow-hidden rounded-[22px] bg-[#F4F2EE] sm:rounded-[26px]">

@@ -494,6 +494,10 @@ export function NeoraSignupCta() {
           <p className="break-keep text-center text-[15px] leading-7 text-[#6b7a7f]">
             결제하면 쇼핑몰이 즉시 열립니다.
           </p>
+          <p className="break-keep text-center text-[14.5px] leading-7 text-[#8a979b]">
+            개인 도메인(.com 등)을 쓰고 싶으시면 직접 구매하지 마시고, 개설 후 별도 의뢰해 주세요. 구매부터
+            연결까지 함께 진행해 드립니다.
+          </p>
         </form>
       </div>
     </section>
