@@ -35,7 +35,7 @@ export const newsNetworkSites: readonly NewsNetworkSite[] = [
     domain: "neora.bizaito.com",
     url: "https://neora.bizaito.com",
     summary: "사업자 이름으로 쓰는 스킨케어·웰니스 53종 쇼핑몰",
-    monogram: "NO",
+    monogram: "NR",
     accent: "#b3417a",
   },
   {
