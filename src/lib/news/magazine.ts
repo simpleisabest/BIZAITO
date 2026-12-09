@@ -73,6 +73,9 @@ export type MagazineCtaId =
   | "store-ebook"
   | "store-coach"
   | "store-funnel"
+  | "store-franchise"
+  | "store-neora"
+  | "store-prime"
   | "cloudtem";
 
 export type MagazineCta = Readonly<{
@@ -109,6 +112,24 @@ export const magazineCtas: Readonly<Record<MagazineCtaId, MagazineCta>> = {
     description: "랜딩·폼·중앙 DB·1·3·7일 자동 발송까지 한 벌 · 600,000원",
     sponsored: false,
   },
+  "store-franchise": {
+    label: "프랜차이즈·네트워크 그룹 패키지 보기",
+    href: "/store/franchise-network-mall",
+    description: "본사 플랫폼 1개 + 사업자별 쇼핑몰 분양 · 100인 이상 · 구축 3,300,000원",
+    sponsored: false,
+  },
+  "store-neora": {
+    label: "니오라 사업자 쇼핑몰 보기",
+    href: "/store/neora-shop-full",
+    description: "내 이름·내 도메인 쇼핑몰 · 일시불 550,000원 · 월 33,000원 · 연 330,000원",
+    sponsored: false,
+  },
+  "store-prime": {
+    label: "프라임 코딩 랩 제작 상품 보기",
+    href: "/store/prime-coding-lab-business",
+    description: "소개 페이지 770,000원 · 비즈니스 1,320,000원 · AI·결제형 2,970,000원",
+    sponsored: false,
+  },
   cloudtem: {
     label: "클라우드템 AI 쇼핑몰 0원으로 시작",
     href: "/cloudtem/trial",
@@ -138,7 +159,18 @@ export type MagazineBlock =
       head: readonly string[];
       rows: readonly (readonly string[])[];
     }>
-  | Readonly<{ type: "callout"; tone: "note" | "tip" | "warning"; title: string; text: string }>;
+  | Readonly<{ type: "callout"; tone: "note" | "tip" | "warning"; title: string; text: string }>
+  | Readonly<{
+      type: "image";
+      /** public/news 아래 정적 자산. 예: /news/group-hq-meeting.jpg */
+      src: string;
+      alt: string;
+      caption?: string;
+      /** 사진 출처(라이선스·저작자). 사진 아래 작게 표시한다. */
+      credit?: string;
+      /** 실제 운영 화면 캡처를 서비스 카드로 보여 줄 때만 쓴다. */
+      link?: Readonly<{ href: string; label: string; logoSrc: string; note?: string }>;
+    }>;
 
 export type MagazineSection = Readonly<{
   /** 목차 앵커. 글 안에서 유일해야 한다. */
@@ -279,6 +311,20 @@ export function validateMagazineArticle(article: MagazineArticle): MagazineValid
   if (article.thumbnail && (!article.thumbnail.src.startsWith("/images/") || article.thumbnail.alt.length < 5)) {
     errors.push(`${article.slug}: 썸네일 경로·대체텍스트`);
   }
+  article.sections.forEach((section) =>
+    section.body.forEach((block) => {
+      if (block.type !== "image") return;
+      if (!block.src.startsWith("/news/")) errors.push(`${article.slug}: 본문 이미지 경로 ${block.src}`);
+      if (block.alt.length < 5) errors.push(`${article.slug}: 본문 이미지 대체텍스트`);
+      if (
+        block.link &&
+        (!/^(\/|https:\/\/play\.bizaito\.com\/)/.test(block.link.href) ||
+          !block.link.logoSrc.startsWith("/family-icons/"))
+      ) {
+        errors.push(`${article.slug}: 화면 카드 링크·로고`);
+      }
+    }),
+  );
   article.relatedSlugs.forEach((slug) => {
     if (slug === article.slug) errors.push(`${article.slug}: 자기 자신을 관련 글로 지정`);
     if (!findMagazineArticle(slug)) errors.push(`${article.slug}: 없는 관련 글 ${slug}`);

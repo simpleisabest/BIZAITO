@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-label="비자이토 스토어 세 갈래 상품 비용 비교 도표 — 2026년 12월 9일 표기 기준">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf9f5"/>
+      <stop offset="1" stop-color="#fff3e6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg)"/>
+  <circle cx="1120" cy="70" r="150" fill="#ff8a3d" opacity="0.07"/>
+  <circle cx="60" cy="640" r="170" fill="#18243a" opacity="0.05"/>
+
+  <text x="56" y="66" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="19" font-weight="800" letter-spacing="4" fill="#e2650f">BIZAITO STORE · 3-WAY</text>
+  <text x="56" y="118" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="40" font-weight="800" fill="#0f172a">세 갈래 상품, 한 장으로 비교</text>
+  <text x="56" y="154" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="18" fill="#64748b">2026년 12월 9일 비자이토 스토어 화면 표기 기준 · 금액 단위 원</text>
+
+  <!-- A -->
+  <g>
+    <rect x="56" y="188" width="344" height="366" rx="24" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="56" y="188" width="344" height="8" rx="4" fill="#0ea5e9"/>
+    <text x="84" y="238" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="15" font-weight="800" letter-spacing="2" fill="#0284c7">A · 1인 사업자</text>
+    <text x="84" y="272" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="22" font-weight="800" fill="#0f172a">니오라 쇼핑몰</text>
+    <text x="84" y="300" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="15" fill="#64748b">내 이름 · 내 도메인 쇼핑몰 1개</text>
+    <line x1="84" y1="320" x2="372" y2="320" stroke="#eef2f7"/>
+    <text x="84" y="352" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="16" fill="#334155">일시불  550,000</text>
+    <text x="84" y="384" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="16" fill="#334155">계약금·잔금  275,000 × 2</text>
+    <text x="84" y="416" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="16" fill="#334155">월 관리비  33,000</text>
+    <text x="84" y="448" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="16" fill="#334155">연 관리비  330,000</text>
+    <text x="84" y="472" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="13" fill="#94a3b8">정가 396,000원에서 2개월분 할인</text>
+    <rect x="84" y="492" width="288" height="42" rx="12" fill="#e0f2fe"/>
+    <text x="100" y="519" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="15" font-weight="700" fill="#075985">12개월 예시 880,000 (가정)</text>
+  </g>
+
+  <!-- B -->
+  <g>
+    <rect x="428" y="188" width="344" height="366" rx="24" fill="#0f172a"/>
+    <rect x="428" y="188" width="344" height="8" rx="4" fill="#ff8a3d"/>
+    <text x="456" y="238" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="15" font-weight="800" letter-spacing="2" fill="#fdba74">B · 그룹 본사</text>
+    <text x="456" y="272" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="22" font-weight="800" fill="#ffffff">프랜차이즈 패키지</text>
+    <text x="456" y="300" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="15" fill="#94a3b8">100인 이상 · 사업자별 분양</text>
+    <line x1="456" y1="320" x2="744" y2="320" stroke="#334155"/>
+    <text x="456" y="352" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="16" fill="#e2e8f0">구축  3,300,000</text>
+    <text x="456" y="374" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="12" fill="#94a3b8">구축비 3,000,000 + 부가세 300,000</text>
+    <text x="456" y="406" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="16" fill="#e2e8f0">사업자당 제작  50,000~</text>
+    <text x="456" y="438" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="16" fill="#e2e8f0">사업자당 월  30,000</text>
+    <text x="456" y="462" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="12" fill="#94a3b8">사업자분은 부가세 별도</text>
+    <rect x="456" y="492" width="288" height="42" rx="12" fill="#ff8a3d"/>
+    <text x="472" y="519" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="15" font-weight="700" fill="#1f2937">100명 첫 달 11,300,000 (가정)</text>
+  </g>
+
+  <!-- C -->
+  <g>
+    <rect x="800" y="188" width="344" height="366" rx="24" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="800" y="188" width="344" height="8" rx="4" fill="#10b981"/>
+    <text x="828" y="238" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="15" font-weight="800" letter-spacing="2" fill="#047857">C · 제작</text>
+    <text x="828" y="272" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="22" font-weight="800" fill="#0f172a">프라임 코딩 랩</text>
+    <text x="828" y="300" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="15" fill="#64748b">페이지 · 플랫폼 제작 3종</text>
+    <line x1="828" y1="320" x2="1116" y2="320" stroke="#eef2f7"/>
+    <text x="828" y="352" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="16" fill="#334155">기본형  770,000 · 3~5일</text>
+    <text x="828" y="384" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="16" fill="#334155">비즈니스  1,320,000 · 5~7일</text>
+    <text x="828" y="416" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="16" fill="#334155">확장형  2,970,000 · 협의</text>
+    <text x="828" y="448" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="16" fill="#334155">수정 3회 포함</text>
+    <text x="828" y="472" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="13" fill="#94a3b8">3회 초과 시 건당 제작비 10%</text>
+    <rect x="828" y="492" width="288" height="42" rx="12" fill="#d1fae5"/>
+    <text x="844" y="519" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="15" font-weight="700" fill="#065f46">도메인·월 관리는 별도</text>
+  </g>
+
+  <text x="56" y="596" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="14" fill="#64748b">· 가격은 2026-12-09 비자이토 스토어 화면에 표시된 값이며, 부가세·도메인·PG 수수료 포함 여부는 상품마다 다릅니다.</text>
+  <text x="56" y="622" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="14" fill="#64748b">· '12개월 예시', '100명 첫 달'은 이 글의 계산 예시(가정)입니다. 실제 청구 금액은 계약 범위와 그룹 규모에 따라 달라집니다.</text>
+  <text x="56" y="648" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="14" fill="#94a3b8">· 수익을 보장하는 상품이 아닙니다. 판매 실적은 상품·가격·지역에 따라 달라집니다.</text>
+</svg>

@@ -115,6 +115,59 @@ export function MagazineBlocks({ blocks }: { blocks: readonly MagazineBlock[] })
                 </div>
               </figure>
             );
+          case "image": {
+            return (
+              <figure
+                className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white"
+                key={key}
+              >
+                {/* 정적 자산을 그대로 쓰기 위해 img를 사용한다. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  alt={block.alt}
+                  className="w-full object-cover"
+                  height={800}
+                  loading="lazy"
+                  src={block.src}
+                  width={1200}
+                />
+                {block.link ? (
+                  <a
+                    className="flex items-center gap-3 border-t border-slate-200 bg-slate-50/80 px-4 py-3 transition hover:bg-slate-100"
+                    href={block.link.href}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      alt=""
+                      className="h-8 w-8 shrink-0 object-contain"
+                      height={32}
+                      src={block.link.logoSrc}
+                      width={32}
+                    />
+                    <span className="min-w-0">
+                      <span className="block text-sm font-black text-slate-900">{block.link.label}</span>
+                      {block.link.note ? (
+                        <span className="mt-0.5 block text-[11px] leading-4 text-slate-500">{block.link.note}</span>
+                      ) : null}
+                    </span>
+                    <span aria-hidden="true" className="ml-auto shrink-0 text-sm font-black text-orange-600">
+                      바로가기 →
+                    </span>
+                  </a>
+                ) : null}
+                {block.caption || block.credit ? (
+                  <figcaption className="border-t border-slate-100 px-4 py-3 text-[12px] leading-5 text-slate-500">
+                    {block.caption ? <span className="block">{block.caption}</span> : null}
+                    {block.credit ? (
+                      <span className="mt-0.5 block text-[11px] text-slate-400">{block.credit}</span>
+                    ) : null}
+                  </figcaption>
+                ) : null}
+              </figure>
+            );
+          }
           case "callout": {
             const style = calloutStyles[block.tone];
             return (
