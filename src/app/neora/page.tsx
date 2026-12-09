@@ -8,7 +8,7 @@ import { company } from "@/config/company";
  * 니오라 뷰티·웰니스 샵 — 브랜드 스튜디오 랜딩
  *
  * 2026-12-09 대표님 확정 개편:
- *   - 상단은 `니오라 사업자 전용몰` 같은 표기를 걷어 내고 `NEORA SELECT · 니오라 뷰티·웰니스 샵` 한 줄로.
+ *   - 상단은 `니오라 사업자 전용몰` 같은 표기를 걷어 내고 `NEORA · 니오라 뷰티·웰니스 샵` 한 줄로.
  *   - "본사 링크만 돌리면 손님은…" 같은 부정 카피 전면 삭제. 소비자가 처음 봐도 프리미엄 뷰티 편집숍으로 읽히게.
  *   - 공식 보라빛 N 아이콘을 헤더·파비콘에 함께 적용, 공유 버튼은 3점(노드) 아이콘으로.
  *   - 바탕 순백(#FFFFFF), 본문 17px 이상, 주요 CTA는 모바일 2/3 폭 알약 버튼.
@@ -17,7 +17,7 @@ import { company } from "@/config/company";
  */
 
 export const metadata: Metadata = {
-  title: "니오라 뷰티·웰니스 샵 | NEORA SELECT",
+  title: "니오라 뷰티·웰니스 샵 | NEORA",
   description:
     "니오라 정품 69종을 내 이름의 쇼핑몰로. 30초 맞춤 진단과 매일의 콘텐츠까지, 브랜드 스튜디오가 함께 준비합니다.",
   robots: { index: false, follow: false, noarchive: true, nocache: true },
@@ -233,7 +233,7 @@ export default function NeoraLandingPage() {
           />
           <div className="relative mx-auto w-full max-w-6xl px-5 pt-12 sm:pt-16 lg:pt-20">
             <p className={kicker}>
-              NEORA SELECT <span className="mx-1.5 text-[#C9C3B8]">·</span> BEAUTY &amp; WELLNESS
+              NEORA <span className="mx-1.5 text-[#C9C3B8]">·</span> BEAUTY &amp; WELLNESS
             </p>
 
             <h1 className="mt-6 break-keep text-center text-[42px] font-extrabold leading-[1.05] tracking-[-.055em] text-[#14121A] sm:text-[74px] lg:text-[82px]">
