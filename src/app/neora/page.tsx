@@ -237,9 +237,9 @@ export default function NeoraLandingPage() {
             </p>
 
             <h1 className="mt-6 break-keep text-center text-[42px] font-extrabold leading-[1.05] tracking-[-.055em] text-[#14121A] sm:text-[74px] lg:text-[82px]">
-              좋은 뷰티를 고르는 일에,
+              좋은 뷰티에,
               <br />
-              <span className={gradText}>나의 이름</span>을 더합니다.
+              <span className={gradText}>내 이름</span>을 더합니다
             </h1>
 
             <p className="mx-auto mt-7 max-w-[26ch] break-keep text-center text-[19px] font-semibold leading-[1.6] tracking-[-.02em] text-[#14121A] sm:max-w-[34ch] sm:text-[24px]">
