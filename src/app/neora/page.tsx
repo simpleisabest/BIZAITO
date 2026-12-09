@@ -126,6 +126,9 @@ const highlight = "[background-image:linear-gradient(transparent_58%,rgba(46,211
 export default function NeoraLandingPage() {
   return (
     <div className="min-h-dvh overflow-x-hidden bg-white text-[#111418]" style={{ colorScheme: "light" }}>
+      {/* 전역 CSS의 연회색 바탕(--background #f7f9fc)을 이 페이지에서만 순백으로 덮는다.
+          html·body까지 흰 바탕이어야 대표님 기준(모든 사이트 순백)을 지킨다. */}
+      <style>{`html,body{background-color:#ffffff !important;}`}</style>
       <header className="sticky top-0 z-30 border-b border-[#EDF0EF] bg-white/95 backdrop-blur">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-5 py-3">
           <Link href="/" className="flex items-center gap-2">
