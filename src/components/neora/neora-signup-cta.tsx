@@ -8,7 +8,7 @@ import { useState } from "react";
  * 결제 구조 (2026-12-08 대표님 확정)
  *   - 초기 개설비 550,000원 (공급가 500,000 + VAT 50,000)
  *   - 블로그 요금제가 기본 관리비: 기본 33,000원 / 부스터 55,000원 / 파워 77,000원 (VAT 포함)
- *     세 요금제 모두 쇼핑몰 자동 발행 + 티스토리 원고 + 네이버 원고 3종을 똑같이 제공하고, 차이는 하루 편수(1·3·5세트)뿐이다 (2026-12-09 대표님 확정).
+ *     세 요금제 모두 쇼핑몰 자동 발행 + 티스토리 원고 + 네이버 원고 3종을 똑같이 제공하고, 차이는 월 편수(30·90·150편)뿐이다 (2026-12-10 대표님 확정).
  *   - 쇼츠 옵션: 0 / 33,000 / 55,000 / 77,000원 (VAT 포함)
  *   - 연간 선납: 월 금액 × 10개월 (두 달 무료)
  *   - 니오라 추천 ID는 받지 않는다. 필요하면 나중에 스튜디오에서 입력한다.
@@ -30,16 +30,16 @@ const PROVISION_FEE = 550_000;
 const YEARLY_FEE = 330_000;
 
 const blogPlans = [
-  { value: "3", label: "기본 · 33,000원 · 하루 1세트 (3개)" },
-  { value: "5", label: "부스터 · 55,000원 · 하루 3세트 (9개)" },
-  { value: "7", label: "파워 · 77,000원 · 하루 5세트 (15개)" },
+  { value: "3", label: "기본 · 33,000원 · 월 30편" },
+  { value: "5", label: "부스터 · 55,000원 · 월 90편" },
+  { value: "7", label: "파워 · 77,000원 · 월 150편" },
 ] as const;
 
 const shortsPlans = [
   { value: "", label: "쇼츠 없음" },
-  { value: "3", label: "10편 · 33,000원" },
-  { value: "5", label: "20편 · 55,000원" },
-  { value: "7", label: "30편 · 77,000원" },
+  { value: "3", label: "월 10편 · 33,000원" },
+  { value: "5", label: "월 20편 · 55,000원" },
+  { value: "7", label: "월 30편 · 77,000원" },
 ] as const;
 
 const ID_PATTERN = /^[a-z0-9-]{3,63}$/;
@@ -64,7 +64,7 @@ const emptyForm: FormState = {
   secret: "",
   secretConfirm: "",
   blog: "3",
-  shorts: "3",
+  shorts: "",
   plan: "monthly",
 };
 
@@ -381,12 +381,12 @@ export function NeoraSignupCta() {
             <div className="mt-2 break-keep rounded-2xl bg-[#F6F3FF] p-4 text-[15px] leading-7 text-[#4a5b60] ring-1 ring-[#E4DFF7]">
               <p>
                 세 요금제 모두 <strong className="font-bold text-[#14121A]">쇼핑몰 자동 발행 + 티스토리 원고 + 네이버 원고</strong> 3종을
-                똑같이 드립니다. 차이는 하루 편수뿐입니다.
+                똑같이 드립니다. 차이는 월 편수뿐입니다.
               </p>
               <p className="mt-1">· 내 쇼핑몰: 자동 발행 (30초 진단·상품 연결)</p>
               <p>· 티스토리·네이버: 복사해 붙여넣는 원고 (내 쇼핑몰·상품 링크 포함)</p>
               <p className="mt-1 font-semibold text-[#14121A]">
-                1세트 = 3개 글 · 기본 하루 1세트(3개) / 부스터 하루 3세트(9개) / 파워 하루 5세트(15개)
+                기본 월 30편 / 부스터 월 90편 / 파워 월 150편
               </p>
             </div>
           </label>

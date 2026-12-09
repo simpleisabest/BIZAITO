@@ -88,11 +88,12 @@ export function ShareButton({ locale = "ko", title }: { locale?: string; title?:
           strokeLinejoin="round"
           aria-hidden="true"
         >
-          <circle cx="18" cy="5" r="3" />
-          <circle cx="6" cy="12" r="3" />
-          <circle cx="18" cy="19" r="3" />
-          <path d="m8.6 13.5 6.8 4" />
-          <path d="m15.4 6.5-6.8 4" />
+          {/* 동그라미 3개가 선으로 연결된 공유 기호 — /neora 헤더 버튼과 같은 톤 */}
+          <path d="M8.1 10.9l7.8-4.2" />
+          <path d="M8.1 13.1l7.8 4.2" />
+          <circle cx="5.4" cy="12" r="2.7" fill="currentColor" stroke="none" />
+          <circle cx="18.4" cy="5.6" r="2.7" fill="currentColor" stroke="none" />
+          <circle cx="18.4" cy="18.4" r="2.7" fill="currentColor" stroke="none" />
         </svg>
       </button>
       <div className={`share-toast${copied ? " is-visible" : ""}`} role="status" aria-live="polite">
