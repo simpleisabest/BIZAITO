@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { NeoraFunnelMotion } from "@/components/neora/neora-funnel-motion";
 import { NeoraShareButton } from "@/components/neora/neora-share-button";
 import { NeoraSignupCta } from "@/components/neora/neora-signup-cta";
 import { company } from "@/config/company";
@@ -322,13 +323,22 @@ export default function NeoraLandingPage() {
           <div className="mx-auto w-full max-w-6xl px-5">
             <p className={kicker}>PAIN POINT</p>
             <h2 className={h2}>
-              사업을 하면서,
+              니오라 사업을 하시면서,
               <br />
-              <span className={gradText}>가장 힘든 점</span>은 무엇입니까
+              <span className={gradText}>가장 힘든 부분</span>은 무엇입니까
             </h2>
             <p className={sectionLead}>
               당신의 Pain point. 그것을 이 사업자 전문몰과 블로그가 해결합니다.
             </p>
+
+            <blockquote className="mx-auto mt-8 max-w-[52ch] rounded-[22px] border border-[#EFECE7] bg-white px-6 py-6 text-left sm:mt-9 sm:px-8 sm:py-7">
+              <p className="break-keep text-[16px] leading-[1.95] text-[#5F6470] sm:text-[17.5px]">
+                사람 만날 때마다 똑같은 말을 처음부터 반복하고, 지방 출장을 다니며 1~2시간씩 전화로
+                설명해야 하는 수고. 그 모든 과정을 대신해 주고, 고객을 먼저 불러오는
+                <strong className="font-semibold text-[#14121A]"> ‘똑똑한 온라인 영업사원 한 명’</strong>이
+                있다면 어떻습니까?
+              </p>
+            </blockquote>
 
             <div className="mt-10 grid gap-7 sm:mt-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
               {problems.map((item) => (
@@ -350,6 +360,22 @@ export default function NeoraLandingPage() {
                 </p>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* ───────── 퍼널 — 관심이 모이는 길 ───────── */}
+        <section className={`${hairlines} bg-white py-16 sm:py-24`}>
+          <div className="mx-auto w-full max-w-6xl px-5">
+            <p className={kicker}>THE FUNNEL</p>
+            <h2 className={h2}>
+              손님은,
+              <br />
+              <span className={gradText}>이 길로</span> 들어옵니다
+            </h2>
+            <p className={sectionLead}>
+              여러 곳에서 흘러온 관심이 진단을 거쳐, 내 가게의 상담과 주문으로 모입니다.
+            </p>
+            <NeoraFunnelMotion />
           </div>
         </section>
 
