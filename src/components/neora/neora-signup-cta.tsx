@@ -2,14 +2,26 @@
 
 import { useState } from "react";
 
+import {
+  DEFAULT_NEORA_BLOG_PLAN_ID,
+  NEORA_BLOG_PLANS,
+  NEORA_SHORTS_NONE_ID,
+  NEORA_SHORTS_PLANS,
+  TOP_NEORA_BLOG_PLAN,
+  findNeoraBlogPlan,
+  findNeoraShortsPlan,
+  neoraWon,
+} from "@/config/neora-plans";
+
 /**
  * 원스톱 전용몰 개설 신청 — 사업자 스튜디오 계정 등록 → 즉시 오픈 결제 → 스튜디오 로그인.
  *
- * 결제 구조 (2026-12-08 대표님 확정)
+ * 결제 구조 (2026-12-08 대표님 확정 · 요금제는 2026-12-10 확정)
  *   - 라이프타임 제작비 550,000원 (공급가 500,000 + VAT 50,000) — 1회 결제
- *   - 블로그 요금제가 기본 월 유지비: 기본 33,000원 / 부스터 55,000원 / 파워 77,000원 (VAT 포함)
- *     세 요금제 모두 쇼핑몰 자동 발행 + 티스토리 원고 + 네이버 원고 3종을 똑같이 제공하고, 차이는 월 편수(30·90·150편)뿐이다 (2026-12-10 대표님 확정).
- *   - 숏폼 옵션: 0 / 33,000 / 55,000 / 77,000원 (VAT 포함)
+ *   - 블로그 요금제가 기본 월 유지비 (VAT 포함, src/config/neora-plans.ts 한 곳에서 관리)
+ *     기본 30편 33,000 · 부스터 90편 66,000 · 파워 150편 99,000 · 맥스 300편 176,000
+ *     네 요금제 모두 쇼핑몰 자동 발행 + 티스토리 원고 + 네이버 원고 3종을 똑같이 제공하고, 차이는 월 편수(30·90·150·300편)뿐이다.
+ *   - 숏폼 옵션: 없음 / 10편 33,000 · 20편 66,000 · 30편 99,000 · 60편 176,000원 (VAT 포함)
  *   - 연간 선납: 월 금액 × 10개월 (두 달 무료)
  *   - 니오라 추천 ID는 받지 않는다. 필요하면 나중에 스튜디오에서 입력한다.
  *
@@ -27,20 +39,22 @@ const MONTHLY_URL = "https://www.bizaito.com/store/checkout?product=neora-shop-m
 const YEARLY_URL = "https://www.bizaito.com/store/checkout?product=neora-shop-yearly";
 
 const PROVISION_FEE = 550_000;
+/** 카드 결제 링크(neora-shop-monthly)의 고정 금액. 이보다 큰 요금제는 차액을 입금으로 안내한다. */
+const MONTHLY_CARD_FEE = 33_000;
 const YEARLY_FEE = 330_000;
 
-const blogPlans = [
-  { value: "3", label: "기본 · 33,000원 · 월 30편" },
-  { value: "5", label: "부스터 · 55,000원 · 월 90편" },
-  { value: "7", label: "파워 · 77,000원 · 월 150편" },
-] as const;
+const blogChoices = NEORA_BLOG_PLANS.map((plan) => ({
+  value: plan.id,
+  label: `${plan.name} · ${neoraWon(plan.price)} · 월 ${plan.postsPerMonth}편`,
+}));
 
-const shortsPlans = [
-  { value: "", label: "숏폼 없음" },
-  { value: "3", label: "월 10편 · 33,000원" },
-  { value: "5", label: "월 20편 · 55,000원" },
-  { value: "7", label: "월 30편 · 77,000원" },
-] as const;
+const shortsChoices = [
+  { value: NEORA_SHORTS_NONE_ID, label: "숏폼 없음" },
+  ...NEORA_SHORTS_PLANS.map((plan) => ({
+    value: plan.id,
+    label: `월 ${plan.postsPerMonth}편 · ${neoraWon(plan.price)}`,
+  })),
+];
 
 const ID_PATTERN = /^[a-z0-9-]{3,63}$/;
 
@@ -63,8 +77,8 @@ const emptyForm: FormState = {
   email: "",
   secret: "",
   secretConfirm: "",
-  blog: "3",
-  shorts: "",
+  blog: DEFAULT_NEORA_BLOG_PLAN_ID,
+  shorts: NEORA_SHORTS_NONE_ID,
   plan: "monthly",
 };
 
@@ -106,8 +120,8 @@ export function NeoraSignupCta() {
   const [showSecret, setShowSecret] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
 
-  const blogMonthly = Number(form.blog || 3) * 11_000;
-  const shortsMonthly = Number(form.shorts || 0) * 11_000;
+  const blogMonthly = findNeoraBlogPlan(form.blog).price;
+  const shortsMonthly = findNeoraShortsPlan(form.shorts)?.price ?? 0;
   const monthlyTotal = blogMonthly + shortsMonthly;
   const planTotal = form.plan === "monthly" ? monthlyTotal : monthlyTotal * 10;
   const firstPaymentTotal = PROVISION_FEE + planTotal;
@@ -239,7 +253,9 @@ export function NeoraSignupCta() {
                   <p className="text-[17px] font-bold">② {form.plan === "monthly" ? "이번 달 유지비" : "1년 유지비"}</p>
                   <p className="text-[15px] text-[#6b7a7f]">
                     {money(planTotal)} · {form.plan === "monthly" ? "매월 같은 날 결제" : "두 달 무료 적용"}
-                    {form.plan === "yearly" && planTotal !== YEARLY_FEE ? " · 차액은 입금으로 안내" : ""}
+                    {planTotal !== (form.plan === "monthly" ? MONTHLY_CARD_FEE : YEARLY_FEE)
+                      ? " · 차액은 입금으로 안내"
+                      : ""}
                   </p>
                 </div>
                 <a
@@ -372,7 +388,7 @@ export function NeoraSignupCta() {
           <label className="block">
             <span className={label}>블로그 요금제 (기본 포함)</span>
             <select value={form.blog} onChange={(event) => update("blog", event.target.value)} className={field}>
-              {blogPlans.map((plan) => (
+              {blogChoices.map((plan) => (
                 <option key={plan.value} value={plan.value}>
                   {plan.label}
                 </option>
@@ -380,13 +396,14 @@ export function NeoraSignupCta() {
             </select>
             <div className="mt-2 break-keep rounded-2xl bg-[#F6F3FF] p-4 text-[15px] leading-7 text-[#4a5b60] ring-1 ring-[#E4DFF7]">
               <p>
-                세 요금제 모두 <strong className="font-bold text-[#14121A]">쇼핑몰 자동 발행 + 티스토리 원고 + 네이버 원고</strong> 3종을
+                네 요금제 모두 <strong className="font-bold text-[#14121A]">쇼핑몰 자동 발행 + 티스토리 원고 + 네이버 원고</strong> 3종을
                 똑같이 드립니다. 차이는 월 편수뿐입니다.
               </p>
               <p className="mt-1">· 내 쇼핑몰: 자동 발행 (30초 진단·상품 연결)</p>
               <p>· 티스토리·네이버: 복사해 붙여넣는 원고 (내 쇼핑몰·상품 링크 포함)</p>
               <p className="mt-1 font-semibold text-[#14121A]">
-                기본 월 30편 / 부스터 월 90편 / 파워 월 150편
+                {NEORA_BLOG_PLANS.map((plan) => `${plan.name} ${plan.postsPerMonth}편`).join(" · ")}
+                {TOP_NEORA_BLOG_PLAN.postsPerDay ? ` (맥스는 하루 ${TOP_NEORA_BLOG_PLAN.postsPerDay}편)` : ""}
               </p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 <span className="rounded-full bg-white px-2.5 py-1 text-[13.5px] font-semibold text-[#4a5b60] ring-1 ring-[#E4DFF7]">
@@ -405,7 +422,7 @@ export function NeoraSignupCta() {
           <label className="block">
             <span className={label}>숏폼 (선택)</span>
             <select value={form.shorts} onChange={(event) => update("shorts", event.target.value)} className={field}>
-              {shortsPlans.map((plan) => (
+              {shortsChoices.map((plan) => (
                 <option key={plan.value} value={plan.value}>
                   {plan.label}
                 </option>
