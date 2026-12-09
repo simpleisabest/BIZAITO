@@ -12,6 +12,7 @@ import { TrafficBeacon } from "@/components/traffic/traffic-beacon";
 import { AutoLanguageRedirect } from "@/components/layout/auto-language-redirect";
 import { DynamicFavicon } from "@/components/layout/dynamic-favicon";
 import { ServiceWorkerRegistrar } from "@/components/pwa/service-sw-registrar";
+import { AdSenseScript } from "@/components/adsense/adsense-script";
 import { getCurrentMemberAccess } from "@/lib/auth/member-access";
 
 import "./globals.css";
@@ -81,12 +82,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body className="flex min-h-full flex-col bg-background text-foreground">
         {/* AdSense 자동 광고. 소유권 확인과 광고 로딩에 함께 쓰인다.
             next/script는 런타임에 주입되므로, 초기 HTML에 그대로 실려
-            크롤러가 바로 읽도록 script 태그를 직접 렌더한다. */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6775676862232694"
-          crossOrigin="anonymous"
-        />
+            크롤러가 바로 읽도록 script 태그를 직접 렌더한다.
+            단, /neora(사업자에게 보내는 단독 세일즈 페이지)에는 광고를 싣지 않는다. */}
+        <AdSenseScript />
         <ServiceWorkerRegistrar />
         <PixelTracker />
         <TrafficBeacon />
