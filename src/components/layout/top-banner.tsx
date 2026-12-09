@@ -34,6 +34,7 @@ type Labels = { close?: string; ad?: string; fallbackCta?: string };
 const CSS = `
 .bzt-banner{position:relative;z-index:60;width:100%;font-family:inherit;font-size:12px;line-height:1.4;letter-spacing:-.01em;text-align:start}
 .bzt-banner__hit{position:absolute;inset:0;z-index:1;display:block;color:inherit;text-decoration:none}
+.bzt-banner__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .bzt-banner__hit:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
 .bzt-banner__inner{position:relative;z-index:2;pointer-events:none;display:flex;align-items:center;gap:8px;min-height:40px;max-width:1680px;margin-inline:auto;padding-block:5px;padding-inline:12px 40px}
 .bzt-banner__badge{flex:none;display:inline-flex;align-items:center;height:18px;padding-inline:6px;border-radius:5px;background:rgba(128,128,128,.22);background:color-mix(in srgb,currentColor 16%,transparent);font-size:10px;font-weight:800;letter-spacing:.06em}
@@ -62,14 +63,15 @@ function safeHttpUrl(value: string): string | null {
   }
 }
 
-export function TopBanner({ lang = "ko" }: { lang?: string } = {}) {
+export function TopBanner({ lang }: { lang?: string } = {}) {
   const [banner, setBanner] = useState<Banner | null>(null);
   const [labels, setLabels] = useState<Labels>({});
 
   useEffect(() => {
     const controller = new AbortController();
+    // 화면이 넘겨 준 언어가 우선이고, 없으면 문서 언어(<html lang>)를 따른다.
     const documentLang = typeof document === "undefined" ? "" : document.documentElement.lang;
-    const screenLang = (documentLang || lang).toLowerCase();
+    const screenLang = (lang || documentLang || "ko").toLowerCase();
     const query = screenLang.startsWith("ko") ? "ko" : "en";
     fetch(`${ENDPOINT}?lang=${encodeURIComponent(query)}`, {
       signal: controller.signal,
@@ -128,8 +130,9 @@ export function TopBanner({ lang = "ko" }: { lang?: string } = {}) {
         href={banner.href}
         target="_blank"
         rel={isExternal ? "noopener noreferrer sponsored nofollow" : "noopener noreferrer"}
-        aria-label={banner.title}
-      />
+      >
+        <span className="bzt-banner__sr">{banner.title}</span>
+      </a>
       <div className="bzt-banner__inner">
         {badge ? <span className="bzt-banner__badge">{badge}</span> : null}
         <span className="bzt-banner__text">
