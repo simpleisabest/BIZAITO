@@ -177,6 +177,26 @@ test("매거진 글 하단 추천 카드에는 오마이렌탈을 넣지 않는�
   }
 });
 
+test("본문 이미지 블록은 public/news에 실제 파일이 있다", async () => {
+  const { existsSync } = await import("node:fs");
+  const { fileURLToPath } = await import("node:url");
+  const publicDir = fileURLToPath(new URL("../public", import.meta.url));
+  for (const article of allMagazineArticles) {
+    const images = article.sections
+      .flatMap((section) => section.body)
+      .filter((block) => block.type === "image");
+    for (const block of images) {
+      assert.ok(existsSync(`${publicDir}${block.src}`), `${article.slug}: 본문 이미지 파일 없음 ${block.src}`);
+      if (block.link) {
+        assert.ok(
+          existsSync(`${publicDir}${block.link.logoSrc}`),
+          `${article.slug}: 카드 로고 파일 없음 ${block.link.logoSrc}`,
+        );
+      }
+    }
+  }
+});
+
 test("법적 리스크 문구 — 수익·순위 보장 표현이 없다", () => {
   const banned = ["수익 보장", "원금 보장", "무조건 1위", "확정 수익", "100% 보장"];
   // '쓰지 않는 문장 목록'은 금지 표현을 예시로 보여 주는 섹션이라 검사에서 뺀다.

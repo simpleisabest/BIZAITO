@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="한 명이 백 개의 쇼핑몰을 여는 구조 — 비자이토 매거진 커버">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111a3a"/>
+      <stop offset="0.55" stop-color="#3b1f0f"/>
+      <stop offset="1" stop-color="#b45309"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fdba74" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#fdba74" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="955" cy="330" r="300" fill="url(#glow)"/>
+  <circle cx="90" cy="640" r="200" fill="#ffffff" opacity="0.04"/>
+
+  <g>
+      <line x1="955" y1="330" x2="830" y2="205" stroke="#fde68a" stroke-width="2" opacity="0.28"/>
+      <line x1="955" y1="330" x2="945" y2="165" stroke="#fde68a" stroke-width="2" opacity="0.28"/>
+      <line x1="955" y1="330" x2="1060" y2="205" stroke="#fde68a" stroke-width="2" opacity="0.28"/>
+      <line x1="955" y1="330" x2="1130" y2="300" stroke="#fde68a" stroke-width="2" opacity="0.28"/>
+      <line x1="955" y1="330" x2="1115" y2="415" stroke="#fde68a" stroke-width="2" opacity="0.28"/>
+      <line x1="955" y1="330" x2="1020" y2="490" stroke="#fde68a" stroke-width="2" opacity="0.28"/>
+      <line x1="955" y1="330" x2="900" y2="495" stroke="#fde68a" stroke-width="2" opacity="0.28"/>
+      <line x1="955" y1="330" x2="795" y2="430" stroke="#fde68a" stroke-width="2" opacity="0.28"/>
+      <line x1="955" y1="330" x2="745" y2="330" stroke="#fde68a" stroke-width="2" opacity="0.28"/>
+      <line x1="955" y1="330" x2="800" y2="235" stroke="#fde68a" stroke-width="2" opacity="0.28"/>
+      <line x1="955" y1="330" x2="1075" y2="255" stroke="#fde68a" stroke-width="2" opacity="0.28"/>
+      <line x1="955" y1="330" x2="1075" y2="410" stroke="#fde68a" stroke-width="2" opacity="0.28"/>
+  </g>
+  <g>
+      <circle cx="830" cy="205" r="15" fill="#ffedd5" opacity="0.92"/>
+      <circle cx="830" cy="205" r="9" fill="#f97316" opacity="0.75"/>
+      <circle cx="945" cy="165" r="13" fill="#ffedd5" opacity="0.92"/>
+      <circle cx="945" cy="165" r="7" fill="#f97316" opacity="0.75"/>
+      <circle cx="1060" cy="205" r="13" fill="#ffedd5" opacity="0.92"/>
+      <circle cx="1060" cy="205" r="7" fill="#f97316" opacity="0.75"/>
+      <circle cx="1130" cy="300" r="15" fill="#ffedd5" opacity="0.92"/>
+      <circle cx="1130" cy="300" r="9" fill="#f97316" opacity="0.75"/>
+      <circle cx="1115" cy="415" r="13" fill="#ffedd5" opacity="0.92"/>
+      <circle cx="1115" cy="415" r="7" fill="#f97316" opacity="0.75"/>
+      <circle cx="1020" cy="490" r="13" fill="#ffedd5" opacity="0.92"/>
+      <circle cx="1020" cy="490" r="7" fill="#f97316" opacity="0.75"/>
+      <circle cx="900" cy="495" r="15" fill="#ffedd5" opacity="0.92"/>
+      <circle cx="900" cy="495" r="9" fill="#f97316" opacity="0.75"/>
+      <circle cx="795" cy="430" r="13" fill="#ffedd5" opacity="0.92"/>
+      <circle cx="795" cy="430" r="7" fill="#f97316" opacity="0.75"/>
+      <circle cx="745" cy="330" r="13" fill="#ffedd5" opacity="0.92"/>
+      <circle cx="745" cy="330" r="7" fill="#f97316" opacity="0.75"/>
+      <circle cx="800" cy="235" r="15" fill="#ffedd5" opacity="0.92"/>
+      <circle cx="800" cy="235" r="9" fill="#f97316" opacity="0.75"/>
+      <circle cx="1075" cy="255" r="13" fill="#ffedd5" opacity="0.92"/>
+      <circle cx="1075" cy="255" r="7" fill="#f97316" opacity="0.75"/>
+      <circle cx="1075" cy="410" r="13" fill="#ffedd5" opacity="0.92"/>
+      <circle cx="1075" cy="410" r="7" fill="#f97316" opacity="0.75"/>
+  </g>
+  <circle cx="955" cy="330" r="42" fill="#ffffff" opacity="0.95"/>
+  <text x="955" y="339" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="22" font-weight="900" fill="#b45309">본사</text>
+
+  <text x="80" y="104" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="7" fill="#fdba74">BIZAITO MAGAZINE</text>
+  <text x="80" y="286" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="20" font-weight="800" letter-spacing="5" fill="#fed7aa" opacity="0.85">FRANCHISE · NEORA · PRIME</text>
+  <text x="80" y="398" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="78" font-weight="900" fill="#ffffff">한 명이</text>
+  <text x="80" y="488" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="78" font-weight="900" fill="#ffffff">백 개를 연다</text>
+  <line x1="80" y1="534" x2="320" y2="534" stroke="#fdba74" stroke-width="2" opacity="0.45"/>
+  <text x="80" y="588" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="26" font-weight="700" letter-spacing="1" fill="#ffffff" opacity="0.82">사업자별 분양 · 3단 수익 구조</text>
+  <text x="80" y="632" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="20" font-weight="700" letter-spacing="2" fill="#ffffff" opacity="0.6">스토어 신상품 세 갈래 비용 비교 · 2026.12.09</text>
+</svg>
