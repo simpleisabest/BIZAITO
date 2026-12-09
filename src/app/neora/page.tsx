@@ -4,6 +4,15 @@ import { NeoraFunnelMotion } from "@/components/neora/neora-funnel-motion";
 import { NeoraShareButton } from "@/components/neora/neora-share-button";
 import { NeoraSignupCta } from "@/components/neora/neora-signup-cta";
 import { company } from "@/config/company";
+import {
+  NEORA_BLOG_PLANS,
+  NEORA_SHORTS_PLANS,
+  TOP_NEORA_BLOG_PLAN,
+  TOP_NEORA_SHORTS_PLAN,
+  findNeoraBlogPlan,
+  neoraEditionList,
+  neoraWon,
+} from "@/config/neora-plans";
 
 /**
  * 니오라 뷰티·웰니스 샵 — 브랜드 스튜디오 랜딩
@@ -154,6 +163,8 @@ const problems = [
   },
 ] as const;
 
+const baseBlogPlan = findNeoraBlogPlan(undefined);
+
 const plans = [
   {
     tag: "1회 · 평생",
@@ -165,9 +176,11 @@ const plans = [
   {
     tag: "매달",
     title: "월 유지비",
-    price: "33,000원",
-    note: "VAT 포함 · 블로그 월 30편 포함",
-    detail: "30편 33,000 · 90편 55,000 · 150편 77,000 (한 달 기준)",
+    price: neoraWon(baseBlogPlan.price),
+    note: `VAT 포함 · 블로그 월 ${baseBlogPlan.postsPerMonth}편 포함`,
+    detail: `${NEORA_BLOG_PLANS.map(
+      (plan) => `${plan.postsPerMonth}편 ${plan.price.toLocaleString("ko-KR")}`,
+    ).join(" · ")} (한 달 기준)`,
   },
   {
     tag: "1년 한 번",
@@ -221,16 +234,15 @@ const sectionLead =
 const hairlines = "border-t border-[#EFECE7]";
 
 /** 가격 요약 — 한 줄에 하나씩. 블로그·숏폼 모두 '월 N편'으로 적는다. */
-const blogSummary = [
-  { title: "월 30편", tag: "기본", price: "33,000원" },
-  { title: "월 90편", tag: "부스터", price: "55,000원" },
-  { title: "월 150편", tag: "파워", price: "77,000원" },
-] as const;
-const shortsSummary = [
-  { title: "월 10편", price: "33,000원" },
-  { title: "월 20편", price: "55,000원" },
-  { title: "월 30편", price: "77,000원" },
-] as const;
+const blogSummary = NEORA_BLOG_PLANS.map((plan) => ({
+  title: `월 ${plan.postsPerMonth}편`,
+  tag: plan.name ?? "",
+  price: neoraWon(plan.price),
+}));
+const shortsSummary = NEORA_SHORTS_PLANS.map((plan) => ({
+  title: `월 ${plan.postsPerMonth}편`,
+  price: neoraWon(plan.price),
+}));
 
 export default function NeoraLandingPage() {
   return (
@@ -681,7 +693,7 @@ export default function NeoraLandingPage() {
                     쇼핑몰에는 매일 자동으로, 티스토리와 네이버에는 원고로 도착합니다.
                   </p>
                   <p className="mt-2 break-keep text-[15.5px] leading-[1.85] text-[#5F6470]">
-                    세 요금제 모두 같은 구성입니다. 차이는 월 편수(30·90·150편)뿐.
+                    네 요금제 모두 같은 구성입니다. 차이는 월 편수({neoraEditionList()})뿐.
                   </p>
                   <div className="mt-5 rounded-[16px] border border-[#EFECE7] bg-[#FCFBF9] p-4 sm:p-5">
                     <p className="text-[11px] font-semibold tracking-[0.14em] text-[#6D4AFF]">
@@ -858,7 +870,8 @@ export default function NeoraLandingPage() {
                   ))}
                 </ul>
                 <p className="mt-3 break-keep text-[13.5px] leading-6 text-[#8B8F99]">
-                  쇼핑몰 자동 + 티스토리·네이버 원고 3종 포함 · 한 달 기준 · 부가세 포함
+                  쇼핑몰 자동 + 티스토리·네이버 원고 3종 포함 · 한 달 기준 · 부가세 포함. 맥스(월{" "}
+                  {TOP_NEORA_BLOG_PLAN.postsPerMonth}편)는 하루 {TOP_NEORA_BLOG_PLAN.postsPerDay}편씩 발행됩니다.
                 </p>
               </div>
               <div className="rounded-[22px] border border-[#EFECE7] p-6">
@@ -876,7 +889,8 @@ export default function NeoraLandingPage() {
                   ))}
                 </ul>
                 <p className="mt-3 break-keep text-[13.5px] leading-6 text-[#8B8F99]">
-                  월 단위로 편수를 정해 결제합니다. 선택 사항 · 부가세 포함.
+                  월 단위로 편수를 정해 결제합니다. 선택 사항 · 부가세 포함. 월{" "}
+                  {TOP_NEORA_SHORTS_PLAN.postsPerMonth}편은 하루 {TOP_NEORA_SHORTS_PLAN.postsPerDay}편씩입니다.
                 </p>
               </div>
             </div>
