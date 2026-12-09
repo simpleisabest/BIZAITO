@@ -219,8 +219,6 @@ const faqs = [
 
 const accent = "#6D4AFF";
 
-const ctaPrimary =
-  "mx-auto flex min-h-[60px] w-2/3 max-w-[420px] items-center justify-center rounded-full bg-[#14121A] px-6 text-center text-[19px] font-bold text-white shadow-[0_12px_26px_rgba(20,18,26,.18)] transition hover:bg-black active:translate-y-[2px] active:shadow-[0_4px_12px_rgba(20,18,26,.2)] sm:mx-auto sm:w-auto sm:min-w-[240px]";
 const kicker =
   "text-center text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6D4AFF] sm:text-[12px] sm:tracking-[0.36em]";
 /** 랜딩 전용 섹션 타이틀 — 사업자용 세일즈 랜딩이라 크게·가운데·대담하게. */
@@ -946,30 +944,6 @@ export default function NeoraLandingPage() {
                 </details>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* ───────── 마지막 ───────── */}
-        <section className={`${hairlines} bg-white px-5 py-16 sm:py-24`}>
-          <div className="mx-auto w-full max-w-3xl text-center">
-            <p className={kicker}>OPEN TODAY</p>
-            <h2 className="mt-4 break-keep text-center text-[38px] font-extrabold leading-[1.06] tracking-[-.055em] text-[#14121A] sm:text-[64px]">
-              오늘 아이디만 정하면,
-              <br />
-              <span className={gradText}>오늘 문이 열립니다</span>
-            </h2>
-            <p className="mx-auto mt-5 max-w-[28ch] break-keep text-center text-[18px] font-semibold leading-[1.6] text-[#5F6470] sm:text-[21px]">
-              내 주소가 생기면, 카톡에 보내는 링크부터 달라집니다.
-            </p>
-
-            <div className="mt-9 flex flex-col items-center gap-3">
-              <a href="#apply" className={ctaPrimary}>
-                내 쇼핑몰 만들기
-              </a>
-            </div>
-            <p className="mt-3 break-keep text-center text-[15px] leading-6 text-[#8B8F99]">
-              결제하면 쇼핑몰이 즉시 열립니다.
-            </p>
           </div>
         </section>
       </main>
