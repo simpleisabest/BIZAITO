@@ -41,7 +41,7 @@ const stats = [
   { value: "69", unit: "종", label: "니오라 셀렉션" },
   { value: "4", unit: "개", label: "카테고리" },
   { value: "30", unit: "초", label: "맞춤 진단" },
-  { value: "30", unit: "편", label: "월 쇼츠" },
+  { value: "30", unit: "편", label: "월 숏폼" },
 ] as const;
 
 /** 숫자 밴드 — 네 개 숫자에 서로 다른 선명한 그라데이션을 입힌다. */
@@ -114,7 +114,7 @@ const studioSteps = [
   {
     no: "03",
     title: "콘텐츠는 매일 자동으로",
-    body: "블로그와 쇼츠는 저희가 만들고, 사장님은 상품과 손님을 소개하는 일에 집중하시면 됩니다.",
+    body: "블로그와 숏폼은 저희가 만들고, 사장님은 상품과 손님을 소개하는 일에 집중하시면 됩니다.",
   },
 ] as const;
 
@@ -182,7 +182,7 @@ const sectionLead =
   "mx-auto mt-5 max-w-[30ch] break-keep text-center text-[18px] font-semibold leading-[1.6] text-[#5F6470] sm:max-w-[40ch] sm:text-[21px]";
 const hairlines = "border-t border-[#EFECE7]";
 
-/** 가격 요약 — 한 줄에 하나씩. 블로그·쇼츠 모두 '월 N편'으로 적는다. */
+/** 가격 요약 — 한 줄에 하나씩. 블로그·숏폼 모두 '월 N편'으로 적는다. */
 const blogSummary = [
   { title: "월 30편", tag: "기본", price: "33,000원" },
   { title: "월 90편", tag: "부스터", price: "55,000원" },
@@ -460,7 +460,7 @@ export default function NeoraLandingPage() {
                 },
                 {
                   href: SHORTS_SAMPLE_URL,
-                  label: "쇼츠 영상",
+                  label: "숏폼 영상",
                   // 연한 파스텔 녹색
                   tone: "border-[#BDECD1] bg-[#ECFDF5] hover:border-[#84D9AC] hover:bg-[#DCFCE7]",
                   arrow: "text-[#3F8B64]",
@@ -538,12 +538,12 @@ export default function NeoraLandingPage() {
         {/* ───────── 콘텐츠 ───────── */}
         <section className={`${hairlines} bg-white py-16 sm:py-24`}>
           <div className="mx-auto w-full max-w-6xl px-5">
-            <p className={kicker}>BLOG &amp; SHORTS</p>
+            <p className={kicker}>BLOG &amp; SHORT-FORM</p>
             <h2 className={h2}>
               <span className={gradText}>매일의 콘텐츠</span>가
               <br className="hidden sm:block" /> 가게를 채웁니다
             </h2>
-            <p className={sectionLead}>매달 글 30편, 쇼츠 30편. 오늘 올릴 것이 늘 준비되어 있습니다.</p>
+            <p className={sectionLead}>매달 글 30편, 숏폼 30편. 오늘 올릴 것이 늘 준비되어 있습니다.</p>
 
             <div className="mt-10 grid gap-8 sm:mt-14 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:gap-12">
               <div className="flex justify-center lg:justify-start">
@@ -556,7 +556,7 @@ export default function NeoraLandingPage() {
                       controls
                       playsInline
                       preload="metadata"
-                      aria-label="쇼츠 샘플 영상"
+                      aria-label="숏폼 샘플 영상"
                     />
                   </div>
                 </div>
@@ -574,15 +574,23 @@ export default function NeoraLandingPage() {
                   <p className="mt-2 text-[14.5px] font-semibold text-[#14121A]">
                     월 30편 33,000원 · 90편 55,000원 · 150편 77,000원
                   </p>
+                  <ul className="mt-3 space-y-1.5 break-keep text-[14px] leading-6 text-[#6B7280]">
+                    <li>· 내 쇼핑몰(/blog)에만 매일 자동 발행 · 네이버 블로그·티스토리·구글 블로거는 직접 올리는 유입용</li>
+                    <li>· 사업자·회차별 개별 제작 → 유사 문서 걱정 없음</li>
+                  </ul>
                 </div>
                 <div className="border-t border-[#EFECE7] pt-6">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B8F99]">SHORTS · 매달</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B8F99]">SHORT-FORM · 매달</p>
                   <p className="mt-2 break-keep text-[19px] font-bold tracking-[-.02em] text-[#14121A] sm:text-[21px]">
                     매번 새로 찍지 않습니다. 본사 재료로 사장님 몫을 다시 조립해 드립니다.
                   </p>
                   <p className="mt-2 text-[14.5px] font-semibold text-[#14121A]">
-                    10편 33,000원 · 20편 55,000원 · 30편 77,000원
+                    월 10편 33,000원 · 20편 55,000원 · 30편 77,000원
                   </p>
+                  <ul className="mt-3 space-y-1.5 break-keep text-[14px] leading-6 text-[#6B7280]">
+                    <li>· 자동 업로드 아님 · 카톡 프로필·인스타·유튜브 쇼츠·틱톡·페이스북 릴스·네이버 클립·스레드에 직접</li>
+                    <li>· 사업자·날마다 다른 구성 → 유사 영상 걱정 없음</li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -649,7 +657,7 @@ export default function NeoraLandingPage() {
                 </p>
               </div>
               <div className="rounded-[22px] border border-[#EFECE7] p-6">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B8F99]">SHORTS · 매달</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B8F99]">SHORT-FORM · 매달</p>
                 <ul className="mt-3">
                   {shortsSummary.map((row) => (
                     <li
