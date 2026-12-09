@@ -13,6 +13,11 @@ import { company } from "@/config/company";
  *   - 공식 보라빛 N 아이콘을 헤더·파비콘에 함께 적용, 공유 버튼은 3점(노드) 아이콘으로.
  *   - 바탕 순백(#FFFFFF), 본문 17px 이상, 주요 CTA는 모바일 2/3 폭 알약 버튼.
  *   - 가격·약관·매출 미보장 고지는 사실 그대로 유지한다.
+ *
+ * 2026-12-10 대표님 추가 지시:
+ *   - 히어로를 AGE IQ 가로 사진에서 메모리 포뮬러 라이프스타일 화보(세로 4:5)로 교체.
+ *   - 히어로 아래에 공감형 문제 제기(BEFORE WE BEGIN) 섹션 신설 — 해결보다 먼저 마음을 짚는다.
+ *   - 블로그 안내를 '24시간 영업사원 · 두 개의 문 · 직접 쓰기' 스토리텔링으로 보강.
  * 일반 쇼핑 고객 검색 노출은 막는다(noindex).
  */
 
@@ -114,31 +119,60 @@ const studioSteps = [
   {
     no: "03",
     title: "콘텐츠는 매일 자동으로",
-    body: "블로그와 숏폼은 저희가 만들고, 사장님은 상품과 손님을 소개하는 일에 집중하시면 됩니다.",
+    body: "블로그와 숏폼은 저희가 매일 만듭니다. 내가 쓴 메모와 폰 사진도 AI 블로그 포스팅 도우미가 매거진처럼 다듬어 올립니다.",
+  },
+] as const;
+
+/** 히어로 아래 — 해결보다 먼저 건네는 공감. 공격적이지 않은 담담한 문장으로. */
+const problems = [
+  {
+    no: "01",
+    title: "지인 영업의 한계",
+    body: "아는 사람에게는 말을 걸 수 있지만, 그 다음 사람을 만나기는 쉽지 않습니다.",
+  },
+  {
+    no: "02",
+    title: "영업에 대한 선입견",
+    body: "괜찮은 일인데도, 말을 꺼내는 순간 설명부터 길어집니다.",
+  },
+  {
+    no: "03",
+    title: "내 이름이 남지 않는 구조",
+    body: "정성껏 알려도, 남는 기록은 다른 이름에 쌓입니다.",
+  },
+  {
+    no: "04",
+    title: "매일의 콘텐츠 부담",
+    body: "오늘도 무엇을 쓸지, 빈 화면을 바라보며 하루가 지나갑니다.",
+  },
+  {
+    no: "05",
+    title: "팀 복제의 어려움",
+    body: "나 한 사람이 잘해도, 같은 방식이 팀에 옮겨지지는 않습니다.",
   },
 ] as const;
 
 const plans = [
   {
-    tag: "처음 한 번",
-    title: "초기 개설비",
+    tag: "1회 · 평생",
+    title: "라이프타임 제작비",
     price: "550,000원",
-    note: "부가세 포함 · 세팅은 저희가 다 합니다",
+    note: "VAT 포함 · 세팅은 저희가 다 합니다",
     detail: "쇼핑몰 개설 · 69종 상품 연결 · 30초 맞춤 진단 탑재",
   },
   {
     tag: "매달",
-    title: "관리비",
-    price: "33,000원~",
-    note: "블로그 3종 기본 포함",
-    detail: "기본 30편 · 부스터 90편 · 파워 150편 (한 달 기준)",
+    title: "월 유지비",
+    price: "33,000원",
+    note: "VAT 포함 · 블로그 월 30편 포함",
+    detail: "30편 33,000 · 90편 55,000 · 150편 77,000 (한 달 기준)",
   },
   {
     tag: "1년 한 번",
     title: "연간 선납",
     price: "330,000원",
-    note: "12개월을 10개월 가격으로",
-    detail: "매달 내는 금액 × 10개월, 같은 혜택 그대로",
+    note: "VAT 포함 · 12개월을 10개월 가격으로",
+    detail: "매달 내는 금액 × 10개월, 혜택 그대로",
     badge: "두 달 무료",
   },
 ] as const;
@@ -250,31 +284,71 @@ export default function NeoraLandingPage() {
             </p>
           </div>
 
-          {/* 대표 이미지 — 넓은 원본 비율을 살린 에디토리얼 배너 */}
+          {/* 대표 이미지 — 메모리 포뮬러 라이프스타일 화보. 모바일에서도 납작해지지 않게 세로 4:5로 크게. */}
           <div className="relative mx-auto mt-10 w-full max-w-6xl px-5 pb-16 sm:mt-12 sm:pb-20">
-            <div className="relative overflow-hidden rounded-[26px] bg-[#F4F2EE] sm:rounded-[32px]">
-              {/* eslint-disable-next-line @next/next/no-img-element -- 니오라 원본 사진을 그대로 쓴다. */}
-              <img
-                src="/media/neora/hero-2.webp"
-                alt="니오라 스킨케어 컬렉션"
-                className="aspect-[4/3] w-full object-cover sm:aspect-[16/8]"
-              />
-              <div className="absolute inset-x-0 bottom-0 h-32 bg-[linear-gradient(to_top,rgba(20,18,26,.32),transparent)]" aria-hidden />
-              <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3 sm:bottom-6 sm:left-6 sm:right-6">
-                <div className="rounded-2xl bg-white/95 px-4 py-3 shadow-[0_10px_30px_rgba(20,18,26,.14)] backdrop-blur">
-                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#8B8F99]">MY SHOP</p>
-                  <p className="mt-0.5 text-[15px] font-bold tracking-[-.01em] text-[#14121A] sm:text-[17px]">
-                    {SHOP_ADDRESS}
-                  </p>
+            <figure className="mx-auto w-full max-w-[430px] sm:max-w-[540px] lg:max-w-[600px]">
+              <div className="relative overflow-hidden rounded-[26px] bg-[#F4F2EE] sm:rounded-[32px]">
+                {/* eslint-disable-next-line @next/next/no-img-element -- 메모리 포뮬러 화보 원본을 그대로 쓴다. */}
+                <img
+                  src="/brand/neora/hero-memory-formula.webp"
+                  alt="아침 햇살이 드는 리넨 테이블 위, 은행잎과 물 한 잔 곁에 놓인 니오라 메모리 포뮬러"
+                  width={1122}
+                  height={1402}
+                  className="aspect-[4/5] min-h-[380px] w-full object-cover"
+                />
+                <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-[#14121A]/85 px-3.5 py-2 text-[12px] font-semibold tracking-[-.01em] text-white backdrop-blur sm:left-6 sm:top-6 sm:text-[12.5px]">
+                  <span className="size-1.5 rounded-full bg-[#9BE15D]" aria-hidden />
+                  주력 · 메모리 포뮬러
+                </span>
+                <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3 sm:bottom-6 sm:left-6 sm:right-6">
+                  <div className="rounded-2xl bg-white/95 px-4 py-3 shadow-[0_10px_30px_rgba(20,18,26,.14)] backdrop-blur">
+                    <p className="text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#8B8F99]">MY SHOP</p>
+                    <p className="mt-0.5 text-[15px] font-bold tracking-[-.01em] text-[#14121A] sm:text-[17px]">
+                      {SHOP_ADDRESS}
+                    </p>
+                  </div>
                 </div>
-                <p className="hidden break-keep text-[12.5px] font-medium leading-5 text-white/90 sm:block sm:text-[13.5px]">
-                  본사 정품 그대로 · 30초 맞춤 진단 탑재
+              </div>
+              <figcaption className="mt-3 break-keep text-center text-[12.5px] font-medium leading-5 text-[#9A9E9F] sm:mt-4 sm:text-[13.5px]">
+                아침 한 잔의 루틴 · 본사 정품 그대로, 30초 맞춤 진단까지
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        {/* ───────── 먼저, 그 마음 ───────── */}
+        <section className={`${hairlines} bg-[#FAF9F7] py-14 sm:py-20`}>
+          <div className="mx-auto w-full max-w-6xl px-5">
+            <p className={kicker}>PAIN POINT</p>
+            <h2 className={h2}>
+              사업을 하면서,
+              <br />
+              <span className={gradText}>가장 힘든 점</span>은 무엇입니까
+            </h2>
+            <p className={sectionLead}>
+              당신의 Pain point. 그것을 이 사업자 전문몰과 블로그가 해결합니다.
+            </p>
+
+            <div className="mt-10 grid gap-7 sm:mt-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
+              {problems.map((item) => (
+                <div key={item.no} className="border-t border-[#E4DFD6] pt-5">
+                  <p className="text-[12px] font-semibold tracking-[0.22em] text-[#B4B0A8]">{item.no}</p>
+                  <p className="mt-3 break-keep text-[18px] font-semibold tracking-[-.02em] text-[#14121A] sm:text-[19px]">
+                    {item.title}
+                  </p>
+                  <p className="mt-2 break-keep text-[15px] leading-[1.85] text-[#6B7280]">{item.body}</p>
+                </div>
+              ))}
+
+              <div className="flex flex-col justify-center rounded-[22px] border border-[#EFECE7] bg-white p-6 sm:p-7">
+                <p className="text-[10.5px] font-semibold uppercase tracking-[0.26em] text-[#8B8F99]">
+                  OUR ANSWER
+                </p>
+                <p className="mt-3 break-keep text-[17.5px] font-semibold leading-[1.65] tracking-[-.02em] text-[#14121A]">
+                  그래서, 내 이름으로 열리는 공간을 만들었습니다.
                 </p>
               </div>
             </div>
-            <p className="mt-3 break-keep text-right text-[12.5px] font-medium leading-5 text-[#9A9E9F] sm:hidden">
-              본사 정품 그대로 · 30초 맞춤 진단 탑재
-            </p>
           </div>
         </section>
 
@@ -458,12 +532,106 @@ export default function NeoraLandingPage() {
           <div className="mx-auto w-full max-w-6xl px-5">
             <p className={kicker}>BLOG &amp; SHORT-FORM</p>
             <h2 className={h2}>
-              <span className={gradText}>매일의 콘텐츠</span>가
-              <br className="hidden sm:block" /> 가게를 채웁니다
+              블로그는,
+              <br />
+              <span className={gradText}>24시간 영업사원</span>입니다
             </h2>
-            <p className={sectionLead}>매달 블로그 30편은 기본. 숏폼은 필요한 만큼.</p>
+            <p className={sectionLead}>
+              상품 설명서가 아닙니다. 하루 한 편씩 쌓인 글이 검색에서 손님을 데려옵니다.
+            </p>
 
-            <div className="mt-10 grid gap-8 sm:mt-14 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:gap-12">
+            {/* 이야기 — 건강·일상·희망, 그리고 공감이 문을 두드리는 순간 */}
+            <div className="mx-auto mt-8 max-w-[44ch] space-y-2 text-center sm:mt-10">
+              <p className="break-keep text-[16.5px] leading-[1.95] text-[#5F6470] sm:text-[17.5px]">
+                아침 한 모금의 루틴이 하루의 리듬을 바꾸고, 그 리듬이 글이 됩니다.
+              </p>
+              <p className="break-keep text-[16.5px] leading-[1.95] text-[#5F6470] sm:text-[17.5px]">
+                건강과 일상, 희망, 그리고 함께 자라는 이야기. 오늘도 한 편, 내 쇼핑몰에 쌓입니다.
+              </p>
+              <p className="break-keep text-[16.5px] leading-[1.95] text-[#5F6470] sm:text-[17.5px]">
+                그 이야기에 마음이 머문 사람이, 검색을 거쳐 내 가게의 문을 두드립니다.
+              </p>
+            </div>
+
+            {/* 두 개의 문 — 검색으로 들어오는 두 갈래 유입 */}
+            <div className="mt-12 sm:mt-16">
+              <p className="text-center text-[11px] font-semibold uppercase tracking-[0.32em] text-[#8B8F99]">
+                TWO DOORS <span className="mx-2 text-[#C9C3B8]">/</span> 두 개의 문
+              </p>
+              <div className="mx-auto mt-5 grid max-w-4xl gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4">
+                {[
+                  {
+                    no: "01",
+                    en: "HEALTH",
+                    title: "몸의 고민으로 들어오는 문",
+                    body: "건강을 지키고 싶은 사람, 몸의 고민을 풀고 싶은 사람이 검색으로 찾아옵니다.",
+                    chips: ["웰니스", "건강기능식품"],
+                  },
+                  {
+                    no: "02",
+                    en: "BUSINESS",
+                    title: "새로운 기회로 들어오는 문",
+                    body: "새로운 도구와 기회를 찾는 예비 파트너가 검색으로 들어옵니다.",
+                    chips: ["사업 도구", "예비 파트너"],
+                  },
+                ].map((door) => (
+                  <article
+                    key={door.no}
+                    className="rounded-[22px] border border-[#EFECE7] bg-white p-7 sm:p-8"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="text-[12px] font-semibold tracking-[0.26em] text-[#B4B0A8]">{door.no}</span>
+                      <span className="h-px flex-1 bg-[#EFECE7]" aria-hidden />
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B8F99]">
+                        {door.en}
+                      </span>
+                    </div>
+                    <h3 className="mt-6 break-keep text-[21px] font-bold leading-[1.4] tracking-[-.03em] text-[#14121A] sm:text-[23px]">
+                      {door.title}
+                    </h3>
+                    <p className="mt-3 break-keep text-[15.5px] leading-[1.9] text-[#5F6470]">
+                      {door.body}
+                    </p>
+                    <ul className="mt-6 flex flex-wrap gap-1.5">
+                      {door.chips.map((chip) => (
+                        <li
+                          key={chip}
+                          className="rounded-full border border-[#EFECE7] px-3 py-1 text-[12.5px] font-medium text-[#6B7280]"
+                        >
+                          {chip}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            {/* 그려 보는 장면 — 여유로운 아침, 함께하는 사람들 */}
+            <figure className="mx-auto mt-12 max-w-[42ch] border-y border-[#EFECE7] px-2 py-9 text-center sm:mt-14 sm:py-11">
+              <blockquote className="break-keep text-[19px] font-medium leading-[1.8] tracking-[-.02em] text-[#14121A] sm:text-[22px]">
+                느긋한 아침, 건강한 하루.
+                <br />
+                좋은 사람들과 계획하는 여행, 함께 웃는 저녁.
+              </blockquote>
+              <figcaption className="mt-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#8B8F99]">
+                THE LIFE WE DRAW
+              </figcaption>
+            </figure>
+
+            {/* 한 줄 약속 — 번거로운 일은 스튜디오가 */}
+            <div className="mx-auto mt-10 max-w-[46ch] text-center sm:mt-12">
+              <p className="break-keep text-[20px] font-semibold leading-[1.65] tracking-[-.025em] text-[#14121A] sm:text-[25px]">
+                콘텐츠 작성과 고객 유입 설계,
+                <br className="hidden sm:block" /> 그 번거로운 일은 저희가 가져갑니다.
+              </p>
+              <p className="mt-3 break-keep text-[15.5px] leading-[1.85] text-[#6B7280]">
+                남는 시간은 상품과 사람, 그리고 내가 그리는 다음 장면의 몫입니다.
+              </p>
+            </div>
+
+            {/* 실제로 어떻게 도착하는지 */}
+            <div className="mt-12 grid gap-8 border-t border-[#EFECE7] pt-12 sm:mt-16 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-14">
               <div className="flex justify-center lg:justify-start">
                 <div className="w-full max-w-[320px] rounded-[36px] border-[6px] border-[#F0EDE8] bg-white p-1 shadow-[0_24px_50px_rgba(20,18,26,.09)]">
                   <div className="overflow-hidden rounded-[28px] bg-black">
@@ -481,27 +649,42 @@ export default function NeoraLandingPage() {
               </div>
               <div className="space-y-7">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B8F99]">BLOG · 매일</p>
-                  <p className="mt-2 break-keep text-[19px] font-bold tracking-[-.02em] text-[#14121A] sm:text-[21px]">
-                    내 쇼핑몰에는 자동 발행, 티스토리와 네이버에는 복사해 붙이는 원고가 도착합니다.
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#8B8F99]">BLOG · 매일</p>
+                  <p className="mt-3 break-keep text-[19px] font-semibold leading-[1.55] tracking-[-.025em] text-[#14121A] sm:text-[21px]">
+                    쇼핑몰에는 매일 자동으로, 티스토리와 네이버에는 원고로 도착합니다.
                   </p>
                   <p className="mt-2 break-keep text-[15.5px] leading-[1.85] text-[#5F6470]">
-                    세 요금제 모두 쇼핑몰 자동 + 티스토리·네이버 원고 3종을 똑같이 드립니다. 차이는 월
-                    편수뿐입니다.
+                    세 요금제 모두 같은 구성입니다. 차이는 월 편수(30·90·150편)뿐.
                   </p>
-                  <ul className="mt-3 space-y-1.5 break-keep text-[14px] leading-6 text-[#6B7280]">
-                    <li>· 내 쇼핑몰(/blog)에만 매일 자동 발행 · 네이버 블로그·티스토리·구글 블로거는 직접 올리는 유입용</li>
-                    <li>· 사업자·회차별 개별 제작 → 유사 문서 걱정 없음</li>
+                  <div className="mt-5 rounded-[16px] border border-[#EFECE7] bg-[#FCFBF9] p-4 sm:p-5">
+                    <p className="text-[11px] font-semibold tracking-[0.14em] text-[#6D4AFF]">
+                      AI 블로그 포스팅 도우미
+                    </p>
+                    <p className="mt-2 break-keep text-[14px] leading-[1.85] text-[#5F6470]">
+                      매일 자동 발행은 기본. 스튜디오에서{' '}
+                      <strong className="font-semibold text-[#14121A]">메모 몇 줄과 폰 사진 한 장</strong>만
+                      올리면 문단과 여백, 어울리는 상품 연결, 화사한 사진 보정까지 — 매거진처럼 다듬어
+                      발행됩니다.
+                    </p>
+                  </div>
+                  <ul className="mt-4 break-keep text-[14px] leading-6 text-[#6B7280]">
+                    <li className="border-b border-[#F3F0EB] py-2">내 쇼핑몰(/blog) 매일 자동 발행</li>
+                    <li className="border-b border-[#F3F0EB] py-2">
+                      티스토리·네이버·구글 블로거는 직접 올리는 유입용
+                    </li>
+                    <li className="py-2">사업자·회차별 개별 제작 — 유사 문서 없음</li>
                   </ul>
                 </div>
                 <div className="border-t border-[#EFECE7] pt-6">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B8F99]">SHORT-FORM · 매달</p>
-                  <p className="mt-2 break-keep text-[19px] font-bold tracking-[-.02em] text-[#14121A] sm:text-[21px]">
-                    매번 새로 찍지 않습니다. 본사 재료로 사장님 몫을 다시 조립해 드립니다.
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#8B8F99]">SHORT-FORM · 매달</p>
+                  <p className="mt-3 break-keep text-[19px] font-semibold leading-[1.55] tracking-[-.025em] text-[#14121A] sm:text-[21px]">
+                    매번 새로 찍지 않습니다. 본사 재료로 사장님 몫을 다시 조립합니다.
                   </p>
-                  <ul className="mt-3 space-y-1.5 break-keep text-[14px] leading-6 text-[#6B7280]">
-                    <li>· 자동 업로드 아님 · 카톡 프로필·인스타·유튜브 쇼츠·틱톡·페이스북 릴스·네이버 클립·스레드에 직접</li>
-                    <li>· 사업자·날마다 다른 구성 → 유사 영상 걱정 없음</li>
+                  <ul className="mt-4 break-keep text-[14px] leading-6 text-[#6B7280]">
+                    <li className="border-b border-[#F3F0EB] py-2">
+                      자동 업로드 아님 — 카톡 프로필·인스타·유튜브 쇼츠·틱톡·릴스·네이버 클립·스레드에 직접
+                    </li>
+                    <li className="py-2">날마다 다른 구성 — 유사 영상 없음</li>
                   </ul>
                 </div>
               </div>
@@ -518,7 +701,11 @@ export default function NeoraLandingPage() {
               <br />
               <span className={gradText}>내 이름</span>으로 열립니다
             </h2>
-            <p className={sectionLead}>주소만 내 것이 됩니다. 상품·진단·글은 그대로.</p>
+            <p className={sectionLead}>주소뿐 아니라, 매일 쌓이는 글과 손님까지 내 것이 됩니다.</p>
+            <p className="mx-auto mt-6 max-w-[38ch] break-keep text-center text-[14.5px] leading-[1.9] text-[#8B8F99] sm:mt-7">
+              아래 샘플은 하루 한 편씩 쌓이는 글의 실제 화면입니다. 건강과 일상, 희망의 이야기가
+              검색으로 이어지는 곳.
+            </p>
 
             <div className="mt-10 flex flex-col items-center justify-center gap-8 sm:mt-14 sm:flex-row sm:items-end sm:gap-10">
               {[
@@ -590,9 +777,11 @@ export default function NeoraLandingPage() {
           <div className="mx-auto w-full max-w-6xl px-5">
             <p className={kicker}>PRICING</p>
             <h2 className={h2}>
-              가격은 <span className={gradText}>세 칸</span>입니다
+              금액은 <span className={gradText}>단순</span>합니다
             </h2>
-            <p className={sectionLead}>숨은 비용 없습니다. 부가세 포함.</p>
+            <p className={sectionLead}>
+              제작비는 한 번, 유지비는 매달, 콘텐츠는 쓰는 만큼. 부가세 포함, 숨은 비용 없습니다.
+            </p>
 
             <div className="mt-9 grid gap-4 sm:mt-12 sm:grid-cols-3 sm:gap-5">
               {plans.map((plan) => (
@@ -627,6 +816,7 @@ export default function NeoraLandingPage() {
             <div className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2">
               <div className="rounded-[22px] border border-[#EFECE7] p-6">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B8F99]">BLOG · 매일</p>
+                <p className="mt-1 text-[15.5px] font-semibold tracking-[-.02em] text-[#14121A]">블로그 자동 포스팅</p>
                 <ul className="mt-3">
                   {blogSummary.map((row) => (
                     <li
@@ -641,11 +831,12 @@ export default function NeoraLandingPage() {
                   ))}
                 </ul>
                 <p className="mt-3 break-keep text-[13.5px] leading-6 text-[#8B8F99]">
-                  쇼핑몰 자동 + 티스토리·네이버 원고 3종 포함 · 위 요금은 한 달 기준
+                  쇼핑몰 자동 + 티스토리·네이버 원고 3종 포함 · 한 달 기준 · 부가세 포함
                 </p>
               </div>
               <div className="rounded-[22px] border border-[#EFECE7] p-6">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B8F99]">SHORT-FORM · 매달</p>
+                <p className="mt-1 text-[15.5px] font-semibold tracking-[-.02em] text-[#14121A]">숏폼 콘텐츠 생산</p>
                 <ul className="mt-3">
                   {shortsSummary.map((row) => (
                     <li
@@ -658,7 +849,7 @@ export default function NeoraLandingPage() {
                   ))}
                 </ul>
                 <p className="mt-3 break-keep text-[13.5px] leading-6 text-[#8B8F99]">
-                  월 단위로 편수를 정해 결제합니다. 선택 사항입니다.
+                  월 단위로 편수를 정해 결제합니다. 선택 사항 · 부가세 포함.
                 </p>
               </div>
             </div>
