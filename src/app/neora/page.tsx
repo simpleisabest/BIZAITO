@@ -57,9 +57,9 @@ const ink = "#111418";
 const mint = "#2ED3BE";
 
 const bigButton =
-  "inline-flex min-h-[58px] items-center justify-center rounded-2xl bg-[#111418] px-7 text-[18px] font-bold text-white shadow-[0_10px_24px_rgba(17,20,24,.22)] transition hover:bg-black active:translate-y-[2px] active:shadow-[0_4px_12px_rgba(17,20,24,.24)]";
+  "mx-auto inline-flex min-h-[58px] w-2/3 items-center justify-center rounded-full bg-[#111418] px-7 text-[18px] font-bold text-white shadow-[0_10px_24px_rgba(17,20,24,.22)] transition hover:bg-black active:translate-y-[2px] active:shadow-[0_4px_12px_rgba(17,20,24,.24)] sm:w-auto";
 const kakaoButton =
-  "inline-flex min-h-[58px] items-center justify-center rounded-2xl bg-[#FEE500] px-7 text-[18px] font-bold text-[#191919] shadow-[0_8px_20px_rgba(254,229,0,.35)] transition hover:bg-[#F5DC00] active:translate-y-[2px]";
+  "mx-auto inline-flex min-h-[58px] w-2/3 items-center justify-center rounded-full bg-[#FEE500] px-7 text-[18px] font-bold text-[#191919] shadow-[0_8px_20px_rgba(254,229,0,.35)] transition hover:bg-[#F5DC00] active:translate-y-[2px] sm:w-auto";
 
 const sectionTitle = "break-keep text-center text-[30px] font-black leading-[1.2] tracking-[-.03em] text-[#111418] sm:text-[40px]";
 const sectionLead = "mt-3 break-keep text-center text-[17px] font-semibold leading-[1.6] text-[#5A6169] sm:text-[19px]";
@@ -243,15 +243,15 @@ export default function NeoraLandingPage() {
             <p className={`${sectionLead} text-white/70`}>지금 열려 있는 실제 화면입니다</p>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-3">
-              <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-[58px] items-center justify-center gap-2 rounded-2xl bg-white px-5 text-[17px] font-bold text-[#111418] transition hover:bg-[#F1FFFC]">
+              <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="mx-auto flex min-h-[58px] w-2/3 items-center justify-center gap-2 rounded-full bg-white px-5 text-[17px] font-bold text-[#111418] transition hover:bg-[#F1FFFC] sm:w-full">
                 데모 쇼핑몰
                 <span aria-hidden className="text-[16px]" style={{ color: "#0A6B5E" }}>↗</span>
               </a>
-              <a href={BLOG_SAMPLE_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-[58px] items-center justify-center gap-2 rounded-2xl bg-white px-5 text-[17px] font-bold text-[#111418] transition hover:bg-[#F1FFFC]">
+              <a href={BLOG_SAMPLE_URL} target="_blank" rel="noopener noreferrer" className="mx-auto flex min-h-[58px] w-2/3 items-center justify-center gap-2 rounded-full bg-white px-5 text-[17px] font-bold text-[#111418] transition hover:bg-[#F1FFFC] sm:w-full">
                 블로그 샘플
                 <span aria-hidden className="text-[16px]" style={{ color: "#0A6B5E" }}>↗</span>
               </a>
-              <a href={SHORTS_SAMPLE_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-[58px] items-center justify-center gap-2 rounded-2xl px-5 text-[17px] font-bold text-[#111418] transition hover:brightness-95" style={{ background: mint }}>
+              <a href={SHORTS_SAMPLE_URL} target="_blank" rel="noopener noreferrer" className="mx-auto flex min-h-[58px] w-2/3 items-center justify-center gap-2 rounded-full px-5 text-[17px] font-bold text-[#111418] transition hover:brightness-95 sm:w-full" style={{ background: mint }}>
                 쇼츠 영상
                 <span aria-hidden className="text-[16px]">↗</span>
               </a>
