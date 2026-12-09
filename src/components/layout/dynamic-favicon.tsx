@@ -41,6 +41,13 @@ export function DynamicFavicon({ open, blink, size = 48, period = 4000 }: Props)
       }
     };
 
+    // /neora 는 공식 보라빛 N 아이콘(페이지 metadata)을 그대로 탭 아이콘으로 쓴다.
+    // 브라우저가 먼저 잡은 기본 favicon.ico 까지 확실히 덮어쓴다.
+    if (window.location.pathname === "/neora" || window.location.pathname.startsWith("/neora/")) {
+      setIcon("/brand/neora/neora-icon-192.png?v=20261209b");
+      return;
+    }
+
     const frames: (HTMLImageElement | null)[] = [null, null];
     const load = (src: string, index: number) =>
       new Promise<void>((resolve) => {
