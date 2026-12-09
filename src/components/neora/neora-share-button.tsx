@@ -8,6 +8,7 @@ import { useState } from "react";
  *   - 위쪽 유리 광택 + 아래쪽 두꺼운 3D 입체 그림자 + 눌림 애니메이션, 흰색 공유 아이콘
  *   - 좌측 브랜드 아이콘(size-9 = 36px)과 무게가 맞도록 원형 40px
  *     (원은 같은 크기의 사각형보다 작아 보이므로 한 단계 키워 시각적 균형을 맞춘다)
+ *   - 아이콘(2026-12-09 대표님 지시): iOS 네모+화살표 대신 **동그라미 3개가 선으로 연결된 공유 아이콘**.
  *   - 동작은 이전과 동일: 휴대폰은 기본 공유창(Web Share API), PC는 주소 복사 + 안내 토스트
  */
 export function NeoraShareButton() {
@@ -61,14 +62,16 @@ export function NeoraShareButton() {
             className="relative size-5 [filter:drop-shadow(0_1px_1px_rgba(5,30,90,.45))]"
             fill="none"
             stroke="currentColor"
-            strokeWidth={2.4}
+            strokeWidth={1.9}
             strokeLinecap="round"
-            strokeLinejoin="round"
             aria-hidden="true"
           >
-            <path d="M12 15V3" />
-            <path d="m8 7 4-4 4 4" />
-            <path d="M8 8H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-2" />
+            {/* 동그라미 3개가 선으로 연결된 공유 아이콘 */}
+            <path d="M8.1 10.9l7.8-4.2" />
+            <path d="M8.1 13.1l7.8 4.2" />
+            <circle cx="5.4" cy="12" r="2.7" fill="currentColor" stroke="none" />
+            <circle cx="18.4" cy="5.6" r="2.7" fill="currentColor" stroke="none" />
+            <circle cx="18.4" cy="18.4" r="2.7" fill="currentColor" stroke="none" />
           </svg>
         )}
       </button>
