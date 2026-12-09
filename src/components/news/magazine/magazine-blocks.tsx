@@ -123,14 +123,7 @@ export function MagazineBlocks({ blocks }: { blocks: readonly MagazineBlock[] })
               >
                 {/* 정적 자산을 그대로 쓰기 위해 img를 사용한다. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  alt={block.alt}
-                  className="w-full object-cover"
-                  height={800}
-                  loading="lazy"
-                  src={block.src}
-                  width={1200}
-                />
+                <img alt={block.alt} className="block w-full" loading="lazy" src={block.src} />
                 {block.link ? (
                   <a
                     className="flex items-center gap-3 border-t border-slate-200 bg-slate-50/80 px-4 py-3 transition hover:bg-slate-100"
