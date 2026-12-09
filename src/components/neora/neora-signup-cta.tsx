@@ -43,6 +43,13 @@ const PROVISION_FEE = 550_000;
 const MONTHLY_CARD_FEE = 33_000;
 const YEARLY_FEE = 330_000;
 
+/**
+ * 카드 결제 오픈 스위치.
+ * 포트원 PG 정식 심사가 끝나면 이 값을 true로 바꾸는 것만으로 두 링크가 다시 나타난다.
+ * 그전에는 고객이 [카드로 결제]를 눌러 막히지 않도록 무통장 안내를 메인으로 보여 준다.
+ */
+const CARD_CHECKOUT_ENABLED = false;
+
 const blogChoices = NEORA_BLOG_PLANS.map((plan) => ({
   value: plan.id,
   label: `${plan.name} · ${neoraWon(plan.price)} · 월 ${plan.postsPerMonth}편`,
@@ -244,9 +251,15 @@ export function NeoraSignupCta() {
                   <p className="text-[17px] font-bold">① 라이프타임 제작비</p>
                   <p className="text-[15px] text-[#6b7a7f]">550,000원 (부가세 포함)</p>
                 </div>
-                <a href={PROVISION_URL} className={`${bigButton} min-h-[52px] px-4 text-[16px]`}>
-                  카드로 결제
-                </a>
+                {CARD_CHECKOUT_ENABLED ? (
+                  <a href={PROVISION_URL} className={`${bigButton} min-h-[52px] px-4 text-[16px]`}>
+                    카드로 결제
+                  </a>
+                ) : (
+                  <span className="rounded-full bg-[#F2F0EC] px-3 py-2 text-[13px] font-bold text-[#8a979b]">
+                    카드 결제 준비 중
+                  </span>
+                )}
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 ring-1 ring-[#EFECE7]">
                 <div>
@@ -258,27 +271,51 @@ export function NeoraSignupCta() {
                       : ""}
                   </p>
                 </div>
-                <a
-                  href={form.plan === "monthly" ? MONTHLY_URL : YEARLY_URL}
-                  className={`${bigButton} min-h-[52px] px-4 text-[16px]`}
-                >
-                  카드로 결제
-                </a>
+                {CARD_CHECKOUT_ENABLED ? (
+                  <a
+                    href={form.plan === "monthly" ? MONTHLY_URL : YEARLY_URL}
+                    className={`${bigButton} min-h-[52px] px-4 text-[16px]`}
+                  >
+                    카드로 결제
+                  </a>
+                ) : (
+                  <span className="rounded-full bg-[#F2F0EC] px-3 py-2 text-[13px] font-bold text-[#8a979b]">
+                    카드 결제 준비 중
+                  </span>
+                )}
               </div>
             </div>
 
-            <div className="mt-3 rounded-2xl bg-white p-4 ring-1 ring-[#EFECE7]">
-              <p className="text-[17px] font-bold">무통장으로 한 번에</p>
-              <p className="mt-1 break-all text-[16px] text-[#4a5b60]">{ACCOUNT_TEXT}</p>
-              <p className="mt-1 text-[15px] text-[#6b7a7f]">입금자명을 아이디({result.id})와 같게 적어 주세요.</p>
+            <div className="mt-3 rounded-2xl bg-[#F6F3FF] p-5 ring-2 ring-[#6D4AFF]">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-[#6D4AFF] px-3 py-1 text-[13px] font-bold text-white">
+                  지금 바로 개설
+                </span>
+                <p className="text-[19px] font-black text-[#2B1B6B]">무통장으로 한 번에</p>
+              </div>
+              <p className="mt-2 break-all text-[17px] font-bold text-[#1f2430]">{ACCOUNT_TEXT}</p>
+              <p className="mt-1 text-[15px] leading-6 text-[#5F6470]">
+                입금자명을 아이디({result.id})와 같게 적어 주세요. 입금 확인 후 쇼핑몰이 바로 열립니다.
+              </p>
+              <p className="mt-2 break-keep rounded-xl bg-white p-3 text-[16px] font-bold leading-6 text-[#B42318] ring-1 ring-[#FBD5D0]">
+                송금 후 꼭 문자({PHONE_DISPLAY})나 카카오톡으로 연락 주세요.
+              </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <button type="button" onClick={copyAccount} className={`${whiteButton} min-h-[52px] px-4 text-[16px]`}>
                   {accountCopied ? "복사했습니다" : "계좌 복사"}
                 </button>
+                <a href="sms:01080407997" className={`${whiteButton} min-h-[52px] px-4 text-[16px]`}>
+                  문자 보내기
+                </a>
                 <a href={KAKAO_URL} target="_blank" rel="noopener noreferrer" className={`${kakaoButton} min-h-[52px] px-4 text-[16px]`}>
-                  카카오톡으로 세금계산서 요청
+                  카카오톡으로 입금·세금계산서 연락
                 </a>
               </div>
+              {!CARD_CHECKOUT_ENABLED ? (
+                <p className="mt-3 break-keep rounded-xl bg-white p-3 text-[15px] leading-6 text-[#5F6470] ring-1 ring-[#E4DEFB]">
+                  카드 결제는 PG 심사 완료 후 오픈 예정이며, 지금은 계좌이체(무통장)로 바로 개설됩니다.
+                </p>
+              ) : null}
             </div>
 
             <div className="mt-4 flex justify-center">
