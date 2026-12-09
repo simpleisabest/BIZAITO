@@ -338,14 +338,14 @@ export default function NeoraLandingPage() {
                     <p className="flex items-start gap-2 break-keep text-[17px] leading-7 text-[#8A979B]">
                       <span aria-hidden className="mt-[10px] block size-[7px] shrink-0 rounded-full bg-[#D7DDE2]" />
                       <span>
-                        <span className="mr-2 text-[14px] font-bold text-[#9AA1A5]">본사 링크</span>
+                        <span className="mr-1.5 rounded-md bg-[#F1F3F5] px-1.5 py-0.5 text-[13px] font-bold text-[#7A8186]">본사 링크</span>
                         {row.before}
                       </span>
                     </p>
                     <p className="flex items-start gap-2 break-keep text-[17px] font-bold leading-7 text-[#0A6B5E]">
                       <span aria-hidden className="mt-[9px] block size-[8px] shrink-0 rounded-full" style={{ background: mint }} />
                       <span>
-                        <span className="mr-2 text-[14px] font-bold text-[#0A6B5E]/70">내 쇼핑몰</span>
+                        <span className="mr-1.5 rounded-md bg-[#E9FBF7] px-1.5 py-0.5 text-[13px] font-bold text-[#0A6B5E]">내 쇼핑몰</span>
                         {row.after}
                       </span>
                     </p>
