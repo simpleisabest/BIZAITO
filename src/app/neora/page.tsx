@@ -112,6 +112,18 @@ const faqs = [
 const ink = "#111418";
 const mint = "#2ED3BE";
 
+/** 가격 요약 — 한 줄에 하나씩. 블로그는 '하루', 쇼츠는 '월' 단위를 값 앞에 적는다. */
+const blogSummary = [
+  { title: "하루 1세트", tag: "기본", price: "33,000원" },
+  { title: "하루 3세트", tag: "부스터", price: "55,000원" },
+  { title: "하루 5세트", tag: "파워", price: "77,000원" },
+] as const;
+const shortsSummary = [
+  { title: "월 10편", price: "33,000원" },
+  { title: "월 20편", price: "55,000원" },
+  { title: "월 30편", price: "77,000원" },
+] as const;
+
 /** 주요 CTA — 모바일 2/3 폭 가운데 정렬 알약 버튼(대표님 확정 기준). */
 const ctaPrimary =
   "mx-auto flex min-h-[58px] w-2/3 max-w-[420px] items-center justify-center rounded-full bg-[#111418] px-6 text-center text-[18px] font-bold text-white shadow-[0_10px_24px_rgba(17,20,24,.18)] transition hover:bg-black active:translate-y-[2px] active:shadow-[0_4px_12px_rgba(17,20,24,.2)]";
@@ -397,10 +409,10 @@ export default function NeoraLandingPage() {
                 href={DEMO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mx-auto flex min-h-[56px] w-2/3 items-center justify-center gap-2 rounded-full border-2 border-[#111418] bg-white px-5 text-[17px] font-bold text-[#111418] transition hover:bg-[#F0FFFB] sm:w-auto sm:min-w-[200px]"
+                className="mx-auto flex min-h-[56px] w-2/3 items-center justify-center gap-2 rounded-full bg-[#2563EB] px-5 text-[17px] font-bold text-white transition hover:brightness-95 sm:w-auto sm:min-w-[200px]"
               >
                 데모 쇼핑몰
-                <span aria-hidden className="text-[15px]" style={{ color: "#0A6B5E" }}>
+                <span aria-hidden className="text-[15px]">
                   ↗
                 </span>
               </a>
@@ -408,10 +420,10 @@ export default function NeoraLandingPage() {
                 href={BLOG_SAMPLE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mx-auto flex min-h-[56px] w-2/3 items-center justify-center gap-2 rounded-full border-2 border-[#111418] bg-white px-5 text-[17px] font-bold text-[#111418] transition hover:bg-[#F0FFFB] sm:w-auto sm:min-w-[200px]"
+                className="mx-auto flex min-h-[56px] w-2/3 items-center justify-center gap-2 rounded-full bg-[#DB2777] px-5 text-[17px] font-bold text-white transition hover:brightness-95 sm:w-auto sm:min-w-[200px]"
               >
                 블로그 샘플
-                <span aria-hidden className="text-[15px]" style={{ color: "#0A6B5E" }}>
+                <span aria-hidden className="text-[15px]">
                   ↗
                 </span>
               </a>
@@ -419,8 +431,7 @@ export default function NeoraLandingPage() {
                 href={SHORTS_SAMPLE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mx-auto flex min-h-[56px] w-2/3 items-center justify-center gap-2 rounded-full px-5 text-[17px] font-bold text-[#111418] transition hover:brightness-95 sm:w-auto sm:min-w-[200px]"
-                style={{ background: mint }}
+                className="mx-auto flex min-h-[56px] w-2/3 items-center justify-center gap-2 rounded-full bg-[#16A34A] px-5 text-[17px] font-bold text-white transition hover:brightness-95 sm:w-auto sm:min-w-[200px]"
               >
                 쇼츠 영상
                 <span aria-hidden className="text-[15px]">
@@ -522,13 +533,46 @@ export default function NeoraLandingPage() {
               ))}
             </div>
 
-            <div className="border-t border-[#E9EEF2] pt-5">
-              <div className="space-y-1 break-keep text-[15px] leading-7 text-[#7A8186]">
-                <p>블로그 기본 33,000원 · 부스터 55,000원 · 파워 77,000원</p>
-                <p>세 요금제 모두 쇼핑몰 자동 + 티스토리·네이버 원고 3종, 차이는 하루 편수(1·3·5세트)뿐입니다.</p>
-                <p>쇼츠 10편 33,000원 · 20편 55,000원 · 30편 77,000원</p>
-                <p>카드(5만 원 이상 최대 12개월 할부) · 계좌이체 · 무통장 같은 금액</p>
+            <div className="border-t border-[#E9EEF2] pt-6">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="rounded-2xl border border-[#CDEDE3] bg-[#F2FBF8] p-5">
+                  <p className="text-[13px] font-black tracking-[.12em] text-[#0A6B5E]">블로그 (매일)</p>
+                  <ul className="mt-3">
+                    {blogSummary.map((row) => (
+                      <li
+                        key={row.title}
+                        className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-[#CDEDE3] py-2.5 last:border-0"
+                      >
+                        <span className="break-keep text-[16px] font-bold text-[#111418]">
+                          {row.title} <span className="text-[13px] font-bold text-[#0A6B5E]">({row.tag})</span>
+                        </span>
+                        <span className="text-[18px] font-black tracking-[-.02em] text-[#0A6B5E]">{row.price}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-3 break-keep text-[14px] leading-6 text-[#5A6169]">
+                    세 요금제 모두 쇼핑몰 자동 + 티스토리·네이버 원고 3종, 차이는 하루 편수뿐입니다.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-[#D9E2F2] bg-[#F4F7FE] p-5">
+                  <p className="text-[13px] font-black tracking-[.12em] text-[#1D4ED8]">쇼츠 (매달)</p>
+                  <ul className="mt-3">
+                    {shortsSummary.map((row) => (
+                      <li
+                        key={row.title}
+                        className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-[#D9E2F2] py-2.5 last:border-0"
+                      >
+                        <span className="break-keep text-[16px] font-bold text-[#111418]">{row.title}</span>
+                        <span className="text-[18px] font-black tracking-[-.02em] text-[#1D4ED8]">{row.price}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-3 break-keep text-[14px] leading-6 text-[#5A6169]">월 단위로 편수를 정해 결제합니다.</p>
+                </div>
               </div>
+              <p className="mt-4 break-keep text-[15px] leading-7 text-[#7A8186]">
+                카드(5만 원 이상 최대 12개월 할부) · 계좌이체 · 무통장 같은 금액
+              </p>
             </div>
 
             <div className="mt-10 flex flex-col gap-3">
