@@ -37,7 +37,8 @@ export const metadata: Metadata = {
 };
 
 const DEMO_URL = "https://neora.bizaito.com";
-const BLOG_SAMPLE_URL = "https://neora.bizaito.com/blog";
+/** 샘플 모드 — 패밀리 아이콘·분양 버튼 없이 순수 샘플 블로그만 보이도록 NEORA-PARTNER와 맞춘다. */
+const BLOG_SAMPLE_URL = "https://neora.bizaito.com/blog?sample=1";
 const KAKAO_URL = "https://pf.kakao.com/_TxhpeX";
 const SHORTS_SAMPLE_URL = "/media/neora-shorts-v3-sample.mp4";
 const SHOP_ADDRESS = "yourname.bizaito.com";
