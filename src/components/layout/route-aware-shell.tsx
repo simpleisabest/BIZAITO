@@ -3,6 +3,8 @@
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 
+import { TopBanner } from "./top-banner";
+
 type RouteAwareShellProps = Readonly<{
   children: ReactNode;
   header: ReactNode;
@@ -50,6 +52,14 @@ export function RouteAwareShell({
   // 니오라 분양 안내(/neora)는 사업자에게 링크로 보내는 한 장짜리 세일즈 페이지다.
   // 일반 쇼핑 고객용 머리말·푸터·챗봇 없이 페이지 안의 안내만 보여 준다.
 
+  // 결제·주문 화면은 배너로 시선을 빼앗지 않는다(구매 확신·신뢰가 우선).
+  // 니오라(/neora)·관리자 화면은 위에서 일찍 빠져 배너가 붙지 않는다.
+  const isCheckoutRoute =
+    pathname === "/store/cart" ||
+    pathname.startsWith("/store/checkout") ||
+    pathname.startsWith("/store/complete") ||
+    pathname === "/store/refund";
+
   if (isAdminRoute) {
     return <>{children}</>;
   }
@@ -73,6 +83,8 @@ export function RouteAwareShell({
 
   return (
     <>
+      {/* 전 사이트 통합 상단 배너. 관리·결제·니오라 화면은 위에서 일찍 빠지므로 붙지 않는다. */}
+      {isCheckoutRoute ? null : <TopBanner />}
       {header}
       {search}
       <main className="flex min-w-0 w-full flex-1 flex-col">{children}</main>

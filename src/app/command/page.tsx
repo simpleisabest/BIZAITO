@@ -10,6 +10,7 @@ import { AdminNeoraPartners } from "@/components/admin/admin-neora-partners";
 import { AdminRecentActivity, type AdminActivity } from "@/components/admin/admin-recent-activity";
 import { AdminSiteTraffic } from "@/components/admin/admin-site-traffic";
 import { AdminSystemHealth } from "@/components/admin/admin-system-health";
+import { AdminTopBanner } from "@/components/admin/admin-top-banner";
 import { readNeoraPartners, unavailableNeoraPartnersOverview, type NeoraPartnersOverview } from "@/lib/neora/partners";
 import { readTrafficOverview, unavailableTrafficOverview, type TrafficOverview } from "@/lib/traffic/store";
 
@@ -37,6 +38,7 @@ export function AdminDashboardPresentation({
 }: { traffic?: TrafficOverview; neoraPartners?: NeoraPartnersOverview } = {}) {
   return <div className="mx-auto w-full max-w-[1680px]">
     <AdminExecutiveBrief />
+    <div className="mt-6"><AdminTopBanner /></div>
     <section aria-labelledby="kpi-title" className="mt-6"><div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h2 id="kpi-title" className="text-xs font-bold tracking-[0.12em] text-slate-600">핵심 KPI</h2><p className="text-[11px] font-semibold text-blue-600">데모 데이터 · 운영 DB 미연결</p></div><div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">{kpis.map((kpi) => <AdminKpiCard key={kpi.label} {...kpi} />)}</div></section>
     <div className="mt-6 grid grid-cols-1 gap-5 xl:grid-cols-24"><div className="xl:col-span-16"><AdminSiteTraffic overview={traffic} /></div><div className="xl:col-span-8"><AdminNeoraLinks /></div></div>
     <div className="mt-6"><AdminNeoraPartners overview={neoraPartners} /></div>
