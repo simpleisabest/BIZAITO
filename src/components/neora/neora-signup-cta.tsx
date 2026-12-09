@@ -199,9 +199,9 @@ export function NeoraSignupCta() {
 
   if (result.kind === "registered") {
     return (
-      <section id="apply" className="bg-white px-4 py-12">
+      <section id="apply" className="bg-white px-5 py-12">
         <div className="mx-auto w-full max-w-3xl">
-          <div className="rounded-3xl bg-[#F5FFFC] p-6 ring-2 ring-[#2ED3BE] sm:p-8">
+          <div className="rounded-[26px] bg-[#F0FFFB] p-6 ring-2 ring-[#2ED3BE] sm:p-8">
             <p className="text-[16px] font-bold text-[#0A6B5E]">가입 완료 · 다음은 결제입니다</p>
             <h2 className="mt-2 break-keep text-[24px] font-black leading-snug sm:text-[28px]">
               쇼핑몰이 열렸습니다 · {result.id}
@@ -280,11 +280,11 @@ export function NeoraSignupCta() {
   }
 
   return (
-    <section id="apply" className="bg-white px-4 py-12">
+    <section id="apply" className="bg-white px-5 pb-16 sm:pb-20">
       <div className="mx-auto w-full max-w-3xl">
-        <h2 className="break-keep text-[24px] font-black leading-snug sm:text-[30px]">전용몰 개설 신청</h2>
+        <h2 className="sr-only">전용몰 개설 신청서</h2>
 
-        <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
+        <form onSubmit={submit} className="space-y-4" noValidate>
           <label className="block">
             <span className={label}>희망 아이디 (내 쇼핑몰 주소)</span>
             <div className="mt-2 flex items-center gap-2">
