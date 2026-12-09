@@ -61,25 +61,6 @@ export function NeoraFunnelMotion() {
 
         {/* 점이 흘러드는 입체 깔때기 */}
         <div className="relative mx-auto mt-2 h-[184px] w-full max-w-[340px]">
-          <div className="absolute inset-x-0 top-[36px] h-[112px]" aria-hidden>
-            {dots.map((dot, index) => (
-              <span
-                key={index}
-                className="neora-funnel-dot absolute left-1/2 top-0 size-1.5 rounded-full"
-                style={
-                  {
-                    background: dot.tone,
-                    boxShadow: `0 0 7px ${dot.tone}88`,
-                    "--x0": `${dot.x0}px`,
-                    "--x1": `${dot.x0 * 0.05}px`,
-                    "--y0": `${dot.y0}px`,
-                    animationDelay: `${dot.d}s`,
-                  } as React.CSSProperties
-                }
-              />
-            ))}
-          </div>
-
           <svg viewBox="0 0 340 184" className="absolute inset-0 h-full w-full" aria-hidden>
             <defs>
               <linearGradient id="neora-funnel-fill" x1="0.2" y1="0" x2="0.8" y2="1">
@@ -118,10 +99,10 @@ export function NeoraFunnelMotion() {
 
             {/* 유리 하이라이트 */}
             <path
-              d="M56 46 L104 46 L156 138"
+              d="M62 48 L104 48 L150 128"
               stroke="#FFFFFF"
-              strokeOpacity="0.85"
-              strokeWidth="7"
+              strokeOpacity="0.55"
+              strokeWidth="3"
               strokeLinecap="round"
               fill="none"
             />
@@ -129,6 +110,26 @@ export function NeoraFunnelMotion() {
             {/* 목에서 떨어지는 한 줄기 */}
             <path d="M170 168 L170 184" stroke="url(#neora-funnel-line)" strokeWidth="1.4" />
           </svg>
+
+          {/* 점은 깔때기 위에 그린다(SVG 다음 DOM = 위쪽 레이어). */}
+          <div className="absolute inset-x-0 top-[36px] z-10 h-[112px]" aria-hidden>
+            {dots.map((dot, index) => (
+              <span
+                key={index}
+                className="neora-funnel-dot absolute left-1/2 top-0 size-1.5 rounded-full"
+                style={
+                  {
+                    background: dot.tone,
+                    boxShadow: `0 0 7px ${dot.tone}88`,
+                    "--x0": `${dot.x0}px`,
+                    "--x1": `${dot.x0 * 0.05}px`,
+                    "--y0": `${dot.y0}px`,
+                    animationDelay: `${dot.d}s`,
+                  } as React.CSSProperties
+                }
+              />
+            ))}
+          </div>
         </div>
 
         {/* 진단 → 전용몰 → 상담 */}
