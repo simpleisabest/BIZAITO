@@ -2,6 +2,12 @@
 
 import { useState } from "react";
 
+/** 대표님 확정 공유 문구(2026-12-10) — 공유 시트와 주소 복사 모두 이 전체 문구를 쓴다. */
+const SHARE_TEXT = `나만의 '내 주소'로 고객을 불러 모으는 니오라 사업자 전문몰! 30초 맞춤 진단과 날마다 발행되는 콘텐츠까지, 당신의 가장 든든한 사업 도구가 되어 드립니다.
+
+지금 바로 신청하세요!
+https://bizaito.com/neora`;
+
 /**
  * 공유 버튼 — 대표님 확정(2026-12-10): **흰색 동그라미 + 검정 기호**.
  *   - 2026-12-09의 파란 3D 입체 버튼은 "너무 튄다"는 지시로 걷어냈다.
@@ -13,14 +19,13 @@ export function NeoraShareButton() {
   const [copied, setCopied] = useState(false);
 
   async function share() {
-    const url = typeof window === "undefined" ? "" : window.location.href;
-    const data = { title: "니오라 사업자 전용몰 오픈", text: "내 주소로 여는 니오라 쇼핑몰", url };
+    const data = { title: "니오라 사업자 전문몰", text: SHARE_TEXT };
     try {
       if (typeof navigator !== "undefined" && navigator.share) {
         await navigator.share(data);
         return;
       }
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(SHARE_TEXT);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
     } catch {
