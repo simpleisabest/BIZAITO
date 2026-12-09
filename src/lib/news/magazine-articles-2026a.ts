@@ -7,7 +7,7 @@ import type { MagazineArticle } from "./magazine";
 export const magazineArticles2026A: readonly MagazineArticle[] = [
   {
     slug: "ai-customer-reply-24h",
-    category: "automation",
+    category: "ai",
     title: "AI 문의 응대 24시간 — 카톡·문자·폼 문의를 놓치지 않는 3단 구조",
     subtitle:
       "문의가 와도 답이 늦으면 손님은 다음 가게로 갑니다. 접수·1차 응답·사람 확인 세 단으로 나누면 잠든 사이에도 상담이 시작됩니다. 도구보다 먼저 정할 것은 '무엇을 자동으로 보내고, 무엇을 사람이 볼지'입니다.",
@@ -185,7 +185,7 @@ export const magazineArticles2026A: readonly MagazineArticle[] = [
   },
   {
     slug: "small-shop-review-marketing",
-    category: "funnel",
+    category: "marketing",
     title: "소상공인 리뷰 마케팅 — 결제 후 3일이 단골을 만듭니다",
     subtitle:
       "리뷰는 자연히 쌓이지 않습니다. 요청 문장과 시점을 정해 두면 같은 손님이 한 번 더 오고, 그 기록이 검색에 남습니다. 대가를 주는 리뷰가 왜 위험한지도 함께 정리했습니다.",
@@ -334,7 +334,7 @@ export const magazineArticles2026A: readonly MagazineArticle[] = [
   },
   {
     slug: "saas-stack-under-30k",
-    category: "solo",
+    category: "it",
     title: "월 3만 원 1인 사업자 SaaS 스택 — 무료로 버티고, 돈은 한 곳에만",
     subtitle:
       "도구를 많이 쓰는 것과 일이 도는 것은 다릅니다. 문서·결제·메일·자동화·디자인을 월 3만 원 안에서 조합하는 예시와, 무료 플랜에서 반드시 확인할 한도를 정리했습니다.",
@@ -497,7 +497,7 @@ export const magazineArticles2026A: readonly MagazineArticle[] = [
   },
   {
     slug: "ai-search-aeo-writing",
-    category: "automation",
+    category: "marketing",
     title: "AI 검색에 인용되는 글쓰기 — AEO·GEO 7가지 체크",
     subtitle:
       "챗GPT·퍼플렉시티 같은 AI 검색은 링크 목록 대신 ‘요약’을 보여 줍니다. 인용되려면 질문에 바로 답하고, 표와 출처로 근거를 남겨야 합니다. 사람이 읽고 AI가 인용하는 글의 구조를 정리했습니다.",
@@ -657,7 +657,7 @@ export const magazineArticles2026A: readonly MagazineArticle[] = [
   },
   {
     slug: "lead-magnet-ebook-30pages",
-    category: "ebook",
+    category: "business",
     title: "30쪽 리드 마그넷 전자책 — 만들기보다 ‘배포 동선’이 먼저입니다",
     subtitle:
       "전자책을 만들어도 다운로드 화면이 없으면 DB는 남지 않습니다. 30쪽 구성, 폼 5칸, 즉시 발송까지 한 줄로 잇는 순서와 파일 전달 방법을 정리했습니다.",

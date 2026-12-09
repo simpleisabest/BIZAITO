@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { magazineSitemapEntries } from "../lib/news/magazine-seo";
+import { magazineDirectorySitemapEntries, magazineSitemapEntries } from "../lib/news/magazine-seo";
 
 const publicPaths = [
   "/",
@@ -57,5 +57,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: path === "/news" ? "daily" : "weekly",
     priority: path === "/" ? 1 : highPriorityPaths.has(path) ? 0.8 : 0.7,
   }));
-  return [...pages, ...magazineSitemapEntries(siteUrl), ...(await sellerSitemapEntries(siteUrl))];
+  return [
+    ...pages,
+    ...magazineDirectorySitemapEntries(siteUrl),
+    ...magazineSitemapEntries(siteUrl),
+    ...(await sellerSitemapEntries(siteUrl)),
+  ];
 }

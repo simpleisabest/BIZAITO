@@ -8,7 +8,8 @@ import {
   listMagazineArticles,
   magazineCategories,
   magazineCtas,
-  magazineFamilyExcludedIds,
+  magazineDirectoryCtas,
+  magazineDirectoryPath,
   relatedMagazineArticles,
   sponsoredDisclosure,
   validateMagazineArticle,
@@ -17,12 +18,40 @@ import {
   magazineArticleSchema,
   magazineBreadcrumbSchema,
   magazineCollectionSchema,
+  magazineDirectoryBreadcrumbSchema,
+  magazineDirectoryCollectionSchema,
+  magazineDirectoryMetadata,
+  magazineDirectorySitemapEntries,
   magazineFaqSchema,
   magazineSitemapEntries,
 } from "../src/lib/news/magazine-seo.ts";
+import { newsNetworkSites } from "../src/config/news-network.ts";
 import sitemap from "../src/app/sitemap.ts";
 
 const REQUIRED_MIN_ARTICLES = 6;
+/** 2026-12-09 이전부터 있던 글. 디렉토리를 바꿔도 이 주소들은 그대로 200이어야 한다. */
+const LEGACY_SLUGS = [
+  "ai-customer-reply-24h",
+  "small-shop-review-marketing",
+  "saas-stack-under-30k",
+  "ai-search-aeo-writing",
+  "lead-magnet-ebook-30pages",
+  "local-store-naver-place",
+  "ai-invoice-quote-automation",
+  "saas-subscription-audit",
+  "ai-product-photo",
+  "small-business-automation-checklist",
+  "ai-search-clicks-console-recalc",
+  "agent-context-portable-assets",
+  "group-mall-100-operators-cost",
+  "ad-300k-3step-funnel",
+  "landing-form-5-fields",
+  "ebook-first-30-days",
+  "cloudtem-first-week",
+  "kakao-channel-repurchase",
+  "ai-content-30-days",
+  "legal-risk-zero-checklist",
+];
 
 test("매거진 글은 6편 이상이고 slug가 유일하다", () => {
   assert.ok(allMagazineArticles.length >= REQUIRED_MIN_ARTICLES, `글 ${allMagazineArticles.length}편`);
@@ -30,12 +59,44 @@ test("매거진 글은 6편 이상이고 slug가 유일하다", () => {
   assert.equal(new Set(slugs).size, slugs.length, "slug 중복");
 });
 
+test("디렉토리는 ai·it·marketing·business·life 다섯 개이고 주소는 /news/<id>", () => {
+  assert.deepEqual(
+    magazineCategories.map((category) => category.id),
+    ["ai", "it", "marketing", "business", "life"],
+  );
+  for (const category of magazineCategories) {
+    assert.equal(magazineDirectoryPath(category.id), `/news/${category.id}`);
+    assert.ok(category.label.length >= 2, `${category.id}: 라벨`);
+    assert.ok(category.description.length >= 15, `${category.id}: 설명`);
+    assert.ok(category.intro.length >= 40, `${category.id}: 소개 문단`);
+  }
+});
+
+test("기존 20개 글 주소가 모두 남아 있다(URL 유지)", () => {
+  for (const slug of LEGACY_SLUGS) {
+    assert.ok(findMagazineArticle(slug), `${slug}: 사라진 글`);
+  }
+});
+
+test("모든 디렉토리가 3편 이상이고 분류가 섞이지 않는다", () => {
+  for (const category of magazineCategories) {
+    const filtered = listMagazineArticles(category.id);
+    assert.ok(filtered.length >= 3, `${category.label}: ${filtered.length}편 (3편 이상 필요)`);
+    assert.ok(
+      filtered.every((article) => article.category === category.id),
+      `${category.label}: 다른 디렉토리 글이 섞임`,
+    );
+    assert.ok(filtered.length < allMagazineArticles.length);
+  }
+  assert.equal(listMagazineArticles(null).length, allMagazineArticles.length);
+});
+
 test("모든 글이 최소 요건(섹션 4개·핵심 3개·FAQ 2개·CTA)을 통과한다", () => {
   const errors = allMagazineArticles.flatMap((article) => validateMagazineArticle(article).errors);
   assert.deepEqual(errors, []);
 });
 
-test("모든 글에 표와 체크리스트가 있고, 스토어·클라우드템 CTA가 함께 있다", () => {
+test("모든 글에 표와 체크리스트가 있고, 대표 CTA가 자기 디렉토리에 맞는다", () => {
   for (const article of allMagazineArticles) {
     const blocks = article.sections.flatMap((section) => section.body);
     assert.ok(
@@ -46,26 +107,32 @@ test("모든 글에 표와 체크리스트가 있고, 스토어·클라우드템
       blocks.some((block) => block.type === "checklist"),
       `${article.slug}: 체크리스트 없음`,
     );
-    const ctaIds = [article.primaryCta, article.secondaryCta, article.inlineCta?.cta].filter(
-      (value) => typeof value === "string",
-    );
-    const hrefs = ctaIds.map((id) => magazineCtas[id].href);
+    const allowed = magazineDirectoryCtas[article.category];
+    assert.ok(allowed.includes(article.primaryCta), `${article.slug}: 디렉토리(${article.category})에 맞지 않는 CTA ${article.primaryCta}`);
+    for (const ctaId of [article.primaryCta, article.secondaryCta, article.inlineCta?.cta]) {
+      if (!ctaId) continue;
+      assert.ok(magazineCtas[ctaId], `${article.slug}: 없는 CTA ${ctaId}`);
+    }
+  }
+});
+
+test("모든 디렉토리는 스토어로 가는 CTA를 하나 이상 갖는다", () => {
+  for (const [directory, ctaIds] of Object.entries(magazineDirectoryCtas)) {
     assert.ok(
-      hrefs.some((href) => href.startsWith("/store")),
-      `${article.slug}: 스토어 CTA 없음`,
-    );
-    // 클라우드템 CTA는 전환 퍼널(/cloudtem/trial)로 연결된다. 경로가 바뀌어도
-    // '클라우드템 CTA가 있다'는 의도를 검사하도록 접두사로 확인한다.
-    assert.ok(
-      hrefs.some((href) => href.startsWith("/cloudtem")),
-      `${article.slug}: 클라우드템 CTA 없음`,
+      ctaIds.some((id) => magazineCtas[id].href.startsWith("/store")),
+      `${directory}: 스토어 CTA 없음`,
     );
   }
 });
 
-test("CTA 링크는 BIZAITO 내부 경로이고, 클라우드템에는 제휴 고지가 붙는다", () => {
+test("CTA 링크는 내부 경로이거나 확인된 운영 사이트 주소이고, 클라우드템에는 제휴 고지가 붙는다", () => {
   for (const [id, cta] of Object.entries(magazineCtas)) {
-    assert.match(cta.href, /^\/(store|cloudtem)/, `${id}: 내부 경로가 아님`);
+    if (cta.external) {
+      assert.match(cta.href, /^https:\/\/[a-z0-9.-]+$/, `${id}: 외부 주소 형식`);
+      assert.equal(cta.sponsored, false, `${id}: 외부 도구는 제휴 아님`);
+    } else {
+      assert.match(cta.href, /^\/(store|cloudtem)/, `${id}: 내부 경로가 아님`);
+    }
     assert.ok(cta.label.length > 0 && cta.description.length > 0, `${id}: 문구 없음`);
   }
   assert.equal(magazineCtas.cloudtem.sponsored, true);
@@ -73,17 +140,29 @@ test("CTA 링크는 BIZAITO 내부 경로이고, 클라우드템에는 제휴 �
   assert.ok(sponsoredDisclosure.includes("0원") || sponsoredDisclosure.includes("결제가 발생하지"));
 });
 
-test("카테고리 필터가 실제로 글을 나눈다", () => {
-  for (const category of magazineCategories) {
-    const filtered = listMagazineArticles(category.id);
-    assert.ok(filtered.length >= 1, `${category.label}: 글이 없음`);
-    assert.ok(
-      filtered.every((article) => article.category === category.id),
-      `${category.label}: 다른 카테고리 글이 섞임`,
-    );
-    assert.ok(filtered.length < allMagazineArticles.length || magazineCategories.length === 1);
+test("글 하단 운영 사이트 목록은 지시받은 12곳과 주소를 그대로 쓴다", () => {
+  assert.deepEqual(
+    newsNetworkSites.map((site) => site.domain),
+    [
+      "bizaito.com",
+      "neora.bizaito.com",
+      "rental.bizaito.com",
+      "play.bizaito.com",
+      "sajumaster.club",
+      "winnertradingx.com",
+      "www.dbtalk.biz",
+      "fund.bizaito.com",
+      "fixworld.app",
+      "indexworld.app",
+      "neostools.com",
+      "backlinksignal.com",
+    ],
+  );
+  for (const site of newsNetworkSites) {
+    assert.match(site.url, /^https:\/\//, `${site.domain}: https 아님`);
+    assert.ok(site.url.includes(site.domain), `${site.domain}: 주소 불일치`);
+    assert.ok(site.summary.length >= 8, `${site.domain}: 설명 없음`);
   }
-  assert.equal(listMagazineArticles(null).length, allMagazineArticles.length);
 });
 
 test("Article JSON-LD는 화면의 제목·부제와 같다", () => {
@@ -99,7 +178,7 @@ test("Article JSON-LD는 화면의 제목·부제와 같다", () => {
   }
 });
 
-test("BreadcrumbList는 화면의 홈 > 매거진 > 카테고리 > 글 순서와 같다", () => {
+test("BreadcrumbList는 화면의 홈 > 매거진 > 디렉토리 > 글 순서와 같다", () => {
   for (const article of allMagazineArticles) {
     const schema = magazineBreadcrumbSchema(article);
     assert.equal(schema["@type"], "BreadcrumbList");
@@ -107,6 +186,11 @@ test("BreadcrumbList는 화면의 홈 > 매거진 > 카테고리 > 글 순서와
     assert.deepEqual(names, ["홈", "매거진", findMagazineCategory(article.category).label, article.title]);
     const positions = schema.itemListElement.map((item) => item.position);
     assert.deepEqual(positions, [1, 2, 3, 4]);
+    assert.equal(
+      schema.itemListElement[2].item,
+      `https://bizaito.com/news/${article.category}`,
+      `${article.slug}: 디렉토리 주소`,
+    );
   }
 });
 
@@ -122,11 +206,43 @@ test("FAQPage는 화면에 보이는 질문·답변과 글자까지 같다", () 
   }
 });
 
+test("디렉토리 화면 메타데이터는 canonical·설명·로봇 설정을 갖는다", () => {
+  for (const category of magazineCategories) {
+    const metadata = magazineDirectoryMetadata(category.id);
+    assert.equal(metadata.alternates?.canonical, `/news/${category.id}`);
+    assert.equal(metadata.robots?.index, true);
+    assert.ok(String(metadata.description).includes(category.description), `${category.id}: 설명 불일치`);
+    assert.ok(String(metadata.title).includes(category.label));
+    assert.equal(metadata.openGraph?.url, `/news/${category.id}`);
+  }
+});
+
+test("디렉토리 BreadcrumbList·CollectionPage는 실제 글 목록과 같다", () => {
+  for (const category of magazineCategories) {
+    const articles = listMagazineArticles(category.id);
+    const breadcrumb = magazineDirectoryBreadcrumbSchema(category.id);
+    assert.deepEqual(
+      breadcrumb.itemListElement.map((item) => item.name),
+      ["홈", "매거진", category.label],
+    );
+    assert.equal(breadcrumb.itemListElement[2].item, `https://bizaito.com/news/${category.id}`);
+
+    const collection = magazineDirectoryCollectionSchema(category.id, articles);
+    assert.equal(collection["@type"], "CollectionPage");
+    assert.equal(collection.url, `https://bizaito.com/news/${category.id}`);
+    assert.equal(collection.mainEntity.numberOfItems, articles.length);
+    assert.deepEqual(
+      collection.mainEntity.itemListElement.map((item) => item.name),
+      articles.map((article) => article.title),
+    );
+  }
+});
+
 test("목록 CollectionPage ItemList는 지금 보이는 글과 순서가 같다", () => {
-  const filtered = listMagazineArticles("funnel");
+  const filtered = listMagazineArticles("marketing");
   const schema = magazineCollectionSchema(filtered, {
-    categoryLabel: "마케팅 퍼널",
-    url: "https://bizaito.com/news?category=funnel",
+    categoryLabel: "마케팅·검색·전환",
+    url: "https://bizaito.com/news/marketing",
   });
   assert.equal(schema["@type"], "CollectionPage");
   assert.equal(schema.mainEntity.numberOfItems, filtered.length);
@@ -136,12 +252,33 @@ test("목록 CollectionPage ItemList는 지금 보이는 글과 순서가 같다
   );
 });
 
-test("sitemap.xml에 모든 /news/[slug]가 들어간다", async () => {
+test("디렉토리 화면 파일 5개가 실제로 있다", async () => {
+  const { existsSync } = await import("node:fs");
+  const { fileURLToPath } = await import("node:url");
+  const appDir = fileURLToPath(new URL("../src/app/news", import.meta.url));
+  for (const category of magazineCategories) {
+    assert.ok(existsSync(`${appDir}/${category.id}/page.tsx`), `/news/${category.id} 라우트 없음`);
+  }
+  assert.ok(existsSync(`${appDir}/[slug]/page.tsx`), "글 상세 라우트 없음");
+});
+
+test("sitemap.xml에 디렉토리 5개와 모든 /news/[slug]가 들어간다", async () => {
   const siteUrl = "https://bizaito.com";
   const entries = await sitemap();
   const urls = entries.map((entry) => entry.url);
   assert.equal(new Set(urls).size, urls.length, "사이트맵 URL 중복");
   assert.ok(urls.includes(`${siteUrl}/news`), "/news 없음");
+
+  const directories = magazineDirectorySitemapEntries(siteUrl);
+  assert.deepEqual(
+    directories.map((entry) => entry.url),
+    ["ai", "it", "marketing", "business", "life"].map((id) => `${siteUrl}/news/${id}`),
+  );
+  for (const entry of directories) {
+    assert.ok(urls.includes(entry.url), `${entry.url} 없음`);
+    assert.equal(entry.priority, 0.8);
+  }
+
   for (const article of allMagazineArticles) {
     assert.ok(urls.includes(`${siteUrl}/news/${article.slug}`), `${article.slug} 없음`);
   }
@@ -153,27 +290,31 @@ test("sitemap.xml에 모든 /news/[slug]가 들어간다", async () => {
   }
 });
 
+test("예전 카테고리 쿼리 주소는 새 디렉토리로 영구 이동한다", async () => {
+  const config = (await import("../next.config.ts")).default;
+  const redirects = await config.redirects();
+  const find = (value) =>
+    redirects.find(
+      (rule) => rule.source === "/news" && rule.has?.some((item) => item.type === "query" && item.key === "category" && item.value === value),
+    );
+  const expected = { funnel: "marketing", automation: "ai", commerce: "business", ebook: "business", solo: "business" };
+  for (const [from, to] of Object.entries(expected)) {
+    const rule = find(from);
+    assert.ok(rule, `?category=${from} 이동 규칙 없음`);
+    assert.equal(rule.destination, `/news/${to}`);
+    assert.equal(rule.permanent, true);
+  }
+  for (const id of ["ai", "it", "marketing", "business", "life"]) {
+    assert.equal(find(id)?.destination, `/news/${id}`);
+  }
+});
+
 test("관련 글은 자기 자신을 포함하지 않고 최대 3편이다", () => {
   for (const article of allMagazineArticles) {
     const related = relatedMagazineArticles(article, 3);
     assert.ok(related.length <= 3);
     assert.ok(related.every((item) => item.slug !== article.slug));
     assert.ok(related.every((item) => findMagazineArticle(item.slug) !== undefined));
-  }
-});
-
-test("매거진 글 하단 추천 카드에는 오마이렌탈을 넣지 않는다", () => {
-  assert.ok(
-    magazineFamilyExcludedIds.includes("ohmyrental"),
-    "매거진 추천 카드 제외 목록에 오마이렌탈이 있어야 한다",
-  );
-  for (const article of allMagazineArticles) {
-    for (const id of article.familySiteIds ?? []) {
-      assert.ok(
-        !magazineFamilyExcludedIds.includes(id),
-        `${article.slug}: 추천 카드에 제외 대상 ${id}`,
-      );
-    }
   }
 });
 
@@ -194,6 +335,19 @@ test("본문 이미지 블록은 public/news에 실제 파일이 있다", async 
         );
       }
     }
+  }
+});
+
+test("썸네일 파일이 실제로 있고 대체텍스트가 있다", async () => {
+  const { existsSync } = await import("node:fs");
+  const { fileURLToPath } = await import("node:url");
+  const publicDir = fileURLToPath(new URL("../public", import.meta.url));
+  for (const article of allMagazineArticles) {
+    if (!article.thumbnail) continue;
+    assert.ok(
+      existsSync(`${publicDir}${article.thumbnail.src}`),
+      `${article.slug}: 썸네일 파일 없음 ${article.thumbnail.src}`,
+    );
   }
 });
 

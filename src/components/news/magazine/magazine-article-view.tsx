@@ -5,7 +5,7 @@ import {
   formatMagazineDate,
   formatMagazineDateKo,
   magazineAuthor,
-  magazineFamilyExcludedIds,
+  magazineDirectoryPath,
   magazinePath,
   relatedMagazineArticles,
   type MagazineArticle,
@@ -13,7 +13,7 @@ import {
 
 import { MagazineBlocks } from "./magazine-blocks";
 import { MagazineCtaBlock } from "./magazine-cta";
-import { FamilyNetworkGrid } from "./family-network-grid";
+import { SiteNetworkList } from "./site-network";
 
 function TableOfContents({
   article,
@@ -56,7 +56,7 @@ export function MagazineArticleView({ article }: { article: MagazineArticle }) {
             매거진
           </Link>
           <span aria-hidden="true">/</span>
-          <Link className="hover:text-slate-900" href={`/news?category=${article.category}`}>
+          <Link className="hover:text-slate-900" href={magazineDirectoryPath(article.category)}>
             {category.label}
           </Link>
         </nav>
@@ -205,6 +205,8 @@ export function MagazineArticleView({ article }: { article: MagazineArticle }) {
                 </div>
               )}
 
+              <SiteNetworkList relatedIds={article.familySiteIds ?? []} />
+
               {article.hashtags && article.hashtags.length > 0 ? (
                 <section aria-labelledby="magazine-hashtags" className="mt-10 border-t border-slate-200 pt-6">
                   <h2 className="text-[11px] font-black tracking-[0.18em] text-slate-500" id="magazine-hashtags">
@@ -222,11 +224,6 @@ export function MagazineArticleView({ article }: { article: MagazineArticle }) {
                   </ul>
                 </section>
               ) : null}
-
-              <FamilyNetworkGrid
-                excludeIds={magazineFamilyExcludedIds}
-                relatedIds={article.familySiteIds ?? []}
-              />
 
               {related.length > 0 && (
                 <section aria-labelledby="magazine-related" className="mt-14">
