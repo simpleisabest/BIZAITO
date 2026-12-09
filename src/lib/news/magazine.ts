@@ -28,6 +28,8 @@ export type MagazineCategory = Readonly<{
   headline: string;
   /** 디렉토리 화면 소개 문단 */
   intro: string;
+  /** 검색 결과에 쓰는 meta description(한 문장, 중복 문구 없이) */
+  metaDescription: string;
   /** 커버·배지에 쓰는 영문 라벨 */
   badgeLabel: string;
   /** Tailwind 색 조합(배지·점) */
@@ -45,6 +47,8 @@ export const magazineCategories: readonly MagazineCategory[] = [
     headline: "AI는 도구가 아니라\n순서입니다.",
     intro:
       "ChatGPT·Claude·바이브코딩·에이전트를 실제 업무에 붙이는 순서를 다룹니다. 어떤 일을 AI에 맡기고 무엇을 사람이 남겨야 하는지, 문의 응대·문서 행정·콘텐츠·상품 사진까지 실행 단위로 정리합니다.",
+    metaDescription:
+      "ChatGPT·Claude·에이전트를 실제 업무에 붙이는 순서. 문의 응대·문서 행정·콘텐츠를 실행 단위로 정리한 비자이토 매거진 AI 디렉토리입니다.",
     badgeLabel: "AI PRACTICE",
     tone: "bg-sky-50 text-sky-700 ring-sky-100",
     gradient: ["#0b4a6f", "#0ea5e9"],
@@ -57,6 +61,8 @@ export const magazineCategories: readonly MagazineCategory[] = [
     headline: "혼자서도\n사이트는 돌아가야 합니다.",
     intro:
       "클라우드·보안·무료 도구·사이트 운영을 직원 없이 관리하는 방법을 다룹니다. 구독료 점검, 설치 없이 쓰는 도구, 도메인·SSL·백업처럼 매달 한 번 확인하면 되는 항목을 순서로 정리합니다.",
+    metaDescription:
+      "클라우드·보안·무료 도구·사이트 운영을 직원 없이 관리하는 법. 구독료 점검부터 도메인·SSL·백업까지 순서로 정리했습니다.",
     badgeLabel: "IT & TOOLS",
     tone: "bg-indigo-50 text-indigo-700 ring-indigo-100",
     gradient: ["#1e1b4b", "#4f46e5"],
@@ -69,6 +75,8 @@ export const magazineCategories: readonly MagazineCategory[] = [
     headline: "검색에서 온 사람이\n고객으로 남게.",
     intro:
       "구글·네이버 검색과 블로그·플레이스에서 들어온 사람을 연락처와 결제로 잇는 동선을 다룹니다. 광고 예산 배분, DB 폼, 리뷰, 재구매 메시지까지 숫자와 체크리스트로 정리합니다.",
+    metaDescription:
+      "검색과 블로그·플레이스에서 온 사람을 연락처와 결제로 잇는 동선. 광고 예산·DB 폼·리뷰·재구매 메시지를 체크리스트로 정리했습니다.",
     badgeLabel: "MARKETING & SEARCH",
     tone: "bg-violet-50 text-violet-700 ring-violet-100",
     gradient: ["#2a1a6e", "#7a42e8"],
@@ -81,6 +89,8 @@ export const magazineCategories: readonly MagazineCategory[] = [
     headline: "혼자 팔아도\n구조가 남아야 합니다.",
     intro:
       "전자책·쇼핑몰·렌탈·자동화로 매출 구조를 만드는 법을 다룹니다. 상품 사다리, 판매 화면, 정산 구조, 법적 고지까지 1인 사업자가 직접 처리해야 하는 부분을 실제 순서로 정리합니다.",
+    metaDescription:
+      "전자책·쇼핑몰·렌탈·자동화로 매출 구조를 만드는 법. 상품 사다리·판매 화면·정산·법적 고지를 실행 순서로 정리했습니다.",
     badgeLabel: "SOLO BUSINESS",
     tone: "bg-orange-50 text-orange-700 ring-orange-100",
     gradient: ["#7c2d12", "#ea580c"],
@@ -93,6 +103,8 @@ export const magazineCategories: readonly MagazineCategory[] = [
     headline: "받을 수 있는 돈과\n새는 돈을 먼저 봅니다.",
     intro:
       "정부 지원금 공고문을 읽는 순서, 매달 새는 고정비를 줄이는 점검, 집에서 바로 확인할 수 있는 생활 문제 해결을 다룹니다. 확인되지 않은 금액은 쓰지 않고, 어디서 원문을 확인해야 하는지 함께 적습니다.",
+    metaDescription:
+      "정부 지원금 공고문 읽는 순서, 새는 고정비 점검, 집에서 확인하는 생활 문제 해결을 원문 확인 절차와 함께 정리했습니다.",
     badgeLabel: "LIFE & GRANTS",
     tone: "bg-emerald-50 text-emerald-700 ring-emerald-100",
     gradient: ["#064e3b", "#10b981"],
