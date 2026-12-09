@@ -74,9 +74,6 @@ export function NeoraFunnelMotion() {
               </linearGradient>
             </defs>
 
-            {/* 바닥의 그림자 */}
-            <ellipse cx="170" cy="176" rx="40" ry="6" fill="#6D4AFF" opacity="0.1" />
-
             {/* 몸체 */}
             <path
               d="M26 40 L314 40 L206 150 Q170 170 134 150 Z"
@@ -101,8 +98,8 @@ export function NeoraFunnelMotion() {
             <path
               d="M62 48 L104 48 L150 128"
               stroke="#FFFFFF"
-              strokeOpacity="0.55"
-              strokeWidth="3"
+              strokeOpacity="0.38"
+              strokeWidth="2.5"
               strokeLinecap="round"
               fill="none"
             />
