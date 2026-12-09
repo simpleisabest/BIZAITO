@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="정부 지원금 공고문에서 먼저 볼 다섯 줄">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#064e3b"/>
+      <stop offset="1" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1010" cy="110" r="240" fill="#ffffff" opacity="0.07"/>
+  <circle cx="120" cy="640" r="200" fill="#ffffff" opacity="0.06"/>
+  <circle cx="880" cy="560" r="80" fill="#ffffff" opacity="0.05"/>
+  <text x="80" y="104" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="7" fill="#e2e8f0">BIZAITO MAGAZINE</text>
+  <text x="80" y="286" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="20" font-weight="800" letter-spacing="5" fill="#e2e8f0" opacity="0.85">LIFE &amp; GRANTS</text>
+  <text x="80" y="398" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="80" font-weight="900" fill="#ffffff">공고문 다섯 줄</text>
+  <text x="80" y="492" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="48" font-weight="700" fill="#e2e8f0">지원금 신청 순서</text>
+  <line x1="80" y1="548" x2="300" y2="548" stroke="#e2e8f0" stroke-width="2" opacity="0.45"/>
+  <text x="80" y="614" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="22" font-weight="700" letter-spacing="2" fill="#ffffff" opacity="0.7">생활·지원금 · 2026</text>
+</svg>

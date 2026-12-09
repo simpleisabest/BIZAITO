@@ -1,5 +1,20 @@
 import type { NextConfig } from "next";
 
+/**
+ * 2026-12-09: 매거진 카테고리를 5개 디렉토리(/news/ai … /news/life)로 바꿨다.
+ * 예전 `?category=` 링크(검색에 남아 있는 주소 포함)는 새 디렉토리로 308 이동한다.
+ * 예전 이름: funnel · automation · commerce · ebook · solo
+ */
+const legacyMagazineCategories: readonly { from: string; to: string }[] = [
+  { from: "funnel", to: "marketing" },
+  { from: "automation", to: "ai" },
+  { from: "commerce", to: "business" },
+  { from: "ebook", to: "business" },
+  { from: "solo", to: "business" },
+];
+
+const magazineDirectories = ["ai", "it", "marketing", "business", "life"] as const;
+
 const nextConfig: NextConfig = {
   // 70개국어 공통 엔진(packages/global-i18n-70)은 TS 소스를 그대로 배포한다. Next가 함께 컴파일한다.
   transpilePackages: ["global-i18n-70"],
@@ -7,9 +22,9 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/store/download": ["./assets/store/**/*"],
   },
-  // 2026-12-05: /market과 /store를 /store 하나로 통합했다. 예전 주소는 영구 이동(308)한다.
   async redirects() {
     return [
+      // 2026-12-05: /market과 /store를 /store 하나로 통합했다. 예전 주소는 영구 이동(308)한다.
       {
         source: "/market",
         destination: "/store",
@@ -20,6 +35,20 @@ const nextConfig: NextConfig = {
         destination: "/store",
         permanent: true,
       },
+      // 매거진: 예전 카테고리 쿼리 → 새 디렉토리 화면
+      ...legacyMagazineCategories.map((category) => ({
+        source: "/news",
+        has: [{ type: "query" as const, key: "category", value: category.from }],
+        destination: `/news/${category.to}`,
+        permanent: true,
+      })),
+      // 새 디렉토리도 쿼리 대신 정식 주소 하나만 남긴다.
+      ...magazineDirectories.map((directory) => ({
+        source: "/news",
+        has: [{ type: "query" as const, key: "category", value: directory }],
+        destination: `/news/${directory}`,
+        permanent: true,
+      })),
     ];
   },
 };

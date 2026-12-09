@@ -6,7 +6,7 @@ import type { MagazineArticle } from "./magazine";
 export const magazineArticles2026B: readonly MagazineArticle[] = [
   {
     slug: "local-store-naver-place",
-    category: "funnel",
+    category: "marketing",
     title: "네이버 플레이스 상위 노출 점검 — 사진·정보·리뷰 3축",
     subtitle:
       "같은 동네 가게라도 플레이스 정보가 비어 있으면 검색에서 밀립니다. 기본정보·사진·리뷰·예약 네 영역을 어떤 순서로 채우고, 무엇을 매주 확인해야 하는지 정리했습니다.",
@@ -177,7 +177,7 @@ export const magazineArticles2026B: readonly MagazineArticle[] = [
   },
   {
     slug: "ai-invoice-quote-automation",
-    category: "automation",
+    category: "ai",
     title: "견적서·세금계산서 반복 행정 — 템플릿과 자동 발송으로 30분 줄이기",
     subtitle:
       "견적 한 건에 20분씩 쓰면 월 40건에 13시간이 사라집니다. 견적 템플릿, 발송 문장, 보관 규칙을 정해 반복을 줄이는 순서를 정리했습니다. 전자세금계산서는 공식 발급 시스템을 써야 합니다.",
@@ -339,7 +339,7 @@ export const magazineArticles2026B: readonly MagazineArticle[] = [
   },
   {
     slug: "saas-subscription-audit",
-    category: "solo",
+    category: "it",
     title: "구독료 감사 — 안 쓰는 SaaS 정리로 월 10만 원 찾기",
     subtitle:
       "카드 명세서를 보면 기억하지 못하는 구독이 매달 빠져나갑니다. 30분이면 끝나는 구독 감사 4단계와, 해지 전에 확인해야 할 연간 결제·팀 계정 함정을 정리했습니다.",
@@ -491,7 +491,7 @@ export const magazineArticles2026B: readonly MagazineArticle[] = [
   },
   {
     slug: "ai-product-photo",
-    category: "commerce",
+    category: "ai",
     title: "상품 사진 AI 보정 — 스마트폰으로 쇼핑몰 상세 만들기",
     subtitle:
       "상품 사진은 설명보다 먼저 읽힙니다. 조명·배경·각도 세 가지만 잡으면 스마트폰으로도 충분하고, AI 보정은 ‘있는 그대로’를 돕는 범위에서 써야 합니다. 촬영 준비와 상세페이지 구성 순서를 정리했습니다.",
@@ -663,7 +663,7 @@ export const magazineArticles2026B: readonly MagazineArticle[] = [
   },
   {
     slug: "small-business-automation-checklist",
-    category: "automation",
+    category: "ai",
     title: "소상공인 자동화 12개 체크리스트 — 문의·예약·리뷰·재구매",
     subtitle:
       "자동화는 도구를 사는 일이 아니라 순서를 정하는 일입니다. 문의·예약·리뷰·재구매 네 영역에서 바로 켤 수 있는 12개 항목과 4주 실행 순서를 정리했습니다.",

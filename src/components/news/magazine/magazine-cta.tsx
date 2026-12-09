@@ -29,15 +29,29 @@ export function MagazineCtaBlock({ ctaId, heading, compact = false }: MagazineCt
       <p className={`mt-2 text-slate-600 ${compact ? "text-xs leading-5" : "text-sm leading-6"}`}>
         {cta.description}
       </p>
-      <Link
-        className="interactive-button mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-slate-950 px-5 py-2.5 text-center text-sm font-bold text-white hover:bg-[var(--brand-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
-        href={cta.href}
-      >
-        {cta.label}
-        <span aria-hidden="true" className="ml-1.5">
-          →
-        </span>
-      </Link>
+      {cta.external ? (
+        <a
+          className="interactive-button mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-slate-950 px-5 py-2.5 text-center text-sm font-bold text-white hover:bg-[var(--brand-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+          href={cta.href}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {cta.label}
+          <span aria-hidden="true" className="ml-1.5">
+            ↗
+          </span>
+        </a>
+      ) : (
+        <Link
+          className="interactive-button mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-slate-950 px-5 py-2.5 text-center text-sm font-bold text-white hover:bg-[var(--brand-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+          href={cta.href}
+        >
+          {cta.label}
+          <span aria-hidden="true" className="ml-1.5">
+            →
+          </span>
+        </Link>
+      )}
       {cta.sponsored && (
         <p className="mt-3 text-[10px] leading-4 text-slate-500">{sponsoredDisclosure}</p>
       )}

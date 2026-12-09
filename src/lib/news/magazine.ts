@@ -11,53 +11,91 @@
  */
 import { magazineArticles } from "./magazine-articles";
 
-export type MagazineCategoryId = "funnel" | "automation" | "commerce" | "ebook" | "solo";
+/**
+ * 매거진 디렉토리 5개. `id`가 곧 주소(`/news/ai`)가 된다.
+ * 기존 글 URL(`/news/[slug]`)은 그대로 두고, 글을 디렉토리로만 다시 묶었다.
+ */
+export type MagazineCategoryId = "ai" | "it" | "marketing" | "business" | "life";
 
 export type MagazineCategory = Readonly<{
   id: MagazineCategoryId;
   label: string;
   /** 카드·배지에 쓰는 짧은 이름 */
   shortLabel: string;
+  /** 목록·메타 설명에 쓰는 한 줄 */
   description: string;
+  /** 디렉토리 화면 H1 */
+  headline: string;
+  /** 디렉토리 화면 소개 문단 */
+  intro: string;
+  /** 커버·배지에 쓰는 영문 라벨 */
+  badgeLabel: string;
   /** Tailwind 색 조합(배지·점) */
   tone: string;
+  /** 커버 그라데이션 시작·끝 색 */
+  gradient: readonly [string, string];
 }>;
 
 export const magazineCategories: readonly MagazineCategory[] = [
   {
-    id: "funnel",
-    label: "마케팅 퍼널",
-    shortLabel: "퍼널",
-    description: "광고 클릭을 DB와 결제까지 잇는 동선 설계",
-    tone: "bg-violet-50 text-violet-700 ring-violet-100",
-  },
-  {
-    id: "automation",
-    label: "AI 자동화",
-    shortLabel: "자동화",
-    description: "폼·문자·카톡·콘텐츠를 손 대지 않고 돌리는 구조",
+    id: "ai",
+    label: "AI 실무·자동화",
+    shortLabel: "AI",
+    description: "ChatGPT·Claude·바이브코딩·에이전트를 내 업무에 붙이는 순서",
+    headline: "AI는 도구가 아니라\n순서입니다.",
+    intro:
+      "ChatGPT·Claude·바이브코딩·에이전트를 실제 업무에 붙이는 순서를 다룹니다. 어떤 일을 AI에 맡기고 무엇을 사람이 남겨야 하는지, 문의 응대·문서 행정·콘텐츠·상품 사진까지 실행 단위로 정리합니다.",
+    badgeLabel: "AI PRACTICE",
     tone: "bg-sky-50 text-sky-700 ring-sky-100",
+    gradient: ["#0b4a6f", "#0ea5e9"],
   },
   {
-    id: "commerce",
-    label: "쇼핑몰",
-    shortLabel: "쇼핑몰",
-    description: "상품 등록과 홍보를 시스템에 맡기는 커머스",
+    id: "it",
+    label: "IT·웹·도구",
+    shortLabel: "IT",
+    description: "클라우드·보안·무료 도구·사이트 운영을 혼자 관리하는 법",
+    headline: "혼자서도\n사이트는 돌아가야 합니다.",
+    intro:
+      "클라우드·보안·무료 도구·사이트 운영을 직원 없이 관리하는 방법을 다룹니다. 구독료 점검, 설치 없이 쓰는 도구, 도메인·SSL·백업처럼 매달 한 번 확인하면 되는 항목을 순서로 정리합니다.",
+    badgeLabel: "IT & TOOLS",
+    tone: "bg-indigo-50 text-indigo-700 ring-indigo-100",
+    gradient: ["#1e1b4b", "#4f46e5"],
+  },
+  {
+    id: "marketing",
+    label: "마케팅·검색·전환",
+    shortLabel: "마케팅",
+    description: "구글·네이버 검색에서 클릭을 DB와 결제로 잇는 퍼널",
+    headline: "검색에서 온 사람이\n고객으로 남게.",
+    intro:
+      "구글·네이버 검색과 블로그·플레이스에서 들어온 사람을 연락처와 결제로 잇는 동선을 다룹니다. 광고 예산 배분, DB 폼, 리뷰, 재구매 메시지까지 숫자와 체크리스트로 정리합니다.",
+    badgeLabel: "MARKETING & SEARCH",
+    tone: "bg-violet-50 text-violet-700 ring-violet-100",
+    gradient: ["#2a1a6e", "#7a42e8"],
+  },
+  {
+    id: "business",
+    label: "1인 창업·수익화",
+    shortLabel: "창업",
+    description: "전자책·쇼핑몰·렌탈·자동화로 매출 구조를 만드는 법",
+    headline: "혼자 팔아도\n구조가 남아야 합니다.",
+    intro:
+      "전자책·쇼핑몰·렌탈·자동화로 매출 구조를 만드는 법을 다룹니다. 상품 사다리, 판매 화면, 정산 구조, 법적 고지까지 1인 사업자가 직접 처리해야 하는 부분을 실제 순서로 정리합니다.",
+    badgeLabel: "SOLO BUSINESS",
     tone: "bg-orange-50 text-orange-700 ring-orange-100",
+    gradient: ["#7c2d12", "#ea580c"],
   },
   {
-    id: "ebook",
-    label: "전자책·디지털 상품",
-    shortLabel: "전자책",
-    description: "한 번 만들어 계속 파는 디지털 상품 만들기",
+    id: "life",
+    label: "생활·지원금",
+    shortLabel: "생활",
+    description: "정부 지원금·고정비 절약·일상 궁금증을 확인하는 순서",
+    headline: "받을 수 있는 돈과\n새는 돈을 먼저 봅니다.",
+    intro:
+      "정부 지원금 공고문을 읽는 순서, 매달 새는 고정비를 줄이는 점검, 집에서 바로 확인할 수 있는 생활 문제 해결을 다룹니다. 확인되지 않은 금액은 쓰지 않고, 어디서 원문을 확인해야 하는지 함께 적습니다.",
+    badgeLabel: "LIFE & GRANTS",
     tone: "bg-emerald-50 text-emerald-700 ring-emerald-100",
-  },
-  {
-    id: "solo",
-    label: "1인 창업",
-    shortLabel: "1인 창업",
-    description: "혼자 광고·상담·판매·법적 고지까지 처리하는 법",
-    tone: "bg-slate-100 text-slate-700 ring-slate-200",
+    gradient: ["#064e3b", "#10b981"],
   },
 ] as const;
 
@@ -76,7 +114,14 @@ export type MagazineCtaId =
   | "store-franchise"
   | "store-neora"
   | "store-prime"
-  | "cloudtem";
+  | "cloudtem"
+  | "site-fund365"
+  | "site-rental"
+  | "site-neora"
+  | "site-dbtalk"
+  | "site-neostools"
+  | "site-backlink"
+  | "site-fixworld";
 
 export type MagazineCta = Readonly<{
   label: string;
@@ -85,6 +130,8 @@ export type MagazineCta = Readonly<{
   description: string;
   /** 제휴(추천) 링크 고지가 필요한지 */
   sponsored: boolean;
+  /** BIZAITO 밖 주소(운영 사이트)로 나가는 CTA */
+  external?: boolean;
 }>;
 
 export const magazineCtas: Readonly<Record<MagazineCtaId, MagazineCta>> = {
@@ -136,18 +183,77 @@ export const magazineCtas: Readonly<Record<MagazineCtaId, MagazineCta>> = {
     description: "결제 정보 없이 무료 체험 신청 → 0원 체험 링크",
     sponsored: true,
   },
+  "site-fund365": {
+    label: "지원금365에서 내 지원금 찾기",
+    href: "https://fund.bizaito.com",
+    description: "회원가입 없이 자격에 맞는 지원사업 공고를 검색 · 새 공고 알림",
+    sponsored: false,
+    external: true,
+  },
+  "site-rental": {
+    label: "오마이렌탈에서 총액 비교하기",
+    href: "https://rental.bizaito.com",
+    description: "정수기·인터넷·장기렌트를 제휴카드 할인 없이 실제 납입 총액으로 비교",
+    sponsored: false,
+    external: true,
+  },
+  "site-neora": {
+    label: "니오라 사업자 쇼핑몰 보기",
+    href: "https://neora.bizaito.com",
+    description: "내 사업자 이름으로 쓰는 니오라 스킨케어·웰니스 53종 쇼핑몰",
+    sponsored: false,
+    external: true,
+  },
+  "site-dbtalk": {
+    label: "디비톡에서 DB 관리 구조 보기",
+    href: "https://www.dbtalk.biz",
+    description: "상품·상담·계약을 한 줄로 잇는 AI 모객 관리",
+    sponsored: false,
+    external: true,
+  },
+  "site-neostools": {
+    label: "네오스 툴즈 무료 도구 쓰기",
+    href: "https://neostools.com",
+    description: "설치·회원가입 없이 쓰는 PDF·이미지·텍스트 도구 모음",
+    sponsored: false,
+    external: true,
+  },
+  "site-backlink": {
+    label: "백링크 시그널에서 색인 점검하기",
+    href: "https://backlinksignal.com",
+    description: "백링크 레이더 · SEO · AI 검색 인용 점검",
+    sponsored: false,
+    external: true,
+  },
+  "site-fixworld": {
+    label: "FIX-WORLD에서 증상별 해결법 보기",
+    href: "https://fixworld.app",
+    description: "프린터·스캐너 오류를 증상별로 찾는 해결 가이드",
+    sponsored: false,
+    external: true,
+  },
 } as const;
+
+/**
+ * 디렉토리별로 '이 글과 맞는' 대표 CTA. 글의 primaryCta는 반드시 자기 디렉토리
+ * 목록 안에서 골라야 한다(주제와 무관한 판매 링크가 붙는 것을 막는 검사 기준).
+ */
+export const magazineDirectoryCtas: Readonly<Record<MagazineCategoryId, readonly MagazineCtaId[]>> = {
+  ai: ["store-all", "store-ebook", "store-funnel", "store-coach", "cloudtem", "site-dbtalk", "site-neostools"],
+  it: ["store-all", "site-neostools", "site-backlink", "site-fixworld", "cloudtem"],
+  marketing: ["store-all", "store-funnel", "store-ebook", "store-coach", "site-backlink", "site-dbtalk"],
+  business: ["store-all", "store-ebook", "store-coach", "store-funnel", "store-franchise", "store-neora", "cloudtem", "site-neora"],
+  life: ["site-fund365", "site-rental", "site-fixworld", "site-neostools", "store-all"],
+};
 
 /** 제휴 고지 문구. CTA를 그리는 모든 곳에서 같은 문장을 쓴다. */
 export const sponsoredDisclosure =
   "클라우드템은 비자이토의 제휴(추천) 링크로 연결됩니다. 신청 시 비자이토에 수수료가 지급될 수 있고, 무료 체험 단계에서는 결제가 발생하지 않습니다.";
 
 /**
- * 매거진 글 하단 '패밀리 생태계 추천 카드'에서 빼는 사이트.
- * (2026-12-08 대표님 지시: 오마이렌탈은 매거진 추천 카드에 넣지 않는다)
- * 푸터 등 다른 지면의 패밀리 목록은 그대로 둔다.
+ * 매거진 글 하단의 '운영 사이트 12곳'은 `src/config/news-network.ts`에서 한 번만 정의한다.
+ * 글마다 다른 '이 글 관련' 표시는 글의 `familySiteIds`로 한다.
  */
-export const magazineFamilyExcludedIds: readonly string[] = ["ohmyrental"];
 
 export type MagazineBlock =
   | Readonly<{ type: "paragraph"; text: string }>
@@ -233,6 +339,11 @@ export function findMagazineCategory(id: MagazineCategoryId): MagazineCategory {
   return found;
 }
 
+/** 디렉토리 화면 주소. 글 주소(`/news/[slug]`)와 같은 깊이의 정적 경로를 쓴다. */
+export function magazineDirectoryPath(id: MagazineCategoryId) {
+  return `/news/${id}`;
+}
+
 export function findMagazineArticle(slug: string): MagazineArticle | undefined {
   return allMagazineArticles.find((article) => article.slug === slug);
 }
@@ -298,6 +409,12 @@ export function validateMagazineArticle(article: MagazineArticle): MagazineValid
     errors.push(`${article.slug}: FAQ 형식`);
   }
   if (!magazineCtas[article.primaryCta]) errors.push(`${article.slug}: 대표 CTA`);
+  if (
+    magazineCtas[article.primaryCta] &&
+    !magazineDirectoryCtas[article.category]?.includes(article.primaryCta)
+  ) {
+    errors.push(`${article.slug}: 디렉토리(${article.category})에 맞지 않는 대표 CTA`);
+  }
   if (article.secondaryCta && !magazineCtas[article.secondaryCta]) {
     errors.push(`${article.slug}: 보조 CTA`);
   }

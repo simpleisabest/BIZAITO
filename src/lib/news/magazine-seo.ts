@@ -4,13 +4,17 @@
  * 화면에 보이는 데이터와 같은 객체에서 만든다. (Article · BreadcrumbList · FAQPage)
  * 화면에 없는 FAQ나 목차를 코드에만 추가하지 않는다.
  */
+import type { Metadata } from "next";
+
 import {
   allMagazineArticles,
   findMagazineCategory,
   magazineAuthor,
   magazineCategories,
+  magazineDirectoryPath,
   magazinePath,
   type MagazineArticle,
+  type MagazineCategoryId,
 } from "./magazine";
 
 /**
@@ -68,7 +72,7 @@ export function magazineArticleSchema(
   };
 }
 
-/** 화면의 빵구름(홈 > 매거진 > 카테고리 > 글)과 같은 순서·이름. */
+/** 화면의 빵구름(홈 > 매거진 > 디렉토리 > 글)과 같은 순서·시작 URL. */
 export function magazineBreadcrumbSchema(
   article: MagazineArticle,
   siteUrl = magazineSiteUrl,
@@ -79,7 +83,7 @@ export function magazineBreadcrumbSchema(
     { name: "매거진", url: `${siteUrl}/news` },
     {
       name: category.label,
-      url: `${siteUrl}/news?category=${encodeURIComponent(category.id)}`,
+      url: absoluteUrl(magazineDirectoryPath(category.id), siteUrl),
     },
     { name: article.title, url: magazineArticleUrl(article, siteUrl) },
   ];
@@ -158,5 +162,104 @@ export function magazineSitemapEntries(siteUrl = magazineSiteUrl) {
     lastModified: article.updatedAt,
     changeFrequency: "weekly" as const,
     priority: 0.75,
+  }));
+}
+
+/** 디렉토리 화면의 canonical·og:url. */
+export function magazineDirectoryUrl(id: MagazineCategoryId, siteUrl = magazineSiteUrl) {
+  return absoluteUrl(magazineDirectoryPath(id), siteUrl);
+}
+
+/** 디렉토리 화면의 title·description·canonical. 5개 페이지가 같은 함수를 쓴다. */
+export function magazineDirectoryMetadata(id: MagazineCategoryId): Metadata {
+  const category = findMagazineCategory(id);
+  const canonical = magazineDirectoryPath(id);
+  const title = `${category.label} — 비자이토 매거진`;
+  const description = `${category.description}. ${category.intro}`;
+  return {
+    title,
+    description,
+    keywords: [
+      "비자이토 매거진",
+      category.label,
+      category.shortLabel,
+      ...allMagazineArticles
+        .filter((article) => article.category === id)
+        .flatMap((article) => article.keywords)
+        .slice(0, 8),
+    ],
+    alternates: { canonical },
+    robots: { index: true, follow: true },
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url: canonical,
+      siteName: "BIZAITO",
+      locale: "ko_KR",
+    },
+    twitter: { card: "summary", title, description },
+  };
+}
+
+/** 디렉토리 화면의 BreadcrumbList — 화면의 홈 > 매거진 > 디렉토리 순서와 같다. */
+export function magazineDirectoryBreadcrumbSchema(
+  id: MagazineCategoryId,
+  siteUrl = magazineSiteUrl,
+): JsonLdValue {
+  const category = findMagazineCategory(id);
+  const items = [
+    { name: "홈", url: `${siteUrl}/` },
+    { name: "매거진", url: `${siteUrl}/news` },
+    { name: category.label, url: magazineDirectoryUrl(id, siteUrl) },
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+/** 디렉토리 화면의 CollectionPage — 지금 보이는 글 목록 그대로 만든다. */
+export function magazineDirectoryCollectionSchema(
+  id: MagazineCategoryId,
+  articles: readonly MagazineArticle[],
+  siteUrl = magazineSiteUrl,
+): JsonLdValue {
+  const category = findMagazineCategory(id);
+  const url = magazineDirectoryUrl(id, siteUrl);
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#collection`,
+    url,
+    name: `비자이토 매거진 · ${category.label}`,
+    description: category.description,
+    inLanguage: "ko-KR",
+    isPartOf: { "@type": "WebSite", name: "BIZAITO", url: siteUrl },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: articles.length,
+      itemListElement: articles.map((article, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: article.title,
+        url: magazineArticleUrl(article, siteUrl),
+      })),
+    },
+  };
+}
+
+/** sitemap.xml에 넣을 5개 디렉토리 URL. */
+export function magazineDirectorySitemapEntries(siteUrl = magazineSiteUrl) {
+  return magazineCategories.map((category) => ({
+    url: magazineDirectoryUrl(category.id, siteUrl),
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
   }));
 }

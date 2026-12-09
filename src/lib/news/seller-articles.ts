@@ -15,16 +15,16 @@ import type { MagazineArticle, MagazineCategoryId } from "./magazine";
 export function sellerArticleCategory(category: SellerCategoryId): MagazineCategoryId {
   switch (category) {
     case "ebook":
-      return "ebook";
+      return "business";
     case "course":
     case "service":
-      return "solo";
+      return "business";
     case "template":
     case "saas":
     case "agent":
     case "pwa":
     default:
-      return "automation";
+      return "ai";
   }
 }
 

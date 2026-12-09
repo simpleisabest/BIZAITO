@@ -4,6 +4,7 @@ import { magazineArticles2026B } from "./magazine-articles-2026b";
 import { magazineArticles2026C } from "./magazine-articles-2026c";
 import { magazineArticles2026D } from "./magazine-articles-2026d";
 import { magazineArticles2026E } from "./magazine-articles-2026e";
+import { magazineArticles2026F } from "./magazine-articles-2026f";
 
 /**
  * BIZAITO 매거진 오리지널 글.
@@ -16,7 +17,7 @@ import { magazineArticles2026E } from "./magazine-articles-2026e";
 const baseArticles: readonly MagazineArticle[] = [
   {
     slug: "ad-300k-3step-funnel",
-    category: "funnel",
+    category: "marketing",
     title: "광고 30만 원으로 시작하는 3단 퍼널 — 클릭·DB·결제를 한 줄로 잇는 순서",
     subtitle:
       "광고를 켜기 전에 정할 것은 소재가 아니라 '사람이 남는 자리'입니다. 30만 원을 14일 동안 나눠 쓰는 배분표와, 랜딩에서 DB를 거쳐 결제까지 끊기지 않게 잇는 실행 순서를 정리했습니다.",
@@ -240,7 +241,7 @@ const baseArticles: readonly MagazineArticle[] = [
   },
   {
     slug: "landing-form-5-fields",
-    category: "funnel",
+    category: "marketing",
     title: "문의는 오는데 연락처가 안 남는다 — DB 폼 5칸과 1·3·7일 자동 발송 설계",
     subtitle:
       "상담 문의가 와도 연락처가 없으면 그 자리에서 끝납니다. 폼을 5칸으로 줄이고, 들어온 사람에게 1일·3일·7일에 무엇을 보낼지 정해 두면 손대지 않아도 다시 닿는 구조가 됩니다.",
@@ -432,7 +433,7 @@ const baseArticles: readonly MagazineArticle[] = [
   },
   {
     slug: "ebook-first-30-days",
-    category: "ebook",
+    category: "business",
     title: "1인 사업자 전자책 첫 30일 — 기획부터 39,000원 판매까지 역산 일정",
     subtitle:
       "전자책은 '책'이 아니라 다음 상품으로 가는 입구입니다. 30일을 주차별 산출물로 나누고, 목차·가격·판매 화면·첫 10명 판매까지 역산한 일정을 정리했습니다.",
@@ -640,7 +641,7 @@ const baseArticles: readonly MagazineArticle[] = [
   },
   {
     slug: "cloudtem-first-week",
-    category: "commerce",
+    category: "business",
     title: "직원 없이 쇼핑몰 돌리기 — 클라우드템 자동화 첫 주 세팅 순서",
     subtitle:
       "상품 등록과 홍보를 AI가 반복한다고 해도, 팔 상품과 마진·환불 기준은 사람이 정해야 합니다. 0원 체험으로 시작해 첫 주에 무엇을 확인하고 무엇을 남겨야 하는지 순서대로 정리했습니다.",
@@ -828,7 +829,7 @@ const baseArticles: readonly MagazineArticle[] = [
   },
   {
     slug: "kakao-channel-repurchase",
-    category: "funnel",
+    category: "marketing",
     title: "카카오 채널 하나로 재구매 퍼널 만들기 — 자동응답 3개와 메시지 5개",
     subtitle:
       "채널을 만들고 방치하면 광고판 하나가 늘어날 뿐입니다. 자동응답 3개와 메시지 5개만 정해 두면, 처음 온 사람이 다시 오고 다음 상품으로 이동하는 구조가 됩니다.",
@@ -1015,7 +1016,7 @@ const baseArticles: readonly MagazineArticle[] = [
   },
   {
     slug: "ai-content-30-days",
-    category: "automation",
+    category: "ai",
     title: "AI로 30일치 콘텐츠를 만드는 법 — 검색과 AI 인용에 걸리는 글 구조",
     subtitle:
       "AI로 글을 쓰면 빨라지지만, 대부분은 읽히지도 검색되지도 않습니다. 주제 하나를 7개 글로 쪼개고, 요약·목차·표·FAQ가 있는 고정 구조로 쓰는 방법을 정리했습니다.",
@@ -1211,7 +1212,7 @@ const baseArticles: readonly MagazineArticle[] = [
   },
   {
     slug: "legal-risk-zero-checklist",
-    category: "solo",
+    category: "business",
     title: "1인 사업자 법적 리스크 제로 체크리스트 — 광고·DB·전자책에서 실제로 걸리는 것",
     subtitle:
       "1인 사업자가 실제로 마주치는 법적 문제는 거창하지 않습니다. 광고성 문자, 개인정보 동의, 청약철회 고지, 제휴 미고지. 네 군데만 정리하면 대부분의 위험을 미리 막을 수 있습니다.",
@@ -1430,4 +1431,5 @@ export const magazineArticles: readonly MagazineArticle[] = [
   ...magazineArticles2026C,
   ...magazineArticles2026D,
   ...magazineArticles2026E,
+  ...magazineArticles2026F,
 ];
