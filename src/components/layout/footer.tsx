@@ -121,7 +121,7 @@ export function Footer() {
         <div className="mt-6 rounded-xl border border-border bg-surface-subtle px-4 py-4">
           <h2 className="text-xs font-bold tracking-[0.14em] text-text-muted">사업자 정보</h2>
           <div className="mt-3 space-y-0.5 text-[13px] leading-6 text-text-secondary">
-            <p className="font-bold text-foreground">{company.legalName}</p>
+            <p className="font-bold text-foreground">운영사 {company.legalName}</p>
             <p>대표 {company.representative}</p>
             <p className="break-keep">
               <span className="whitespace-nowrap">사업자등록번호 {company.businessNumber}</span> ·{" "}

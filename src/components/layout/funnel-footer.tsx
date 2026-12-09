@@ -14,7 +14,7 @@ export function FunnelFooter() {
       <Container className="min-w-0 py-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-sm font-bold text-[#0b2540]">
-            {company.legalName} · {company.representative}
+            운영사 {company.legalName} · {company.representative}
           </p>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-[#475569]">
             <Link className="hover:text-[#0369a1]" href="/legal#terms">
