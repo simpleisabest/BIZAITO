@@ -16,6 +16,11 @@ export function resolveShareTarget(): { url: string; qrSrc: string; path: string
   const origin = typeof window === "undefined" ? "https://www.bizaito.com" : window.location.origin;
   const pathname = typeof window === "undefined" ? "/" : window.location.pathname;
   const isSalesman = pathname === "/salesman365" || pathname.startsWith("/salesman365/");
+  // 2026-12-10: 무료 진단(/seo-audit)은 그 도구 자체를 공유해야 의미가 있다.
+  const isSeoAudit = pathname === "/seo-audit" || pathname.startsWith("/seo-audit/");
+  if (isSeoAudit) {
+    return { path: "/seo-audit", url: `${origin}/seo-audit`, qrSrc: "/brand/share/qr-seo-audit.png" };
+  }
   return {
     path: isSalesman ? "/salesman365" : "/",
     url: `${origin}${isSalesman ? "/salesman365" : "/"}`,
@@ -48,11 +53,9 @@ export function ShareQrDialog({
   locale?: string;
 }) {
   const [copied, setCopied] = useState(false);
-  const [target, setTarget] = useState(() => resolveShareTarget());
-
-  useEffect(() => {
-    if (open) setTarget(resolveShareTarget());
-  }, [open]);
+  // 창이 열릴 때마다(렌더 시점) 현재 주소 기준으로 계산한다.
+  // SSR에서는 닫혀 있어 아예 그려지지 않으므로 값이 어긋나지 않는다.
+  const target = resolveShareTarget();
 
   useEffect(() => {
     if (!open) return;
@@ -70,7 +73,11 @@ export function ShareQrDialog({
 
   const copy = useCallback(async () => {
     const lang = (typeof document !== "undefined" ? document.documentElement.lang : "") || locale;
-    const text = buildShareText(lang || "ko", target.url);
+    // 진단 도구는 "이런 걸 무료로 봐준다"는 한 문장과 함께 보낸다(마크다운 기호 없음).
+    const text =
+      target.path === "/seo-audit"
+        ? `우리 홈페이지가 구글·네이버·AI 검색에 왜 안 뜨는지, 주소만 넣으면 무료로 5초 만에 점수와 진단표를 보여 줍니다.\n${target.url}`
+        : buildShareText(lang || "ko", target.url);
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -78,7 +85,7 @@ export function ShareQrDialog({
     }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2000);
-  }, [locale, target.url]);
+  }, [locale, target.path, target.url]);
 
   if (!open) return null;
 
@@ -141,7 +148,7 @@ export function ShareQrDialog({
           </button>
           <a
             className="flex min-h-[56px] items-center justify-center rounded-2xl border border-[#d5dce7] bg-white px-4 py-3 text-[15.5px] font-black text-[#18243a] hover:bg-[#f7f9fc]"
-            download={`bizaito-qr-${target.path === "/" ? "main" : "salesman365"}.png`}
+            download={`bizaito-qr-${target.path === "/" ? "main" : target.path === "/seo-audit" ? "seo-audit" : "salesman365"}.png`}
             href={target.qrSrc}
           >
             QR 저장

@@ -64,18 +64,26 @@ export async function readLeadStats(): Promise<LeadStats | null> {
     const byIndustry = await rows<{ industry: string | null; count: number }>(
       "SELECT COALESCE(NULLIF(industry,''),'미입력') AS industry, COUNT(*) AS count FROM salesman365_leads GROUP BY industry ORDER BY count DESC LIMIT 20",
     );
+    // 2026-12-10: `/seo-audit` 진단 신청이 같은 표에 쌓인다. 컬럼이 없는 옛 표에서는
+    // 조회가 실패하므로, 그때는 예전처럼 한 줄(salesman365)로만 센다.
+    const bySource = await rows<{ source: string | null; count: number }>(
+      "SELECT COALESCE(NULLIF(source,''),'salesman365') AS source, COUNT(*) AS count FROM salesman365_leads GROUP BY source ORDER BY count DESC LIMIT 20",
+    ).catch(() => []);
 
     return {
       site: SITE,
       generatedAt: new Date().toISOString(),
-      sources: ["salesman365"],
+      sources: bySource.length > 0 ? bySource.map((row) => row.source ?? "salesman365") : ["salesman365"],
       totals: {
         all: Number(total?.c ?? 0),
         last7Days: Number(recent7?.c ?? 0),
         last30Days: Number(recent30?.c ?? 0),
         marketingConsent: Number(total?.consent ?? 0),
       },
-      bySource: [{ source: "salesman365", count: Number(total?.c ?? 0) }],
+      bySource:
+        bySource.length > 0
+          ? bySource.map((row) => ({ source: row.source ?? "salesman365", count: Number(row.count) }))
+          : [{ source: "salesman365", count: Number(total?.c ?? 0) }],
       byLocale: byLocale.map((row) => ({ locale: row.locale ?? "unknown", count: Number(row.count) })),
       byDay: byDay.map((row) => ({ date: row.date, count: Number(row.count) })),
       byIndustry: byIndustry.map((row) => ({ industry: row.industry ?? "미입력", count: Number(row.count) })),
