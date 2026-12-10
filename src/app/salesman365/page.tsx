@@ -12,6 +12,7 @@ import {
   salesman365Faq,
   salesman365LiveSites,
   salesman365Meta,
+  salesman365PlatformGroups,
   salesman365Platforms,
   salesman365Steps,
   salesman365Verticals,
@@ -55,7 +56,7 @@ const heroBadges = [
   { label: "Gmail 하나", note: "준비물은 이것뿐", tone: "from-[#ff7a18] to-[#db2777]" },
   { label: "30개 언어", note: "전 세계 검색 노출", tone: "from-[#315dff] to-[#7a42e8]" },
   { label: "365일 자동", note: "매일 새 글 발행", tone: "from-[#059669] to-[#0ea5e9]" },
-  { label: "20종 라인업", note: "무인 정보·도구형", tone: "from-[#7a42e8] to-[#db2777]" },
+  { label: "20종 라인업", note: "광고 단가 높은 주제", tone: "from-[#7a42e8] to-[#db2777]" },
 ] as const;
 
 const comparisonRows = [
@@ -233,7 +234,7 @@ export default function Salesman365Page() {
           {[
             { value: "30", unit: "개 언어", note: "자동 번역·각 언어 주소" },
             { value: "365", unit: "일", note: "매일 자동 발행" },
-            { value: "20", unit: "종", note: "무인 정보·도구형 플랫폼" },
+            { value: "20", unit: "종", note: "CPC TOP 무인 플랫폼" },
             { value: "16", unit: "곳", note: "지금 라이브 운영 중" },
           ].map((stat, index) => (
             <div
@@ -353,42 +354,96 @@ export default function Salesman365Page() {
         </Container>
       </section>
 
-      {/* ── 20종 라인업 ──────────────────────────────────────── */}
+      {/* ── 20종 라인업 (애드센스 CPC TOP 20) ──────────────────── */}
       <section className="py-12 sm:py-16">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[12px] font-black tracking-[0.16em] text-[#0ea5e9]">20 PLATFORMS</p>
+              <p className="text-[12px] font-black tracking-[0.16em] text-[#0ea5e9]">CPC TOP 20</p>
               <h2 className="mt-2 text-[1.6rem] font-black leading-tight tracking-tight text-[#121a2e] sm:text-[2rem]">
-                무인으로 돌아가는
-                <br className="sm:hidden" /> 정보·도구형 플랫폼 20종
+                애드센스 최고 단가 주제
+                <br className="sm:hidden" /> 무인 플랫폼 20종
               </h2>
             </div>
-            <p className="max-w-[22rem] text-[13px] leading-6 text-[#6b7891]">
-              광고를 붙이거나, 무료 도구로 사람을 모은 뒤 유료 상품으로 잇는 구조입니다. 20개 풀패키지로
-              받으시면 이 라인업 전체를 한 번에 깔 수 있습니다.
+            <p className="max-w-[24rem] text-[13px] leading-6 text-[#6b7891]">
+              광고 클릭 단가가 높은 주제로만 골랐습니다. 생활·취미 글보다 같은 방문에 더 높은 수익이
+              붙는 구조이고, 20개 풀패키지로 받으시면 이 라인업 전체를 한 번에 깔 수 있습니다.
             </p>
           </div>
 
-          <ol className="mt-6 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-            {salesman365Platforms.map((platform) => (
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {salesman365PlatformGroups.map((group) => (
               <li
-                className="flex min-w-0 items-start gap-2.5 rounded-2xl border border-[#e9edf5] bg-white p-3.5 shadow-[0_6px_16px_rgba(15,27,62,0.04)]"
-                key={platform.no}
+                className={`flex items-center gap-2 rounded-full bg-gradient-to-r ${group.tone} px-3.5 py-1.5 text-white shadow-sm`}
+                key={group.id}
               >
-                <span
-                  aria-hidden="true"
-                  className={`grid size-8 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${platform.gradient} text-[11.5px] font-black text-white`}
-                >
-                  {String(platform.no).padStart(2, "0")}
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[13.5px] font-black leading-5 text-[#18243a]">{platform.name}</span>
-                  <span className="mt-0.5 block text-[11.5px] leading-5 text-[#7b879b]">{platform.summary}</span>
-                </span>
+                <span className="text-[12px] font-black">{group.label}</span>
+                <span className="rounded-full bg-white/22 px-1.5 py-0.5 text-[11px] font-black">{group.count}</span>
+                <span className="text-[11px] font-semibold text-white/80">{group.note}</span>
               </li>
             ))}
-          </ol>
+          </ul>
+
+          <div className="mt-6 grid gap-4">
+            {salesman365PlatformGroups.map((group) => {
+              const items = salesman365Platforms.filter((platform) => platform.group === group.label);
+              return (
+                <div className="rounded-3xl border border-[#e9edf5] bg-white p-4" key={group.id}>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      aria-hidden="true"
+                      className={`h-2.5 w-2.5 rounded-full bg-gradient-to-r ${group.tone}`}
+                    />
+                    <h3 className="text-[14px] font-black text-[#18243a]">{group.label}</h3>
+                    <span className="rounded-full bg-[#f1f5f9] px-2 py-0.5 text-[11px] font-black text-[#475569]">
+                      {items.length}종
+                    </span>
+                    <span className="text-[11.5px] text-[#8290a8]">{group.note}</span>
+                  </div>
+
+                  <ol className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                    {items.map((platform) => (
+                      <li
+                        className="flex min-w-0 items-start gap-2.5 rounded-2xl border border-[#eef1f7] bg-[#fbfcfe] p-3"
+                        key={platform.no}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`grid size-8 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${platform.gradient} text-[11.5px] font-black text-white`}
+                        >
+                          {String(platform.no).padStart(2, "0")}
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-[13px] font-black leading-5 text-[#18243a]">{platform.name}</span>
+                          <span className="mt-0.5 block text-[11.5px] leading-5 text-[#7b879b]">{platform.summary}</span>
+                          {platform.url ? (
+                            <a
+                              className="mt-1 inline-flex items-center gap-1 rounded-lg bg-[#eef3ff] px-2 py-1 text-[11px] font-black text-[#123a8c] hover:bg-[#e0e9ff]"
+                              href={platform.url}
+                              rel="noopener noreferrer"
+                              target="_blank"
+                            >
+                              지금 운영 중 · 열어보기
+                              <span aria-hidden="true">↗</span>
+                            </a>
+                          ) : null}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="mt-3 rounded-2xl border border-[#dbe4f7] bg-[#f4f7ff] px-4 py-3 text-[12.5px] leading-6 text-[#123a8c]">
+            각 플랫폼은 <strong className="font-bold">독립 서브도메인</strong>(예: tax.neostools.com)으로
+            구축합니다. 도메인을 새로 사지 않아도 되어 도메인비 0원이고, 사이트마다 따로 검색에 노출됩니다.
+          </p>
+          <p className="mt-2 rounded-2xl border border-[#ffe0c2] bg-[#fff7ef] px-4 py-3 text-[12.5px] leading-6 text-[#8a5a2b]">
+            위 주제는 구글 애드센스 광고 단가가 높은 순서대로 묶은 것입니다. 실제 수익은 방문 수·광고
+            채우기·정책에 따라 달라지며, 특정 수익을 보장하지 않습니다.
+          </p>
         </Container>
       </section>
 
