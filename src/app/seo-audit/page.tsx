@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 
 import { SeoAuditApp } from "@/components/seo-audit/audit-app";
+import { FamilyProofGrid } from "@/components/seo-audit/family-proof-grid";
 import { Container } from "@/components/ui";
 import { businessInfoRows, company } from "@/config/company";
 import { AUDIT_CATEGORY_META } from "@/lib/seo/audit";
@@ -32,38 +33,64 @@ export async function generateMetadata(): Promise<Metadata> {
   const headerList = await headers();
   const host = (headerList.get("x-bizaito-host") ?? "").toLowerCase();
   const canonical = host === "seo.bizaito.com" ? "https://seo.bizaito.com/" : "https://www.bizaito.com/seo-audit";
+  /**
+   * 2026-12-10 대표님 지시(카톡·채팅 미리보기 전용화)
+   *  - 예전: og:image 가 BIZAITO 일반 로고 + "AI 전문 채널 · 디지털 스토어" → 무엇을 하는 곳인지 안 보였다.
+   *  - 지금: 전용 3D 돋보기 아이콘 + "당신의 홈페이지는 몇 점일까요?" 로 만든 1200×630 전용 이미지.
+   *  - 카카오·페이스북이 예전 이미지를 계속 보여 주지 않게 `?v=` 로 주소를 바꿔 캐시를 돌린다.
+   */
+  const ogImageBase = host === "seo.bizaito.com" ? "https://seo.bizaito.com" : "https://www.bizaito.com";
+  const ogImage = `${ogImageBase}/brand/og-seo-audit.png?v=20261210`;
+  const title = "당신의 홈페이지는 몇 점일까요? | 무료 홈페이지 검색·AI 진단";
+  const description =
+    "돈 들여 만든 내 홈페이지, 네이버·구글·AI 검색에 진짜 나오고 있을까요? 주소만 넣으면 10초 만에 내 홈페이지 점수를 바로 확인해 드립니다.";
   return {
-    metadataBase: new URL("https://www.bizaito.com"),
+    metadataBase: new URL(ogImageBase),
     alternates: { canonical },
-    title: "무료 홈페이지 진단 | 주소만 넣으면 5초, 100점 만점",
-    description:
-      "홈페이지는 있는데 구글·네이버·AI 검색에 안 뜨나요? 주소만 넣으면 한글 표시·검색 노출·휴대폰 화면·공유 설정을 서버가 직접 확인해 100점 만점 점수와 항목별 O/X 진단표를 무료로 보여 드립니다.",
+    title,
+    description,
     keywords: [
       "무료 홈페이지 진단",
       "홈페이지 검색 진단",
       "구글 검색 노출",
       "네이버 검색 노출",
       "AI 검색 최적화",
+      "홈페이지 점수",
       "홈페이지 점검",
       "쇼핑몰 검색 진단",
       "비자이토",
     ],
     openGraph: {
-      title: "무료 홈페이지 진단 | BIZAITO",
-      description:
-        "주소만 넣으면 5초. 한글 표시·검색 노출·휴대폰 화면·공유 설정을 실제로 확인해 100점 만점 점수로 보여 드립니다.",
-      images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "비자이토 무료 홈페이지 진단" }],
+      title: "당신의 홈페이지는 몇 점일까요?",
+      description,
+      siteName: "무료 홈페이지 검색·AI 진단",
+      locale: "ko_KR",
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: "당신의 홈페이지는 몇 점일까요? 네이버·구글·AI 검색 노출 10초 무료 정밀 진단",
+        },
+      ],
       type: "website",
       url: canonical,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "당신의 홈페이지는 몇 점일까요?",
+      description,
+      images: [ogImage],
     },
     // 3D 노트북·돋보기 전용 아이콘(대표님 제공, 바깥 흰 여백을 잘라 꽉 차게 가공).
     icons: {
       icon: [
-        { url: "/seo-audit/icon-32.png", sizes: "32x32", type: "image/png" },
-        { url: "/seo-audit/icon-192.png", sizes: "192x192", type: "image/png" },
-        { url: "/seo-audit/icon-512.png", sizes: "512x512", type: "image/png" },
+        { url: "/seo-audit/icon-32.png?v=20261210", sizes: "32x32", type: "image/png" },
+        { url: "/seo-audit/icon-192.png?v=20261210", sizes: "192x192", type: "image/png" },
+        { url: "/seo-audit/icon-512.png?v=20261210", sizes: "512x512", type: "image/png" },
       ],
-      apple: [{ url: "/seo-audit/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+      shortcut: [{ url: "/favicon.ico?v=20261210", type: "image/png" }],
+      apple: [{ url: "/seo-audit/apple-touch-icon.png?v=20261210", sizes: "180x180", type: "image/png" }],
     },
     manifest: "/seo-audit/manifest.webmanifest",
   };
@@ -72,33 +99,33 @@ export async function generateMetadata(): Promise<Metadata> {
 const symptoms = [
   {
     tag: "한글이 깨짐",
-    title: "한글이 깨진 채로 저장된 홈페이지",
-    body: "예전 방식으로 만든 사이트는 구글·AI가 한글을 물음표로 읽습니다. 제목·상호·상품명이 검색에 안 잡히는 첫 번째 이유입니다.",
+    title: "한글이 물음표로 저장된 사이트",
+    body: "검색엔진이 우리 상호를 물음표로 읽습니다. 손님이 정확한 이름으로 검색해도 사장님 가게가 안 나오는 첫 번째 이유입니다.",
   },
   {
     tag: "화면이 느림",
-    title: "페이지를 옮길 때마다 다시 불러오는 화면",
-    body: "디자인 파일을 매번 처음부터 다시 받아 오면 화면이 늦게 뜨고, 기다리다 지친 손님이 나갑니다.",
+    title: "누르면 3초 넘게 하얀 화면",
+    body: "기다리다 지친 손님은 뒤로 가기를 누릅니다. 그 손님은 옆 동네 사업장으로 갑니다. 무료입니다.",
   },
   {
     tag: "검색 안내판 없음",
-    title: "검색 로봇에게 문을 열어주지 않음",
-    body: "검색 로봇에게 우리 가게를 어떻게 읽으라고 알려 주는 안내판이 없으면, 검색엔진이 구조를 추측하다 새 글 발견을 미룹니다.",
+    title: "검색엔진에 문을 닫아 둔 사이트",
+    body: "검색 로봇에게 우리 가게를 어떻게 읽으라고 알려 주는 안내판이 없습니다. 로봇은 구조를 추측하다가 결국 돌아섭니다.",
   },
   {
     tag: "가게 지도 없음",
-    title: "가게 지도가 없음",
-    body: "가게 지도가 없으면 새로 올린 글과 상품을 로봇이 하나씩 돌아다니며 찾아야 합니다. 100개 페이지면 그만큼 늦습니다.",
+    title: "새 글을 아무도 못 찾는 사이트",
+    body: "가게 지도가 없으면 새로 올린 글과 상품을 로봇이 하나하나 걸어 다니며 찾아야 합니다. 100개 페이지면 그만큼 늦게, 어쩌면 영영 못 찾습니다.",
   },
   {
     tag: "확대 막힘",
-    title: "휴대폰에서 확대가 막힘",
-    body: "두 손가락 확대를 막아 두면 40~60대 손님이 작은 글씨를 읽지 못하고 나갑니다. 모바일 이탈의 흔한 원인입니다.",
+    title: "두 손가락 확대를 막아 둔 사이트",
+    body: "40~60대 손님은 작은 글씨를 못 읽으면 그 자리에서 나갑니다. 매출이 새는 가장 조용한 구멍입니다.",
   },
   {
     tag: "공유 미리보기 없음",
-    title: "카톡으로 보내면 설명이 없음",
-    body: "공유 카드의 제목·소개 글·사진이 비어 있으면 링크를 받은 사람이 누르지 않습니다. 광고비를 써도 전달이 끊깁니다.",
+    title: "카톡으로 보내면 깡통 링크",
+    body: "제목도 소개 글도 사진도 없이 주소만 덩그러니 뜹니다. 받은 사람이 누를 이유가 없습니다. 광고비를 써도 여기서 끊깁니다.",
   },
 ] as const;
 
@@ -335,7 +362,7 @@ export default function SeoAuditPage() {
       />
 
       {/* ── 히어로 + 진단 ─────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f4f7ff_0%,#ffffff_62%,#ffffff_100%)]">
+      <section className="relative overflow-x-clip bg-[linear-gradient(180deg,#f4f7ff_0%,#ffffff_62%,#ffffff_100%)]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-24 -top-24 size-[320px] rounded-full bg-[radial-gradient(circle,rgba(49,93,255,0.18)_0%,rgba(255,255,255,0)_70%)]"
@@ -361,19 +388,17 @@ export default function SeoAuditPage() {
               BIZAITO · 무료 홈페이지 진단
             </p>
 
-            <h1 className="mt-4 text-[2rem] font-black leading-[1.18] tracking-tight text-[#121a2e] sm:text-[2.7rem] lg:text-[3.1rem]">
-              홈페이지는 있는데,
+            <h1 className="mt-4 text-[2.05rem] font-black leading-[1.16] tracking-tight text-balance break-keep text-[#121a2e] sm:text-[2.7rem] lg:text-[3.1rem]">
+              당신의 홈페이지는
               <br />
               <span className="bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_45%,#db2777_100%)] bg-clip-text text-transparent">
-                왜 구글·네이버·AI 검색에
-                <br className="sm:hidden" /> 안 뜰까요?
+                몇 점입니까?
               </span>
             </h1>
 
-            <p className="mx-auto mt-4 max-w-[42rem] text-[16px] font-semibold leading-8 text-[#3f4a5a] sm:text-[17.5px]">
-              만들기만 한 홈페이지는 검색에 나오지 않습니다. 주소만 넣어 보세요.
-              <strong className="font-black text-[#18243a]"> 5초 안에 100점 만점 점수와 항목별 O/X 진단표</strong>
-              를 무료로 보여 드립니다. 가입도, 로그인도 필요 없습니다.
+            <p className="mx-auto mt-3 max-w-[36rem] text-[15.5px] font-bold leading-7 break-keep text-[#4b5563] sm:text-[17px]">
+              네이버·구글·ChatGPT가 이 사이트를 읽지 못하면, 손님은 오지 않습니다.{" "}
+              주소만 넣으면 10초 안에 점수와 새는 곳을 그대로 보여 드립니다.
             </p>
           </div>
 
@@ -388,10 +413,11 @@ export default function SeoAuditPage() {
         <Container>
           <p className="text-[12px] font-black tracking-[0.16em] text-[#db2777]">REAL FINDINGS</p>
           <h2 className="mt-2 text-[1.6rem] font-black leading-tight tracking-tight text-[#121a2e] sm:text-[2.1rem]">
-            진단에서 실제로 잡히는 것들
+            돈은 냈는데, 손님은 안 옵니다
           </h2>
           <p className="mt-3 max-w-[44rem] text-[15px] leading-7 text-[#4b5563]">
-            거창한 이야기가 아닙니다. 오래된 홈페이지에서 반복적으로 나오는, 돈이 새는 지점들입니다.
+            홈페이지가 고장 난 게 아닙니다. 화면은 멀쩡합니다. 문제는 <strong className="font-bold text-[#18243a]">검색엔진과 AI가 그 사이트를 읽지 못한다</strong>는 것입니다.
+            아래 여섯 가지 중 하나라도 해당되면, 지금 손님은 조용히 경쟁사로 가고 있습니다.
           </p>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -407,6 +433,74 @@ export default function SeoAuditPage() {
                 <p className="mt-1.5 text-[13.5px] leading-6 text-[#5b6779]">{item.body}</p>
               </article>
             ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* ── 만든 사람 · 실전 증거 (문제 → 스토리 → 가치 → 마지막에 금액) ── */}
+      <section className="border-y border-[#eef1f7] bg-[linear-gradient(160deg,#f7f4ff_0%,#f4f8ff_55%,#fff6fb_100%)] py-12 sm:py-16">
+        <Container>
+          <p className="text-[12px] font-black tracking-[0.16em] text-[#7a42e8]">WHO IS BEHIND THIS</p>
+          <h2 className="mt-2 text-[1.5rem] font-black leading-tight tracking-tight break-keep text-[#121a2e] sm:text-[2.1rem]">
+            광고 대행사가 아닙니다.
+            <br className="sm:hidden" /> 저도 사장님처럼 장사하는 사람입니다
+          </h2>
+
+          <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
+            <div className="grid gap-2.5 text-[15px] leading-7 text-[#3f4a5a]">
+              <p className="break-keep">
+                1인 사업자로 사이트 <strong className="font-black text-[#18243a]">10곳 넘게 직접 만들고 매일 굴립니다.</strong> 강의도
+                하고, 이 진단 도구도 제가 만든 것입니다. 견적서만 보내고 연락이 끊기는 대행사와는 다릅니다.
+              </p>
+              <p className="break-keep">
+                솔직히 말씀드리면 <strong className="font-black text-[#18243a]">제 사이트도 처음엔 엉망이었습니다.</strong> 한글이
+                깨지고, 검색엔진이 들어오지 못하고, 카톡으로 보내면 설명 한 줄 없이 주소만 떴습니다. 그때마다 이 도구로 재고,
+                하나씩 고쳤습니다.
+              </p>
+              <p className="break-keep">
+                그래서 말이 아니라 숫자로 보여 드립니다. 아래 사이트는 전부 같은 방식으로 만들었고, 지금 이 화면의 진단 도구로
+                직접 잰 점수입니다. 비자이토 본 사이트를 포함해 <strong className="font-black text-[#067647]">25곳이 지금 100점</strong>입니다.
+              </p>
+              <a
+                className="mt-1 inline-flex min-h-[52px] w-full max-w-[340px] items-center justify-center gap-1.5 rounded-full bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_55%,#db2777_100%)] px-5 py-3 text-[15px] font-black text-white shadow-[0_10px_24px_rgba(49,93,255,0.28)] hover:brightness-105"
+                href="#audit-start"
+              >
+                내 사이트 점수 확인하기 (무료)
+                <span aria-hidden="true">↑</span>
+              </a>
+            </div>
+
+            <div className="rounded-3xl border border-white bg-white/85 p-4 shadow-[0_14px_34px_rgba(15,27,62,0.07)]">
+              <p className="text-[11.5px] font-black tracking-[0.14em] text-[#7a42e8]">실측 · 2026-12-11</p>
+              <div className="mt-2.5 grid grid-cols-3 gap-2">
+                {[
+                  { value: "25", label: "100점 사이트" },
+                  { value: "100점", label: "본 사이트 점수" },
+                  { value: "3일", label: "작업 기간" },
+                ].map((stat) => (
+                  <div className="rounded-2xl bg-[#f7f9ff] px-1 py-2.5 text-center" key={stat.label}>
+                    <p className="text-[17px] font-black leading-none text-[#123a8c]">{stat.value}</p>
+                    <p className="mt-1 text-[10.5px] font-bold leading-4 text-[#5b6779]">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-3 break-keep text-[13px] font-bold leading-6 text-[#3f4a5a]">
+                지금 운영 중인 사이트 <strong className="font-black text-[#067647]">25곳 모두</strong>가 이 도구로 잰 100점입니다.
+                99점 이하는 이 목록에 올리지 않습니다.
+              </p>
+              <a
+                className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#d5dce7] bg-white px-3 py-2.5 text-[13px] font-black text-[#123a8c] hover:bg-[#f7f9ff]"
+                href="#family-proof"
+              >
+                100점 사이트 25곳 보기
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+
+          {/* 3열 패밀리 아이콘 그리드 — 실제 라이브 100점 사이트만 */}
+          <div className="mt-6 scroll-mt-24" id="family-proof">
+            <FamilyProofGrid />
           </div>
         </Container>
       </section>
@@ -613,12 +707,12 @@ export default function SeoAuditPage() {
           <div className="mt-6 flex flex-col items-center gap-2">
             <a
               className="flex min-h-[62px] w-full max-w-[420px] items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_55%,#db2777_100%)] px-6 py-4 text-[17px] font-black text-white shadow-[0_12px_30px_rgba(49,93,255,0.3)] transition hover:brightness-105"
-              href="#upgrade"
+              href="#audit-start"
             >
-              업그레이드 상담 신청하기
+              내 사이트 점수 확인하기 (무료)
               <span aria-hidden="true">↑</span>
             </a>
-            <p className="text-[12px] text-[#8290a8]">진단과 상담은 무료입니다.</p>
+            <p className="text-[12px] text-[#8290a8]">주소만 넣으면 5초. 가입도 결제도 없습니다.</p>
           </div>
         </Container>
       </section>

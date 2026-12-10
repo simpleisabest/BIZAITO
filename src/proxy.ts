@@ -68,6 +68,35 @@ export async function proxy(request: NextRequest) {
     return applyCommonHeaders(request, NextResponse.rewrite(rewritten, { request: { headers: requestHeaders } }));
   }
 
+  /**
+   * 2026-12-10 대표님 지시 — `seo.bizaito.com/favicon.ico` 도 전용 3D 돋보기 아이콘이어야 한다.
+   * 앱 루트의 `src/app/favicon.ico`(BIZAITO 기본 로고)가 먼저 잡혀서 이 호스트만 바꿔 준다.
+   * 정적 자산 계층이 favicon.ico 를 먼저 삼키므로 `wrangler.jsonc` 의 `run_worker_first` 로
+   * 이 경로만 워커(미들웨어)를 먼저 타게 하고, 여기서 전용 PNG 바이트를 그대로 돌려준다.
+   */
+  if (host === "seo.bizaito.com" && request.nextUrl.pathname === "/favicon.ico") {
+    const assetUrl = new URL("/seo-audit/icon-32.png", request.url);
+    try {
+      const asset = await fetch(assetUrl);
+      if (asset.ok && asset.body) {
+        return new NextResponse(asset.body, {
+          status: 200,
+          headers: {
+            "Content-Type": "image/png",
+            "Cache-Control": "public, max-age=86400",
+            "Strict-Transport-Security": HSTS_HEADER,
+            "X-Content-Type-Options": "nosniff",
+          },
+        });
+      }
+    } catch {
+      // 자산을 못 가져오면 아래 리라이트로 넘긴다.
+    }
+    const rewritten = request.nextUrl.clone();
+    rewritten.pathname = "/seo-audit/icon-32.png";
+    return applyCommonHeaders(request, NextResponse.rewrite(rewritten, { request: { headers: requestHeaders } }));
+  }
+
   if (
     request.nextUrl.pathname === "/admin-preview" ||
     request.nextUrl.pathname.startsWith("/admin-preview/") ||
@@ -82,5 +111,8 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+  matcher: [
+    "/favicon.ico",
+    "/((?!_next/static|_next/image|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+  ],
 };
