@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 
 import { SeoAuditApp } from "@/components/seo-audit/audit-app";
+import { FamilyProofGrid } from "@/components/seo-audit/family-proof-grid";
 import { Container } from "@/components/ui";
 import { businessInfoRows, company } from "@/config/company";
 import { AUDIT_CATEGORY_META } from "@/lib/seo/audit";
@@ -458,7 +459,7 @@ export default function SeoAuditPage() {
               </p>
               <p className="break-keep">
                 그래서 말이 아니라 숫자로 보여 드립니다. 아래 사이트는 전부 같은 방식으로 만들었고, 지금 이 화면의 진단 도구로
-                직접 잰 점수입니다. 비자이토 본 사이트는 지금 <strong className="font-black text-[#067647]">100점</strong>입니다.
+                직접 잰 점수입니다. 비자이토 본 사이트를 포함해 <strong className="font-black text-[#067647]">25곳이 지금 100점</strong>입니다.
               </p>
               <a
                 className="mt-1 inline-flex min-h-[52px] w-full max-w-[340px] items-center justify-center gap-1.5 rounded-full bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_55%,#db2777_100%)] px-5 py-3 text-[15px] font-black text-white shadow-[0_10px_24px_rgba(49,93,255,0.28)] hover:brightness-105"
@@ -470,10 +471,10 @@ export default function SeoAuditPage() {
             </div>
 
             <div className="rounded-3xl border border-white bg-white/85 p-4 shadow-[0_14px_34px_rgba(15,27,62,0.07)]">
-              <p className="text-[11.5px] font-black tracking-[0.14em] text-[#7a42e8]">실측 · 2026-12-10</p>
+              <p className="text-[11.5px] font-black tracking-[0.14em] text-[#7a42e8]">실측 · 2026-12-11</p>
               <div className="mt-2.5 grid grid-cols-3 gap-2">
                 {[
-                  { value: "10+", label: "직접 만든 사이트" },
+                  { value: "25", label: "100점 사이트" },
                   { value: "100점", label: "본 사이트 점수" },
                   { value: "3일", label: "작업 기간" },
                 ].map((stat) => (
@@ -483,27 +484,23 @@ export default function SeoAuditPage() {
                   </div>
                 ))}
               </div>
-              <ul className="mt-3 grid gap-1.5">
-                {[
-                  { name: "비자이토", score: 100 },
-                  { name: "네오스툴즈", score: 94 },
-                  { name: "오마이렌탈", score: 94 },
-                  { name: "쇼핑 비자이토", score: 94 },
-                  { name: "지원금365", score: 89 },
-                  { name: "챌린지아", score: 83 },
-                ].map((site) => (
-                  <li className="flex items-center justify-between gap-2 border-b border-[#eef1f7] pb-1.5 last:border-b-0" key={site.name}>
-                    <span className="text-[12.5px] font-bold text-[#3f4a5a]">{site.name}</span>
-                    <span className={`text-[12.5px] font-black ${site.score >= 100 ? "text-[#067647]" : "text-[#1d4ed8]"}`}>
-                      {site.score}점
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-2 text-[11px] leading-5 text-[#8290a8]">
-                지어낸 숫자가 아닙니다. 나머지 사이트의 남은 몇 점도 지금 올리는 중입니다.
+              <p className="mt-3 break-keep text-[13px] font-bold leading-6 text-[#3f4a5a]">
+                지금 운영 중인 사이트 <strong className="font-black text-[#067647]">25곳 모두</strong>가 이 도구로 잰 100점입니다.
+                99점 이하는 이 목록에 올리지 않습니다.
               </p>
+              <a
+                className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#d5dce7] bg-white px-3 py-2.5 text-[13px] font-black text-[#123a8c] hover:bg-[#f7f9ff]"
+                href="#family-proof"
+              >
+                100점 사이트 25곳 보기
+                <span aria-hidden="true">↓</span>
+              </a>
             </div>
+          </div>
+
+          {/* 3열 패밀리 아이콘 그리드 — 실제 라이브 100점 사이트만 */}
+          <div className="mt-6 scroll-mt-24" id="family-proof">
+            <FamilyProofGrid />
           </div>
         </Container>
       </section>

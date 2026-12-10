@@ -2,10 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { FamilyProofGrid } from "@/components/seo-audit/family-proof-grid";
 import { VoiceAddressButton } from "@/components/seo-audit/voice-address-button";
 import { ShareQrTrigger } from "@/components/share/qr-panel";
 import { salesman365BlogPlans, salesman365Payment, salesman365Won } from "@/config/salesman365";
-import { SEO_PROOF_MEASURED_AT, seoProofSites } from "@/config/seo-proof-sites";
 import type { SeoAuditResult } from "@/lib/seo/audit";
 
 /**
@@ -1105,7 +1105,7 @@ export function SeoAuditApp() {
 
             <div className="mt-3 grid grid-cols-3 gap-2">
               {[
-                { value: "10+", label: "직접 만든 사이트" },
+                { value: "25", label: "100점 사이트" },
                 { value: "100점", label: "본 사이트 실측" },
                 { value: "3일", label: "작업 기간" },
               ].map((stat) => (
@@ -1135,79 +1135,12 @@ export function SeoAuditApp() {
               ))}
             </ul>
 
-            <div className="mt-5 rounded-2xl bg-[linear-gradient(140deg,#eef3ff_0%,#f7f0ff_55%,#fff4f9_100%)] p-4">
-              <p className="text-[12px] font-black tracking-[0.14em] text-[#7a42e8]">직접 만든 사이트 · 이 도구로 실제 측정</p>
-              <p className="mt-1.5 text-[15px] font-black leading-6 text-[#121a2e]">
-                대표님이 운영하는 사이트 {seoProofSites.length}곳
-                <span className="ml-1 text-[12px] font-bold text-[#8290a8]">({SEO_PROOF_MEASURED_AT} 확인)</span>
-              </p>
-              <p className="mt-1 text-[12.5px] leading-5 text-[#5b6779]">
-                사이트 이름을 누르면 그 사이트를 <strong className="font-black text-[#18243a]">지금 이 화면에서 바로 진단</strong>
-                합니다. 100점이 뜨는지 직접 보세요.
-              </p>
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                {seoProofSites.map((site) => {
-                  const badgeTone =
-                    site.score === 100
-                      ? "bg-[#ecfdf3] text-[#067647]"
-                      : site.score !== null && site.score >= 90
-                        ? "bg-[#eff6ff] text-[#1d4ed8]"
-                        : site.score !== null
-                          ? "bg-[#fff8eb] text-[#b45309]"
-                          : "bg-[#f1f4fa] text-[#8290a8]";
-                  return (
-                    <div
-                      className="flex flex-col gap-1 rounded-xl border border-white bg-white/90 p-2.5 shadow-[0_6px_16px_rgba(15,27,62,0.05)]"
-                      key={site.id}
-                    >
-                      <button
-                        className="flex items-center gap-2 text-left"
-                        onClick={async () => {
-                          if (verifying) return;
-                          track("gallery_open", "proof", { site: site.id });
-                          setVerifying(true);
-                          setReturnResult(result);
-                          try {
-                            await auditAddress(site.href);
-                          } finally {
-                            setVerifying(false);
-                          }
-                        }}
-                        type="button"
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          alt=""
-                          className="size-8 shrink-0 rounded-md object-contain"
-                          height={32}
-                          loading="lazy"
-                          src={site.icon}
-                          width={32}
-                        />
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[12.5px] font-black text-[#18243a]">{site.name}</span>
-                          <span className={`mt-0.5 inline-flex items-center whitespace-nowrap rounded-full px-1.5 py-0.5 text-[11px] font-black ${badgeTone}`}>
-                            {site.score === null ? "점검 중" : `${site.score}점`}
-                          </span>
-                        </span>
-                      </button>
-                      <a
-                        className="self-start text-[11px] font-bold text-[#123a8c] underline underline-offset-2"
-                        href={site.href}
-                        rel="noopener noreferrer"
-                        target="_blank"
-                      >
-                        사이트 열기 ↗
-                      </a>
-                    </div>
-                  );
-                })}
-              </div>
-              <p className="mt-2.5 text-[11.5px] leading-5 text-[#8290a8]">
-                숫자는 지어내지 않고 이 도구로 잰 값 그대로 적습니다. 지금 100점인 곳은 비자이토 본 사이트이고,
-                나머지는 100점 전수 점검을 진행 중이라 점검 중은 숫자를 붙이지 않았습니다. 100점이 되면 배지도 바로 바뀝니다.
-              </p>
-            </div>
+            {/*
+             * 2026-12-11 대표님 지시 — 증거 카드를 3열 패밀리 아이콘 그리드로 전면 교체.
+             * 실제 라이브 100점 사이트만 수록(99점 이하 절대 미노출), 실제 공식 로고,
+             * 타일 클릭 시 그 사이트로 이동, `100점` 배지 + `주소 복사` 버튼.
+             */}
+            <FamilyProofGrid className="mt-5" />
 
             {/*
              * 2026-12-10 대표님 지시 — “말이 아니라 우리 사이트 100점 성적표를 직접 재어 보시라”.

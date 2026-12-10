@@ -1009,7 +1009,7 @@ export async function auditWebsite(rawUrl: string): Promise<SeoAuditResult> {
  * 사이트 규모 추정 — 2026-12-10 대표님 지시(진단 결과로 맞춤 견적).
  * 1) sitemap.xml 의 <loc> 개수(사이트 지도에 적힌 페이지 수)를 먼저 본다.
  * 2) 사이트 지도가 없거나 색인(sitemapindex)이면, 첫 화면의 같은 주소 안쪽 링크를 센다.
- * 3) 둘 중 큰 값. 둘 다 없으면 null(규모 확인 중).
+ * 3) 둘 중 큰 값. 둘 다 없어도 첫 화면 자체가 1페이지이므로 **최소 1페이지(소형)**로 본다.
  */
 export function estimateScale(html: string, sitemapText: string, origin: string): SeoAuditScale {
   const sitemapLocs = (sitemapText.match(/<loc>\s*[^<]+/gi) ?? []).length;

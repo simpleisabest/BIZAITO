@@ -1,53 +1,67 @@
 /**
- * `seo.bizaito.com` 증거 갤러리 — 대표님이 직접 만들고 운영하는 사이트 전체 목록.
+ * `seo.bizaito.com` 증거 갤러리 — 대표님이 직접 만들고 운영하는 사이트 중
+ * **이 진단 도구로 라이브 100점을 확인한 곳만** 싣는다.
  *
- * 2026-12-10 대표님 지시
- *  - 6곳(83~94점)만 보여 주던 갤러리를 **운영 중인 전체 사이트**로 넓히고 2열 그리드로 깐다.
- *  - 지어낸 100점은 쓰지 않는다. `score` 는 **이 진단 도구로 실제로 잰 값**만 넣는다.
- *  - 100점이 확인되지 않은 곳은 잰 값 그대로, 아직 재지 않은 곳은 `null`("점검 중")로 둔다.
- *  - 별도 진행 중인 `💯 전 사이트 SEO 전수조사 및 100점 달성` 작업이 끝나면
- *    이 파일의 `score` 값만 100으로 바꾸면 화면·배지·문구가 한꺼번에 갱신된다(컴포넌트 수정 불필요).
+ * 2026-12-11 대표님 지시
+ *  - 3열 패밀리 아이콘 그리드로 전면 교체(대표님 첨부 레이아웃 스타일).
+ *  - **99점 이하 사이트는 절대 노출하지 않는다.** 100점만 수록.
+ *  - 모든 타일 앞에는 그 사이트의 **실제 공식 로고/파비콘**만 쓴다(글자 플레이스홀더 금지).
+ *  - 클라우드템(cloudtem.co.kr)은 대표님 직접 운영 사이트가 아니므로 제외.
+ *  - 점수는 이 진단 도구로 실제로 잰 값만 적는다(지어낸 숫자 금지).
+ *
+ * 측정 기준: `src/lib/seo/audit.ts` 채점 엔진으로 2026-12-11 02:2x KST 라이브 실측.
+ * 25곳 모두 100점. 재측정에서 100점이 아닌 곳이 생기면 이 목록에서 빼거나
+ * `score`를 실제 값으로 낮춘다(화면은 100점만 그린다).
  */
 
 export type SeoProofSite = {
   id: string;
   name: string;
   href: string;
-  /** 로컬 아이콘(`/family-icons/...`) 또는 그 사이트의 실제 favicon 주소. */
+  /** 이 사이트의 실제 공식 로고/파비콘(로컬 사본). */
   icon: string;
-  /** 이 진단 도구로 잰 점수. 아직 재지 않았으면 null. */
-  score: number | null;
+  /** 한 줄 설명 — 타일 아래 작게. */
+  tagline: string;
+  /** 타일 아이콘 뒤 파스텔 배경색(브랜드 톤). */
+  tint: string;
+  /** 이 진단 도구로 잰 점수 — 100점만 화면에 그린다. */
+  score: number;
   /** 점수를 확인한 날(표시용). */
   measuredAt?: string;
 };
 
 /** 측정일 — 전수 재측정 때 한 곳만 바꾸면 된다. */
-export const SEO_PROOF_MEASURED_AT = "2026-12-10";
+export const SEO_PROOF_MEASURED_AT = "2026-12-11";
+
+const MEASURED_AT = SEO_PROOF_MEASURED_AT;
 
 export const seoProofSites: readonly SeoProofSite[] = [
-  { id: "bizaito", name: "비자이토", href: "https://www.bizaito.com", icon: "/family-icons/bizaito.png", score: 100, measuredAt: SEO_PROOF_MEASURED_AT },
-  { id: "salesman365", name: "세일즈맨 365", href: "https://www.bizaito.com/salesman365", icon: "/family-icons/bizaito.png", score: null },
-  { id: "neora", name: "니오라", href: "https://neora.bizaito.com", icon: "https://neora.bizaito.com/favicon.ico", score: null },
-  { id: "neostools", name: "네오스툴즈", href: "https://neostools.com", icon: "/family-icons/neos-tools.png", score: null },
-  { id: "tax", name: "세금계산소", href: "https://tax.neostools.com", icon: "/family-icons/tax.png", score: 94, measuredAt: SEO_PROOF_MEASURED_AT },
-  { id: "invoice", name: "견적계산소", href: "https://invoice.neostools.com", icon: "/family-icons/tax.png", score: null },
-  { id: "fixworld", name: "픽스월드", href: "https://fixworld.app", icon: "/family-icons/fix-world.png", score: null },
-  { id: "indexworld", name: "인덱스월드", href: "https://indexworld.app", icon: "/family-icons/index-world.png", score: null },
-  { id: "primecodinglab", name: "프라임코딩랩", href: "https://primecodinglab.com", icon: "/family-icons/prime-coding-lab.png", score: null },
-  { id: "backlinksignal", name: "백링크 시그널", href: "https://backlinksignal.com", icon: "/family-icons/backlink-signal.png", score: null },
-  { id: "ohmyrental", name: "오마이렌탈", href: "https://rental.bizaito.com", icon: "/family-icons/ohmyrental.png", score: 94, measuredAt: SEO_PROOF_MEASURED_AT },
-  { id: "challenzia", name: "챌린지아", href: "https://play.bizaito.com", icon: "/family-icons/play.png", score: 83, measuredAt: SEO_PROOF_MEASURED_AT },
-  { id: "funding365", name: "지원금365", href: "https://fund.bizaito.com", icon: "/family-icons/funding365.png", score: 89, measuredAt: SEO_PROOF_MEASURED_AT },
-  { id: "jiwon365", name: "지원사업365", href: "https://jiwon365.com", icon: "/family-icons/funding365.png", score: null },
-  { id: "shopping", name: "쇼핑 비자이토", href: "https://shopping.bizaito.com", icon: "/family-icons/shopping.png", score: 94, measuredAt: SEO_PROOF_MEASURED_AT },
-  { id: "kkotbaro", name: "꽃바로", href: "https://flower.bizaito.com", icon: "/family-icons/kkotbaro.png", score: null },
-  { id: "shortform", name: "숏폼 SaaS", href: "https://shortform.bizaito.com", icon: "/family-icons/shortform.png", score: 89, measuredAt: SEO_PROOF_MEASURED_AT },
-  { id: "dbtalk", name: "디비톡", href: "https://www.dbtalk.biz", icon: "/family-icons/dbtalk.png", score: null },
-  { id: "sajumaster", name: "사주마스터", href: "https://sajumaster.club", icon: "https://sajumaster.club/favicon.ico", score: 89, measuredAt: SEO_PROOF_MEASURED_AT },
-  { id: "travel", name: "여행 비자이토", href: "https://travel.bizaito.com", icon: "https://travel.bizaito.com/favicon.ico", score: null },
-  { id: "taxpro", name: "택스프로", href: "https://taxpro.bizaito.com", icon: "https://taxpro.bizaito.com/favicon.ico", score: 86, measuredAt: SEO_PROOF_MEASURED_AT },
-  { id: "winnertradingx", name: "위너트레이딩 X", href: "https://winnertradingx.com", icon: "/family-icons/winner-trading-x.png", score: null },
-  { id: "clickbank", name: "클릭뱅크 저널", href: "https://clickbank.bizaito.com", icon: "/family-icons/clickbank.png", score: null },
-  { id: "cloudtem", name: "클라우드템", href: "https://cloudtem.co.kr", icon: "/family-icons/cloudtem.png", score: null },
-  { id: "snapq", name: "스냅큐", href: "https://snapq.pages.dev", icon: "https://snapq.pages.dev/favicon.ico", score: 94, measuredAt: SEO_PROOF_MEASURED_AT },
+  { id: "bizaito", name: "비자이토", href: "https://www.bizaito.com", icon: "/family-icons/bizaito.png", tagline: "AI 채널 · 스토어", tint: "#eef3ff", score: 100, measuredAt: MEASURED_AT },
+  { id: "seo", name: "SEO 진단", href: "https://seo.bizaito.com", icon: "/family-icons/seo.png", tagline: "무료 홈페이지 진단", tint: "#e9f2ff", score: 100, measuredAt: MEASURED_AT },
+  { id: "autoaction", name: "오토액션", href: "https://autoaction.site", icon: "/family-icons/autoaction.png", tagline: "자동 블로그 · 무인 영업", tint: "#e8f1ff", score: 100, measuredAt: MEASURED_AT },
+  { id: "dreamtria", name: "드림트리아", href: "https://dreamtria.com", icon: "/family-icons/dreamtria.png", tagline: "꿈 후원 커뮤니티", tint: "#fdf3e3", score: 100, measuredAt: MEASURED_AT },
+  { id: "challenzia", name: "챌린지아", href: "https://challenzia.com", icon: "/family-icons/challenzia.png", tagline: "두뇌 게임", tint: "#fff6e0", score: 100, measuredAt: MEASURED_AT },
+  { id: "tablet", name: "챌린지아 태블릿", href: "https://tablet.challenzia.com", icon: "/family-icons/tablet.png", tagline: "키오스크 두뇌 게임", tint: "#fff9ea", score: 100, measuredAt: MEASURED_AT },
+  { id: "funding365", name: "지원금365", href: "https://fund.bizaito.com", icon: "/family-icons/funding365.png", tagline: "정부지원금 매칭", tint: "#e9f7ef", score: 100, measuredAt: MEASURED_AT },
+  { id: "stay", name: "비자이토 스테이", href: "https://stay.bizaito.com", icon: "/family-icons/stay.png", tagline: "숙박 분양몰", tint: "#eef2f9", score: 100, measuredAt: MEASURED_AT },
+  { id: "interior", name: "비자이토 인테리어", href: "https://interior.bizaito.com", icon: "/family-icons/interior.png", tagline: "인테리어 분양몰", tint: "#f3f1ff", score: 100, measuredAt: MEASURED_AT },
+  { id: "taxpro", name: "택스프로", href: "https://taxpro.bizaito.com", icon: "/family-icons/taxpro.png", tagline: "세무 · 노무 상담", tint: "#eef1f8", score: 100, measuredAt: MEASURED_AT },
+  { id: "auto", name: "디비톡 오토", href: "https://auto.dbtalk.biz", icon: "/family-icons/auto.png", tagline: "자동차 정비 분양몰", tint: "#f1f2f6", score: 100, measuredAt: MEASURED_AT },
+  { id: "clinic", name: "디비톡 클리닉", href: "https://clinic.dbtalk.biz", icon: "/family-icons/clinic.png", tagline: "병원 · 치과 분양몰", tint: "#eaf6f2", score: 100, measuredAt: MEASURED_AT },
+  { id: "studio", name: "디비톡 스튜디오", href: "https://studio.dbtalk.biz", icon: "/family-icons/studio.png", tagline: "스튜디오 분양몰", tint: "#f4f2f7", score: 100, measuredAt: MEASURED_AT },
+  { id: "bestpickjournal", name: "베스트픽저널", href: "https://bestpickjournal.com", icon: "/family-icons/bestpickjournal.png", tagline: "생활 정보 매거진", tint: "#eef6ff", score: 100, measuredAt: MEASURED_AT },
+  { id: "sajumaster", name: "사주마스터", href: "https://sajumaster.club", icon: "/family-icons/sajumaster.png", tagline: "사주 리포트", tint: "#fdf1e6", score: 100, measuredAt: MEASURED_AT },
+  { id: "snapq", name: "스냅큐", href: "https://snapq.net", icon: "/family-icons/snapq.png", tagline: "클릭뱅크 퀴즈 퍼널", tint: "#eaf3ff", score: 100, measuredAt: MEASURED_AT },
+  { id: "shopping", name: "쇼핑 비자이토", href: "https://shopping.bizaito.com", icon: "/family-icons/shopping.png", tagline: "쇼핑 큐레이션", tint: "#eaf2ff", score: 100, measuredAt: MEASURED_AT },
+  { id: "rental", name: "오마이렌탈", href: "https://rental.bizaito.com", icon: "/family-icons/rental.png", tagline: "렌탈 비교", tint: "#fff1e6", score: 100, measuredAt: MEASURED_AT },
+  { id: "shortform", name: "숏폼 SaaS", href: "https://shortform.bizaito.com", icon: "/family-icons/shortform.png", tagline: "블로그 → 숏폼 변환", tint: "#eff2f8", score: 100, measuredAt: MEASURED_AT },
+  { id: "neostools", name: "네오스 툴즈", href: "https://neostools.com", icon: "/family-icons/neostools.png", tagline: "무료 온라인 도구", tint: "#e9f4ff", score: 100, measuredAt: MEASURED_AT },
+  { id: "invoice", name: "인보이스", href: "https://invoice.neostools.com", icon: "/family-icons/invoice.png", tagline: "견적 · 청구서 발행", tint: "#eef3ff", score: 100, measuredAt: MEASURED_AT },
+  { id: "fixworld", name: "픽스 월드", href: "https://fixworld.app", icon: "/family-icons/fixworld.png", tagline: "프린터 문제 해결", tint: "#eaf5ff", score: 100, measuredAt: MEASURED_AT },
+  { id: "backlinksignal", name: "백링크 시그널", href: "https://backlinksignal.com", icon: "/family-icons/backlinksignal.png", tagline: "SEO · 백링크", tint: "#eef2ff", score: 100, measuredAt: MEASURED_AT },
+  { id: "winnertradingx", name: "위너 트레이딩 X", href: "https://winnertradingx.com", icon: "/family-icons/winnertradingx.png", tagline: "페이퍼 트레이딩", tint: "#fdf2e9", score: 100, measuredAt: MEASURED_AT },
+  { id: "primecodinglab", name: "프라임코딩랩", href: "https://primecodinglab.com", icon: "/family-icons/primecodinglab.png", tagline: "AI 바이브 코딩 교육", tint: "#eef2fa", score: 100, measuredAt: MEASURED_AT },
 ];
+
+/** 화면에는 100점만 그린다 — 99점 이하 절대 미노출. */
+export const perfectProofSites: readonly SeoProofSite[] = seoProofSites.filter((site) => site.score === 100);
