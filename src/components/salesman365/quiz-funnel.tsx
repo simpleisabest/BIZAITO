@@ -9,6 +9,8 @@ import {
   salesman365Won,
 } from "@/config/salesman365";
 
+import { ShareQrTrigger } from "@/components/share/qr-panel";
+
 import { useSalesman365Funnel } from "./funnel-state";
 
 /**
@@ -328,6 +330,7 @@ export function Salesman365Quiz() {
                 >
                   견적 계산기에서 직접 조정
                 </a>
+                <ShareQrTrigger label="QR 코드로 휴대폰에서 열기" />
                 <button
                   className="flex min-h-[52px] w-full items-center justify-center rounded-2xl px-4 py-3 text-[14.5px] font-bold text-[#7b879b] hover:text-[#123a8c]"
                   onClick={restart}

@@ -8,6 +8,8 @@ import {
   salesman365Won,
 } from "@/config/salesman365";
 
+import { ShareQrTrigger } from "@/components/share/qr-panel";
+
 import { useSalesman365Funnel } from "./funnel-state";
 
 type Status = "idle" | "submitting" | "done";
@@ -213,6 +215,7 @@ export function Salesman365LeadForm() {
             </a>
           </div>
 
+          <ShareQrTrigger className="flex min-h-[56px] w-full items-center justify-center rounded-2xl border border-[#d5dce7] bg-white px-5 py-3 text-[15px] font-bold text-[#123a8c] hover:bg-[#f4f7ff]" label="QR 코드로 열어 두기" />
           <button
             className="justify-self-start rounded-xl border border-[#d5dce7] bg-white px-4 py-2.5 text-[13px] font-bold text-[#4b5563] hover:bg-[#f7f9fc]"
             onClick={() => {

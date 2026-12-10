@@ -1,0 +1,183 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+
+import { buildShareText } from "@/lib/i18n/share-copy";
+
+/**
+ * 공유 + QR — 2026-12-10 대표님 지시.
+ *
+ * - 상단 공유 버튼을 누르면 링크 복사와 함께 QR 코드를 바로 보여 주고 저장할 수 있다.
+ * - 공유 주소는 메인 페이지(`/`) 기준. `/salesman365` 안에서만 그 주소를 쓴다.
+ * - QR 이미지는 빌드 시 미리 만들어 둔 정적 PNG(외부 API 호출 0회).
+ * - 복사 문구는 마크다운 기호 없는 순수 텍스트(한 문장 + 주소).
+ */
+export function resolveShareTarget(): { url: string; qrSrc: string; path: string } {
+  const origin = typeof window === "undefined" ? "https://www.bizaito.com" : window.location.origin;
+  const pathname = typeof window === "undefined" ? "/" : window.location.pathname;
+  const isSalesman = pathname === "/salesman365" || pathname.startsWith("/salesman365/");
+  return {
+    path: isSalesman ? "/salesman365" : "/",
+    url: `${origin}${isSalesman ? "/salesman365" : "/"}`,
+    qrSrc: isSalesman ? "/brand/share/qr-salesman365.png" : "/brand/share/qr-bizaito.png",
+  };
+}
+
+function legacyCopy(text: string) {
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.setAttribute("readonly", "");
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+  try {
+    document.execCommand("copy");
+  } finally {
+    document.body.removeChild(area);
+  }
+}
+
+export function ShareQrDialog({
+  open,
+  onClose,
+  locale = "ko",
+}: {
+  open: boolean;
+  onClose: () => void;
+  locale?: string;
+}) {
+  const [copied, setCopied] = useState(false);
+  const [target, setTarget] = useState(() => resolveShareTarget());
+
+  useEffect(() => {
+    if (open) setTarget(resolveShareTarget());
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, onClose]);
+
+  const copy = useCallback(async () => {
+    const lang = (typeof document !== "undefined" ? document.documentElement.lang : "") || locale;
+    const text = buildShareText(lang || "ko", target.url);
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      legacyCopy(text);
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
+  }, [locale, target.url]);
+
+  if (!open) return null;
+
+  return (
+    <div className="fixed inset-0 z-[95] flex items-end justify-center sm:items-center">
+      <button
+        aria-label="공유 창 닫기"
+        className="absolute inset-0 cursor-default bg-black/50"
+        onClick={onClose}
+        type="button"
+      />
+      <div
+        aria-labelledby="share-qr-title"
+        aria-modal="true"
+        className="relative w-full max-w-[420px] rounded-t-[24px] bg-white px-5 pb-6 pt-5 shadow-2xl sm:rounded-[24px]"
+        role="dialog"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-[17px] font-black tracking-tight text-[#18243a]" id="share-qr-title">
+            공유하기
+          </h2>
+          <button
+            aria-label="닫기"
+            className="grid size-9 place-items-center rounded-full text-[#697386] hover:bg-[#f1f5f9]"
+            onClick={onClose}
+            type="button"
+          >
+            <span aria-hidden="true" className="text-xl leading-none">
+              ✕
+            </span>
+          </button>
+        </div>
+
+        <div className="mt-4 rounded-2xl border border-[#e6eaf0] bg-[#fbfcfe] px-4 py-3">
+          <p className="text-[11.5px] font-bold tracking-[0.08em] text-[#8290a8]">공유 주소</p>
+          <p className="mt-1 break-all text-[13.5px] font-bold text-[#123a8c]">{target.url}</p>
+        </div>
+
+        <div className="mt-3 flex items-center justify-center rounded-2xl border border-[#e6eaf0] bg-white p-3">
+          {/* 정적 QR — 외부 API 호출 없이 바로 뜬다. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            alt={`${target.url} QR 코드`}
+            className="size-[200px]"
+            height={200}
+            src={target.qrSrc}
+            width={200}
+          />
+        </div>
+
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <button
+            className={`flex min-h-[56px] items-center justify-center rounded-2xl px-4 py-3 text-[15.5px] font-black text-white transition ${
+              copied ? "bg-[#15803d]" : "bg-[#18243a] hover:bg-black"
+            }`}
+            onClick={copy}
+            type="button"
+          >
+            {copied ? "복사했습니다 ✓" : "링크 복사"}
+          </button>
+          <a
+            className="flex min-h-[56px] items-center justify-center rounded-2xl border border-[#d5dce7] bg-white px-4 py-3 text-[15.5px] font-black text-[#18243a] hover:bg-[#f7f9fc]"
+            download={`bizaito-qr-${target.path === "/" ? "main" : "salesman365"}.png`}
+            href={target.qrSrc}
+          >
+            QR 저장
+          </a>
+        </div>
+        <p className="mt-2 text-center text-[11.5px] leading-5 text-[#8290a8]">
+          QR을 휴대폰 카메라로 비추면 바로 열립니다. 복사되는 문구는 순수 텍스트입니다.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** 퍼널 결과·신청 완료 화면에서 쓰는 ‘QR로 열기’ 버튼. */
+export function ShareQrTrigger({
+  className = "",
+  label = "QR 코드로 휴대폰에서 열기",
+}: {
+  className?: string;
+  label?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        className={
+          className ||
+          "flex min-h-[60px] w-full items-center justify-center gap-1.5 rounded-2xl border border-[#d5dce7] bg-white px-5 py-3.5 text-[15.5px] font-bold text-[#123a8c] hover:bg-[#f4f7ff]"
+        }
+        onClick={() => setOpen(true)}
+        type="button"
+      >
+        <span aria-hidden="true">▦</span>
+        {label}
+      </button>
+      <ShareQrDialog onClose={() => setOpen(false)} open={open} />
+    </>
+  );
+}
