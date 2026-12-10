@@ -1389,13 +1389,6 @@ export function SeoAuditApp() {
 
       {perfect && result ? (
         <div className="mt-6 grid scroll-mt-24 gap-4" ref={resultRef}>
-          <div className="sticky top-0 z-30 flex items-center justify-between gap-2 rounded-2xl border border-[#dbe4f7] bg-white/95 px-3 py-2 shadow-[0_8px_22px_rgba(15,27,62,0.10)] backdrop-blur">
-            <p className="min-w-0 truncate text-[12.5px] font-black text-[#123a8c]">진단 100점 · {result.host}</p>
-            <ShareQrTrigger
-              className="shrink-0 rounded-full border border-[#dbe4f7] bg-white px-3.5 py-1.5 text-[12px] font-black text-[#123a8c] hover:bg-[#f4f7ff]"
-              label="공유"
-            />
-          </div>
           <section className="overflow-hidden rounded-[28px] border border-[#bbe9cd] bg-[linear-gradient(160deg,#f2fdf6_0%,#f7fbff_60%,#f4f7ff_100%)] px-4 py-9 text-center shadow-[0_24px_60px_rgba(6,118,71,0.10)] sm:px-7 sm:py-11">
             <p className="text-[12px] font-black tracking-[0.16em] text-[#067647]">진단 결과</p>
             <div className="mt-5 grid place-items-center">
