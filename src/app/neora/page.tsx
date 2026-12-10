@@ -38,7 +38,7 @@ import {
 export const metadata: Metadata = {
   title: "니오라 뷰티·웰니스 샵 | NEORA",
   description:
-    "니오라 정품 69종을 내 이름의 쇼핑몰로. 30초 맞춤 진단과 매일의 콘텐츠까지, 브랜드 스튜디오가 함께 준비합니다.",
+    "니오라 정품 69종을 내 이름의 쇼핑몰로. 통신(알뜰폰)·렌털·상조·결제(PG)까지 함께 다루는 하이브리드 비즈니스를 24시간 대신 설명하고 상담 신청을 모아 두는 온라인 지사입니다.",
   robots: { index: false, follow: false, noarchive: true, nocache: true },
   icons: {
     icon: [
@@ -518,6 +518,46 @@ export default function NeoraLandingPage() {
             <p className="mt-8 break-keep text-center text-[14px] leading-6 text-[#8B8F99]">
               건강기능식품을 중심으로 뷰티·리빙까지 69종 · 가격은 본사 공식몰 소비자가 기준
             </p>
+          </div>
+        </section>
+
+        {/* ───────── 하이브리드 비즈니스 (2026-12-10 대표님 지시) ───────── */}
+        <section className={`${hairlines} bg-white py-16 sm:py-20`}>
+          <div className="mx-auto w-full max-w-6xl px-5">
+            <p className={kicker}>HYBRID BUSINESS</p>
+            <h2 className={h2}>
+              파는 것만이 아니라,
+              <br className="hidden sm:block" /> <span className={gradText}>설명하고 모읍니다</span>
+            </h2>
+            <p className={sectionLead}>
+              화장품·건강식품만 파는 몰이 아닙니다. 생활에 꼭 필요한 사업 영역을 한자리에서 다룹니다.
+            </p>
+
+            <div className="mx-auto mt-10 max-w-3xl rounded-[22px] border border-[#EFECE7] bg-[#FAF9F7] p-6 sm:p-8">
+              <p className="break-keep text-[16.5px] leading-[1.9] text-[#3F4652] sm:text-[17.5px]">
+                니오라를 중심으로 <strong className="font-semibold text-[#14121A]">통신(알뜰폰)·렌털·상조·결제(PG)</strong>까지
+                함께 다루는 하이브리드 비즈니스입니다. 상품 소개만으로는 손님이 이해하기 어려운 영역이라, 홈페이지가
+                <strong className="font-semibold text-[#14121A]"> 24시간 동안 사장님 대신 설명하고 상담 신청을 모아 두는
+                온라인 지사</strong> 역할을 합니다. 사장님이 잠든 시간에도 소개와 상담 접수가 멈추지 않습니다.
+              </p>
+              <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
+                {[
+                  { title: "통신 · 알뜰폰", body: "요금제·혜택을 표로 비교해 보여 주고 상담으로 연결" },
+                  { title: "렌털", body: "가전·정수기 등 월 요금과 조건을 한눈에 정리" },
+                  { title: "상조", body: "상품 구성과 이용 절차를 차분하게 안내" },
+                  { title: "결제(PG)", body: "사업자 명의 결제 계정으로 손님 결제를 직접 받는 구조" },
+                ].map((item) => (
+                  <div className="rounded-[16px] border border-[#EFECE7] bg-white px-4 py-3.5" key={item.title}>
+                    <p className="text-[15px] font-bold tracking-[-.02em] text-[#14121A]">{item.title}</p>
+                    <p className="mt-0.5 break-keep text-[14px] leading-6 text-[#6B7280]">{item.body}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-4 break-keep text-[13.5px] leading-6 text-[#8B8F99]">
+                각 사업의 자격·조건·요금은 상품별로 다릅니다. 홈페이지는 안내와 상담 접수까지 담당하고, 실제 가입·계약은
+                해당 사업자의 절차와 약관에 따릅니다. 수익을 보장하지 않습니다.
+              </p>
+            </div>
           </div>
         </section>
 
