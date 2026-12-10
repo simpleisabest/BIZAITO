@@ -31,7 +31,7 @@ const pageDescription =
 export const metadata: Metadata = {
   alternates: { canonical: "/data" },
   description: pageDescription,
-  openGraph: { description: pageDescription, title: "BIZAITO DATA · 1인 창업가 실전 데이터" },
+  openGraph: { images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "BIZAITO" }],  description: pageDescription, title: "BIZAITO DATA · 1인 창업가 실전 데이터" },
   title: "DATA · 1인 창업가 실전 데이터",
 };
 

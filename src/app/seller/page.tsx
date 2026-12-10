@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/seller" },
   title: "100% 셀프 입점 센터",
   description: pageDescription,
-  openGraph: { description: pageDescription, title: "BIZAITO 셀프 입점 센터" },
+  openGraph: { images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "BIZAITO" }],  description: pageDescription, title: "BIZAITO 셀프 입점 센터" },
 };
 
 const sellerTypes = [

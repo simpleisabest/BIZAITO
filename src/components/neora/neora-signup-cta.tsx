@@ -188,7 +188,7 @@ export function NeoraSignupCta() {
         setResult({
           kind: "registered",
           id: createdId,
-          shopUrl: payload.partner?.shopUrl ?? `https://${createdId}.bizaito.com`,
+          shopUrl: payload.partner?.shopUrl ?? `https://neora.bizaito.com/p/${createdId}`,
           emailVerified: payload.emailVerified !== false,
           notice: payload.notice ?? "가입과 쇼핑몰 오픈이 끝났습니다. 아래에서 첫 결제를 해 주세요.",
         });
@@ -361,9 +361,10 @@ export function NeoraSignupCta() {
                     3
                   </span>
                   <p className="break-keep text-[16px] leading-7 text-[#1f2430]">
-                    <strong className="font-black">개인 도메인 연결을 원하시면 직접 구매하지 마시고 함께 의뢰해
-                    주세요</strong>{" "}
-                    (선택하시는 도메인 종류(.com · .kr · .co.kr 등)에 따라 연 2만~3만 원대 실비 별도).
+                    <strong className="font-black">개인 .com 홈페이지 주소를 쓰고 싶으시면 직접 구매하지 마시고 함께 의뢰해
+                    주세요.</strong>{" "}
+                    주소 구매·연결 대행은 연 30,000원(공통 정가)입니다. 개설 후 스튜디오에서 &lsquo;원하는 희망 홈페이지 주소&rsquo;를
+                    적어 주시면 바로 도와드립니다.
                   </p>
                 </li>
               </ol>
@@ -399,10 +400,10 @@ export function NeoraSignupCta() {
                 autoComplete="off"
                 className="min-h-[56px] min-w-0 flex-1 rounded-2xl border-2 border-[#E4DFF7] bg-white px-4 text-[17px] outline-none focus:border-[#6D4AFF] focus:ring-4 focus:ring-[#6D4AFF]/20"
               />
-              <span className="shrink-0 rounded-2xl bg-[#F6F3FF] px-3 py-3.5 text-[15px] font-bold text-[#4B2FD6]">.bizaito.com</span>
+              <span className="shrink-0 rounded-2xl bg-[#F6F3FF] px-3 py-3.5 text-[15px] font-bold text-[#4B2FD6]">neora.bizaito.com/p/</span>
             </div>
             <span className="mt-1.5 block text-[15px] text-[#8a979b]">
-              {form.id ? `${form.id}.bizaito.com 으로 열립니다.` : "영문 소문자·숫자 3자 이상"}
+              {form.id ? `neora.bizaito.com/p/${form.id} 으로 열립니다.` : "영문 소문자·숫자 3자 이상"}
             </span>
           </label>
 
@@ -600,8 +601,8 @@ export function NeoraSignupCta() {
             결제하면 쇼핑몰이 즉시 열립니다.
           </p>
           <p className="break-keep text-center text-[14.5px] leading-7 text-[#8a979b]">
-            개인 도메인(.com 등)을 쓰고 싶으시면 직접 구매하지 마시고, 개설 후 별도 의뢰해 주세요. 구매부터
-            연결까지 함께 진행해 드립니다.
+            개인 .com 홈페이지 주소를 쓰고 싶으시면 직접 구매하지 마시고, 개설 후 스튜디오에서 &lsquo;원하는 희망 홈페이지
+            주소&rsquo;를 적어 주세요. .com 구매·연결 대행(연 30,000원)을 바로 도와드립니다.
           </p>
         </form>
       </div>

@@ -137,6 +137,46 @@ export const salesman365Defaults = {
   shortsId: "shorts-0",
 } as const;
 
+/**
+ * 도메인 개월 차별 안전 성장 로드맵 — 2026-12-10 대표님 확정.
+ *
+ * 처음부터 신규 도메인에 하루 10편씩 올리면 검색엔진이 스팸으로 의심할 수 있다.
+ * 1개월 차에 하루 1편으로 안전하게 정착시키고, 색인이 쌓이는 순서에 맞춰 올린다.
+ * 금액·편수는 `salesman365BlogPlans`와 같은 계단(33,000 · 66,000 · 99,000 · 176,000원)이다.
+ */
+export type Salesman365GrowthStage = {
+  id: string;
+  /** 화면에 보이는 시기 표기 */
+  month: string;
+  postsPerDay: number;
+  postsPerMonth: number;
+  priceKrw: number;
+  /** 이 구간에서 하는 일 */
+  stage: string;
+};
+
+export const salesman365GrowthRoadmap: readonly Salesman365GrowthStage[] = [
+  { id: "month-1", month: "1개월 차 권장", postsPerDay: 1, postsPerMonth: 30, priceKrw: 33_000, stage: "신규 도메인 안전 정착 구간" },
+  { id: "month-2", month: "2개월 차 권장", postsPerDay: 3, postsPerMonth: 90, priceKrw: 66_000, stage: "검색 색인 확장 구간" },
+  { id: "month-3", month: "3개월 차 권장", postsPerDay: 5, postsPerMonth: 150, priceKrw: 99_000, stage: "키워드 점유 가속 구간" },
+  { id: "month-5", month: "5개월 차~ 권장", postsPerDay: 10, postsPerMonth: 300, priceKrw: 176_000, stage: "안정기 풀가동 구간" },
+];
+
+export const salesman365GrowthRoadmapNote =
+  "처음부터 신규 도메인에 하루 10편씩 올리면 검색엔진이 스팸으로 의심할 수 있어, 1개월 차엔 하루 1편으로 안전하게 시작해 단계별로 증량하는 것을 권장합니다.";
+
+/**
+ * 도메인 1개당 서브도메인 상한 — 검색엔진 안전선.
+ * 한 도메인에서 무분별하게 서브도메인을 늘리면 같은 사이트의 중복 문서로 보여
+ * 전체가 불리해진다. 20개가 안전선 안의 최적 구성이고, 그 구성이 550만 원 풀패키지다.
+ */
+export const salesman365SubdomainLimit = {
+  perDomain: 20,
+  priceKrw: 5_500_000,
+  note:
+    "도메인 1개당 최대 20개 서브도메인이 검색엔진 안전선 안의 최적 구성입니다. 한 도메인에 수십·수백 개를 붙이면 검색엔진이 같은 사이트의 중복 문서로 보고 전체 노출을 떨어뜨릴 수 있어, 20개까지만 권장합니다. 20개 풀패키지(550만 원)가 그 구성입니다.",
+} as const;
+
 export function findSalesman365BuildPlan(id: string): Salesman365BuildPlan {
   return salesman365BuildPlans.find((plan) => plan.id === id) ?? salesman365BuildPlans[0];
 }
@@ -532,7 +572,7 @@ export const salesman365Steps = [
 ] as const;
 
 export const salesman365DomainNote =
-  "개인 도메인은 직접 사지 마시고 구축 신청 시 함께 의뢰하세요. 도메인 구매·연결·인증서 세팅까지 한 번에 처리하고, 소유권은 고객님 이름으로 남깁니다.";
+  "개인 도메인은 직접 사지 마시고 구축 신청 시 함께 의뢰하세요. .com 홈페이지 주소 구매·연결 대행은 연 30,000원(공통 정가)입니다. 구매·연결·인증서 세팅까지 한 번에 처리하고, 소유권은 고객님 이름으로 남깁니다.";
 
 export const salesman365Faq = [
   {

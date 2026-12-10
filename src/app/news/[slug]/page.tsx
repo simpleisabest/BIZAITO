@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     keywords: [...article.keywords],
     alternates: { canonical: `/news/${article.slug}` },
     robots: { index: true, follow: true },
-    openGraph: {
+    openGraph: { images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "BIZAITO" }], 
       type: "article",
       title: article.title,
       description: article.subtitle,

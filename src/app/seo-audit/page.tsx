@@ -22,24 +22,24 @@ import { AUDIT_CATEGORY_META } from "@/lib/seo/audit";
  */
 export const metadata: Metadata = {
   alternates: { canonical: "https://www.bizaito.com/seo-audit" },
-  title: "무료 홈페이지 HTML·SEO 진단 | 주소만 넣으면 5초, 100점 만점",
+  title: "무료 홈페이지 진단 | 주소만 넣으면 5초, 100점 만점",
   description:
-    "홈페이지는 있는데 구글·네이버·AI 검색에 안 뜨나요? 주소만 넣으면 인코딩·robots·sitemap·모바일·공유 설정을 서버가 직접 확인해 100점 만점 점수와 항목별 O/X 진단표를 무료로 보여 드립니다.",
+    "홈페이지는 있는데 구글·네이버·AI 검색에 안 뜨나요? 주소만 넣으면 한글 표시·검색 노출·휴대폰 화면·공유 설정을 서버가 직접 확인해 100점 만점 점수와 항목별 O/X 진단표를 무료로 보여 드립니다.",
   keywords: [
     "무료 홈페이지 진단",
-    "HTML 진단",
-    "SEO 진단",
-    "EUC-KR UTF-8",
-    "robots.txt",
-    "sitemap.xml",
+    "홈페이지 검색 진단",
     "구글 검색 노출",
+    "네이버 검색 노출",
     "AI 검색 최적화",
+    "홈페이지 점검",
+    "쇼핑몰 검색 진단",
     "비자이토",
   ],
   openGraph: {
-    title: "무료 홈페이지 HTML·SEO 진단 | BIZAITO",
+    title: "무료 홈페이지 진단 | BIZAITO",
     description:
-      "주소만 넣으면 5초. 인코딩·검색 수집·모바일·공유 설정을 실제로 확인해 100점 만점 점수로 보여 드립니다.",
+      "주소만 넣으면 5초. 한글 표시·검색 노출·휴대폰 화면·공유 설정을 실제로 확인해 100점 만점 점수로 보여 드립니다.",
+    images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "비자이토 무료 홈페이지 진단" }],
     type: "website",
     url: "https://www.bizaito.com/seo-audit",
   },
@@ -47,43 +47,43 @@ export const metadata: Metadata = {
 
 const symptoms = [
   {
-    tag: "EUC-KR",
+    tag: "한글이 깨짐",
     title: "한글이 깨진 채로 저장된 홈페이지",
-    body: "예전 방식(EUC-KR)으로 만든 사이트는 구글·AI가 한글을 물음표로 읽습니다. 제목·상호·상품명이 검색에 안 잡히는 첫 번째 이유입니다.",
+    body: "예전 방식으로 만든 사이트는 구글·AI가 한글을 물음표로 읽습니다. 제목·상호·상품명이 검색에 안 잡히는 첫 번째 이유입니다.",
   },
   {
-    tag: "?2026-12-10 12:17:51",
-    title: "CSS·JS 주소에 붙은 날짜·시간",
-    body: "파일 주소 뒤에 시간이 붙으면 열 때마다 새 파일로 인식됩니다. 캐시가 통째로 무력화되어 첫 화면이 느려집니다.",
+    tag: "화면이 느림",
+    title: "페이지를 옮길 때마다 다시 불러오는 화면",
+    body: "디자인 파일을 매번 처음부터 다시 받아 오면 화면이 늦게 뜨고, 기다리다 지친 손님이 나갑니다.",
   },
   {
-    tag: "robots.txt 404",
-    title: "검색 로봇이 규칙을 못 읽음",
-    body: "robots.txt가 없으면 검색엔진이 사이트 구조를 추측합니다. 새로 올린 글·상품이 발견되는 속도가 느려집니다.",
+    tag: "검색 안내판 없음",
+    title: "검색 로봇에게 문을 열어주지 않음",
+    body: "검색 로봇에게 우리 가게를 어떻게 읽으라고 알려 주는 안내판이 없으면, 검색엔진이 구조를 추측하다 새 글 발견을 미룹니다.",
   },
   {
-    tag: "sitemap.xml 404",
-    title: "사이트 지도가 없음",
-    body: "sitemap.xml이 없으면 새 페이지를 로봇이 하나씩 기어다니며 찾아야 합니다. 100개 페이지면 그만큼 늦습니다.",
+    tag: "가게 지도 없음",
+    title: "가게 지도가 없음",
+    body: "가게 지도가 없으면 새로 올린 글과 상품을 로봇이 하나씩 돌아다니며 찾아야 합니다. 100개 페이지면 그만큼 늦습니다.",
   },
   {
-    tag: "user-scalable=no",
+    tag: "확대 막힘",
     title: "휴대폰에서 확대가 막힘",
     body: "두 손가락 확대를 막아 두면 40~60대 손님이 작은 글씨를 읽지 못하고 나갑니다. 모바일 이탈의 흔한 원인입니다.",
   },
   {
-    tag: "og:description 비어 있음",
+    tag: "공유 미리보기 없음",
     title: "카톡으로 보내면 설명이 없음",
-    body: "공유 카드의 제목·설명·사진이 비어 있으면 링크를 받은 사람이 누르지 않습니다. 광고비를 써도 전달이 끊깁니다.",
+    body: "공유 카드의 제목·소개 글·사진이 비어 있으면 링크를 받은 사람이 누르지 않습니다. 광고비를 써도 전달이 끊깁니다.",
   },
 ] as const;
 
 const beforeAfter = [
-  { label: "문자 인코딩", before: "EUC-KR · 한글 깨짐", after: "UTF-8 · 한글 그대로 읽힘" },
-  { label: "검색 로봇", before: "robots.txt · sitemap.xml 없음", after: "정상 등록 · 서치콘솔 제출" },
-  { label: "검색 결과 설명", before: "설명 없음 · 제목만", after: "페이지마다 50~160자 설명" },
-  { label: "휴대폰 화면", before: "축소 · 확대 차단", after: "390px 기준 · 확대 허용 · 홈 화면 설치" },
-  { label: "공유", before: "주소만 덩그러니", after: "제목 · 설명 · 1200×630 이미지" },
+  { label: "한글 표시", before: "옛날 방식 · 한글 깨짐", after: "최신 표준 · 한글 그대로 읽힘" },
+  { label: "검색 로봇", before: "안내판·가게 지도 없음", after: "정상 등록 · 검색엔진이 매일 방문" },
+  { label: "검색 결과 설명", before: "설명 없음 · 제목만", after: "페이지마다 50~160자 소개" },
+  { label: "휴대폰 화면", before: "작게 보임 · 확대 차단", after: "화면에 맞춤 · 확대 허용 · 홈 화면 설치" },
+  { label: "공유", before: "주소만 덩그러니", after: "제목 · 소개 글 · 대표 사진" },
   { label: "새 소식", before: "공지 몇 개가 전부", after: "매일 자동 발행되는 글과 상품" },
 ] as const;
 
@@ -257,11 +257,11 @@ const faq = [
   },
   {
     q: "제 홈페이지를 어떻게 확인하나요?",
-    a: "누구나 볼 수 있는 공개 주소의 첫 화면 HTML과 robots.txt, sitemap.xml만 서버가 직접 열어 봅니다. 로그인하거나 자료를 내려받지 않습니다.",
+    a: "누구나 볼 수 있는 공개 주소의 첫 화면과, 검색 로봇이 보는 안내판·가게 지도 정보만 서버가 직접 열어 봅니다. 로그인하거나 자료를 내려받지 않습니다. 방문 기록·개인정보도 남기지 않습니다.",
   },
   {
     q: "진단 점수가 낮으면 꼭 새로 만들어야 하나요?",
-    a: "아닙니다. 인코딩·검색 설정·모바일 설정만 고쳐도 점수가 크게 오릅니다. 새로 만드는 것이 나은 경우에만 그렇게 안내드립니다.",
+    a: "아닙니다. 한글 표시 방식·검색 설정·휴대폰 화면 설정만 바로잡아도 점수가 크게 오릅니다. 새로 만드는 것이 나은 경우에만 그렇게 안내드립니다.",
   },
   {
     q: "검색 1위를 보장하나요?",
@@ -273,13 +273,13 @@ export default function SeoAuditPage() {
   const appJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: "BIZAITO 무료 홈페이지 HTML·SEO 진단",
+    name: "BIZAITO 무료 홈페이지 진단",
     url: "https://www.bizaito.com/seo-audit",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     inLanguage: "ko-KR",
     description:
-      "홈페이지 주소만 넣으면 인코딩·검색 수집·모바일·공유·보안 설정을 실제로 확인해 100점 만점 점수와 항목별 진단표를 보여 주는 무료 도구입니다.",
+      "홈페이지 주소만 넣으면 한글 표시·검색 노출·휴대폰 화면·공유·보안 상태를 실제로 확인해 100점 만점 점수와 항목별 진단표를 보여 주는 무료 도구입니다.",
     offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" },
     provider: {
       "@type": "Organization",
@@ -719,7 +719,7 @@ export default function SeoAuditPage() {
           </dl>
 
           <p className="mt-4 text-[11.5px] leading-5 text-[#94a3b8]">
-            진단은 누구나 볼 수 있는 공개 페이지(HTML·robots.txt·sitemap.xml)만 읽습니다. 방문 기록·로그인 정보·개인정보는
+            진단은 누구나 볼 수 있는 공개 페이지(첫 화면·검색 안내판·가게 지도)만 읽습니다. 방문 기록·로그인 정보·개인정보는
             수집하지 않습니다. © {company.copyrightYear} {company.serviceName}. All rights reserved.
           </p>
         </Container>

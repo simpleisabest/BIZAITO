@@ -22,7 +22,6 @@ import type { SeoAuditItem, SeoAuditResult } from "@/lib/seo/audit";
  */
 
 type Phase = "idle" | "loading" | "done" | "error";
-type LeadMode = "report" | "upgrade";
 
 const STATUS_STYLE: Record<SeoAuditItem["status"], { mark: string; label: string; className: string }> = {
   pass: { mark: "O", label: "통과", className: "border-[#bbe9cd] bg-[#ecfdf3] text-[#067647]" },
@@ -171,8 +170,8 @@ function AutoBlogExplainer() {
     },
     {
       no: "03",
-      title: "구글·네이버·AI 검색 최적화 (sitemap.xml · JSON-LD)",
-      body: "모든 글에 사이트맵 등록·구조화 데이터(JSON-LD)·요약 설명을 붙입니다. 구글·네이버는 물론 ChatGPT 같은 AI 검색이 업체 정보와 글을 정확히 읽고 인용하기 좋은 형태가 됩니다.",
+      title: "구글·네이버·AI 검색에 잘 잡히게 정리",
+      body: "모든 글마다 검색엔진에 알려 주는 정리와, 업체 정보를 AI가 정확히 읽도록 하는 안내를 함께 붙입니다. 구글·네이버는 물론 ChatGPT 같은 AI 검색이 업체 정보와 글을 정확히 읽고 인용하기 좋은 형태가 됩니다.",
       visual: (
         <div className="flex flex-wrap gap-1.5">
           {["Google", "NAVER", "ChatGPT", "AI 검색"].map((name) => (
@@ -184,7 +183,7 @@ function AutoBlogExplainer() {
             </span>
           ))}
           <span className="rounded-full border border-[#bbe9cd] bg-[#ecfdf3] px-2.5 py-1 text-[11px] font-black text-[#067647]">
-            sitemap · JSON-LD
+            검색에 잘 잡힘
           </span>
         </div>
       ),
@@ -256,7 +255,6 @@ export function SeoAuditApp() {
   const [error, setError] = useState("");
   const [result, setResult] = useState<SeoAuditResult | null>(null);
 
-  const [mode, setMode] = useState<LeadMode>("upgrade");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -334,8 +332,7 @@ export function SeoAuditApp() {
     }
   }
 
-  function openLeadForm(nextMode: LeadMode) {
-    setMode(nextMode);
+  function openLeadForm() {
     setSubmitted(null);
     setLeadError("");
     window.setTimeout(() => {
@@ -382,7 +379,7 @@ export function SeoAuditApp() {
           email: email.trim(),
           siteUrl: siteUrl.trim() || url.trim() || undefined,
           source: "seo-audit",
-          inquiryType: mode === "report" ? "무료 HTML·SEO 진단 상세 리포트" : "무료 HTML·SEO 진단 → 업그레이드 상담",
+          inquiryType: "무료 홈페이지 진단 → 업그레이드 상담",
           auditScore: result?.score,
           memo: [
             result ? `진단 ${result.score}점 (${result.grade})` : "",
@@ -420,6 +417,11 @@ export function SeoAuditApp() {
 
   const tone = result ? scoreTone(result.score) : scoreTone(0);
   const failing = result?.items.filter((item) => item.earned < item.max) ?? [];
+  /** 사장님께는 숫자 코드가 아니라 '정상 / 주의 / 빠짐'으로 보여 드린다. */
+  const plainStatus = (id: string) => {
+    const status = result?.items.find((item) => item.id === id)?.status;
+    return status === "pass" ? "정상" : status === "warn" ? "주의" : "빠짐";
+  };
 
   return (
     <div className="min-w-0">
@@ -450,7 +452,7 @@ export function SeoAuditApp() {
         </form>
 
         <p className="mt-3 text-center text-[12.5px] leading-5 text-[#8290a8]">
-          가입·로그인 없이 바로 됩니다. 서버가 실제로 홈페이지·robots.txt·sitemap.xml을 열어 봅니다.
+          가입·로그인 없이 바로 됩니다. 서버가 실제로 우리 홈페이지 첫 화면과 검색 안내판·가게 지도를 열어 봅니다.
         </p>
 
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
@@ -471,7 +473,7 @@ export function SeoAuditApp() {
         {phase === "loading" ? (
           <div aria-live="polite" className="mt-4 rounded-2xl border border-[#dbe4f7] bg-[#f8faff] p-4">
             <ul className="grid gap-2 text-[13.5px] font-semibold text-[#3f4a5a]">
-              {["홈페이지 첫 화면을 열어 보는 중", "robots.txt · sitemap.xml 확인 중", "인코딩 · 모바일 · 공유 설정 채점 중"].map(
+              {["홈페이지 첫 화면을 열어 보는 중", "검색 안내판 · 가게 지도 확인 중", "한글 표시 · 휴대폰 화면 · 공유 설정 확인 중"].map(
                 (step, index) => (
                   <li className="flex items-center gap-2" key={step}>
                     <span
@@ -520,15 +522,15 @@ export function SeoAuditApp() {
                 </p>
                 {result.title ? (
                   <p className="mt-1 break-words text-[12.5px] leading-5 text-[#8290a8]">
-                    페이지 제목: {result.title}
+                    홈페이지 이름: {result.title}
                   </p>
                 ) : null}
                 <dl className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {[
-                    { label: "인코딩", value: result.encoding || "미선언" },
-                    { label: "응답", value: `${(result.responseMs / 1000).toFixed(2)}초` },
-                    { label: "robots.txt", value: result.robotsStatus === 200 ? "정상" : `${result.robotsStatus || "없음"}` },
-                    { label: "sitemap.xml", value: result.sitemapStatus === 200 ? "정상" : `${result.sitemapStatus || "없음"}` },
+                    { label: "한글 표시", value: plainStatus("charset") },
+                    { label: "첫 화면 속도", value: `${(result.responseMs / 1000).toFixed(2)}초` },
+                    { label: "검색 로봇 안내판", value: plainStatus("robots") },
+                    { label: "가게 지도", value: plainStatus("sitemap") },
                   ].map((stat) => (
                     <div className="rounded-xl border border-[#e6ebf5] bg-white/80 px-3 py-2" key={stat.label}>
                       <dt className="text-[11px] font-black tracking-[0.06em] text-[#8290a8]">{stat.label}</dt>
@@ -618,18 +620,11 @@ export function SeoAuditApp() {
                 </p>
                 <button
                   className="mt-1 flex min-h-[62px] w-full items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_55%,#db2777_100%)] px-5 py-4 text-[17px] font-black text-white shadow-[0_12px_30px_rgba(49,93,255,0.3)] transition hover:brightness-105"
-                  onClick={() => openLeadForm("upgrade")}
+                  onClick={() => openLeadForm()}
                   type="button"
                 >
                   이 문제점 한 번에 업그레이드하기
                   <span aria-hidden="true">↓</span>
-                </button>
-                <button
-                  className="flex min-h-[56px] w-full items-center justify-center rounded-2xl border border-[#cfd9ee] bg-white px-5 py-3 text-[15.5px] font-black text-[#123a8c] hover:bg-[#f4f7ff]"
-                  onClick={() => openLeadForm("report")}
-                  type="button"
-                >
-                  상세 개선 리포트 이메일·카톡으로 받기
                 </button>
               </div>
             </div>
@@ -646,7 +641,7 @@ export function SeoAuditApp() {
             <br className="sm:hidden" /> 한 번에 고쳐 드립니다.
           </h2>
           <p className="mt-2.5 max-w-[42rem] text-[15px] leading-7 text-[#4b5563]">
-            한글이 깨지지 않는 UTF-8, 검색·AI가 읽는 robots·sitemap·설명, 휴대폰에서 키울 수 있는 화면,
+            한글이 갈지 않고 그대로 보이는 화면, 검색엔진이 읽고 가는 정리, 휴대폰에서 키울 수 있는 화면,
             카톡으로 보냈을 때 제대로 뜨는 공유 카드까지. 여기에 매일 글이 쌓이는 자동 블로그를 붙입니다.
           </p>
 
@@ -784,28 +779,6 @@ export function SeoAuditApp() {
               onSubmit={submitLead}
               ref={formRef}
             >
-              <div className="flex flex-wrap gap-2">
-                {(
-                  [
-                    { id: "upgrade", label: "홈페이지 업그레이드 상담" },
-                    { id: "report", label: "상세 개선 리포트만 받기" },
-                  ] as const
-                ).map((option) => (
-                  <button
-                    className={`min-h-[46px] rounded-full border px-4 py-2 text-[13.5px] font-black transition ${
-                      mode === option.id
-                        ? "border-[#315dff] bg-[#315dff] text-white"
-                        : "border-[#d5dce7] bg-white text-[#4b5563] hover:bg-[#f4f7ff]"
-                    }`}
-                    key={option.id}
-                    onClick={() => setMode(option.id)}
-                    type="button"
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="grid gap-1.5">
                   <span className="text-[13px] font-bold text-[#18243a]">
@@ -910,7 +883,7 @@ export function SeoAuditApp() {
                 disabled={submitting}
                 type="submit"
               >
-                {submitting ? "접수 중…" : mode === "report" ? "상세 리포트 무료로 받기" : "업그레이드 상담 신청하기"}
+                {submitting ? "접수 중…" : "업그레이드 상담 신청하기"}
                 <span aria-hidden="true">→</span>
               </button>
               <p className="text-center text-[12px] leading-5 text-[#8290a8]">

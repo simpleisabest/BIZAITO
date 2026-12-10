@@ -92,28 +92,28 @@ export class SeoAuditError extends Error {
 
 export const AUDIT_CATEGORY_META: Record<AuditCategoryKey, { title: string; hint: string; icon: string }> = {
   speed: {
-    title: "인코딩 · 서버 응답 속도",
-    hint: "한글이 깨지지 않는지, 첫 화면이 빨리 뜨는지, 캐시가 살아 있는지 봅니다.",
+    title: "한글 표시와 화면 속도",
+    hint: "한글이 깨지지 않는지, 첫 화면이 빨리 뜨는지, 다시 찾아왔을 때도 빠른지 봅니다.",
     icon: "⚡",
   },
   crawl: {
-    title: "검색엔진 · AI 봇 수집",
-    hint: "구글·네이버·AI가 사이트를 찾아 읽을 수 있는 구조인지 봅니다.",
+    title: "검색에 잘 잡히는가",
+    hint: "구글·네이버·AI가 우리 가게를 찾아 읽을 수 있는 상태인지 봅니다.",
     icon: "🔎",
   },
   mobile: {
-    title: "모바일 UX · 접근성",
-    hint: "휴대폰에서 두 손가락으로 키울 수 있는지, 앱처럼 설치되는지 봅니다.",
+    title: "휴대폰에서 보기 편한가",
+    hint: "휴대폰에서 글씨가 잘 보이는지, 손가락으로 키울 수 있는지, 앱처럼 설치되는지 봅니다.",
     icon: "📱",
   },
   trust: {
-    title: "공유 · 신뢰도",
-    hint: "카톡·문자로 링크를 보냈을 때 제목·설명·사진이 제대로 뜨는지 봅니다.",
+    title: "카톡·문자 공유와 신뢰",
+    hint: "주소를 보냈을 때 제목·소개 글·대표 사진이 제대로 뜨는지, 사업자 정보가 밝혀져 있는지 봅니다.",
     icon: "🤝",
   },
   security: {
-    title: "기본 보안 · 신뢰",
-    hint: "자물쇠(https)와 오래된 서버 정보 노출을 봅니다.",
+    title: "안전한 사이트로 보이는가",
+    hint: "주소창의 자물쇠 표시와 최신 보안 기준을 갖췄는지 봅니다.",
     icon: "🛡",
   },
 };
@@ -418,8 +418,8 @@ export type HtmlSignals = {
 };
 
 const TIMESTAMP_QUERY_PATTERNS: readonly RegExp[] = [
-  /(?:19|20)\d{2}[-_.]?\d{2}[-_.]?\d{2}/, // 2026-12-10 · 20261210
-  /\d{10,}/, // 유닉스 타임스탬프
+  /\b(?:19|20)\d{2}[-_.]?\d{2}[-_.]?\d{2}\b/, // 2026-12-10 · 20261210
+  /^\d{10}$|^\d{13}$/, // 유닉스 타임스탬프(초·밀리초)
   /(?:오전|오후)\s*\d{1,2}:\d{2}/, // ASP.NET 출력: 오후 12:17:51
   /\b\d{1,2}:\d{2}:\d{2}\b/,
 ];
@@ -428,9 +428,21 @@ const TIMESTAMP_QUERY_PATTERNS: readonly RegExp[] = [
 function looksCacheBusting(ref: string): boolean {
   const queryIndex = ref.indexOf("?");
   if (queryIndex < 0) return false;
-  const query = decodeURIComponent(ref.slice(queryIndex + 1));
+  let query: string;
+  try {
+    query = decodeURIComponent(ref.slice(queryIndex + 1));
+  } catch {
+    query = ref.slice(queryIndex + 1);
+  }
   if (!query) return false;
-  return TIMESTAMP_QUERY_PATTERNS.some((pattern) => pattern.test(query));
+
+  // 값 전체가 날짜·시각인 경우만 잡는다. `client=ca-pub-6775…`처럼 긴 숫자 ID가 섞인
+  // 정상 파라미터를 날짜로 오인하지 않도록, 파라미터 값 단위로 정확히 판정한다.
+  const values = query
+    .split("&")
+    .map((pair) => pair.slice(pair.indexOf("=") + 1).trim())
+    .filter(Boolean);
+  return values.some((value) => TIMESTAMP_QUERY_PATTERNS.some((pattern) => pattern.test(value)));
 }
 
 export function parseHtmlSignals(html: string): HtmlSignals {
@@ -546,18 +558,18 @@ export function scoreAudit(input: ScoreInput): SeoAuditResult {
   push({
     id: "charset",
     category: "speed",
-    label: "문자 인코딩 (UTF-8)",
+    label: "한글 글자 표시 방식",
     status: utf8Ok ? (utf8Declared ? "pass" : "warn") : "fail",
     earned: utf8Ok ? (utf8Declared ? 8 : 6) : 0,
     max: 8,
     detail: europeanCharset
-      ? `EUC-KR(완성형) 인코딩입니다. 선언값: ${clip(input.signals.declaredCharset || "EUC-KR", 30)}`
+      ? "옛날 방식 글자 체계를 쓰고 있어 해외 검색·최신 AI 검색에서 내용이 깨지거나 불리할 수 있습니다. 최신 글로벌 표준으로 바꿔야 합니다."
       : utf8Ok
         ? utf8Declared
-          ? "UTF-8로 선언되어 있고 실제 바이트도 정상 UTF-8입니다."
-          : "바이트는 UTF-8이지만 선언(meta charset)이 없어 브라우저마다 다르게 읽힐 수 있습니다."
-        : "UTF-8이 아닌 인코딩으로 저장되어 한글이 깨질 수 있습니다.",
-    fix: "모든 페이지를 UTF-8로 저장하고 <meta charset=\"utf-8\">를 <head> 첫 줄에 둡니다.",
+          ? "최신 글로벌 표준 글자 방식으로 되어 있어, 국내외 어느 기기에서든 한글이 그대로 보입니다."
+          : "글자 자체는 최신 방식인데, 그 사실을 밝혀 두지 않아 기기·프로그램에 따라 다르게 보일 수 있습니다. 최신 표준이라고 분명히 표시해야 합니다."
+        : "글자를 담는 방식이 최신 표준이 아니라, 해외 검색·AI가 내용을 깨진 글자로 읽을 수 있습니다. 최신 글로벌 표준으로 바꿔야 합니다.",
+    fix: "홈페이지를 관리하는 업체에 '모든 페이지의 글자 방식을 최신 글로벌 표준으로 바꿔 달라'고 요청하셔야 합니다.",
   });
 
   const fast = input.responseMs <= 1200;
@@ -565,12 +577,14 @@ export function scoreAudit(input: ScoreInput): SeoAuditResult {
   push({
     id: "response-time",
     category: "speed",
-    label: "서버 응답 속도",
+    label: "첫 화면이 뜨는 속도",
     status: statusOf(fast, !slow),
     earned: fast ? 4 : slow ? 0 : 2,
     max: 4,
-    detail: `첫 HTML 응답까지 약 ${(input.responseMs / 1000).toFixed(2)}초 (측정 위치에 따라 조금 다를 수 있습니다).`,
-    fix: "캐시(CDN)를 앞에 두고, 첫 화면에 필요한 것만 먼저 보냅니다.",
+    detail: slow
+      ? `주소를 눌렀을 때 첫 화면이 뜨기까지 약 ${(input.responseMs / 1000).toFixed(2)}초 걸렸습니다. 3초가 넘으면 손님의 절반 가까이가 기다리지 않고 나갑니다.`
+      : `주소를 눌렀을 때 첫 화면이 뜨기까지 약 ${(input.responseMs / 1000).toFixed(2)}초 걸렸습니다(측정 위치에 따라 조금 다를 수 있습니다).`,
+    fix: "첫 화면에 꼭 필요한 내용만 먼저 뜨게 정리해야 합니다. 화면이 느리면 광고비를 써도 손님이 들어오지 않습니다.",
   });
 
   const cacheControl = (input.headers.get("cache-control") ?? "").toLowerCase();
@@ -579,29 +593,29 @@ export function scoreAudit(input: ScoreInput): SeoAuditResult {
   push({
     id: "cache-control",
     category: "speed",
-    label: "캐시 헤더 (Cache-Control)",
+    label: "다시 찾아왔을 때 빨리 뜨는가",
     status: statusOf(cacheable, cacheBlocked),
     earned: cacheable ? 4 : cacheBlocked ? 1 : 2,
     max: 4,
-    detail: cacheControl
-      ? `Cache-Control: ${clip(cacheControl, 90)}`
-      : "Cache-Control 헤더가 없습니다. 브라우저와 검색 로봇이 매번 서버를 다시 찾습니다.",
-    fix: "이미지·CSS·JS에는 길게(1년), HTML에는 짧게(5~10분) 캐시를 둡니다.",
+    detail: cacheable
+      ? "자주 바뀌지 않는 그림·디자인 요소를 잠시 기억해 두도록 되어 있어, 다시 찾아온 손님에게 더 빨리 뜹니다."
+      : "화면을 매번 처음부터 새로 그려 보냅니다. 페이지를 옮길 때마다 디자인 파일을 다시 불러와 화면이 느리게 뜹니다.",
+    fix: "자주 바뀌지 않는 그림·디자인 요소는 잠시 기억해 두도록 홈페이지 설정을 바꿔야 합니다.",
   });
 
   const busting = signals.cacheBustingRefs;
   push({
     id: "cache-busting",
     category: "speed",
-    label: "캐시 무력화 주소",
+    label: "디자인 파일 다시 불러오기",
     status: busting.length > 0 ? "fail" : "pass",
     earned: busting.length > 0 ? 0 : 4,
     max: 4,
     detail:
       busting.length > 0
-        ? `CSS·JS 주소에 날짜·시간이 붙어 있습니다: ${clip(busting[0], 90)}`
-        : "CSS·JS 주소에 날짜·시간 쿼리스트링이 없습니다.",
-    fix: "?2026-12-10 12:17:51 같은 날짜·시간 쿼리스트링을 빼고, 파일 내용이 바뀔 때만 파일명을 바꿉니다.",
+        ? "페이지를 옮길 때마다 디자인 파일을 처음부터 다시 불러와 화면이 느리게 뜹니다."
+        : "디자인 파일을 한 번 받아 두고 그대로 다시 써서, 페이지를 옮겨도 화면이 빠릅니다.",
+    fix: "디자인 파일 주소에 붙은 날짜·시간을 빼 달라고 홈페이지 관리 업체에 요청하셔야 합니다.",
   });
 
   /* ── ② 검색엔진 · AI 봇 수집 (30점) ── */
@@ -610,16 +624,16 @@ export function scoreAudit(input: ScoreInput): SeoAuditResult {
   push({
     id: "robots",
     category: "crawl",
-    label: "robots.txt",
+    label: "검색 로봇 안내판",
     status: robotsOk ? (robotsBlocksAll ? "warn" : "pass") : "fail",
     earned: robotsOk ? (robotsBlocksAll ? 4 : 8) : 0,
     max: 8,
     detail: robotsOk
       ? robotsBlocksAll
-        ? "robots.txt는 있지만 전체 수집을 막고 있습니다(Disallow: /)."
-        : "robots.txt가 정상(200)으로 열립니다."
-      : `robots.txt가 ${input.robots.status} 응답입니다. 검색 로봇이 규칙을 확인하지 못합니다.`,
-    fix: "루트에 robots.txt를 두고 Sitemap: https://내주소/sitemap.xml 한 줄을 넣습니다.",
+        ? "구글·네이버 검색 로봇에게 '우리 가게는 읽지 마라'고 되어 있어 검색에 나오지 못합니다. 이 잠금을 바로 풀어야 합니다."
+        : "구글·네이버 검색 로봇에게 우리 가게 문을 열어주는 안내판이 제대로 붙어 있습니다."
+      : "구글·네이버 검색 로봇에게 우리 가게 문을 열어주는 안내판이 빠져 있어 검색에 잘 안 잡힙니다. 검색 엔진이 매일 찾아오도록 새로 달아야 합니다.",
+    fix: "검색 로봇이 우리 가게를 마음껏 읽고 돌아갈 수 있도록 안내판을 새로 달아야 합니다.",
   });
 
   const sitemapOk = input.sitemap.status === 200 && /<(urlset|sitemapindex)/i.test(input.sitemap.text);
@@ -627,14 +641,14 @@ export function scoreAudit(input: ScoreInput): SeoAuditResult {
   push({
     id: "sitemap",
     category: "crawl",
-    label: "sitemap.xml",
+    label: "가게 지도",
     status: sitemapOk ? "pass" : sitemapHtml ? "warn" : "fail",
     earned: sitemapOk ? 6 : sitemapHtml ? 2 : 0,
     max: 6,
     detail: sitemapOk
-      ? "sitemap.xml이 정상(200)으로 열립니다."
-      : `sitemap.xml이 ${input.sitemap.status} 응답입니다. 새 글·상품 주소를 검색엔진이 스스로 찾아야 합니다.`,
-    fix: "사이트맵을 자동 생성해 /sitemap.xml에 두고, robots.txt와 서치콘솔에 제출합니다.",
+      ? "가게 안을 한눈에 보여 주는 지도가 있어, 새로 올린 글과 상품을 검색엔진이 빠르게 찾아갑니다."
+      : "구글·네이버 검색 로봇에게 우리 가게 안을 보여 주는 가게 지도가 빠져 있어, 새 글과 상품을 손님이 늦게 발견합니다. 검색 엔진이 매일 찾아오도록 새로 달아야 합니다.",
+    fix: "새 글·새 상품이 생길 때마다 지도가 자동으로 갱신되도록 붙여야 합니다.",
   });
 
   const description = signals.metaDescription.trim();
@@ -642,40 +656,45 @@ export function scoreAudit(input: ScoreInput): SeoAuditResult {
   push({
     id: "meta-description",
     category: "crawl",
-    label: "검색 결과 설명 (meta description)",
+    label: "검색 결과에 보이는 소개 문장",
     status: descriptionLength >= 50 && descriptionLength <= 170 ? "pass" : descriptionLength > 0 ? "warn" : "fail",
     earned: descriptionLength >= 50 && descriptionLength <= 170 ? 6 : descriptionLength > 0 ? 3 : 0,
     max: 6,
     detail:
       descriptionLength > 0
-        ? `${descriptionLength}자: ${clip(description, 80)}`
-        : "meta description이 없습니다. 구글·네이버 검색 결과에 아무 설명이나 붙습니다.",
-    fix: "각 페이지마다 50~160자 설명을 넣습니다. 손님이 검색에서 눌러 볼 이유를 한 문장으로.",
+        ? `${descriptionLength}자 소개: ${clip(description, 80)}`
+        : "검색 결과에 붙는 소개 문장이 없어, 손님에게 엉뚱한 문장이 보이거나 아무 설명도 보이지 않습니다.",
+    fix: "손님이 검색에서 눌러 볼 이유를 한 문장(50~160자)으로 적어 넣어야 합니다.",
   });
 
   const ogDescription = signals.ogDescription.trim();
   push({
     id: "og-description",
     category: "crawl",
-    label: "AI·SNS용 요약 (og:description)",
+    label: "카톡·문자 공유 소개글",
     status: ogDescription.length >= 20 ? "pass" : ogDescription.length > 0 ? "warn" : "fail",
     earned: ogDescription.length >= 20 ? 5 : ogDescription.length > 0 ? 2 : 0,
     max: 5,
-    detail: ogDescription.length > 0 ? `${ogDescription.length}자: ${clip(ogDescription, 80)}` : "og:description이 없거나 비어 있습니다.",
-    fix: "og:description에 사업 소개 한두 문장을 넣습니다. 카톡·AI 검색이 이 문장을 읽습니다.",
+    detail:
+      ogDescription.length >= 20
+        ? `카톡·문자로 주소를 보냈을 때 소개 글이 함께 뜹니다: ${clip(ogDescription, 80)}`
+        : ogDescription.length > 0
+          ? "소개 글이 너무 짧아 카톡·문자에서 반쯤 빈칸처럼 보입니다."
+          : "카톡이나 문자로 홈페이지 주소를 보냈을 때 소개 글이 안 떠서, 주소만 달랑 보이고 클릭률이 떨어집니다.",
+    fix: "카톡·문자로 주소를 받은 사람에게 보일 한두 문장 소개를 넣어야 합니다.",
   });
 
   push({
     id: "json-ld",
     category: "crawl",
-    label: "구조화 데이터 (JSON-LD)",
+    label: "검색·AI에게 알려 주는 가게 정보",
     status: signals.hasJsonLd ? "pass" : "fail",
     earned: signals.hasJsonLd ? 5 : 0,
     max: 5,
     detail: signals.hasJsonLd
-      ? "schema.org 구조화 데이터(JSON-LD)가 있습니다."
-      : "JSON-LD가 없습니다. 검색·AI가 업체명·주소·영업시간을 기계적으로 읽지 못합니다.",
-    fix: "Organization·LocalBusiness·상품 정보를 JSON-LD로 넣습니다.",
+      ? "가게 이름·주소·영업시간·상품 정보를 검색엔진과 AI가 정확히 읽도록 정리해 두었습니다."
+      : "가게 이름·주소·영업시간·상품 정보를 검색엔진과 AI가 알아듣게 정리해 두지 않아, 지도·AI 답변에 잘 나오지 않습니다.",
+    fix: "가게 기본 정보와 상품 정보를 검색엔진이 읽는 형식으로 한 번 정리해 두어야 합니다.",
   });
 
   /* ── ③ 모바일 UX · 접근성 (20점) ── */
@@ -684,73 +703,83 @@ export function scoreAudit(input: ScoreInput): SeoAuditResult {
   push({
     id: "viewport",
     category: "mobile",
-    label: "모바일 화면 설정 (viewport)",
+    label: "휴대폰 화면 크기에 맞춤",
     status: viewportWidth ? "pass" : viewport ? "warn" : "fail",
     earned: viewportWidth ? 8 : viewport ? 4 : 0,
     max: 8,
-    detail: viewport ? `viewport: ${clip(viewport, 90)}` : "viewport meta 태그가 없습니다. 휴대폰에서 PC 화면이 그대로 축소돼 보입니다.",
-    fix: "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+    detail: viewportWidth
+      ? "손님이 쓰는 휴대폰 화면 크기에 맞춰 자동으로 예쁘게 정리됩니다."
+      : viewport
+        ? "휴대폰 대응 설정이 일부만 맞춰져 있어, 기기에 따라 화면이 잘리거나 작게 보일 수 있습니다."
+        : "휴대폰에서 보면 컴퓨터 화면이 그대로 작아져 글씨를 읽기 어렵습니다. 손님은 금방 나가 버립니다.",
+    fix: "휴대폰에서도 글씨가 제대로 보이도록 화면 설정을 맞춰야 합니다.",
   });
 
   const zoomBlocked = /user-scalable\s*=\s*(no|0)/i.test(viewport) || /maximum-scale\s*=\s*(1|1\.0)\b/i.test(viewport);
   push({
     id: "zoom",
     category: "mobile",
-    label: "두 손가락 확대 허용",
+    label: "손가락으로 화면 키우기",
     status: zoomBlocked ? "fail" : "pass",
     earned: zoomBlocked ? 0 : 6,
     max: 6,
     detail: zoomBlocked
-      ? "`user-scalable=no`(또는 maximum-scale=1)로 확대를 막고 있습니다. 40~60대 손님이 글씨를 키울 수 없습니다."
-      : "확대가 허용되어 있습니다.",
-    fix: "user-scalable=no와 maximum-scale=1을 지웁니다.",
+      ? "스마트폰에서 손가락으로 화면을 확대할 수 없게 막혀 있어 어르신이나 고객이 글자를 읽기 불편합니다."
+      : "스마트폰에서 두 손가락으로 화면을 키울 수 있어, 작은 글씨도 편하게 읽으실 수 있습니다.",
+    fix: "화면 확대를 막아 둔 설정을 풀어야 합니다.",
   });
 
   push({
     id: "manifest",
     category: "mobile",
-    label: "홈 화면 설치 (PWA manifest)",
+    label: "홈 화면에 앱처럼 설치",
     status: signals.hasManifest ? "pass" : "fail",
     earned: signals.hasManifest ? 6 : 0,
     max: 6,
-    detail: signals.hasManifest ? "manifest 파일이 연결되어 있습니다." : "manifest가 없어 앱처럼 홈 화면에 설치할 수 없습니다.",
-    fix: "manifest.webmanifest와 아이콘을 추가해 홈 화면 설치를 엽니다.",
+    detail: signals.hasManifest
+      ? "손님이 휴대폰 홈 화면에 앱처럼 아이콘을 받아 둘 수 있어 다시 찾아오기 쉬워집니다."
+      : "홈 화면에 앱처럼 설치할 수 없어, 다시 찾아오려는 손님이 매번 주소를 검색해야 합니다.",
+    fix: "손님이 홈 화면에 아이콘으로 받아 둘 수 있는 기능을 붙여야 합니다.",
   });
 
   /* ── ④ 공유 · 신뢰도 (15점) ── */
   push({
     id: "og-title",
     category: "trust",
-    label: "공유 제목 (og:title)",
+    label: "공유할 때 뜨는 제목",
     status: signals.ogTitle.trim() ? "pass" : "fail",
     earned: signals.ogTitle.trim() ? 5 : 0,
     max: 5,
-    detail: signals.ogTitle.trim() ? clip(signals.ogTitle, 70) : "og:title이 없어 카톡·문자 공유 시 주소만 보입니다.",
-    fix: "og:title에 업체명과 핵심 혜택 한 줄을 넣습니다.",
+    detail: signals.ogTitle.trim()
+      ? `카톡·문자로 주소를 보냈을 때 제목이 함께 뜹니다: ${clip(signals.ogTitle, 70)}`
+      : "카톡이나 문자로 주소를 보냈을 때 제목 없이 주소만 덩그러니 보입니다.",
+    fix: "주소를 받은 사람이 한눈에 알 수 있는 제목을 넣어야 합니다.",
   });
 
   push({
     id: "og-image",
     category: "trust",
-    label: "공유 이미지 (og:image)",
+    label: "공유할 때 뜨는 사진",
     status: signals.ogImage.trim() ? "pass" : "fail",
     earned: signals.ogImage.trim() ? 5 : 0,
     max: 5,
-    detail: signals.ogImage.trim() ? clip(signals.ogImage, 80) : "og:image가 없어 링크를 보냈을 때 미리보기 사진이 없습니다.",
-    fix: "1200×630 공유 이미지를 만들고 og:image에 절대 주소로 넣습니다.",
+    detail: signals.ogImage.trim()
+      ? "카톡·문자로 주소를 보냈을 때 대표 사진이 함께 떠서 클릭률이 올라갑니다."
+      : "카톡이나 문자로 홈페이지 주소를 보냈을 때 예쁜 사진과 소개 글이 안 떠서 클릭률이 떨어집니다.",
+    fix: "가게를 잘 보여 주는 대표 사진을 공유용으로 한 장 준비해야 합니다.",
   });
 
   push({
     id: "legal",
     category: "trust",
-    label: "법적 고지 (이용약관·개인정보)",
+    label: "사업자 정보·약관 안내",
     status: signals.hasLegalLinks ? "pass" : "fail",
     earned: signals.hasLegalLinks ? 5 : 0,
     max: 5,
     detail: signals.hasLegalLinks
-      ? "이용약관·개인정보처리방침 링크가 확인됩니다."
-      : "이용약관·개인정보처리방침 링크를 찾지 못했습니다.",
-    fix: "푸터에 이용약관·개인정보처리방침·사업자 정보를 표시합니다(전자상거래법).",
+      ? "이용약관과 개인정보 처리방침이 홈페이지 안에 제대로 밝혀져 있습니다."
+      : "이용약관·개인정보 처리방침이 보이지 않아 손님이 결제를 망설이고, 법적으로도 문제가 될 수 있습니다.",
+    fix: "아래쪽에 사업자 정보·이용약관·개인정보 처리방침을 밝혀야 합니다.",
   });
 
   /* ── ⑤ 기본 보안 · 신뢰 (15점) ── */
@@ -758,12 +787,14 @@ export function scoreAudit(input: ScoreInput): SeoAuditResult {
   push({
     id: "https",
     category: "security",
-    label: "HTTPS 보안 연결",
+    label: "보안 자물쇠 표시",
     status: isHttps ? "pass" : "fail",
     earned: isHttps ? 8 : 0,
     max: 8,
-    detail: isHttps ? "자물쇠(https) 연결입니다." : "http 주소입니다. 브라우저가 '안전하지 않음'을 표시합니다.",
-    fix: "무료 TLS(Cloudflare·Let's Encrypt)를 붙이고 http→https로 넘깁니다.",
+    detail: isHttps
+      ? "주소창에 자물쇠 표시가 떠 있어 손님이 안심하고 들어옵니다."
+      : "자물쇠가 없어 브라우저가 '안전하지 않음'을 띄웁니다. 손님이 결제를 망설입니다.",
+    fix: "보안 연결(자물쇠 표시)을 붙여야 합니다.",
   });
 
   const server = input.headers.get("server") ?? "";
@@ -774,26 +805,30 @@ export function scoreAudit(input: ScoreInput): SeoAuditResult {
   push({
     id: "server-disclosure",
     category: "security",
-    label: "서버 정보 노출",
+    label: "서버 정보 가리기",
     status: legacyStack ? "fail" : revealsVersion ? "warn" : "pass",
     earned: legacyStack ? 0 : revealsVersion ? 2 : 4,
     max: 4,
-    detail: disclosure
-      ? `응답 헤더: ${clip(disclosure, 90)}`
-      : "서버 종류·버전이 드러나지 않습니다.",
-    fix: "ServerTokens/ServerSignature를 끄고 X-Powered-By 헤더를 지웁니다.",
+    detail: legacyStack
+      ? "외부에 오래된 서버 종류와 버전이 그대로 드러나 있어, 공격 대상이 되기 쉽습니다. 외부에 불필요한 서버 정보는 가리고 최신 보안 잠금 기준을 맞춰야 신뢰도가 올라갑니다."
+      : revealsVersion
+        ? "외부에 서버 종류와 버전이 일부 드러납니다. 불필요한 서버 정보는 가리는 편이 좋습니다."
+        : "외부에 불필요한 서버 정보는 가리고 최신 보안 잠금 기준을 맞춰야 신뢰도가 올라갑니다.",
+    fix: "서버 정보가 밖으로 보이지 않게 막아야 합니다.",
   });
 
   const hsts = input.headers.get("strict-transport-security") ?? "";
   push({
     id: "hsts",
     category: "security",
-    label: "HSTS 보안 헤더",
+    label: "최신 보안 잠금 기준",
     status: hsts ? "pass" : "fail",
     earned: hsts ? 3 : 0,
     max: 3,
-    detail: hsts ? clip(hsts, 80) : "Strict-Transport-Security 헤더가 없습니다.",
-    fix: "Strict-Transport-Security: max-age=31536000; includeSubDomains 헤더를 추가합니다.",
+    detail: hsts
+      ? "최신 보안 잠금 기준을 갖추어, 손님이 안전하지 않은 길로 접속할 수 없게 막아 두었습니다."
+      : "최신 보안 잠금 기준이 빠져 있어, 손님이 안전하지 않은 길로 접속할 수 있습니다. 최신 보안 잠금 기준을 맞춰야 신뢰도가 올라갑니다.",
+    fix: "보안 잠금을 최신 기준으로 맞춰야 합니다.",
   });
 
   /* ── 집계 ── */
@@ -821,7 +856,7 @@ export function scoreAudit(input: ScoreInput): SeoAuditResult {
         ? "뼈대는 있습니다. 아래 '먼저 고칠 것' 세 가지만 해도 검색 유입이 달라집니다."
         : score >= 50
           ? "절반은 새고 있습니다. 검색엔진과 AI가 이 사이트를 제대로 읽지 못하고 있습니다."
-          : "지금 구조로는 검색·AI에서 찾아지기 어렵습니다. 손볼 곳이 많지만, 순서대로 하면 됩니다.";
+          : "지금 구조로는 검색·AI에서 찾아지기 어렵습니다. 손볼 곳이 많지만 순서대로 하면 됩니다.";
 
   const priorities: SeoAuditPriority[] = items
     .filter((item) => item.earned < item.max)
@@ -891,7 +926,7 @@ export async function auditWebsite(rawUrl: string): Promise<SeoAuditResult> {
   if (contentType && !contentType.includes("html") && !contentType.includes("text/")) {
     throw new SeoAuditError(
       "not_html",
-      "홈페이지 HTML이 아니라 파일(이미지·PDF 등)이 돌아왔습니다. 사이트 대표 주소를 넣어 주세요.",
+      "홈페이지 화면이 아니라 파일(이미지·PDF 등)이 돌아왔습니다. 사이트 대표 주소를 넣어 주세요.",
     );
   }
 
@@ -909,8 +944,8 @@ export async function auditWebsite(rawUrl: string): Promise<SeoAuditResult> {
   ]);
 
   const notes: string[] = [];
-  if (finalUrl !== target.toString()) notes.push(`입력한 주소가 ${finalUrl} 로 이동되어, 그 주소를 기준으로 진단했습니다.`);
-  if (page.truncated) notes.push("HTML이 매우 커서 앞부분만 읽고 진단했습니다.");
+  if (finalUrl !== target.toString()) notes.push(`입력한 주소가 ${finalUrl} 로 연결되어, 그 주소를 기준으로 살펴봤습니다.`);
+  if (page.truncated) notes.push("첫 화면 분량이 매우 많아 앞부분만 살펴봤습니다.");
 
   const result = scoreAudit({
     inputUrl: target.toString(),

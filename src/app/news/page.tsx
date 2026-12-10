@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/news" },
   robots: { index: true, follow: true },
-  openGraph: {
+  openGraph: { images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "BIZAITO" }], 
     type: "website",
     title: pageTitle,
     description: pageDescription,
