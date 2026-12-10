@@ -76,6 +76,10 @@ export type StoreListing = {
   releaseNote?: string;
   /** 사전 캐싱용 다국어 문안(30개 언어 확장 대비). */
   translations?: Record<string, { title: string; summary: string }>;
+  /** 카드·상세 상단 썸네일(로컬 PNG). 없으면 모노그램 카드로 그린다. */
+  thumbnail?: string;
+  /** internal 카드의 CTA 문구를 바꿀 때. 기본은 구매 방식에 따라 정해진다. */
+  ctaLabel?: string;
 };
 
 export type StorePriceFilter = "all" | "free" | "paid";
@@ -312,6 +316,7 @@ function storeProductToListing(product: StoreProduct): StoreListing {
     listPriceKrw: product.listPriceKrw,
     discountLabel: product.discountLabel,
     translations: product.translations,
+    thumbnail: `/store/thumbs/${product.slug}.png`,
   };
 }
 
@@ -423,8 +428,40 @@ const freeAppListings: readonly StoreListing[] = [
   },
 ] as const;
 
+/**
+ * 스토어에서 바로 파는 상품이 아니라, 퍼널 페이지로 보내는 대표 서비스 카드.
+ * 2026-12-10 대표님 지시 — 니오라 대신 온라인 세일즈맨 365를 스토어 첫 자리에 둔다.
+ */
+const flagshipServiceListings: readonly StoreListing[] = [
+  {
+    slug: "salesman365",
+    name: "온라인 세일즈맨 365",
+    nameEn: "ONLINE SALESMAN 365",
+    monogram: "365",
+    summary: "Gmail 하나로 30개 언어 자동 블로그·도구 시스템",
+    description:
+      "아무것도 안 하셔도 됩니다. Gmail 하나만 준비하세요. 30개 언어로 전 세계에 사업을 홍보하는 자동 블로그·도구 시스템을 통째로 구축합니다.",
+    category: "automation",
+    price: { kind: "paid", priceKrw: 550000, label: "550,000원부터" },
+    formLabel: "구축 + 월 자동 발행",
+    seller: "비자이토",
+    highlights: ["구축 550,000원부터 (VAT 포함)", "하루 1~10편 자동 발행", "30개 언어·20종 라인업"],
+    accent: "from-[#315dff] to-[#db2777]",
+    status: "live",
+    linkKind: "internal",
+    href: "/salesman365",
+    purchaseMode: "inquiry",
+    ctaLabel: "견적 계산하기",
+    publishedAt: "2026-12-10",
+    popularity: 98,
+    featured: true,
+    thumbnail: "/store/thumbs/salesman365.png",
+  },
+];
+
 export const storeListings: readonly StoreListing[] = [
-  ...storeProducts.map(storeProductToListing),
+  ...flagshipServiceListings,
+  ...storeProducts.filter((product) => !product.hidden).map(storeProductToListing),
   ...marketplaceProducts.map(marketplaceProductToListing),
   ...freeAppListings,
 ];

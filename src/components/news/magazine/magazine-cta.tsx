@@ -99,6 +99,22 @@ export function MagazineConversionBand() {
             →
           </span>
         </Link>
+        <a
+          className="interactive-button flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-[#ffd9bd] bg-[#fff2e8] px-5 py-3 text-left text-[#7c2d12] hover:bg-[#ffe8d6] sm:col-span-2"
+          href="https://www.daangn.com/kr/group/791226/"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <span>
+            <span className="block text-sm font-black">당근 모임 ‘AIㆍChatGPTㆍCodexㆍClaude’</span>
+            <span className="mt-0.5 block text-[11px] text-[#a16207]">
+              대표가 직접 운영하는 모임 · 매일 올라오는 실전 질문과 답변
+            </span>
+          </span>
+          <span aria-hidden="true" className="text-lg">
+            ↗
+          </span>
+        </a>
       </div>
       <p className="mt-4 text-[10px] leading-4 text-slate-400">{sponsoredDisclosure}</p>
     </section>

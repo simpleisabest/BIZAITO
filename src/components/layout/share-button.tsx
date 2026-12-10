@@ -46,7 +46,14 @@ export function ShareButton({ locale = "ko", title }: { locale?: string; title?:
   );
 
   const share = useCallback(async () => {
-    const url = window.location.href;
+    /**
+     * 2026-12-10 대표님 지시 — 공통 헤더 공유는 하위 경로가 아니라 메인 페이지 기준으로 공유한다.
+     * 예외는 온라인 세일즈맨 365 페이지: 그 페이지 안에서는 /salesman365 주소를 공유한다.
+     */
+    const pathname = window.location.pathname;
+    const sharePath =
+      pathname === "/salesman365" || pathname.startsWith("/salesman365/") ? "/salesman365" : "/";
+    const url = `${window.location.origin}${sharePath}`;
     const shareTitle = title ?? document.title;
     const lang = (typeof document !== "undefined" ? document.documentElement.lang : "") || locale;
     const text = buildShareText(lang, url);

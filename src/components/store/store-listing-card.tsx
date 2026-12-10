@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { formatListingPrice, type StoreListing } from "@/config/store-catalog";
@@ -33,6 +34,17 @@ export function StoreListingCard({ listing }: { listing: StoreListing }) {
       data-listing={listing.slug}
       data-status={listing.status}
     >
+      {listing.thumbnail ? (
+        <div className="relative mb-3 aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#eef1f7]">
+          <Image
+            alt=""
+            className="object-cover"
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 300px"
+            src={listing.thumbnail}
+          />
+        </div>
+      ) : null}
       <div className="flex items-start gap-3">
         <span
           aria-hidden="true"
@@ -98,7 +110,7 @@ export function StoreListingCard({ listing }: { listing: StoreListing }) {
                 className="interactive-button inline-flex min-h-10 flex-1 items-center justify-center rounded-xl bg-[#FF6F0F] px-4 py-2 text-[13px] font-black text-white hover:brightness-95"
                 href={listing.href as string}
               >
-                구매 문의
+                {listing.ctaLabel ?? "구매 문의"}
               </Link>
             ) : listing.price.kind === "paid" ? (
               <>

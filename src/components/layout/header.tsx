@@ -44,13 +44,13 @@ export function Header({ initialIsAuthenticated }: HeaderProps) {
 
   return (
     <header className="relative z-20 border-b border-border bg-surface">
-      <Container className="flex min-h-16 min-w-0 items-center gap-1.5 py-1.5 sm:gap-4 sm:py-2">
+      <Container className="flex min-h-16 min-w-0 items-center gap-1.5 py-1.5 sm:gap-3 sm:py-2 xl:gap-4">
         <Logo />
-        <div className="hidden flex-1 lg:block">
+        <div className="hidden flex-1 xl:block">
           <DesktopNavigation />
         </div>
         <div
-          className={`ml-auto shrink-0 items-center gap-2 ${isGuest ? "hidden lg:flex" : "flex"}`}
+          className={`ml-auto shrink-0 items-center gap-2 ${isGuest ? "hidden xl:flex" : "flex"}`}
         >
           {/* 390px 폰에서는 로고·계정·공유·메뉴만으로도 한 줄이 꽉 차서 언어 버튼이 화면을 밀어냈다.
               폰에서는 ☰ 메뉴 안의 언어 선택기를 쓰고, 태블릿(sm)부터 헤더에 함께 보여 준다. */}
@@ -62,7 +62,7 @@ export function Header({ initialIsAuthenticated }: HeaderProps) {
         <div className="shrink-0">
           <ShareButton />
         </div>
-        <div className={isGuest ? "ml-auto lg:ml-0" : "lg:hidden"}>
+        <div className={isGuest ? "ml-auto xl:ml-0" : "xl:hidden"}>
           <MobileNavigation actions={isGuest ? <GuestAuthActions mobile /> : undefined} />
         </div>
       </Container>

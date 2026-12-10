@@ -24,6 +24,7 @@ export const publicServiceNavigation = {
   academy: { id: "academy", label: "ACADEMY", href: "/academy" },
   projects: { id: "projects", label: "PROJECTS", href: "/projects" },
   data: { id: "data", label: "DATA", href: "/data" },
+  salesman365: { id: "salesman365", label: "SALESMAN 365", href: "/salesman365" },
   aiSales: { id: "ai-sales", label: "AI SALES", href: "/ai-sales" },
   physicalAi: { id: "physical-ai", label: "PHYSICAL AI", href: "/physical-ai" },
 } as const satisfies Record<string, NavigationItem>;
@@ -37,6 +38,7 @@ export type PublicServiceId = keyof typeof publicServiceNavigation;
  */
 export const mainNavigation = [
   { ...publicServiceNavigation.store, emphasis: "primary" as const },
+  publicServiceNavigation.salesman365,
   publicServiceNavigation.news,
   publicServiceNavigation.tools,
   publicServiceNavigation.pro,
@@ -56,6 +58,7 @@ const supportNavigation = [
 ] as const satisfies readonly NavigationItem[];
 
 const foundationNavigation = [
+  publicServiceNavigation.salesman365,
   publicServiceNavigation.studio,
   publicServiceNavigation.affiliate,
   publicServiceNavigation.cloudtem,

@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { useStorePurchase } from "@/components/store/purchase-provider";
 import {
+  findStoreProduct,
   findStoreProductBySku,
   formatKrw,
   storeMeta,
@@ -26,7 +27,6 @@ export function CheckoutForm({
 }) {
   const router = useRouter();
   const { cart, replaceCart, setCartQuantity, removeFromCart, ready } = useStorePurchase();
-  const seeded = useRef(false);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -37,17 +37,32 @@ export function CheckoutForm({
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    if (!ready || seeded.current || !defaultSlug) return;
-    seeded.current = true;
-    // 결제 링크(?product=)로 들어오면 그 상품 1건만 결제한다(다른 장바구니 항목은 정리).
-    replaceCart(defaultSlug);
-  }, [defaultSlug, ready, replaceCart]);
+  /**
+   * ?product= 로 들어온 결제 링크의 상품.
+   * 장바구니 복원(localStorage)이 끝나기 전에도 이 상품으로 주문서를 그린다.
+   * (예전에는 복원 전에 "장바구니가 비어 있습니다"가 먼저 떠서 결제가 막혔다.)
+   */
+  const defaultProduct = defaultSlug ? findStoreProduct(defaultSlug) : undefined;
+  const [seededSlug, setSeededSlug] = useState<string | null>(null);
 
-  const lines = cart.flatMap((line) => {
+  useEffect(() => {
+    if (!ready || !defaultSlug || !defaultProduct || seededSlug === defaultSlug) return;
+    // 결제 링크(?product=)로 들어오면 그 상품 1건만 결제한다(다른 장바구니 항목은 정리).
+    // 같은 라우트에서 상품만 바뀌는 경우에도 다시 맞춘다.
+    setSeededSlug(defaultSlug);
+    replaceCart(defaultSlug);
+  }, [defaultProduct, defaultSlug, ready, replaceCart, seededSlug]);
+
+  const cartLines = cart.flatMap((line) => {
     const product = findStoreProductBySku(line.sku);
     return product ? [{ product, quantity: line.quantity }] : [];
   });
+  const lines = useMemo(() => {
+    if (cartLines.length > 0) return cartLines;
+    // 복원·시딩이 끝나기 전에는 결제 링크의 상품을 그대로 보여 준다.
+    if (defaultProduct && seededSlug !== defaultSlug) return [{ product: defaultProduct, quantity: 1 }];
+    return [];
+  }, [cartLines, defaultProduct, defaultSlug, seededSlug]);
   const total = lines.reduce((sum, line) => sum + line.product.priceKrw * line.quantity, 0);
   const vat = vatBreakdown(total).vat;
   const listPriceTotal = lines.reduce(
@@ -99,10 +114,17 @@ export function CheckoutForm({
   }
 
   if (lines.length === 0) {
+    const unknownProduct = Boolean(defaultSlug) && !defaultProduct;
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
-        <h1 className="text-xl font-black text-[#18243a]">장바구니가 비어 있습니다</h1>
-        <p className="mt-2 text-sm text-[#697386]">스토어에서 상품을 선택한 뒤 구매하기를 눌러 주세요.</p>
+        <h1 className="text-xl font-black text-[#18243a]">
+          {unknownProduct ? "이 상품은 스토어에서 찾을 수 없습니다" : "장바구니가 비어 있습니다"}
+        </h1>
+        <p className="mt-2 text-sm text-[#697386]">
+          {unknownProduct
+            ? "상품 주소가 바뀌었거나 판메가 끝났을 수 있습니다. 스토어에서 다시 선택해 주세요."
+            : "스토어에서 상품을 선택한 뒤 구매하기를 눌러 주세요."}
+        </p>
         <Link
           className="mt-6 inline-flex rounded-xl bg-[#FF6F0F] px-6 py-3 text-sm font-black text-white"
           href="/store"

@@ -121,6 +121,76 @@ function Home() {
         </Container>
       </section>
 
+      {/* 2026-12-10 대표님 지시 — 비자이토 본진의 주력은 온라인 세일즈맨 365. 홈 첫 화면 아래에 전면 배치. */}
+      <section
+        aria-labelledby="salesman365-title"
+        className="relative overflow-hidden border-t border-white/10 bg-[linear-gradient(120deg,#0c1530_0%,#1b2a6b_48%,#4c1d95_100%)] py-12 text-white sm:py-16"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 size-[360px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.18)_0%,rgba(255,255,255,0)_70%)]"
+        />
+        <Container className="relative">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center">
+            <div className="min-w-0">
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11.5px] font-black tracking-[0.16em] text-white/85">
+                <span aria-hidden="true" className="size-2 rounded-full bg-[linear-gradient(120deg,#ff7a18_0%,#db2777_100%)]" />
+                FLAGSHIP · ONLINE SALESMAN 365
+              </p>
+              <h2
+                className="mt-3 text-[1.7rem] font-black leading-[1.22] tracking-tight sm:text-[2.2rem]"
+                id="salesman365-title"
+              >
+                아무것도 안 하셔도 됩니다.
+                <br />
+                <span className="bg-[linear-gradient(120deg,#ffd08a_0%,#ff9ad5_60%,#9ec1ff_100%)] bg-clip-text text-transparent">
+                  Gmail 하나만 준비하세요.
+                </span>
+              </h2>
+              <p className="mt-3 max-w-[38rem] text-[14.5px] leading-7 text-white/75">
+                30개 언어로 전 세계에 사업을 홍보하는 자동 블로그·도구 시스템을 통째로 구축해 드립니다.
+                매일 새 글이 올라가고, 구글·네이버 검색과 AI가 잘 찾고 추천하기 좋은 구조로 만듭니다.
+              </p>
+              <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+                <Link
+                  className="interactive-button inline-flex min-h-12 items-center justify-center gap-1.5 rounded-2xl bg-white px-6 py-3 text-[15px] font-black text-[#123a8c] shadow-lg hover:bg-[#eef3ff]"
+                  href="/salesman365"
+                >
+                  30초 견적 계산하기
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <Link
+                  className="interactive-button inline-flex min-h-12 items-center justify-center rounded-2xl border border-white/30 bg-white/5 px-6 py-3 text-[15px] font-bold text-white hover:bg-white/10"
+                  href="/salesman365#apply"
+                >
+                  무료 가이드 받기
+                </Link>
+              </div>
+            </div>
+
+            <ul className="grid grid-cols-2 gap-2.5">
+              {[
+                { value: "30", unit: "개 언어", note: "자동 번역·각 언어 주소" },
+                { value: "365", unit: "일", note: "매일 자동 발행" },
+                { value: "20", unit: "종", note: "무인 정보·도구 플랫폼" },
+                { value: "16", unit: "곳", note: "지금 라이브 운영" },
+              ].map((stat) => (
+                <li
+                  className="rounded-2xl border border-white/15 bg-white/[0.08] p-4 backdrop-blur"
+                  key={stat.value}
+                >
+                  <p className="text-[24px] font-black leading-8 tracking-tight">
+                    {stat.value}
+                    <span className="ml-1 text-[12.5px] font-bold text-white/75">{stat.unit}</span>
+                  </p>
+                  <p className="mt-1 text-[11.5px] leading-4 text-white/60">{stat.note}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
       <SponsorBanner slotId="home-hero" />
 
       <FirstAdRewardBanner />
