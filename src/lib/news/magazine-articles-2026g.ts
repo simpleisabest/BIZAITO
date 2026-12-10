@@ -54,6 +54,13 @@ export const magazineArticles2026G: readonly MagazineArticle[] = [
         heading: "1단계 · 40분 — 사실 5개를 뽑습니다",
         body: [
           {
+            type: "image",
+            src: "/news/photos/writing-paper.jpg",
+            alt: "상세페이지 문구를 종이에 먼저 써 보는 손",
+            caption: "AI에게 주기 전에 내 가게의 사실 다섯 개를 먼저 적어 두세요.",
+            credit: "사진: Olu Eletu / Unsplash (Wikimedia Commons) · CC0",
+          },
+          {
             type: "paragraph",
             text: "AI는 내 가게를 모릅니다. 내가 알려 주지 않으면, 학습된 평균적인 상품처럼 씁니다. 그래서 첫 단계는 글쓰기가 아니라 재료 정리입니다. 종이 한 장에 다섯 줄을 적습니다.",
           },
@@ -238,6 +245,13 @@ export const magazineArticles2026G: readonly MagazineArticle[] = [
         heading: "5단계 — 찍고, 펴고, 합치고, 이름 붙이고, 한 곳에",
         body: [
           {
+            type: "image",
+            src: "/news/photos/phone-document.jpg",
+            alt: "휴대폰으로 서류를 촬영하는 손",
+            caption: "스캔은 밝은 곳에서, 네 모서리가 모두 들어오게 찍는 것이 기본입니다.",
+            credit: "사진: Helloquence / StockSnap · CC0",
+          },
+          {
             type: "list",
             ordered: true,
             items: [
@@ -410,6 +424,13 @@ export const magazineArticles2026G: readonly MagazineArticle[] = [
         heading: "1주차 · 알리기 — 조건을 한 줄로",
         body: [
           {
+            type: "image",
+            src: "/news/photos/gift-box.jpg",
+            alt: "연말 프로모션에 쓸 작은 선물 상자",
+            caption: "연말 프로모션은 혜택의 크기보다 마감이 분명해야 반응이 옵니다.",
+            credit: "사진: George Dolgikh / StockSnap · CC0",
+          },
+          {
             type: "paragraph",
             text: "첫 주의 목적은 판매가 아니라 기억입니다. 고객이 \"이번 주에 가야겠다\"고 달력에 표시하게 만드는 것이 목표입니다. 그래서 문구는 짧고 조건은 명확해야 합니다.",
           },
@@ -579,6 +600,13 @@ export const magazineArticles2026G: readonly MagazineArticle[] = [
         id: "three-lines",
         heading: "세 줄로 나눠 봅니다 — 매출·비용·시간",
         body: [
+          {
+            type: "image",
+            src: "/news/photos/work-desk.jpg",
+            alt: "매출 계산을 정리한 책상",
+            caption: "매출 300만 원은 목표가 아니라, 비용을 뺀 뒤 남는 시간을 계산하는 기준입니다.",
+            credit: "사진: Pineapple Supply Co. / Unsplash (Wikimedia Commons) · CC0",
+          },
           {
             type: "table",
             caption: "월 매출 300만 원의 가정 예시",

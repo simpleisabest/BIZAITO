@@ -65,6 +65,13 @@ export const magazineArticles2026F: readonly MagazineArticle[] = [
         heading: "무료 도구를 고르는 5가지 기준",
         body: [
           {
+            type: "image",
+            src: "/news/photos/desk-computer.jpg",
+            alt: "무료 도구로 작업하는 책상 위 컴퓨터",
+            caption: "설치 없이 쓰는 도구는 브라우저 탭 하나로 끝납니다. 자주 쓰는 세 개만 즐겨찾기에 두세요.",
+            credit: "사진: Patryk Sobczak / Unsplash (Wikimedia Commons) · CC0",
+          },
+          {
             type: "paragraph",
             text: "검색 상위에 뜨는 도구가 내 업무에 맞는 도구는 아닙니다. 아래 다섯 가지만 확인해도 다시는 같은 도구를 두 번 찾지 않습니다.",
           },
@@ -121,6 +128,13 @@ export const magazineArticles2026F: readonly MagazineArticle[] = [
         id: "sensitive-files",
         heading: "민감한 서류는 올리지 않습니다",
         body: [
+          {
+            type: "image",
+            src: "/news/photos/desk-cafe.jpg",
+            alt: "노트북으로 서류 작업을 하는 자리",
+            caption: "무료 도구라도 민감한 서류는 올리지 않는 것이 먼저입니다.",
+            credit: "사진: Shixart1985 / Wikimedia Commons · CC BY 2.0",
+          },
           {
             type: "paragraph",
             text: "무료 도구의 대부분은 파일을 서버로 보내 처리합니다. 편리한 대신, 그 파일이 어디에 얼마나 남는지는 내가 통제할 수 없습니다. 아래 서류는 웹 도구에 올리지 않는 것이 원칙입니다.",
@@ -247,6 +261,13 @@ export const magazineArticles2026F: readonly MagazineArticle[] = [
         heading: "다섯 줄 — 여기서 걸리는지 먼저 봅니다",
         body: [
           {
+            type: "image",
+            src: "/news/photos/writing-paper.jpg",
+            alt: "공고문 요건을 종이에 적어 보는 손",
+            caption: "공고문은 읽는 것보다 다섯 줄로 옮겨 적는 편이 빠릅니다.",
+            credit: "사진: Olu Eletu / Unsplash (Wikimedia Commons) · CC0",
+          },
+          {
             type: "paragraph",
             text: "공고문에서 아래 다섯 항목을 먼저 찾아 표시하세요. 인터넷 검색으로 '지원 대상'과 '신청 기간'을 찾아도 되지만, 원문의 문장을 직접 읽어야 예외 조건이 보입니다.",
           },
@@ -304,6 +325,13 @@ export const magazineArticles2026F: readonly MagazineArticle[] = [
         id: "rejection-reasons",
         heading: "반려되는 흔한 이유 다섯 가지",
         body: [
+          {
+            type: "image",
+            src: "/news/photos/notebook-plan.jpg",
+            alt: "신청 일정을 정리한 노트",
+            caption: "마감일보다 먼저 볼 것은 제출 서류의 발급 기간입니다.",
+            credit: "사진: Freddy Castro / Unsplash (Wikimedia Commons) · CC0",
+          },
           {
             type: "paragraph",
             text: "지원사업 담당자가 보는 시간은 길지 않습니다. 형식이 어긋나면 내용을 보기 전에 반려됩니다. 아래 다섯 가지는 신청 전에 스스로 확인할 수 있습니다.",
@@ -432,6 +460,13 @@ export const magazineArticles2026F: readonly MagazineArticle[] = [
         id: "five-steps",
         heading: "총액 계산 5단계 (예시는 모두 가정)",
         body: [
+          {
+            type: "image",
+            src: "/news/photos/work-desk.jpg",
+            alt: "총액을 계산해 정리한 책상",
+            caption: "월 요금보다 총액이 먼저입니다. 계약 기간을 곱해 보면 판단이 쉬워집니다.",
+            credit: "사진: Pineapple Supply Co. / Unsplash (Wikimedia Commons) · CC0",
+          },
           {
             type: "paragraph",
             text: "아래 표는 특정 업체의 실제 가격이 아니라 계산 방법을 보여 주기 위한 가정입니다. 내 조건을 넣어 다시 계산해야 의미가 있습니다.",
@@ -617,6 +652,13 @@ export const magazineArticles2026F: readonly MagazineArticle[] = [
         id: "wireless",
         heading: "무선 연결 — 같은 네트워크인지부터",
         body: [
+          {
+            type: "image",
+            src: "/news/photos/desk-computer.jpg",
+            alt: "프린터 설정을 확인하는 컴퓨터 화면",
+            caption: "연결이 안 될 때는 케이블보다 상태 표시부터 봅니다.",
+            credit: "사진: Patryk Sobczak / Unsplash (Wikimedia Commons) · CC0",
+          },
           {
             type: "paragraph",
             text: "프린터는 켜져 있는데 오프라인이라면, 프린터가 공유기에 붙지 못했거나 컴퓨터와 다른 네트워크에 있는 경우가 많습니다. 공유기가 2.4GHz와 5GHz를 따로 내보내는 경우, 컴퓨터는 5GHz, 프린터는 2.4GHz에 붙어 서로 보이지 않는 일이 흔합니다.",
