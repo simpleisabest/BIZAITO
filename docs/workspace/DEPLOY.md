@@ -32,6 +32,20 @@ NODE_OPTIONS=--max-old-space-size=1400 \
 - `CIRCLE_NODE_TOTAL=2` → 정적 생성 워커 1개(메모리 절약).
 - `next build --webpack`은 이 환경(2~4GB)에서 OOM으로 실패한다. 기본(터보팩)을 쓴다.
 
+
+## 1-1. Next 16에서 꼭 필요한 한 줄 (2026-12-10 실제 발생)
+
+`next build`는 `.next/standalone`을 만들지만, OpenNext 1.20.20은 그 안에서
+`.next/server/middleware.js.nft.json`을 찾는다. Next 16은 이 파일을 standalone 쪽에
+복사하지 않아 번들이 `ENOENT`로 멈춘다. `next build` 직후에 한 번 복사한다.
+
+```bash
+cp .next/server/middleware.js.nft.json .next/standalone/.next/server/
+```
+
+실패한 빌드가 남긴 `.open-next`가 있으면 다음 빌드가 `ENOTEMPTY`로 죽으므로
+`rm -rf .open-next` 후 다시 돌린다(위 1단계에 포함).
+
 ## 2. 배포
 
 ```bash
