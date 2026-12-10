@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/faq" },
   title: "자주 묻는 질문 · 이용 가이드",
   description: pageDescription,
-  openGraph: {
+  openGraph: { images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "BIZAITO" }], 
     description: pageDescription,
     title: "BIZAITO 자주 묻는 질문 · 이용 가이드",
     type: "website",

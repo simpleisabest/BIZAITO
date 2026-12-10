@@ -35,10 +35,10 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   return {
     title: `${name} | BIZAITO`,
     description: data.bio || BRAND_DESCRIPTION,
-    openGraph: {
+    openGraph: { images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "BIZAITO" }], 
       title: `${name} | BIZAITO`,
       description: data.bio || BRAND_DESCRIPTION,
-      url: `https://bizaito.com/p/${data.username}`,
+      url: `https://www.bizaito.com/p/${data.username}`,
       type: "profile",
     },
     twitter: { card: "summary", title: `${name} | BIZAITO`, description: data.bio || BRAND_DESCRIPTION },

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/sponsor/first-ad-reward" },
   description:
     "비자이토에 유상 광고를 처음 집행하는 사업자에게 첫 집행 금액의 100%와 보너스 30만 포인트를 다음 캠페인용 무상 광고 크레딧으로 드립니다. 10만 원 이상 결제 시 40만 포인트 추가 지급.",
-  openGraph: {
+  openGraph: { images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "BIZAITO" }], 
     description: "첫 광고 1+1 · 첫 집행 금액의 100% + 보너스 30만 포인트를 다음 캠페인 무상 포인트로 지급합니다.",
     title: "첫광고 리워드 · 첫 광고 1+1 | BIZAITO",
   },

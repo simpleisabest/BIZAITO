@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: SlotPageProps): Promise<Metad
   return {
     alternates: { canonical: `/sponsor/${slot.id}` },
     description,
-    openGraph: { description, title: `${slot.name} 입찰 | BIZAITO` },
+    openGraph: { images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "BIZAITO" }],  description, title: `${slot.name} 입찰 | BIZAITO` },
     title: `${slot.name} 입찰`,
   };
 }

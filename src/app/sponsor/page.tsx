@@ -15,7 +15,7 @@ const pageDescription =
 export const metadata: Metadata = {
   alternates: { canonical: "/sponsor" },
   description: pageDescription,
-  openGraph: { description: pageDescription, title: "월간 스폰서 입찰 | BIZAITO" },
+  openGraph: { images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "BIZAITO" }],  description: pageDescription, title: "월간 스폰서 입찰 | BIZAITO" },
   title: "월간 스폰서 입찰",
 };
 

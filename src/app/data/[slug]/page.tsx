@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
   return {
     alternates: { canonical: `/data/${guide.slug}` },
     description: guide.summary,
-    openGraph: { description: guide.summary, title: guide.title },
+    openGraph: { images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "BIZAITO" }],  description: guide.summary, title: guide.title },
     title: guide.title,
   };
 }

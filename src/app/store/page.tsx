@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/store" },
   title: "스토어 · 디지털 상품과 앱",
   description: pageDescription,
-  openGraph: {
+  openGraph: { images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "BIZAITO" }], 
     description: pageDescription,
     title: "BIZAITO 스토어 · 무료는 체험, 유료는 바로",
     type: "website",

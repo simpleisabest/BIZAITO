@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/affiliate" },
   title: "제휴 마켓 (AFFILIATE)",
   description: pageDescription,
-  openGraph: { description: pageDescription, title: "BIZAITO AFFILIATE · 단층 제휴 마켓" },
+  openGraph: { images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "BIZAITO" }],  description: pageDescription, title: "BIZAITO AFFILIATE · 단층 제휴 마켓" },
 };
 
 const roles = [

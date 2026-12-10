@@ -5,6 +5,10 @@ import { NeoraShareButton } from "@/components/neora/neora-share-button";
 import { NeoraSignupCta } from "@/components/neora/neora-signup-cta";
 import { company } from "@/config/company";
 import {
+  salesman365GrowthRoadmap,
+  salesman365GrowthRoadmapNote,
+} from "@/config/salesman365";
+import {
   NEORA_BLOG_PLANS,
   NEORA_SHORTS_PLANS,
   TOP_NEORA_BLOG_PLAN,
@@ -51,7 +55,7 @@ const DEMO_URL = "https://neora.bizaito.com";
 const BLOG_SAMPLE_URL = "https://neora.bizaito.com/blog?sample=1";
 const KAKAO_URL = "https://pf.kakao.com/_TxhpeX";
 const SHORTS_SAMPLE_URL = "/media/neora-shorts-v3-sample.mp4";
-const SHOP_ADDRESS = "yourname.bizaito.com";
+const SHOP_ADDRESS = "neora.bizaito.com/p/yourname";
 
 const stats = [
   { value: "69", unit: "종", label: "니오라 라인업" },
@@ -213,7 +217,7 @@ const faqs = [
   },
   {
     q: "개인 도메인(예: 내이름.com)도 연결할 수 있나요?",
-    a: "기본으로 {아이디}.bizaito.com 주소가 즉시 열립니다. 추후 개인 도메인을 쓰고 싶으시면 직접 구매하지 마시고 별도로 의뢰해 주세요. 구매부터 연결까지 함께 진행해 드립니다.",
+    a: "기본으로 neora.bizaito.com/p/아이디 주소가 즉시 열립니다. 개인 .com 홈페이지 주소를 쓰고 싶으시면 직접 구매하지 마시고 구매·연결 대행(연 30,000원)을 이용하세요. 주소 구매부터 연결까지 함께 진행해 드립니다.",
   },
 ] as const;
 
@@ -896,6 +900,51 @@ export default function NeoraLandingPage() {
             <p className="mt-5 break-keep text-[14.5px] leading-7 text-[#8B8F99]">
               카드(5만 원 이상 최대 12개월 할부) · 계좌이체 · 무통장 같은 금액
             </p>
+
+            {/* 2026-12-10 대표님 확정 — 개월 차별 안전 성장 로드맵 */}
+            <div className="mt-8 rounded-[22px] border border-[#EFECE7] p-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8B8F99]">GROWTH ORDER · 성장 순서</p>
+              <p className="mt-1 text-[15.5px] font-semibold tracking-[-.02em] text-[#14121A]">
+                도메인 개월 차에 맞춘 안전 성장 로드맵
+              </p>
+              <p className="mt-2 break-keep text-[14.5px] leading-7 text-[#5F6470]">
+                새 도메인은 처음부터 하루 10편씩 올리는 것보다, 검색엔진이 믿는 순서대로 올리는 편이 훨씬 빨리 잡힙니다.
+                아래 네 단계가 그 순서입니다(금액은 모두 부가세 포함).
+              </p>
+              <ol className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+                {salesman365GrowthRoadmap.map((stageItem, index) => (
+                  <li
+                    className={`flex min-w-0 flex-col rounded-[16px] border p-4 ${
+                      index === 0 ? "border-[#6D4AFF] bg-[#F6F3FF]" : "border-[#EFECE7] bg-white"
+                    }`}
+                    key={stageItem.id}
+                  >
+                    <span className="text-[11.5px] font-bold tracking-[.04em] text-[#6D4AFF]">{stageItem.month}</span>
+                    <span className="mt-1.5 text-[16px] font-extrabold tracking-[-.02em] text-[#14121A]">
+                      하루 {stageItem.postsPerDay}편
+                    </span>
+                    <span className="mt-0.5 text-[12.5px] font-semibold text-[#5F6470]">
+                      월 {stageItem.postsPerMonth}편 / {neoraWon(stageItem.priceKrw)}
+                    </span>
+                    <span className="mt-2 rounded-lg bg-white px-2.5 py-1.5 text-[12px] font-semibold leading-5 text-[#4B2FD6] ring-1 ring-[#EFECE7]">
+                      {stageItem.stage}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-3 break-keep rounded-[14px] bg-[#FFF9EC] px-4 py-3 text-[13.5px] font-semibold leading-6 text-[#8a6a1f]">
+                {salesman365GrowthRoadmapNote}
+              </p>
+            </div>
+
+            {/* 2026-12-10 대표님 확정 — 개인 도메인 .com 구매·연결 대행 공통 정가 */}
+            <div className="mt-4 rounded-[18px] border border-[#EFECE7] bg-[#FAF9F7] px-5 py-4">
+              <p className="break-keep text-[14.5px] leading-7 text-[#5F6470]">
+                <strong className="font-semibold text-[#14121A]">개인 .com 홈페이지 주소</strong>를 쓰고 싶으시면 직접 구매하지
+                마세요. .com 주소 구매·연결 대행은 연 30,000원(공통 정가)입니다. 개설 후 스튜디오에서 원하는 희망 홈페이지
+                주소를 적어 주시면 바로 도와드립니다.
+              </p>
+            </div>
 
             <div className="mt-6 rounded-[18px] bg-[#FAF9F7] px-5 py-4">
               <p className="break-keep text-[14.5px] leading-7 text-[#5F6470]">

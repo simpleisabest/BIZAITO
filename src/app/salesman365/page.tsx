@@ -20,7 +20,10 @@ import {
   salesman365Won,
   salesman365BuildPlans,
   salesman365BlogPlans,
+  salesman365GrowthRoadmap,
+  salesman365GrowthRoadmapNote,
   salesman365ShortsPlans,
+  salesman365SubdomainLimit,
 } from "@/config/salesman365";
 
 /**
@@ -45,7 +48,7 @@ export const metadata: Metadata = {
     "DB 수집",
     "비자이토",
   ],
-  openGraph: {
+  openGraph: { images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "BIZAITO" }], 
     title: `${salesman365Meta.title} | BIZAITO`,
     description: salesman365Meta.description,
     type: "website",
@@ -599,6 +602,10 @@ export default function Salesman365Page() {
                   20개 초과 대량 홈페이지 제작 및 기업 맞춤 구축은 별도 문의해 주세요.
                   (사이트 수·언어·연동 범위에 맞춰 견적을 따로 드립니다)
                 </p>
+                <p className="mt-2 rounded-xl border border-[#ffe0c2] bg-[#fff7ef] px-3 py-2.5 text-[12.5px] font-semibold leading-5 text-[#8a5a2b]">
+                  도메인 1개당 서브도메인은 {salesman365SubdomainLimit.perDomain}개까지가 검색엔진 안전선입니다.
+                  그 {salesman365SubdomainLimit.perDomain}개 구성이 {salesman365Won(salesman365SubdomainLimit.priceKrw)} 풀패키지입니다.
+                </p>
               </div>
               <div className="rounded-2xl border border-[#e3e8f2] bg-white p-4">
                 <p className="text-[13px] font-black text-[#18243a]">월 자동 블로그 · 숏폼 (VAT 포함)</p>
@@ -621,7 +628,48 @@ export default function Salesman365Page() {
               </div>
             </div>
 
-            {/* 추가 옵션 — 방판·네트워크 전용 전산 패키지 (2026-12-10 대표님 확정) */}
+            {/* 도메인 개월 차별 안전 성장 로드맵 (2026-12-10 대표님 확정) */}
+            <div className="mt-4 rounded-3xl border border-[#dbe4f7] bg-white p-5 sm:p-6">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_100%)] px-3 py-1 text-[11.5px] font-black text-white">
+                  성장 순서
+                </span>
+                <h3 className="text-[1.05rem] font-black leading-6 text-[#121a2e] sm:text-[1.15rem]">
+                  도메인 개월 차에 맞춘 안전 성장 로드맵
+                </h3>
+              </div>
+              <p className="mt-2 text-[13.5px] leading-6 text-[#4b5563]">
+                새 도메인은 하루아침에 전부 올리는 것보다, 검색엔진이 믿는 순서대로 올리는 편이 훨씬 빨리 잡힙니다.
+                아래 네 단계가 그 순서입니다(금액은 모두 VAT 포함).
+              </p>
+
+              <ol className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+                {salesman365GrowthRoadmap.map((stageItem, index) => (
+                  <li
+                    className={`relative flex min-w-0 flex-col rounded-2xl border p-4 ${
+                      index === 0 ? "border-[#315dff] bg-[#f4f7ff]" : "border-[#e3e8f2] bg-[#fbfcfe]"
+                    }`}
+                    key={stageItem.id}
+                  >
+                    <p className="text-[11.5px] font-black tracking-[0.06em] text-[#315dff]">{stageItem.month}</p>
+                    <p className="mt-1.5 text-[16px] font-black leading-6 text-[#18243a]">하루 {stageItem.postsPerDay}편</p>
+                    <p className="mt-0.5 text-[12.5px] font-semibold text-[#5b6779]">
+                      월 {stageItem.postsPerMonth}편 / {salesman365Won(stageItem.priceKrw)}
+                    </p>
+                    <p className="mt-2 rounded-lg bg-white px-2.5 py-1.5 text-[12px] font-bold leading-5 text-[#123a8c] ring-1 ring-[#e3e8f2]">
+                      {stageItem.stage}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+
+              <p className="mt-3 rounded-2xl border border-[#ffe0c2] bg-[#fff7ef] px-4 py-3 text-[13px] font-semibold leading-6 text-[#8a5a2b]">
+                {salesman365GrowthRoadmapNote}
+              </p>
+              <p className="mt-2 rounded-2xl border border-[#dbe4f7] bg-[#f7f9ff] px-4 py-3 text-[13px] font-semibold leading-6 text-[#123a8c]">
+                {salesman365SubdomainLimit.note}
+              </p>
+            </div>
             <div className="mt-4 overflow-hidden rounded-3xl border border-[#d9c9ff] bg-[linear-gradient(140deg,#f7f0ff_0%,#ffffff_55%,#fff2f8_100%)] p-5 sm:p-6">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-[linear-gradient(120deg,#7a42e8_0%,#db2777_100%)] px-3 py-1 text-[11.5px] font-black text-white">

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/studio/ebook" },
   title: "전자책 ‘딸깍’ 스튜디오",
   description: pageDescription,
-  openGraph: { description: pageDescription, title: "전자책 ‘딸깍’ 스튜디오 | BIZAITO" },
+  openGraph: { images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "BIZAITO" }],  description: pageDescription, title: "전자책 ‘딸깍’ 스튜디오 | BIZAITO" },
 };
 
 const stageCards = [

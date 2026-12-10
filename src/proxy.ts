@@ -5,12 +5,54 @@ import { COMMAND_CENTER_PATHS } from "@/lib/command-center/paths";
 import { guardCommandCenterRequest } from "@/lib/command-center/proxy-gate";
 import { updateSession } from "@/lib/supabase/proxy";
 
+/**
+ * 공통 응답 머리글.
+ *
+ * 2026-12-10: `/seo-audit` 100점 감사에서 두 가지가 빠져 있었다.
+ *  1. `Strict-Transport-Security`(HSTS) — 한 번 https로 들어온 손님이 이후에는
+ *     안전하지 않은 http 길로는 접속할 수 없게 잠그는 표준 머리글.
+ *  2. HTML 문서의 `Cache-Control` — Next가 동적 문서에 `private, no-store`를 붙여
+ *     재방문마다 처음부터 다시 그렸다.
+ * 로그인 쿠키가 없는(비회원) 문서만 아주 짧게 공유 캐시를 허용하고,
+ * 로그인한 손님의 문서는 그대로 `no-store`로 둔다(남의 화면이 섞이면 안 된다).
+ */
+const HSTS_HEADER = "max-age=31536000; includeSubDomains";
+const PUBLIC_PAGE_CACHE = "public, max-age=0, s-maxage=60, stale-while-revalidate=300";
+const PRIVATE_PAGE_CACHE = "private, max-age=0, no-store";
+
+function hasSessionCookie(request: NextRequest): boolean {
+  return request.cookies.getAll().some((cookie) => cookie.name.startsWith("sb-") && cookie.name.endsWith("-auth-token"));
+}
+
+function isHtmlNavigation(request: NextRequest): boolean {
+  if (request.method !== "GET" && request.method !== "HEAD") return false;
+  const accept = request.headers.get("accept") ?? "";
+  return accept.includes("text/html");
+}
+
+function applyCommonHeaders(request: NextRequest, response: NextResponse): NextResponse {
+  response.headers.set("Strict-Transport-Security", HSTS_HEADER);
+  response.headers.set("X-Content-Type-Options", "nosniff");
+  if (isHtmlNavigation(request)) {
+    response.headers.set(
+      "Cache-Control",
+      hasSessionCookie(request) ? PRIVATE_PAGE_CACHE : PUBLIC_PAGE_CACHE,
+    );
+  }
+  return response;
+}
+
 export async function proxy(request: NextRequest) {
   const commandCenter = await guardCommandCenterRequest(request, COMMAND_CENTER_PATHS);
-  if (commandCenter) return commandCenter;
+  if (commandCenter) return applyCommonHeaders(request, commandCenter);
 
   const requestHeaders = new Headers(request.headers);
   requestHeaders.delete("x-bizaito-local-admin-preview");
+  // 2026-12-10: 모든 페이지가 자기 주소를 스스로 표준 주소(canonical)로 밝히도록
+  // 현재 경로를 레이아웃에 넘긴다. 예전에는 루트 레이아웃이 모든 페이지에
+  // canonical="/"을 붙여, 검색엔진이 하위 페이지를 홈페이지의 중복으로 보았다.
+  requestHeaders.set("x-bizaito-path", request.nextUrl.pathname);
+  request.headers.set("x-bizaito-path", request.nextUrl.pathname);
 
   if (
     request.nextUrl.pathname === "/admin-preview" ||
@@ -19,10 +61,10 @@ export async function proxy(request: NextRequest) {
     request.nextUrl.pathname.startsWith("/center-preview/")
   ) {
     requestHeaders.set("x-bizaito-local-admin-preview", "1");
-    return NextResponse.next({ request: { headers: requestHeaders } });
+    return applyCommonHeaders(request, NextResponse.next({ request: { headers: requestHeaders } }));
   }
 
-  return updateSession(request);
+  return applyCommonHeaders(request, await updateSession(request));
 }
 
 export const config = {
