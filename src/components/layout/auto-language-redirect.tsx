@@ -51,6 +51,9 @@ export function AutoLanguageRedirect() {
 
   useEffect(() => {
     if (pathname !== "/") return;
+    // 2026-12-10 대표님 확정: seo.bizaito.com 의 루트는 무료 진단 화면이다.
+    // 이 주소에서 브라우저 언어로 /en 등으로 보내면 진단 화면이 사라지므로 건너뛴다.
+    if (window.location.hostname.toLowerCase() === "seo.bizaito.com") return;
     if (readStoredLanguage(window.localStorage)) return;
     const code = matchedLanguage();
     if (!code || code === "ko") return;
