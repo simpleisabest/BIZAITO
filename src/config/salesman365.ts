@@ -151,52 +151,85 @@ export function findSalesman365ShortsPlan(id: string): Salesman365ShortsPlan {
 
 export const salesman365Won = (value: number) => `${new Intl.NumberFormat("ko-KR").format(value)}원`;
 
-/** 무인 정보성·도구형 플랫폼 20종 라인업. */
+/**
+ * 무인 정보·도구형 플랫폼 20종 — 애드센스 최고 단가(CPC) TOP 주제로 구성.
+ *
+ * 2026-12-10 대표님 확정: 생활·취미 목록 대신 광고 단가가 높은 주제로 교체.
+ *   보험 3 · 금융/세금 5 · 부동산/자동차 3 · B2B/AI/도구 6 · 법률/노무/자격증 3 = 20종
+ * 이미 운영 중인 사이트(tax·invoice·neostools·fixworld·indexworld)는 실제 링크로 바로 연결한다.
+ * DREAMTRIA는 어떤 형태로도 넣지 않는다.
+ */
 export type Salesman365Platform = {
   no: number;
   name: string;
   summary: string;
+  /** 카테고리(광고 단가 묶음) */
+  group: string;
   gradient: string;
+  /** 이미 라이브인 도구 사이트 주소. 없으면 새로 구축하는 자리. */
+  url?: string;
 };
 
-const platformTones = [
-  "from-[#315dff] to-[#7a42e8]",
-  "from-[#0ea5e9] to-[#2563eb]",
-  "from-[#f97316] to-[#ef4444]",
-  "from-[#059669] to-[#0d9488]",
-  "from-[#db2777] to-[#9333ea]",
-  "from-[#f59e0b] to-[#f97316]",
+export type Salesman365PlatformGroup = {
+  id: string;
+  label: string;
+  note: string;
+  tone: string;
+  count: number;
+};
+
+export const salesman365PlatformGroups: readonly Salesman365PlatformGroup[] = [
+  { id: "insurance", label: "보험", note: "클릭당 단가 최상위", tone: "from-[#315dff] to-[#7a42e8]", count: 3 },
+  { id: "finance", label: "금융·세금", note: "검색량·단가 모두 높음", tone: "from-[#0ea5e9] to-[#059669]", count: 5 },
+  { id: "estate", label: "부동산·자동차", note: "거래 직전 검색", tone: "from-[#f97316] to-[#db2777]", count: 3 },
+  { id: "b2b", label: "B2B·AI·도구", note: "사업자 검색", tone: "from-[#7a42e8] to-[#123a8c]", count: 6 },
+  { id: "legal", label: "법률·노무·자격증", note: "전문 정보 단가", tone: "from-[#0f766e] to-[#065f46]", count: 3 },
 ] as const;
 
-const platformSeeds = [
-  ["픽스월드", "IT·PC·모바일 오류 해결"],
-  ["인덱스월드", "검색·디지털 트렌드"],
-  ["네오스툴", "무료 웹 유틸리티 도구"],
-  ["인보이스툴", "무료 인보이스·견적서 + 비즈니스 가이드"],
-  ["여행 포털", "30개 국어 여행·코스 정보"],
-  ["세금·연봉 계산기", "절세 백과"],
-  ["부동산·청약·대출", "계산기 모음"],
-  ["자동차·유지비", "보험 가이드"],
-  ["AI·생산성 매거진", "툴 리뷰와 활용법"],
-  ["복지·지원금 백과", "신청 조건과 절차"],
-  ["웰니스·수면", "스트레칭 노트"],
-  ["반려동물 케어", "증상·관리 백과"],
-  ["살림·절약", "가전 관리 노하우"],
-  ["하루 한 문장 외국어", "매일 쓰는 표현 노트"],
-  ["자격증·취업·면접", "준비 가이드"],
-  ["캠핑·둘레길", "주말 나들이 백과"],
-  ["10분 자취·제철 레시피", "바쁜 날 한 그릇"],
-  ["PDF·이미지 도구", "무료 브라우저 도구"],
-  ["오늘의 운세·MBTI", "심리 테스트"],
-  ["환율·시차·단위", "글로벌 계산기"],
-] as const;
+type PlatformSeed = {
+  name: string;
+  summary: string;
+  group: string;
+  url?: string;
+  tone: string;
+};
+
+const platformSeeds: readonly PlatformSeed[] = [
+  // 보험 3
+  { name: "자동차·운전자 보험료 비교 계산기", summary: "보험료·할인·자기부담금 한 번에 비교", group: "보험", tone: "from-[#315dff] to-[#7a42e8]" },
+  { name: "실손·건강·치아 보험 청구 가이드", summary: "청구 서류·절차·거절 사유 정리", group: "보험", tone: "from-[#3b82f6] to-[#6d28d9]" },
+  { name: "해외여행·유학·펫보험 비교 백과", summary: "여행자·유학생·반려동물 보장 비교", group: "보험", tone: "from-[#6366f1] to-[#4c1d95]" },
+  // 금융·세금 5
+  { name: "연봉·3.3%·부가세 세금계산소", summary: "프리랜서·1인 사업자 세금 바로 계산", group: "금융·세금", tone: "from-[#0ea5e9] to-[#2563eb]", url: "https://tax.neostools.com" },
+  { name: "주택담보·전세대출 이자·DSR 계산기", summary: "한도·이자·상환액 모의 계산", group: "금융·세금", tone: "from-[#0891b2] to-[#1d4ed8]" },
+  { name: "퇴직연금 IRP·ISA·연금저축 절세 백과", summary: "세액공제·수령 조건 비교", group: "금융·세금", tone: "from-[#06b6d4] to-[#0284c7]" },
+  { name: "법인설립·1인 창업자 세무·회계 가이드", summary: "설립 절차·신고 일정·비용", group: "금융·세금", tone: "from-[#0d9488] to-[#0369a1]" },
+  { name: "정부지원금·정책자금 정보 백과", summary: "공고·자격·신청 절차 정리", group: "금융·세금", tone: "from-[#10b981] to-[#0891b2]" },
+  // 부동산·자동차 3
+  { name: "부동산 취득세·양도세·중개보수 계산기", summary: "거래 전 실제 비용 계산", group: "부동산·자동차", tone: "from-[#f97316] to-[#ea580c]" },
+  { name: "청약 가점·특별공급·임대차 백과", summary: "가점·자격·계약 조건 확인", group: "부동산·자동차", tone: "from-[#f59e0b] to-[#c2410c]" },
+  { name: "신차·전기차 보조금·장기렌트 비교", summary: "보조금·리스·유지비 총액", group: "부동산·자동차", tone: "from-[#ef4444] to-[#9a3412]" },
+  // B2B·AI·도구 6
+  { name: "인보이스·견적서·계약 문서 생성기", summary: "사업자용 청구서·계약서 무료 발행", group: "B2B·AI·도구", tone: "from-[#7a42e8] to-[#4c1d95]", url: "https://invoice.neostools.com" },
+  { name: "무료 웹 유틸리티·개발 도구함", summary: "설치 없이 쓰는 업무 도구 모음", group: "B2B·AI·도구", tone: "from-[#8b5cf6] to-[#5b21b6]", url: "https://neostools.com" },
+  { name: "IT·PC·네트워크 오류 해결", summary: "오류 코드별 해결 순서", group: "B2B·AI·도구", tone: "from-[#a855f7] to-[#6d28d9]", url: "https://fixworld.app" },
+  { name: "글로벌 AI·SaaS·자동화 툴 비교", summary: "업무별 AI 도구 선택 가이드", group: "B2B·AI·도구", tone: "from-[#9333ea] to-[#4338ca]" },
+  { name: "검색·SEO·디지털 트렌드", summary: "검색 흐름·지표 탐색", group: "B2B·AI·도구", tone: "from-[#6366f1] to-[#1e40af]", url: "https://indexworld.app" },
+  { name: "브라우저 무료 PDF·문서 보안 도구", summary: "변환·압축·암호화를 브라우저에서", group: "B2B·AI·도구", tone: "from-[#4f46e5] to-[#312e81]" },
+  // 법률·노무·자격증 3
+  { name: "근로기준·연차·실업급여·산재 계산기", summary: "퇴직금·수당·급여 계산", group: "법률·노무·자격증", tone: "from-[#0f766e] to-[#065f46]" },
+  { name: "표준 계약서·내용증명·임대차 서식", summary: "그대로 쓰는 법률 서식", group: "법률·노무·자격증", tone: "from-[#059669] to-[#064e3b]" },
+  { name: "고소득 국가자격증·IT·회계 시험 백과", summary: "시험 일정·합격 전략", group: "법률·노무·자격증", tone: "from-[#14b8a6] to-[#115e59]" },
+];
 
 export const salesman365Platforms: readonly Salesman365Platform[] = platformSeeds.map(
-  ([name, summary], index) => ({
+  (seed, index) => ({
     no: index + 1,
-    name,
-    summary,
-    gradient: platformTones[index % platformTones.length],
+    name: seed.name,
+    summary: seed.summary,
+    group: seed.group,
+    gradient: seed.tone,
+    url: seed.url,
   }),
 );
 

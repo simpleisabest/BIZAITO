@@ -172,7 +172,7 @@ function Home() {
               {[
                 { value: "30", unit: "개 언어", note: "자동 번역·각 언어 주소" },
                 { value: "365", unit: "일", note: "매일 자동 발행" },
-                { value: "20", unit: "종", note: "무인 정보·도구 플랫폼" },
+                { value: "20", unit: "종", note: "CPC TOP 무인 플랫폼" },
                 { value: "16", unit: "곳", note: "지금 라이브 운영" },
               ].map((stat) => (
                 <li
