@@ -318,6 +318,57 @@ export function NeoraSignupCta() {
               ) : null}
             </div>
 
+            {/* 2026-12-10 대표님 지시 — 가입 완료 후 꼭 알아야 할 3가지 */}
+            <div className="mt-3 rounded-2xl bg-white p-5 ring-1 ring-[#E4DEFB]">
+              <p className="text-[14px] font-black tracking-[0.14em] text-[#4B2FD6]">가입 후 꼭 확인하세요</p>
+              <ol className="mt-3 space-y-3">
+                <li className="flex gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-[#6D4AFF] text-[13px] font-black text-white"
+                  >
+                    1
+                  </span>
+                  <p className="break-keep text-[16px] leading-7 text-[#1f2430]">
+                    가입하신 스튜디오(
+                    <a className="font-bold text-[#4B2FD6] underline underline-offset-2" href={STUDIO_URL}>
+                      neora.bizaito.com/studio
+                    </a>
+                    )에 로그인하시면 <strong className="font-black">본인 니오라 추천 ID·카카오톡 오픈채팅 링크·프로필
+                    사진·인사말</strong>을 직접 입력하실 수 있습니다.
+                  </p>
+                </li>
+                <li className="flex gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-[#6D4AFF] text-[13px] font-black text-white"
+                  >
+                    2
+                  </span>
+                  <p className="break-keep text-[16px] leading-7 text-[#1f2430]">
+                    모든 상품의 <strong className="font-black">공식몰에서 구매</strong> 버튼에 입력하신 추천 ID(
+                    <span className="rounded bg-[#F2EEFF] px-1.5 py-0.5 font-mono text-[14px] font-bold text-[#4B2FD6]">
+                      ?sponsor=추천ID
+                    </span>
+                    )가 기본으로 자동 연결됩니다.
+                  </p>
+                </li>
+                <li className="flex gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-[#6D4AFF] text-[13px] font-black text-white"
+                  >
+                    3
+                  </span>
+                  <p className="break-keep text-[16px] leading-7 text-[#1f2430]">
+                    <strong className="font-black">개인 도메인 연결을 원하시면 직접 구매하지 마시고 함께 의뢰해
+                    주세요</strong>{" "}
+                    (선택하시는 도메인 종류(.com · .kr · .co.kr 등)에 따라 연 2만~3만 원대 실비 별도).
+                  </p>
+                </li>
+              </ol>
+            </div>
+
             <div className="mt-4 flex justify-center">
               <a href={STUDIO_URL} className={`${bigButton} w-2/3`}>
                 만든 아이디로 스튜디오 로그인
