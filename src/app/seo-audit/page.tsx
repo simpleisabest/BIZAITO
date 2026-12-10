@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 
 import { SeoAuditApp } from "@/components/seo-audit/audit-app";
@@ -20,30 +21,53 @@ import { AUDIT_CATEGORY_META } from "@/lib/seo/audit";
  *  - 검색 순위·매출을 보장하지 않는다. 진단은 공개된 페이지만 읽는다고 밝힌다.
  *  - 사업자 정보·이용약관·개인정보처리방침을 하단에 표시한다(전자상거래법).
  */
-export const metadata: Metadata = {
-  alternates: { canonical: "https://www.bizaito.com/seo-audit" },
-  title: "무료 홈페이지 진단 | 주소만 넣으면 5초, 100점 만점",
-  description:
-    "홈페이지는 있는데 구글·네이버·AI 검색에 안 뜨나요? 주소만 넣으면 한글 표시·검색 노출·휴대폰 화면·공유 설정을 서버가 직접 확인해 100점 만점 점수와 항목별 O/X 진단표를 무료로 보여 드립니다.",
-  keywords: [
-    "무료 홈페이지 진단",
-    "홈페이지 검색 진단",
-    "구글 검색 노출",
-    "네이버 검색 노출",
-    "AI 검색 최적화",
-    "홈페이지 점검",
-    "쇼핑몰 검색 진단",
-    "비자이토",
-  ],
-  openGraph: {
-    title: "무료 홈페이지 진단 | BIZAITO",
+/**
+ * 주소(도메인)별 표준 주소.
+ *
+ * 2026-12-10 대표님 확정: `seo.bizaito.com` 을 이 진단 도구의 독립 주소로 쓴다.
+ * - seo.bizaito.com 으로 들어오면 표준 주소도 seo.bizaito.com 이다.
+ * - www.bizaito.com/seo-audit 으로 들어오면 기존 주소를 그대로 표준으로 둔다(기존 링크·검색 결과 보호).
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const headerList = await headers();
+  const host = (headerList.get("x-bizaito-host") ?? "").toLowerCase();
+  const canonical = host === "seo.bizaito.com" ? "https://seo.bizaito.com/" : "https://www.bizaito.com/seo-audit";
+  return {
+    metadataBase: new URL("https://www.bizaito.com"),
+    alternates: { canonical },
+    title: "무료 홈페이지 진단 | 주소만 넣으면 5초, 100점 만점",
     description:
-      "주소만 넣으면 5초. 한글 표시·검색 노출·휴대폰 화면·공유 설정을 실제로 확인해 100점 만점 점수로 보여 드립니다.",
-    images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "비자이토 무료 홈페이지 진단" }],
-    type: "website",
-    url: "https://www.bizaito.com/seo-audit",
-  },
-};
+      "홈페이지는 있는데 구글·네이버·AI 검색에 안 뜨나요? 주소만 넣으면 한글 표시·검색 노출·휴대폰 화면·공유 설정을 서버가 직접 확인해 100점 만점 점수와 항목별 O/X 진단표를 무료로 보여 드립니다.",
+    keywords: [
+      "무료 홈페이지 진단",
+      "홈페이지 검색 진단",
+      "구글 검색 노출",
+      "네이버 검색 노출",
+      "AI 검색 최적화",
+      "홈페이지 점검",
+      "쇼핑몰 검색 진단",
+      "비자이토",
+    ],
+    openGraph: {
+      title: "무료 홈페이지 진단 | BIZAITO",
+      description:
+        "주소만 넣으면 5초. 한글 표시·검색 노출·휴대폰 화면·공유 설정을 실제로 확인해 100점 만점 점수로 보여 드립니다.",
+      images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "비자이토 무료 홈페이지 진단" }],
+      type: "website",
+      url: canonical,
+    },
+    // 3D 노트북·돋보기 전용 아이콘(대표님 제공, 바깥 흰 여백을 잘라 꽉 차게 가공).
+    icons: {
+      icon: [
+        { url: "/seo-audit/icon-32.png", sizes: "32x32", type: "image/png" },
+        { url: "/seo-audit/icon-192.png", sizes: "192x192", type: "image/png" },
+        { url: "/seo-audit/icon-512.png", sizes: "512x512", type: "image/png" },
+      ],
+      apple: [{ url: "/seo-audit/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    },
+    manifest: "/seo-audit/manifest.webmanifest",
+  };
+}
 
 const symptoms = [
   {
@@ -323,6 +347,15 @@ export default function SeoAuditPage() {
 
         <Container className="relative pb-12 pt-10 sm:pb-16 sm:pt-14">
           <div className="mx-auto max-w-[52rem] text-center">
+            {/* 2026-12-10 대표님 제공 전용 아이콘 — /seo-audit 의 얼굴로 쓴다. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              alt="비자이토 무료 홈페이지 진단"
+              className="mx-auto mb-3 size-[76px] rounded-[22px] shadow-[0_14px_34px_rgba(15,27,62,0.18)]"
+              height={152}
+              src="/seo-audit/icon-192.png"
+              width={152}
+            />
             <p className="inline-flex items-center gap-2 rounded-full border border-[#dbe4f7] bg-white/80 px-3.5 py-1.5 text-[11.5px] font-black tracking-[0.14em] text-[#123a8c] shadow-sm">
               <span aria-hidden="true" className="size-2 rounded-full bg-[linear-gradient(120deg,#315dff_0%,#db2777_100%)]" />
               BIZAITO · 무료 홈페이지 진단

@@ -83,11 +83,37 @@ export type SeoAuditErrorCode =
 
 export class SeoAuditError extends Error {
   readonly code: SeoAuditErrorCode;
-  constructor(code: SeoAuditErrorCode, message: string) {
+  /** 운영 로그에만 쓰는 상세 값(HTTP 상태 코드 등). 사장님 화면에는 보내지 않는다. */
+  readonly detail?: string;
+  constructor(code: SeoAuditErrorCode, message: string, detail?: string) {
     super(message);
     this.name = "SeoAuditError";
     this.code = code;
+    this.detail = detail;
   }
+}
+
+/**
+ * 사이트가 돌려준 HTTP 상태 코드를 사장님이 읽을 수 있는 말로 바꾼다.
+ *
+ * 2026-12-10 대표님 지시: `"홈페이지가 530 응답을 돌려줬습니다"`처럼 코드를 그대로 보여 주지 않는다.
+ * 오타(`www.neokr.kr`)나 주소가 사라진 경우가 대부분이라, 먼저 철자를 확인하게 안내한다.
+ * 실제 코드는 SeoAuditError.detail 로 남겨 운영에서만 본다.
+ */
+export function httpFailureMessage(status: number): string {
+  if (status === 401 || status === 403 || status === 407) {
+    return "홈페이지가 외부 접속을 막고 있습니다. 주소가 맞다면 사이트 관리자에게 문의해 주세요.";
+  }
+  if (status === 404 || status === 410) {
+    return "입력하신 주소에 홈페이지가 없습니다. 주소 끝부분까지 철자를 다시 확인해 주세요.";
+  }
+  if (status === 429) {
+    return "홈페이지 접속 요청이 잠시 몰렸습니다. 1~2분 뒤 다시 시도해 주세요.";
+  }
+  if (status >= 500) {
+    return "입력하신 주소를 찾을 수 없거나 현재 접속이 되지 않습니다. 철자와 주소를 다시 확인해 주세요. 주소가 맞다면 사이트가 잠시 점검 중일 수 있으니 조금 뒤 다시 시도해 주세요.";
+  }
+  return "입력하신 주소를 찾을 수 없거나 현재 접속이 되지 않습니다. 철자와 주소를 다시 확인해 주세요.";
 }
 
 export const AUDIT_CATEGORY_META: Record<AuditCategoryKey, { title: string; hint: string; icon: string }> = {
@@ -324,7 +350,8 @@ async function fetchResource(url: string, timeoutMs: number, maxBytes: number): 
     }
     const fetchError = new SeoAuditError(
       "fetch_failed",
-      "사이트에 접속하지 못했습니다. 주소가 맞는지, 외부 접속을 막아 두지 않았는지 확인해 주세요.",
+      "입력하신 주소를 찾을 수 없거나 현재 접속이 되지 않습니다. 철자와 주소를 다시 확인해 주세요. 주소가 맞다면 사이트가 잠시 점검 중일 수 있으니 조금 뒤 다시 시도해 주세요.",
+      "network_error",
     );
     throw fetchError;
   } finally {
@@ -354,10 +381,7 @@ async function fetchPage(start: URL): Promise<FetchedPage> {
       continue;
     }
     if (page.status >= 400) {
-      throw new SeoAuditError(
-        "fetch_failed",
-        `홈페이지가 ${page.status} 응답을 돌려줬습니다. 주소를 확인하시고, 막혀 있다면 사이트 관리자에게 문의해 주세요.`,
-      );
+      throw new SeoAuditError("fetch_failed", httpFailureMessage(page.status), `http_${page.status}`);
     }
     return page;
   }

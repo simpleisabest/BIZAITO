@@ -54,6 +54,20 @@ export async function proxy(request: NextRequest) {
   requestHeaders.set("x-bizaito-path", request.nextUrl.pathname);
   request.headers.set("x-bizaito-path", request.nextUrl.pathname);
 
+  /**
+   * 2026-12-10 대표님 확정 — `seo.bizaito.com` 은 무료 진단 도구의 독립 주소다.
+   * 같은 Worker(bizaito)가 이 주소도 받으므로, 루트("/")로 들어오면 /seo-audit 화면을 그대로 보여 준다.
+   * 주소창은 seo.bizaito.com 으로 남고(rewrite), www.bizaito.com/seo-audit 도 예전 그대로 동작한다.
+   */
+  const host = (request.headers.get("host") ?? "").split(":")[0]?.toLowerCase() ?? "";
+  requestHeaders.set("x-bizaito-host", host);
+  request.headers.set("x-bizaito-host", host);
+  if (host === "seo.bizaito.com" && (request.nextUrl.pathname === "/" || request.nextUrl.pathname === "")) {
+    const rewritten = request.nextUrl.clone();
+    rewritten.pathname = "/seo-audit";
+    return applyCommonHeaders(request, NextResponse.rewrite(rewritten, { request: { headers: requestHeaders } }));
+  }
+
   if (
     request.nextUrl.pathname === "/admin-preview" ||
     request.nextUrl.pathname.startsWith("/admin-preview/") ||
