@@ -47,7 +47,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
     <div className="flex items-center justify-between gap-3 rounded-xl border border-[#e3e8f2] bg-white px-3.5 py-2.5">
       <div className="min-w-0">
         <p className="text-[11.5px] font-bold tracking-[0.08em] text-[#8290a8]">{label}</p>
-        <p className="mt-0.5 truncate text-[15px] font-black text-[#18243a]">{value}</p>
+        <p className="mt-0.5 break-words text-[15px] font-black leading-6 text-[#18243a]">{value}</p>
       </div>
       <button
         className="shrink-0 rounded-lg border border-[#d5dce7] bg-[#f7f9fc] px-3 py-2 text-[12.5px] font-bold text-[#123a8c] hover:bg-[#eef3ff]"

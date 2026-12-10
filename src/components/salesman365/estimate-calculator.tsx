@@ -180,7 +180,7 @@ export function Salesman365Calculator() {
             <div className="flex items-center justify-between gap-2 rounded-xl bg-white/10 px-3 py-2">
               <dt className="text-white/75">숏폼</dt>
               <dd className="text-right font-bold">
-                {shorts.priceKrw === 0 ? "없음" : `${shorts.label} · 월 ${shorts.clipsPerMonth}편`}
+                {shorts.priceKrw === 0 ? "없음" : shorts.label}
               </dd>
             </div>
           </dl>
