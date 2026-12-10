@@ -74,6 +74,16 @@ async function client() {
   return createDbClient(db);
 }
 
+/** 표를 미리 준비한다(통계 API가 첫 호출에서 스키마를 기다리지 않도록). */
+export async function ensureSalesman365LeadTable(): Promise<boolean> {
+  try {
+    await client();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function normalizeEmail(value: unknown): string {
   return typeof value === "string" ? value.trim().toLowerCase() : "";
 }

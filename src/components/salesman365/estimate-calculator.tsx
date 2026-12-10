@@ -30,7 +30,7 @@ function OptionCard({
 }) {
   return (
     <label
-      className={`relative flex cursor-pointer flex-col gap-1 rounded-2xl border p-3.5 transition ${
+      className={`relative flex min-h-[108px] cursor-pointer flex-col justify-center gap-1.5 rounded-2xl border-2 p-4 transition ${
         checked
           ? "border-[#315dff] bg-[linear-gradient(140deg,#eef3ff_0%,#f7f0ff_100%)] shadow-[0_10px_26px_rgba(49,93,255,0.18)]"
           : "border-[#e3e8f2] bg-white hover:border-[#b9c8ef]"
@@ -45,18 +45,18 @@ function OptionCard({
         value={value}
       />
       <span className="flex items-start justify-between gap-2">
-        <span className="text-[15px] font-black leading-6 text-[#18243a]">{title}</span>
+        <span className="text-[16.5px] font-black leading-6 text-[#18243a]">{title}</span>
         <span
           aria-hidden="true"
-          className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border text-[11px] font-black ${
+          className={`mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border text-[12px] font-black ${
             checked ? "border-[#315dff] bg-[#315dff] text-white" : "border-[#cbd5e1] bg-white text-transparent"
           }`}
         >
           ✓
         </span>
       </span>
-      <span className="text-[17px] font-black tracking-tight text-[#123a8c]">{price}</span>
-      <span className="text-[12px] font-semibold leading-5 text-[#6b7891]">{note}</span>
+      <span className="text-[18.5px] font-black tracking-tight text-[#123a8c]">{price}</span>
+      <span className="text-[12.5px] font-semibold leading-5 text-[#6b7891]">{note}</span>
       {badge ? (
         <span className="absolute -top-2.5 left-3 rounded-full bg-[linear-gradient(120deg,#ff7a18_0%,#db2777_100%)] px-2 py-0.5 text-[10.5px] font-black text-white shadow-sm">
           {badge}
@@ -201,7 +201,7 @@ export function Salesman365Calculator() {
           </div>
 
           <a
-            className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-2xl bg-white px-5 py-3.5 text-[16px] font-black text-[#123a8c] shadow-[0_10px_24px_rgba(0,0,0,0.18)] transition hover:bg-[#eef3ff]"
+            className="mt-4 flex min-h-[64px] w-full items-center justify-center gap-1.5 rounded-2xl bg-white px-5 py-4 text-[17px] font-black text-[#123a8c] shadow-[0_10px_24px_rgba(0,0,0,0.18)] transition hover:bg-[#eef3ff]"
             href="#apply"
           >
             이 조건으로 무료 상담 신청
