@@ -509,7 +509,7 @@ export function SeoAuditApp() {
                     {result.host}
                   </span>
                   <span className="rounded-full border border-[#e3e8f2] bg-white px-3 py-1 text-[12.5px] font-bold text-[#5b6779]">
-                    {result.durationMs / 1000 < 1 ? "1초 이내" : `약 ${Math.round(result.durationMs / 1000)}초`} 실측
+                    {result.durationMs < 1000 ? "1초 이내" : `${(result.durationMs / 1000).toFixed(1)}초`} 실측
                   </span>
                 </div>
                 <h2 className="mt-2 break-words text-[22px] font-black leading-[1.25] tracking-tight text-[#121a2e] sm:text-[26px]">
@@ -722,15 +722,15 @@ export function SeoAuditApp() {
                       { label: "예금주", value: salesman365Payment.accountHolder },
                     ].map((row) => (
                       <div
-                        className="flex items-center justify-between gap-3 rounded-xl border border-[#f2ddc7] bg-white px-3.5 py-2.5"
+                        className="flex flex-col gap-2 rounded-xl border border-[#f2ddc7] bg-white px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
                         key={row.label}
                       >
                         <div className="min-w-0">
                           <p className="text-[11px] font-bold tracking-[0.08em] text-[#8290a8]">{row.label}</p>
-                          <p className="mt-0.5 break-words text-[14.5px] font-black text-[#18243a]">{row.value}</p>
+                          <p className="mt-0.5 break-keep text-[14.5px] font-black text-[#18243a]">{row.value}</p>
                         </div>
                         <button
-                          className="shrink-0 rounded-xl border border-[#d5dce7] bg-[#f7f9fc] px-3.5 py-2 text-[12.5px] font-bold text-[#123a8c] hover:bg-[#eef3ff]"
+                          className="shrink-0 self-start rounded-xl border border-[#d5dce7] bg-[#f7f9fc] px-3.5 py-2 text-[12.5px] font-bold text-[#123a8c] hover:bg-[#eef3ff] sm:self-auto"
                           onClick={async () => {
                             const ok = await copyPlainText(row.value);
                             if (!ok) return;
