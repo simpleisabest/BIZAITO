@@ -620,6 +620,51 @@ export default function Salesman365Page() {
                 </ul>
               </div>
             </div>
+
+            {/* 추가 옵션 — 방판·네트워크 전용 전산 패키지 (2026-12-10 대표님 확정) */}
+            <div className="mt-4 overflow-hidden rounded-3xl border border-[#d9c9ff] bg-[linear-gradient(140deg,#f7f0ff_0%,#ffffff_55%,#fff2f8_100%)] p-5 sm:p-6">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-[linear-gradient(120deg,#7a42e8_0%,#db2777_100%)] px-3 py-1 text-[11.5px] font-black text-white">
+                  추가 옵션
+                </span>
+                <h3 className="text-[1.05rem] font-black leading-6 text-[#2b1b6b] sm:text-[1.15rem]">
+                  방판·네트워크 비즈니스 전용 전산 패키지
+                </h3>
+              </div>
+              <p className="mt-2 text-[13.5px] leading-6 text-[#4b5563]">
+                합법 등록된 방문판매·후원방판·다단계 기업(사업자)을 위한 B2B 맞춤 구축입니다. 일반 홈페이지에
+                없는 전산 기능이 필요합니다.
+              </p>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                {[
+                  { title: "추천·후원 계보도", body: "조직도·라인 배치를 한눈에" },
+                  { title: "PV/BV 실적 집계", body: "기간별·라인별 실적 자동 집계" },
+                  { title: "3.3% 수당 정산", body: "수당 계산·정산서 출력" },
+                  { title: "마이오피스", body: "사업자별 내 실적·조직 화면" },
+                ].map((item) => (
+                  <li className="flex gap-2.5 rounded-2xl border border-[#e4dcfb] bg-white p-3.5" key={item.title}>
+                    <span aria-hidden="true" className="mt-0.5 text-[#7a42e8]">
+                      ✓
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-[14px] font-black leading-5 text-[#18243a]">{item.title}</span>
+                      <span className="mt-0.5 block text-[12px] leading-5 text-[#6b7891]">{item.body}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 rounded-xl bg-white/80 px-3.5 py-2.5 text-[12px] leading-5 text-[#6b5a8a]">
+                업종 특성상 요구 범위가 크게 달라집니다. 사업자등록·방문판매업 신고 여부를 확인한 뒤 법령에 맞는
+                범위에서만 구축하며, 견적은 별도로 산정합니다.
+              </p>
+              <a
+                className="mt-3 flex min-h-[60px] items-center justify-center gap-1.5 rounded-2xl bg-[linear-gradient(120deg,#7a42e8_0%,#db2777_100%)] px-6 py-3.5 text-[16px] font-black text-white shadow-[0_12px_28px_rgba(122,66,232,0.28)] hover:brightness-105"
+                href="#apply"
+              >
+                전산 패키지 별도 견적 문의
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
           </Container>
         </section>
 

@@ -1,87 +1,40 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { buildShareText } from "@/lib/i18n/share-copy";
+import { useState } from "react";
 
-const LABELS: Record<string, { share: string; copied: string }> = {
-  ko: { share: "공유", copied: "링크가 복사되었습니다" },
-  en: { share: "Share", copied: "Link copied" },
-  ja: { share: "共有", copied: "リンクをコピーしました" },
-  zh: { share: "分享", copied: "链接已复制" },
-  es: { share: "Compartir", copied: "Enlace copiado" },
-  fr: { share: "Partager", copied: "Lien copié" },
-  de: { share: "Teilen", copied: "Link kopiert" },
-  ar: { share: "مشاركة", copied: "تم نسخ الرابط" },
+import { ShareQrDialog } from "@/components/share/qr-panel";
+
+const LABELS: Record<string, { share: string }> = {
+  ko: { share: "공유 · QR 코드" },
+  en: { share: "Share · QR" },
+  ja: { share: "共有・QR" },
+  zh: { share: "分享 · QR" },
+  es: { share: "Compartir · QR" },
+  fr: { share: "Partager · QR" },
+  de: { share: "Teilen · QR" },
+  ar: { share: "مشاركة · QR" },
 };
 
-function legacyCopy(text: string) {
-  const area = document.createElement("textarea");
-  area.value = text;
-  area.setAttribute("readonly", "");
-  area.style.position = "fixed";
-  area.style.opacity = "0";
-  document.body.appendChild(area);
-  area.select();
-  try {
-    document.execCommand("copy");
-  } finally {
-    document.body.removeChild(area);
-  }
-}
-
 /**
- * PWA로 실행하면 주소창이 없어 URL을 복사할 수 없다. 헤더 우측 상단에서 항상 보이는 공유 버튼.
- * OS 공유 시트 → 클립보드 복사 순으로 동작하고, 복사되면 짧은 토스트를 띄운다.
+ * 헤더 우측 상단 공유 버튼.
+ *
+ * 2026-12-10 대표님 지시로 바뀐 동작:
+ * - 누르면 공유 창이 열리고, **링크 복사**와 **QR 코드 보기/저장**을 함께 제공한다.
+ * - 공유 주소는 메인 페이지(`/`) 기준. `/salesman365` 안에서만 그 주소를 쓴다.
+ * - PWA로 실행해 주소창이 없어도 QR·복사로 그대로 전달할 수 있다.
  */
-export function ShareButton({ locale = "ko", title }: { locale?: string; title?: string }) {
+export function ShareButton({ locale = "ko" }: { locale?: string; title?: string }) {
   const labels = LABELS[locale] ?? LABELS.en;
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<number | undefined>(undefined);
-
-  useEffect(
-    () => () => {
-      if (timer.current) window.clearTimeout(timer.current);
-    },
-    [],
-  );
-
-  const share = useCallback(async () => {
-    /**
-     * 2026-12-10 대표님 지시 — 공통 헤더 공유는 하위 경로가 아니라 메인 페이지 기준으로 공유한다.
-     * 예외는 온라인 세일즈맨 365 페이지: 그 페이지 안에서는 /salesman365 주소를 공유한다.
-     */
-    const pathname = window.location.pathname;
-    const sharePath =
-      pathname === "/salesman365" || pathname.startsWith("/salesman365/") ? "/salesman365" : "/";
-    const url = `${window.location.origin}${sharePath}`;
-    const shareTitle = title ?? document.title;
-    const lang = (typeof document !== "undefined" ? document.documentElement.lang : "") || locale;
-    const text = buildShareText(lang, url);
-    if (typeof navigator.share === "function") {
-      try {
-        await navigator.share({ title: shareTitle, text, url });
-        return;
-      } catch (error) {
-        if ((error as DOMException)?.name === "AbortError") return;
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      legacyCopy(text);
-    }
-    setCopied(true);
-    if (timer.current) window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setCopied(false), 2400);
-  }, [locale, title]);
+  const [open, setOpen] = useState(false);
 
   return (
     <>
       <button
         type="button"
         className="share-btn"
-        onClick={share}
+        onClick={() => setOpen(true)}
         aria-label={labels.share}
+        aria-haspopup="dialog"
         title={labels.share}
       >
         <svg
@@ -103,9 +56,7 @@ export function ShareButton({ locale = "ko", title }: { locale?: string; title?:
           <circle cx="18.4" cy="18.4" r="2.7" fill="currentColor" stroke="none" />
         </svg>
       </button>
-      <div className={`share-toast${copied ? " is-visible" : ""}`} role="status" aria-live="polite">
-        {copied ? labels.copied : ""}
-      </div>
+      <ShareQrDialog locale={locale} onClose={() => setOpen(false)} open={open} />
     </>
   );
 }
