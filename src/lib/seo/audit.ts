@@ -70,8 +70,23 @@ export type SeoAuditResult = {
   categories: SeoAuditCategory[];
   items: SeoAuditItem[];
   priorities: SeoAuditPriority[];
+  /**
+   * 사이트 규모(추정 페이지 수) — 2026-12-10 대표님 지시.
+   * 사이트 지도(sitemap.xml)와 첫 화면 안쪽 링크를 함께 세어 추정한다.
+   * 이 값으로 맞춤 견적 구간(소형 33만 / 중형 55만 / 31p+ 별도)을 고른다.
+   */
+  scale: SeoAuditScale;
   /** 시험 삼아 넣은 사실 메모(예: 리다이렉트로 최종 주소가 바뀜). */
   notes: string[];
+};
+
+export type SeoAuditScale = {
+  /** 추정 페이지 수(모르면 null). */
+  pages: number | null;
+  grade: "small" | "medium" | "large" | "unknown";
+  /** 화면에 그대로 쓰는 이름: 소형 · 중형 · 대형. */
+  label: string;
+  source: "sitemap" | "links" | "none";
 };
 
 export type SeoAuditErrorCode =
@@ -912,6 +927,7 @@ export function scoreAudit(input: ScoreInput): SeoAuditResult {
     categories,
     items,
     priorities,
+    scale: { pages: null, grade: "unknown", label: "규모 확인 중", source: "none" },
     notes: input.notes ?? [],
   };
 }
@@ -985,5 +1001,37 @@ export async function auditWebsite(rawUrl: string): Promise<SeoAuditResult> {
   });
 
   result.durationMs = Date.now() - started;
+  result.scale = estimateScale(decoded.text, sitemapPage ? decodeFile(sitemapPage) : "", new URL(finalUrl).origin);
   return result;
+}
+
+/**
+ * 사이트 규모 추정 — 2026-12-10 대표님 지시(진단 결과로 맞춤 견적).
+ * 1) sitemap.xml 의 <loc> 개수(사이트 지도에 적힌 페이지 수)를 먼저 본다.
+ * 2) 사이트 지도가 없거나 색인(sitemapindex)이면, 첫 화면의 같은 주소 안쪽 링크를 센다.
+ * 3) 둘 중 큰 값. 둘 다 없으면 null(규모 확인 중).
+ */
+export function estimateScale(html: string, sitemapText: string, origin: string): SeoAuditScale {
+  const sitemapLocs = (sitemapText.match(/<loc>\s*[^<]+/gi) ?? []).length;
+  const isIndex = /<sitemapindex/i.test(sitemapText);
+  const linkHrefs = html.match(/href=["']([^"']+)["']/gi) ?? [];
+  const internal = new Set<string>();
+  for (const raw of linkHrefs) {
+    const value = raw.replace(/^href=["']/i, "").replace(/["']$/, "").trim();
+    if (!value || value.startsWith("#") || value.startsWith("mailto:") || value.startsWith("tel:") || value.startsWith("javascript:")) continue;
+    try {
+      const resolved = new URL(value, origin);
+      if (resolved.origin === origin) internal.add(resolved.pathname + resolved.search);
+    } catch {
+      // 주소가 아니면 건너뛴다.
+    }
+  }
+  const pagesFromLinks = internal.size;
+  const pagesFromSitemap = isIndex ? 0 : sitemapLocs;
+  // 첫 화면 자체가 1페이지다. 사이트 지도도 없고 안쪽 링크도 안 보이면 1페이지(소형)로 본다.
+  const pages = Math.max(1, pagesFromSitemap, pagesFromLinks);
+  const source: SeoAuditScale["source"] = pagesFromSitemap >= pagesFromLinks && pagesFromSitemap > 0 ? "sitemap" : "links";
+  if (pages <= 10) return { pages, grade: "small", label: "소형", source };
+  if (pages <= 30) return { pages, grade: "medium", label: "중형", source };
+  return { pages, grade: "large", label: "대형", source };
 }

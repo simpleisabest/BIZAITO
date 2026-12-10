@@ -4,12 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { VoiceAddressButton } from "@/components/seo-audit/voice-address-button";
 import { ShareQrTrigger } from "@/components/share/qr-panel";
-import {
-  salesman365BlogPlans,
-  salesman365BuildPlans,
-  salesman365Payment,
-  salesman365Won,
-} from "@/config/salesman365";
+import { salesman365BlogPlans, salesman365Payment, salesman365Won } from "@/config/salesman365";
+import { SEO_PROOF_MEASURED_AT, seoProofSites } from "@/config/seo-proof-sites";
 import type { SeoAuditResult } from "@/lib/seo/audit";
 
 /**
@@ -26,6 +22,41 @@ import type { SeoAuditResult } from "@/lib/seo/audit";
 
 type Phase = "idle" | "loading" | "done" | "error";
 
+/**
+ * 가치 사다리 다음 칸(무인 유입 시스템)의 목적지.
+ * 2026-12-10 대표님 지시 — 지금은 온라인 세일즈맨 365(`/salesman365`)로 보내고,
+ * 별도 전용 도메인이 정해지면 이 두 줄만 바꾸면 된다.
+ */
+const VALUE_LADDER_NEXT = {
+  label: "오토액션",
+  url: "https://autoaction.site",
+} as const;
+
+/**
+ * 0원 자체 이탈 분석 픽셀 — 2026-12-10 대표님 지시.
+ * 외부 도구 없이 `/api/funnel`(D1)로 단계별 사건만 보낸다. 개인정보는 보내지 않는다.
+ * 자동화 브라우저(QA)는 `navigator.webdriver` 로 걸러 테스트 행이 쌓이지 않게 한다.
+ */
+function track(event: string, step?: string, meta?: Record<string, string | number | boolean | null>) {
+  if (typeof window === "undefined") return;
+  if ((navigator as Navigator & { webdriver?: boolean }).webdriver) return;
+  try {
+    const body = JSON.stringify({ event, step, path: window.location.pathname, meta });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon("/api/funnel", new Blob([body], { type: "application/json" }));
+      return;
+    }
+    void fetch("/api/funnel", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body,
+      keepalive: true,
+    });
+  } catch {
+    // 분석은 화면을 방해하지 않는다.
+  }
+}
+
 function scoreTone(score: number) {
   if (score >= 85) return { ring: "#059669", chip: "bg-[#ecfdf3] text-[#067647] border-[#bbe9cd]", text: "text-[#067647]" };
   if (score >= 70) return { ring: "#2563eb", chip: "bg-[#eff6ff] text-[#1d4ed8] border-[#bfdbfe]", text: "text-[#1d4ed8]" };
@@ -34,17 +65,10 @@ function scoreTone(score: number) {
 }
 
 /**
- * 3단계 증거 — 비자이토가 직접 만들고 **이 진단 도구로 실제 측정한** 사이트들.
- * 점수는 2026-12-10 측정값이다. 지어낸 숫자를 쓰지 않는다(사이트가 바뀌면 다시 재서 고친다).
+ * 3단계 증거 — 대표님이 직접 만들고 운영하는 사이트 전체.
+ * 2026-12-10 지시로 목록·점수를 `src/config/seo-proof-sites.ts` 한 곳으로 뺐다.
+ * (“💯 전 사이트 SEO 전수조사·100점 달성”이 끝나면 그 파일의 score만 고치면 된다.)
  */
-const proofSites = [
-  { name: "비자이토", icon: "/family-icons/bizaito.png", href: "https://www.bizaito.com", score: 100 },
-  { name: "네오스툴즈", icon: "/family-icons/neos-tools.png", href: "https://tax.neostools.com", score: 94 },
-  { name: "쇼핑 비자이토", icon: "/family-icons/shopping.png", href: "https://shopping.bizaito.com", score: 94 },
-  { name: "오마이렌탈", icon: "/family-icons/ohmyrental.png", href: "https://rental.bizaito.com", score: 94 },
-  { name: "지원금365", icon: "/family-icons/funding365.png", href: "https://fund.bizaito.com", score: 89 },
-  { name: "챌린지아", icon: "/family-icons/play.png", href: "https://play.bizaito.com", score: 83 },
-] as const;
 
 /**
  * 4단계 가치 스택 — 금액을 말하기 전에 "받으시는 것"을 하나씩 쌓는다.
@@ -76,39 +100,6 @@ const valueStack = [
     gap: "이걸 안 하면: 열어 놓고도 잘 된 건지 모른 채 몇 달이 갑니다.",
   },
 ] as const;
-
-/** 진단 점수·감점 항목으로 "어떤 묶음이 맞는지" 고른다(금액은 5단계에서만 쓴다). */
-function recommendScope(result: SeoAuditResult | null): { id: string; title: string; reason: string; price: string } {
-  const rebuild = {
-    id: "rebuild",
-    title: "홈페이지 업그레이드 + 자동 블로그",
-    price: "550,000원 + 월 33,000원부터 (VAT 포함)",
-  };
-  if (!result) {
-    return {
-      ...rebuild,
-      reason: "진단을 먼저 해 보시면 지금 사이트에 필요한 범위만 골라 드립니다. 아래에서 주소만 넣어 보세요.",
-    };
-  }
-  if (result.score >= 85) {
-    return {
-      id: "basic",
-      title: "검색·AI 기본 수리 + 자동 블로그",
-      reason: `이미 ${result.score}점으로 기본 구조는 좋습니다. 지적된 ${result.priorities.length}가지만 정리하고, 매일 글이 쌓이는 자동 블로그를 붙이면 됩니다.`,
-      price: "기본 수리는 상담 후 견적 · 자동 블로그 월 33,000원부터",
-    };
-  }
-  if (result.score >= 55) {
-    return {
-      ...rebuild,
-      reason: `화면은 멀쩡해 보여도 검색에 읽히는 부분이 비어 있습니다(${result.score}점). 화면은 그대로 두고 구조만 다시 잡는 이 범위가 가장 빠르고 저렴합니다.`,
-    };
-  }
-  return {
-    ...rebuild,
-    reason: `${result.score}점은 기본 구조부터 손봐야 하는 구간입니다. 한 항목씩 고치는 것보다 한 번에 정리하는 편이 결과도 빠르고 비용도 적게 듭니다.`,
-  };
-}
 
 async function copyPlainText(value: string): Promise<boolean> {
   try {
@@ -363,7 +354,7 @@ export function SeoAuditApp() {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [siteUrl, setSiteUrl] = useState("");
-  const [scope, setScope] = useState("basic");
+  const [scope, setScope] = useState("seo");
   const [memo, setMemo] = useState("");
   const [privacy, setPrivacy] = useState(false);
   const [marketing, setMarketing] = useState(false);
@@ -371,43 +362,124 @@ export function SeoAuditApp() {
   const [leadError, setLeadError] = useState("");
   const [submitted, setSubmitted] = useState<{ id: string; email: string; name: string } | null>(null);
   const [copied, setCopied] = useState("");
+  /** “비자이토 100점 직접 재보기”로 넘어갔을 때, 돌아올 내 사이트 결과를 잠시 들고 있는다. */
+  const [returnResult, setReturnResult] = useState<SeoAuditResult | null>(null);
+  const [verifying, setVerifying] = useState(false);
+  /** ⚔️ 경쟁사 비교 — 같은 진단 엔진으로 경쟁사 주소도 재서 1:1로 보여 준다. */
+  const [rivalUrl, setRivalUrl] = useState("");
+  const [rival, setRival] = useState<SeoAuditResult | null>(null);
+  const [rivalPhase, setRivalPhase] = useState<"idle" | "loading" | "error">("idle");
+  const [rivalError, setRivalError] = useState("");
 
+  const applyTracked = useRef(false);
   const resultRef = useRef<HTMLDivElement | null>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
 
+  /** 화면 진입·이탈 지점(스크롤 깊이) 기록 — 0원 자체 분석. */
+  useEffect(() => {
+    track("view", "landing");
+    const onLeave = () => {
+      const doc = document.documentElement;
+      const depth = Math.round((window.scrollY / Math.max(1, doc.scrollHeight - window.innerHeight)) * 100);
+      track("leave", "landing", { depth: Number.isFinite(depth) ? depth : 0 });
+    };
+    window.addEventListener("pagehide", onLeave);
+    return () => window.removeEventListener("pagehide", onLeave);
+  }, []);
+
+  /** 5단계(금액·신청)까지 내려왔는지 — 여기까지 와서 나가는 사람이 가장 아깝다. */
+  useEffect(() => {
+    if (phase !== "done") return;
+    const target = document.getElementById("price") ?? document.getElementById("apply");
+    if (!target || typeof IntersectionObserver === "undefined") return;
+    let fired = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (fired || !entries.some((entry) => entry.isIntersecting)) return;
+        fired = true;
+        track("plan_view", "price");
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [phase]);
+
   const done = result !== null && phase === "done";
+  /**
+   * 2026-12-10 대표님 지시
+   *  - 100점이면 "완벽합니다! 현재 홈페이지에 문제가 없습니다." 만 깔끔하게 보여 주고
+   *    문제 해결·상품·금액 섹션은 아예 그리지 않는다(신뢰 극대화).
+   *  - 99점 이하(80~99 포함)는 5단계 설득 퍼널을 보여 준다.
+   */
+  const perfect = done && (result?.score ?? 0) >= 100;
+
+  /**
+   * 2026-12-10 대표님 확정 — 전화 없는 3단계 자동 견적.
+   * 소형(1~10p) 330,000원 · 중형(11~30p) 550,000원 · 31p+ 는 숫자 없이 카톡·메일 별도 견적.
+   * 금액은 진단으로 확인된 추정 페이지 수로만 정하고, 가치 스택 뒤 맨 마지막에만 보여 준다.
+   */
+  const pagePlan = useMemo(() => {
+    const pages = result?.scale.pages ?? null;
+    if (pages === null) {
+      return { id: "consult", title: "맞춤 견적", price: null as string | null, note: "페이지 수를 확인하지 못해 범위 확인 후 견적을 드립니다.", tier: "확인 필요" };
+    }
+    if (pages <= 10) {
+      return { id: "small", title: "소형 사이트 정비", price: salesman365Won(330_000), note: "1~10페이지 · 부가세 포함", tier: "소형" };
+    }
+    if (pages <= 30) {
+      return { id: "medium", title: "중형 사이트 정비", price: salesman365Won(550_000), note: "11~30페이지 · 부가세 포함", tier: "중형" };
+    }
+    return {
+      id: "large",
+      title: "대규모 사이트 정비",
+      price: null as string | null,
+      note: "31페이지 이상 대규모 사이트 · 카톡 채널/이메일 자동 견적 신청",
+      tier: "대형",
+    };
+  }, [result]);
 
   const scopeOptions = useMemo(
     () => [
       {
-        id: "basic",
-        title: "검색·AI 기본 수리",
-        note: "지금 진단에서 지적된 항목만 정리합니다.",
-        price: "상담 후 견적",
-        deposit: "상담 후 확정",
+        id: "seo",
+        title: "검색·AI 100점 정비",
+        note: "진단에서 지적된 항목을 전 페이지에 일괄 반영합니다(3일).",
+        price: pagePlan.price ?? pagePlan.note,
+        deposit: pagePlan.price ?? "범위 확정 후 안내",
       },
       {
-        id: "rebuild",
-        title: "홈페이지 업그레이드 + 자동 블로그",
-        note: `새 홈페이지 ${salesman365BuildPlans[0]?.label ?? "1개 사이트"} · 매일 글 발행 ${salesman365BlogPlans[0]?.note ?? ""}`,
-        price: `${salesman365Won(salesman365BuildPlans[0]?.priceKrw ?? 550_000)} + 월 ${salesman365Won(salesman365BlogPlans[0]?.priceKrw ?? 33_000)}부터`,
-        deposit: `${salesman365Won(salesman365BuildPlans[0]?.priceKrw ?? 550_000)} (구축비)`,
+        id: "seo-blog",
+        title: "100점 정비 + 매일 자동 블로그",
+        note: "정비 뒤 매일 글이 쌓이는 구독을 함께(선택).",
+        price: `${pagePlan.price ?? pagePlan.note} + 월 ${salesman365Won(salesman365BlogPlans[0]?.priceKrw ?? 33_000)}부터`,
+        deposit: pagePlan.price ?? "범위 확정 후 안내",
       },
       {
         id: "multi",
-        title: "지점·사업장 여러 곳",
-        note: `${salesman365BuildPlans[1]?.label ?? "3개 사이트"}부터 · 업종별로 나눠 운영`,
-        price: `${salesman365Won(salesman365BuildPlans[1]?.priceKrw ?? 1_100_000)}부터`,
-        deposit: `${salesman365Won(salesman365BuildPlans[1]?.priceKrw ?? 1_100_000)} (3개 사이트 구축비)`,
+        title: "여러 사이트·쇼핑몰·예약 시스템",
+        note: "지점·상품군이 여러 곳이면 규모별 상담으로 진행합니다.",
+        price: "규모별 맞춤 견적 · 상담 신청",
+        deposit: "범위 확정 후 안내",
       },
     ],
-    [],
+    [pagePlan],
   );
 
   async function runAudit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setReturnResult(null);
+    await auditAddress(url);
+  }
+
+  /**
+   * 주소 하나를 실제로 진단한다.
+   * 2026-12-10 대표님 지시 — “지금 바로 www.bizaito.com 점수 재보기” 버튼도 이 함수를 그대로 쓴다.
+   * 즉 버튼을 누르면 같은 엔진이 그 자리에서 비자이토 사이트를 다시 재고, 100점을 눈앉에 보여 준다.
+   */
+  async function auditAddress(address: string) {
     if (phase === "loading") return;
-    const trimmed = url.trim();
+    const trimmed = address.trim();
     if (!trimmed) {
       setError("진단할 홈페이지 주소를 입력해 주세요.");
       setPhase("error");
@@ -418,6 +490,7 @@ export function SeoAuditApp() {
     setError("");
     setResult(null);
     setSubmitted(null);
+    track("audit_start", "input", { url: trimmed.slice(0, 60) });
 
     try {
       const response = await fetch("/api/seo-audit", {
@@ -430,12 +503,15 @@ export function SeoAuditApp() {
         | null;
       if (!response.ok || !payload?.ok || !payload.audit) {
         setError(payload?.message ?? "진단하지 못했습니다. 주소를 확인하고 다시 시도해 주세요.");
+        track("audit_error", "error", { reason: (payload?.message ?? "").slice(0, 40) });
         setPhase("error");
         return;
       }
       setResult(payload.audit);
+      track("audit_done", "result", { score: payload.audit.score, pages: payload.audit.scale.pages ?? -1 });
+      setUrl(payload.audit.finalUrl);
       // 진단이 끝나면 추천 묶음을 자동으로 골라 둔다(사장님이 다시 고르지 않아도 되게).
-      setScope(recommendScope(payload.audit).id);
+      setScope("seo");
       setSiteUrl(payload.audit.finalUrl);
       setPhase("done");
       window.setTimeout(() => {
@@ -447,8 +523,44 @@ export function SeoAuditApp() {
     }
   }
 
-  async function submitLead(event: React.FormEvent<HTMLFormElement>) {
+  /** 경쟁사 주소 하나를 같은 엔진으로 잰다(내 점수와 나란히 보여 주기 위해). */
+  async function compareRival(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (rivalPhase === "loading") return;
+    const target = rivalUrl.trim();
+    if (!target) {
+      setRivalError("경쟁사 사이트 주소를 넣어 주세요.");
+      setRivalPhase("error");
+      return;
+    }
+    setRivalPhase("loading");
+    setRivalError("");
+    setRival(null);
+    track("compare_start", "compare");
+    try {
+      const response = await fetch("/api/seo-audit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: target }),
+      });
+      const payload = (await response.json().catch(() => null)) as
+        | { ok?: boolean; message?: string; audit?: SeoAuditResult }
+        | null;
+      if (!response.ok || !payload?.ok || !payload.audit) {
+        setRivalError(payload?.message ?? "경쟁사 사이트를 재지 못했습니다. 주소를 확인해 주세요.");
+        setRivalPhase("error");
+        return;
+      }
+      setRival(payload.audit);
+      track("compare_done", "compare", { mine: result?.score ?? -1, rival: payload.audit.score });
+      setRivalPhase("idle");
+    } catch {
+      setRivalError("네트워크가 끊겼습니다. 잠시 뒤 다시 시도해 주세요.");
+      setRivalPhase("error");
+    }
+  }
+
+  async function submitLead(event: React.FormEvent<HTMLFormElement>) {    event.preventDefault();
     if (submitting) return;
     if (!name.trim()) {
       setLeadError("성함을 입력해 주세요.");
@@ -489,7 +601,9 @@ export function SeoAuditApp() {
           inquiryType: "무료 홈페이지 진단 → 업그레이드 상담",
           auditScore: result?.score,
           memo: [
-            result ? `진단 ${result.score}점 (${result.grade})` : "",
+            result
+              ? `진단 ${result.score}점 (${result.grade}) · 추정 ${result.scale.pages === null ? "페이지 확인 중" : `약 ${result.scale.pages}페이지(${result.scale.label})`}`
+              : "",
             selected ? `희망 범위: ${selected.title}` : "",
             issueSummary ? `주요 문제: ${issueSummary}` : "",
             memo.trim(),
@@ -512,6 +626,7 @@ export function SeoAuditApp() {
         return;
       }
       setSubmitted(payload.lead);
+      track("apply_submit", "apply", { score: result?.score ?? -1, plan: selected?.id ?? "" });
       setSubmitting(false);
       window.setTimeout(() => {
         formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -525,7 +640,6 @@ export function SeoAuditApp() {
   const tone = result ? scoreTone(result.score) : scoreTone(0);
   const failing = result?.items.filter((item) => item.earned < item.max) ?? [];
   const stepTag = "text-[12px] font-black tracking-[0.16em] text-[#315dff]";
-  const recommended = recommendScope(result);
   const selectedOption = scopeOptions.find((option) => option.id === scope) ?? scopeOptions[0];
   const smsNote = (siteUrl || url || "사이트").trim();
   return (
@@ -657,10 +771,25 @@ export function SeoAuditApp() {
       {/* ── 진단 후: 1단계 ~ 5단계 설득 퍼널 (금액은 5단계 맨 마지막) ───── */}
       {done ? (
         <div className="mt-6 grid scroll-mt-24 gap-4" ref={resultRef}>
+          {/*
+           * 2026-12-10 대표님 지시 — PWA(전체화면, 주소창 없음)로 열어도 우측 상단 공유가 항상 되게 한다.
+           * 전역 헤더는 스크롤하면 올라가므로, 결과 화면 안에 고정 바를 따로 둔다.
+           */}
+          <div className="sticky top-0 z-30 flex items-center justify-between gap-2 rounded-2xl border border-[#dbe4f7] bg-white/95 px-3 py-2 shadow-[0_8px_22px_rgba(15,27,62,0.10)] backdrop-blur">
+            <p className="min-w-0 truncate text-[12.5px] font-black text-[#123a8c]">
+              진단 {result.score}점 · {result.host}
+            </p>
+            <ShareQrTrigger
+              className="shrink-0 rounded-full border border-[#dbe4f7] bg-white px-3.5 py-1.5 text-[12px] font-black text-[#123a8c] hover:bg-[#f4f7ff]"
+              label="공유"
+            />
+          </div>
+          {!perfect ? (
+            <>
           {/* 1단계 — 점수 (충격) + 항목별 막대 */}
           <section className="overflow-hidden rounded-[28px] border border-[#dbe4f7] bg-[linear-gradient(160deg,#f4f7ff_0%,#fbf6ff_55%,#fff5f9_100%)] px-4 py-7 shadow-[0_24px_60px_rgba(15,27,62,0.10)] sm:px-7 sm:py-9">
             <p className={`${stepTag} text-center`}>1단계 · 지금 상태</p>
-            <h2 className="mt-2 text-center text-[19px] font-black leading-7 text-[#121a2e] sm:text-[22px]">
+            <h2 className="mt-2 text-center text-[18px] font-black leading-7 text-balance break-keep text-[#121a2e] sm:text-[22px]">
               확인 끝. 이게 지금 사장님 사이트 점수입니다
             </h2>
             <div className="mt-5 grid place-items-center">
@@ -737,6 +866,151 @@ export function SeoAuditApp() {
             </div>
           </section>
 
+          {/* ⚔️ 경쟁사 1:1 비교 + 100점 기준 직접 재보기 */}
+          <section
+            className="scroll-mt-24 rounded-[28px] border border-[#dbe4f7] bg-white p-4 shadow-[0_18px_48px_rgba(15,27,62,0.08)] sm:p-6"
+            id="compare"
+          >
+            <p className="text-[12px] font-black tracking-[0.16em] text-[#db2777]">⚔️ 경쟁사와 비교</p>
+            <h2 className="mt-2 text-[21px] font-black leading-tight tracking-tight break-keep text-[#121a2e] sm:text-[25px]">
+              경쟁사 사이트 주소를 넣어 비교해 보세요
+            </h2>
+            <p className="mt-1.5 text-[13.5px] leading-6 text-[#5b6779]">
+              방금과 똑같은 엔진으로 경쟁사 사이트도 잽니다. 누가 빠른지, 누가 검색에 잘 엎히는지 숫자로 나란히 보세요.
+            </p>
+
+            <form className="mt-3 flex flex-col gap-2 sm:flex-row" onSubmit={compareRival}>
+              <input
+                className="min-h-[52px] w-full rounded-xl border-2 border-[#d5dce7] bg-white px-4 py-3 text-[15.5px] font-bold text-[#18243a] outline-none placeholder:font-semibold placeholder:text-[#a8b2c4] focus:border-[#315dff] focus:ring-4 focus:ring-[#315dff]/15"
+                inputMode="url"
+                onChange={(event) => {
+                  setRivalUrl(event.target.value);
+                  setRivalError("");
+                }}
+                placeholder="경쟁사 홈페이지 주소"
+                type="text"
+                value={rivalUrl}
+              />
+              <button
+                className="inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-xl bg-[#123a8c] px-5 py-3 text-[14.5px] font-black text-white disabled:opacity-60"
+                disabled={rivalPhase === "loading"}
+                type="submit"
+              >
+                {rivalPhase === "loading" ? "재는 중…" : "비교하기"}
+              </button>
+            </form>
+            {rivalError ? (
+              <p className="mt-2 rounded-xl border border-[#fecaca] bg-[#fef2f2] px-3 py-2 text-[12.5px] font-semibold text-[#b91c1c]">
+                {rivalError}
+              </p>
+            ) : null}
+
+            {rival ? (
+              <div className="mt-4 rounded-2xl border border-[#e6ebf5] bg-[#fbfcff] p-3.5">
+                <div className="flex items-center justify-between gap-2 rounded-xl bg-white px-3 py-2.5">
+                  <p className="text-[12.5px] font-black text-[#123a8c]">
+                    내 사이트 <span className="text-[20px] font-black">{result.score}</span>점
+                  </p>
+                  <p className="text-[11.5px] font-black text-[#a8b2c4]">vs</p>
+                  <p className="text-[12.5px] font-black text-[#5b6779]">
+                    경쟁사 <span className="text-[20px] font-black">{rival.score}</span>점
+                  </p>
+                </div>
+                <p className="mt-2 text-center text-[12.5px] font-black leading-5 text-[#3f4a5a]">
+                  {result.score > rival.score
+                    ? `내 사이트가 ${result.score - rival.score}점 앞서 있습니다.`
+                    : result.score === rival.score
+                      ? "두 사이트 점수가 같습니다."
+                      : `경쟁사가 ${rival.score - result.score}점 앞서 있습니다.`}
+                </p>
+                <div className="mt-3 grid gap-2">
+                  {result.categories.map((category) => {
+                    const other = rival.categories.find((item) => item.key === category.key);
+                    const minePercent = category.max > 0 ? category.earned / category.max : 0;
+                    const theirPercent = other && other.max > 0 ? other.earned / other.max : 0;
+                    return (
+                      <div className="rounded-xl border border-[#e6ebf5] bg-white p-2.5" key={category.key}>
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="min-w-0 break-keep text-[12.5px] font-black text-[#18243a]">{category.title}</p>
+                          <p className="shrink-0 text-[11.5px] font-black text-[#5b6779]">
+                            <span className={category.earned >= (other?.earned ?? 0) ? "text-[#067647]" : "text-[#b42318]"}>
+                              {category.earned}
+                            </span>
+                            <span className="mx-1 text-[#c0c8d6]">/</span>
+                            <span>{other?.earned ?? "-"}</span>
+                          </p>
+                        </div>
+                        <div className="mt-1.5 grid gap-1">
+                          <div className="flex items-center gap-2">
+                            <span className="w-8 shrink-0 text-[10.5px] font-black text-[#123a8c]">나</span>
+                            <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#eef2f9]">
+                              <div
+                                className="h-full rounded-full bg-[linear-gradient(90deg,#315dff_0%,#7a42e8_100%)]"
+                                style={{ width: `${Math.max(3, Math.round(minePercent * 100))}%` }}
+                              />
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="w-8 shrink-0 text-[10.5px] font-black text-[#8290a8]">경쟁</span>
+                            <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#eef2f9]">
+                              <div
+                                className="h-full rounded-full bg-[#c7d0e0]"
+                                style={{ width: `${Math.max(3, Math.round(theirPercent * 100))}%` }}
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                <p className="mt-2 text-[11px] leading-5 text-[#8290a8]">
+                  경쟁사 점수도 지금 이 순간 실제로 잰 값입니다. 상대 사이트가 바뀌면 점수도 바뀝니다.
+                </p>
+              </div>
+            ) : null}
+
+            {/* 100점 기준 직접 재보기 — 비교 바로 옆에서 “100점이 기준”을 보여 준다 */}
+            <div className="mt-4 rounded-2xl border-2 border-[#315dff] bg-[#f4f7ff] p-4">
+              <p className="text-[12px] font-black tracking-[0.12em] text-[#315dff]">100점 기준</p>
+              <p className="mt-1 break-keep text-[14.5px] font-black leading-6 text-[#121a2e]">
+                경쟁사보다 앞서고 싶다면, 이 100점 기준에 맞추면 됩니다.
+              </p>
+              <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                <button
+                  className="inline-flex min-h-[52px] items-center justify-center rounded-xl bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_55%,#db2777_100%)] px-4 py-3 text-[14.5px] font-black text-white shadow-[0_10px_24px_rgba(49,93,255,0.26)] hover:brightness-105 disabled:opacity-60"
+                  disabled={verifying}
+                  onClick={async () => {
+                    if (verifying) return;
+                    track("verify_click", "compare");
+                    setVerifying(true);
+                    setReturnResult(result);
+                    try {
+                      await auditAddress("https://www.bizaito.com");
+                    } finally {
+                      setVerifying(false);
+                    }
+                  }}
+                  type="button"
+                >
+                  지금 바로 www.bizaito.com 점수 재보기 →
+                </button>
+                <button
+                  className="inline-flex min-h-[52px] items-center justify-center rounded-xl border border-[#d5dce7] bg-white px-4 py-3 text-[13px] font-black text-[#123a8c] hover:bg-[#f7f9ff]"
+                  onClick={async () => {
+                    const ok = await copyPlainText("https://www.bizaito.com");
+                    if (!ok) return;
+                    setCopied("verify-site");
+                    window.setTimeout(() => setCopied(""), 1600);
+                  }}
+                  type="button"
+                >
+                  {copied === "verify-site" ? "복사됨" : "https://www.bizaito.com 복사"}
+                </button>
+              </div>
+            </div>
+          </section>
+
           {/* 2단계 — 새는 곳 (문제 구체화) */}
           <section
             className="scroll-mt-24 rounded-[28px] border border-[#fde3b0] bg-[#fffaf1] p-4 shadow-[0_18px_48px_rgba(180,83,9,0.08)] sm:p-6"
@@ -762,6 +1036,9 @@ export function SeoAuditApp() {
                       <div className="min-w-0">
                         <p className="break-keep text-[16px] font-black leading-6 text-[#18243a]">{priority.label}</p>
                         <p className="mt-1 break-words text-[14px] leading-7 text-[#5b6779]">{priority.detail}</p>
+                        <p className="mt-2.5 rounded-xl bg-[#f2fdf6] px-3 py-2 text-[13.5px] font-semibold leading-6 text-[#0b6b47]">
+                          <strong className="font-black text-[#067647]">이렇게 하면 됩니다.</strong> {priority.fix}
+                        </p>
                         <p className="mt-2 inline-flex rounded-full bg-[#fff3e2] px-2.5 py-1 text-[12.5px] font-black text-[#b45309]">
                           고치면 +{priority.gain}점
                         </p>
@@ -787,9 +1064,16 @@ export function SeoAuditApp() {
               </ul>
             ) : null}
 
-            <p className="mt-4 rounded-2xl border border-[#f2ddc7] bg-white px-4 py-3 text-[13.5px] font-semibold leading-6 text-[#6b4d2a]">
-              이 {result.priorities.length}가지는 사실 한 묶음입니다. 하나씩 따로 맡기면 견적도 여러 번, 기간도 몇 배로 늘어납니다.
-            </p>
+            {result.priorities.length > 0 ? (
+              <p className="mt-4 rounded-2xl border border-[#f2ddc7] bg-white px-4 py-3 text-[13.5px] font-semibold leading-6 text-[#6b4d2a]">
+                이 {result.priorities.length}가지는 사실 한 묶음입니다. 하나씩 따로 맡기면 견적도 여러 번, 기간도 몇 배로 늘어납니다.
+              </p>
+            ) : (
+              <p className="mt-4 rounded-2xl border border-[#f2ddc7] bg-white px-4 py-3 text-[13.5px] font-semibold leading-6 text-[#6b4d2a]">
+                지금 손에서 새는 곳은 없습니다. 남은 건 <strong className="font-black">매일 새 글이 쌓이는 구조</strong> 하나입니다.
+                다음 장에서 무엇을 받으시는지 보여 드리겠습니다.
+              </p>
+            )}
           </section>
 
           {/* 3단계 — 만든 사람과 실측 증거 ('나 이런 사람이야') */}
@@ -854,41 +1138,121 @@ export function SeoAuditApp() {
             <div className="mt-5 rounded-2xl bg-[linear-gradient(140deg,#eef3ff_0%,#f7f0ff_55%,#fff4f9_100%)] p-4">
               <p className="text-[12px] font-black tracking-[0.14em] text-[#7a42e8]">직접 만든 사이트 · 이 도구로 실제 측정</p>
               <p className="mt-1.5 text-[15px] font-black leading-6 text-[#121a2e]">
-                같은 방식으로 만든 비자이토 사이트들
-                <span className="ml-1 text-[12px] font-bold text-[#8290a8]">(2026-12-10 확인)</span>
+                대표님이 운영하는 사이트 {seoProofSites.length}곳
+                <span className="ml-1 text-[12px] font-bold text-[#8290a8]">({SEO_PROOF_MEASURED_AT} 확인)</span>
               </p>
-              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {proofSites.map((site) => (
-                  <a
-                    className="flex items-center gap-2 rounded-xl border border-white bg-white/90 p-2.5 shadow-[0_6px_16px_rgba(15,27,62,0.05)] transition hover:-translate-y-0.5"
-                    href={site.href}
-                    key={site.name}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img alt="" className="size-8 shrink-0 object-contain" height={32} loading="lazy" src={site.icon} width={32} />
-                    <span className="min-w-0">
-                      <span className="block truncate text-[12.5px] font-black text-[#18243a]">{site.name}</span>
-                      <span
-                        className={`mt-0.5 inline-flex items-center whitespace-nowrap rounded-full px-1.5 py-0.5 text-[11px] font-black ${
-                          site.score >= 100
-                            ? "bg-[#ecfdf3] text-[#067647]"
-                            : site.score >= 90
-                              ? "bg-[#eff6ff] text-[#1d4ed8]"
-                              : "bg-[#fff8eb] text-[#b45309]"
-                        }`}
+              <p className="mt-1 text-[12.5px] leading-5 text-[#5b6779]">
+                사이트 이름을 누르면 그 사이트를 <strong className="font-black text-[#18243a]">지금 이 화면에서 바로 진단</strong>
+                합니다. 100점이 뜨는지 직접 보세요.
+              </p>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                {seoProofSites.map((site) => {
+                  const badgeTone =
+                    site.score === 100
+                      ? "bg-[#ecfdf3] text-[#067647]"
+                      : site.score !== null && site.score >= 90
+                        ? "bg-[#eff6ff] text-[#1d4ed8]"
+                        : site.score !== null
+                          ? "bg-[#fff8eb] text-[#b45309]"
+                          : "bg-[#f1f4fa] text-[#8290a8]";
+                  return (
+                    <div
+                      className="flex flex-col gap-1 rounded-xl border border-white bg-white/90 p-2.5 shadow-[0_6px_16px_rgba(15,27,62,0.05)]"
+                      key={site.id}
+                    >
+                      <button
+                        className="flex items-center gap-2 text-left"
+                        onClick={async () => {
+                          if (verifying) return;
+                          track("gallery_open", "proof", { site: site.id });
+                          setVerifying(true);
+                          setReturnResult(result);
+                          try {
+                            await auditAddress(site.href);
+                          } finally {
+                            setVerifying(false);
+                          }
+                        }}
+                        type="button"
                       >
-                        {site.score}점
-                      </span>
-                    </span>
-                  </a>
-                ))}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          alt=""
+                          className="size-8 shrink-0 rounded-md object-contain"
+                          height={32}
+                          loading="lazy"
+                          src={site.icon}
+                          width={32}
+                        />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-[12.5px] font-black text-[#18243a]">{site.name}</span>
+                          <span className={`mt-0.5 inline-flex items-center whitespace-nowrap rounded-full px-1.5 py-0.5 text-[11px] font-black ${badgeTone}`}>
+                            {site.score === null ? "점검 중" : `${site.score}점`}
+                          </span>
+                        </span>
+                      </button>
+                      <a
+                        className="self-start text-[11px] font-bold text-[#123a8c] underline underline-offset-2"
+                        href={site.href}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        사이트 열기 ↗
+                      </a>
+                    </div>
+                  );
+                })}
               </div>
               <p className="mt-2.5 text-[11.5px] leading-5 text-[#8290a8]">
-                비자이토 본 사이트는 100점입니다. 나머지도 같은 방식으로 만들었고, 남은 몇 점은 지금도 올리는 중입니다.
-                숫자는 지어내지 않고 이 도구로 잰 값 그대로 적었습니다.
+                숫자는 지어내지 않고 이 도구로 잰 값 그대로 적습니다. 지금 100점인 곳은 비자이토 본 사이트이고,
+                나머지는 100점 전수 점검을 진행 중이라 점검 중은 숫자를 붙이지 않았습니다. 100점이 되면 배지도 바로 바뀝니다.
               </p>
+            </div>
+
+            {/*
+             * 2026-12-10 대표님 지시 — “말이 아니라 우리 사이트 100점 성적표를 직접 재어 보시라”.
+             * 같은 진단 엔진을 그 자리에서 비자이토 사이트에 돌려, 100점이 눈앞에서 뜨게 한다.
+             */}
+            <div className="mt-4 rounded-2xl border-2 border-[#315dff] bg-[#f4f7ff] p-4">
+              <p className="text-[12px] font-black tracking-[0.12em] text-[#315dff]">직접 검증</p>
+              <p className="mt-1.5 break-keep text-[16.5px] font-black leading-6 text-[#121a2e]">
+                이 진단을 만든 회사(BIZAITO)의 실제 점수, 지금 직접 확인해 보세요
+              </p>
+              <p className="mt-1 break-keep text-[13.5px] leading-6 text-[#4b5563]">
+                말로 믿으시라는 게 아닙니다. 아래 버튼을 누르면 이 화면의 진단 엔진이 비자이토 사이트를 그 자리에서 다시
+                잽니다. 100점이 뜨는지 눈으로 보세요.
+              </p>
+              <button
+                className="mt-3 flex min-h-[54px] w-full items-center justify-center gap-1.5 rounded-xl bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_55%,#db2777_100%)] px-4 py-3 text-[15px] font-black text-white shadow-[0_10px_24px_rgba(49,93,255,0.26)] hover:brightness-105 disabled:opacity-60"
+                disabled={verifying}
+                onClick={async () => {
+                  if (verifying) return;
+                  track("verify_click", "proof");
+                  setVerifying(true);
+                  setReturnResult(result);
+                  try {
+                    await auditAddress("https://www.bizaito.com");
+                  } finally {
+                    setVerifying(false);
+                  }
+                }}
+                type="button"
+              >
+                지금 바로 www.bizaito.com 점수 재보기
+                <span aria-hidden="true">→</span>
+              </button>
+              <button
+                className="mt-2 flex min-h-[46px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#d5dce7] bg-white px-4 py-2.5 text-[13px] font-black text-[#123a8c] hover:bg-[#f7f9ff]"
+                onClick={async () => {
+                  const ok = await copyPlainText("https://www.bizaito.com");
+                  if (!ok) return;
+                  setCopied("verify-site");
+                  window.setTimeout(() => setCopied(""), 1600);
+                }}
+                type="button"
+              >
+                {copied === "verify-site" ? "복사됨" : "https://www.bizaito.com 복사"}
+              </button>
             </div>
 
             <p className="mt-4 rounded-2xl border border-[#dbe4f7] bg-[#f4f7ff] px-4 py-3 text-[13.5px] font-semibold leading-6 text-[#3f4a5a]">
@@ -954,27 +1318,189 @@ export function SeoAuditApp() {
               </p>
             </div>
           </section>
+
+          {/* 가치 사다리 연결 — 홈페이지 수리 → 유입 자동화 → 매출 */}
+          <section className="scroll-mt-24 rounded-[28px] border border-[#ffd9e6] bg-[linear-gradient(160deg,#fff7fb_0%,#f7f4ff_55%,#f4f9ff_100%)] p-4 shadow-[0_18px_48px_rgba(219,39,119,0.08)] sm:p-6">
+            <p className="text-[12px] font-black tracking-[0.16em] text-[#db2777]">다음 단계 · 가치 사다리</p>
+            <h2 className="mt-2 text-[21px] font-black leading-[1.3] tracking-tight break-keep text-[#121a2e] sm:text-[25px]">
+              홈페이지만 100점으로 고쳐 놓으면,
+              <br className="sm:hidden" /> 이 홈페이지에 누가 알아서 찾아오겠습니까?
+            </h2>
+            <p className="mt-2 text-[14px] leading-7 text-[#4b5563]">
+              100점은 <strong className="font-black text-[#18243a]">문이 열린 상태</strong>일 뿐입니다. 문이 열려도 매일
+              새 글이 쌓이지 않으면 검색은 금방 잊습니다. 그래서 다음 칸을 준비했습니다.
+            </p>
+
+            <div className="mt-4 grid gap-2">
+              <div className="rounded-2xl border border-[#e6ebf5] bg-white p-4">
+                <p className="text-[11.5px] font-black tracking-[0.1em] text-[#123a8c]">1단계 · 지금 신청하시는 것</p>
+                <p className="mt-1 text-[15.5px] font-black leading-6 text-[#121a2e]">검색 100점 홈페이지 정비</p>
+                <p className="mt-1 text-[13px] leading-6 text-[#5b6779]">
+                  검색엔진과 AI가 읽고, 손님이 찾아올 수 있는 상태까지. 3일 안에 끝냅니다.
+                </p>
+              </div>
+
+              <p aria-hidden="true" className="text-center text-[18px] font-black text-[#db2777]">
+                ↓
+              </p>
+
+              <a
+                className="block rounded-2xl border-2 border-[#db2777] bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_rgba(219,39,119,0.14)]"
+                href={VALUE_LADDER_NEXT.url}
+                onClick={() => track("ladder_click", "ladder")}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <p className="text-[11.5px] font-black tracking-[0.1em] text-[#db2777]">2단계 · 무인 유입 시스템</p>
+                <p className="mt-1 break-keep text-[16px] font-black leading-6 text-[#121a2e]">
+                  검색 100점 홈페이지로 매일 자동으로 손님을 데려오는 무인 시스템 — {VALUE_LADDER_NEXT.label}
+                  <span className="ml-1 rounded-full bg-[#fff0f6] px-2 py-0.5 text-[11px] font-black text-[#db2777]">
+                    24시간 자동 영업
+                  </span>
+                </p>
+                <p className="mt-1 text-[13px] leading-6 text-[#5b6779]">
+                  매일 업종·지역에 맞는 글을 자동으로 발행해, 검색엔진과 AI가 계속 찾아오게 만듭니다. 사장님이 쓸 글은 없습니다.
+                </p>
+                <p className="mt-2 text-[13.5px] font-black text-[#db2777]">{VALUE_LADDER_NEXT.label} 보러 가기 ↗</p>
+                <p className="mt-0.5 break-all text-[11.5px] font-bold text-[#8290a8]">{VALUE_LADDER_NEXT.url}</p>
+              </a>
+              <p className="text-center text-[11.5px] leading-5 text-[#8290a8]">
+                아직 페이지가 열리지 않으면{" "}
+                <a
+                  className="font-black text-[#b45309] underline underline-offset-2"
+                  href="https://pf.kakao.com/_TxhpeX"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  카카오톡 채널
+                </a>
+                에 ‘오토액션’이라고 남겨 주세요. 순서대로 안내드립니다.
+              </p>
+            </div>
+
+            <p className="mt-2.5 text-[12px] leading-5 text-[#8290a8]">
+              SEO 정비만 원하시면 정비만 신청하셔도 됩니다. 두 단계는 따로 신청할 수 있고, 함께 하면 같은 주소·같은 방식으로 이어집니다.
+            </p>
+          </section>
+            </>
+          ) : null}
         </div>
       ) : null}
 
-      {/* ── 5단계 — 플랜 · 금액 · 신청 (금액이 나오는 유일한 곳) ─────────── */}
-      {done ? (
+      {perfect && result ? (
+        <div className="mt-6 grid scroll-mt-24 gap-4" ref={resultRef}>
+          <div className="sticky top-0 z-30 flex items-center justify-between gap-2 rounded-2xl border border-[#dbe4f7] bg-white/95 px-3 py-2 shadow-[0_8px_22px_rgba(15,27,62,0.10)] backdrop-blur">
+            <p className="min-w-0 truncate text-[12.5px] font-black text-[#123a8c]">진단 100점 · {result.host}</p>
+            <ShareQrTrigger
+              className="shrink-0 rounded-full border border-[#dbe4f7] bg-white px-3.5 py-1.5 text-[12px] font-black text-[#123a8c] hover:bg-[#f4f7ff]"
+              label="공유"
+            />
+          </div>
+          <section className="overflow-hidden rounded-[28px] border border-[#bbe9cd] bg-[linear-gradient(160deg,#f2fdf6_0%,#f7fbff_60%,#f4f7ff_100%)] px-4 py-9 text-center shadow-[0_24px_60px_rgba(6,118,71,0.10)] sm:px-7 sm:py-11">
+            <p className="text-[12px] font-black tracking-[0.16em] text-[#067647]">진단 결과</p>
+            <div className="mt-5 grid place-items-center">
+              <ScoreRing score={result.score} variant="hero" />
+            </div>
+            <p className="mt-4 text-[26px] font-black leading-tight tracking-tight text-[#121a2e] sm:text-[30px]">
+              100점 만점에 <span className="text-[#067647]">100점</span>
+            </p>
+            <h2 className="mx-auto mt-3 max-w-[30rem] text-[21px] font-black leading-8 break-keep text-[#0b3b28] sm:text-[25px]">
+              완벽합니다! 현재 홈페이지에 문제가 없습니다.
+            </h2>
+            <p className="mx-auto mt-3 max-w-[32rem] text-[14.5px] leading-7 break-keep text-[#3f6b57]">
+              한글 표시·검색 노출·휴대폰 화면·공유·보안까지 확인한 항목이 모두 정상입니다.{" "}
+              지금 상태를 그대로 유지하시면, 손님과 AI가 계속 찾아올 수 있는 사이트입니다.
+            </p>
+            <div className="mt-5 flex flex-wrap justify-center gap-2">
+              <span className="rounded-full border border-[#bbe9cd] bg-white px-3.5 py-1.5 text-[12.5px] font-black text-[#067647]">
+                ✓ 실측 {result.durationMs < 1000 ? "1초 이내" : `${(result.durationMs / 1000).toFixed(1)}초`}
+              </span>
+              <span className="rounded-full border border-[#e3e8f2] bg-white px-3.5 py-1.5 text-[12.5px] font-bold text-[#5b6779]">
+                {result.host}
+              </span>
+            </div>
+            <div className="mt-6 flex flex-col items-center gap-2.5">
+              {returnResult ? (
+                <button
+                  className="inline-flex min-h-[52px] w-full max-w-[320px] items-center justify-center gap-1.5 rounded-full bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_55%,#db2777_100%)] px-5 py-3 text-[15px] font-black text-white shadow-[0_10px_24px_rgba(49,93,255,0.28)] hover:brightness-105"
+                  onClick={() => {
+                    setResult(returnResult);
+                    setReturnResult(null);
+                    setPhase("done");
+                    window.setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+                  }}
+                  type="button"
+                >
+                  아까 진단한 내 사이트 결과로 돌아가기
+                  <span aria-hidden="true">↑</span>
+                </button>
+              ) : null}
+              <button
+                className="inline-flex min-h-[52px] w-full max-w-[320px] items-center justify-center gap-1.5 rounded-full border border-[#bbe9cd] bg-white px-5 py-3 text-[15px] font-black text-[#067647] hover:bg-[#f2fdf6]"
+                onClick={() => {
+                  setResult(null);
+                  setPhase("idle");
+                  setUrl("");
+                  document.getElementById("audit-start")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+                type="button"
+              >
+                다른 홈페이지도 진단해 보기
+                <span aria-hidden="true">↑</span>
+              </button>
+              <p className="text-[12px] leading-5 text-[#6b8a7c]">진단은 계속 무료입니다. 가입도 로그인도 필요 없습니다.</p>
+            </div>
+          </section>
+        </div>
+      ) : null}
+
+      {/* ── 5단계 — 플랜 · 금액 · 신청 (금액이 나오는 유일한 곳, 100점이면 그리지 않는다) ── */}
+      {done && !perfect ? (
         <div className="mt-10 scroll-mt-24" id="price">
           <section className="rounded-[28px] border border-[#dbe4f7] bg-white p-4 shadow-[0_18px_48px_rgba(15,27,62,0.08)] sm:p-6">
             <p className={stepTag}>5단계 · 플랜과 금액</p>
-            <h2 className="mt-2 text-[22px] font-black leading-[1.28] tracking-tight text-[#121a2e] sm:text-[28px]">
-              사장님 사이트에는
-              <br className="sm:hidden" /> 이 플랜이 맞습니다
+            <h2 className="mt-2 text-[22px] font-black leading-[1.28] tracking-tight break-keep text-[#121a2e] sm:text-[28px]">
+              사이트 규모로 계산한
+              <br className="sm:hidden" /> 금액입니다
             </h2>
-            <p className="mt-2 text-[14.5px] leading-7 text-[#4b5563]">
-              진단에서 나온 {failing.length}가지를 기준으로 골랐습니다. 필요한 만큼만 하셔도 됩니다.
-            </p>
 
-            <div className="mt-4 rounded-2xl border-2 border-[#315dff] bg-[#f4f7ff] p-4">
+            {/* 견적 근거 — 전화 없이도 납득되게: 페이지 수 · 고칠 항목 수 · 작업 범위 */}
+            <div className="mt-3 grid gap-2 rounded-2xl border border-[#dbe4f7] bg-[#f8faff] p-4">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[13px] font-bold text-[#5b6779]">추정 페이지 수</p>
+                <p className="text-[14.5px] font-black text-[#18243a]">
+                  {result.scale.pages === null ? "확인 중" : `약 ${result.scale.pages}페이지`}
+                  <span className="ml-1.5 rounded-full bg-white px-2 py-0.5 text-[11.5px] font-black text-[#123a8c]">
+                    {result.scale.label}
+                  </span>
+                </p>
+              </div>
+              <div className="flex items-center justify-between gap-2 border-t border-[#e6ebf5] pt-2">
+                <p className="text-[13px] font-bold text-[#5b6779]">고칠 항목</p>
+                <p className="text-[14.5px] font-black text-[#18243a]">{failing.length}건</p>
+              </div>
+              <div className="border-t border-[#e6ebf5] pt-2">
+                <p className="text-[13px] font-bold text-[#5b6779]">작업 범위</p>
+                <p className="mt-0.5 break-keep text-[13.5px] font-semibold leading-6 text-[#3f4a5a]">
+                  전 페이지 메타·미리보기·사이트맵·속도까지 100점 기준으로 일괄 반영 · 3일 완료
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-3 rounded-2xl border-2 border-[#315dff] bg-[#f4f7ff] p-4">
               <p className="inline-flex rounded-full bg-[#315dff] px-2.5 py-1 text-[11.5px] font-black text-white">추천</p>
-              <p className="mt-2 text-[17px] font-black leading-6 text-[#121a2e]">{recommended.title}</p>
-              <p className="mt-1 text-[13.5px] leading-6 text-[#4b5563]">{recommended.reason}</p>
-              <p className="mt-2 text-[15px] font-black text-[#123a8c]">{recommended.price}</p>
+              <p className="mt-2 text-[17px] font-black leading-6 text-[#121a2e]">{pagePlan.title}</p>
+              <p className="mt-1 text-[13.5px] leading-6 text-[#4b5563]">
+                {result.scale.grade === "large"
+                  ? "31페이지가 넘는 사이트는 한 번에 정리해야 범위가 줄어듭니다. 카카오톡 채널이나 신청서로 규모를 보내 주시면 그에 맞춰 견적을 드립니다."
+                  : "진단으로 확인된 페이지 수와 고칠 항목을 기준으로 계산했습니다. 필요한 만큼만 하셔도 됩니다."}
+              </p>
+              <p className="mt-2 text-[22px] font-black text-[#123a8c]">
+                {pagePlan.price ?? "카톡·이메일 자동 견적 신청"}
+              </p>
+              {pagePlan.price ? (
+                <p className="mt-0.5 text-[11.5px] font-bold text-[#8290a8]">{pagePlan.note}</p>
+              ) : null}
             </div>
 
             <div className="mt-3 grid gap-2.5">
@@ -1016,25 +1542,19 @@ export function SeoAuditApp() {
             </p>
 
             <div className="mt-4 rounded-2xl border border-[#e6ebf5] bg-[#f8faff] p-4">
-              <p className="text-[15px] font-black text-[#18243a]">규모가 큰 구축·여러 곳은 별도 상담</p>
+              <p className="text-[15px] font-black text-[#18243a]">31페이지 이상·여러 사이트는 자동 견적 신청</p>
               <p className="mt-1 text-[13px] leading-6 text-[#5b6779]">
-                20개 사이트 풀패키지({salesman365Won(5_500_000)})나 쇼핑몰·예약 시스템처럼 손이 많이 가는 일은
-                전화·카카오톡으로 범위를 먼저 정합니다. 통화 5분이면 견적이 나옵니다.
+                페이지가 많거나 쇼핑몰·예약 시스템처럼 손이 많이 가는 일은 가격을 지어내지 않습니다. 아래 신청서에 규모를
+                적어 보내 주시면, 확인한 뒤 견적을 카카오톡·이메일로 보내 드립니다(전화 없이).
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <a
-                  className="inline-flex min-h-[52px] items-center justify-center gap-1.5 rounded-xl bg-[#123a8c] px-4 py-3 text-[14.5px] font-black text-white"
-                  href={`tel:${salesman365Payment.phone.replace(/[^0-9+]/g, "")}`}
-                >
-                  전화 상담 {salesman365Payment.phone}
-                </a>
                 <a
                   className="inline-flex min-h-[52px] items-center justify-center gap-1.5 rounded-xl bg-[#FEE500] px-4 py-3 text-[14.5px] font-black text-[#3c1e1e]"
                   href="https://pf.kakao.com/_TxhpeX"
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  카카오톡 채널 상담
+                  카카오톡 채널로 견적 신청
                 </a>
               </div>
             </div>
@@ -1063,7 +1583,11 @@ export function SeoAuditApp() {
             <ol className="mt-3 grid gap-2">
               {[
                 { no: "1", title: "신청서 작성", body: "성함·연락처·이메일만 있으면 됩니다. 1분이면 끝납니다." },
-                { no: "2", title: "무통장 입금", body: "아래 계좌로 입금하고 입금 문자를 보내 주세요. 확인 즉시 시작합니다." },
+                {
+                  no: "2",
+                  title: "입금 안내 확인",
+                  body: "접수가 끝나면 이 화면에서만 계좌와 금액을 보여 드립니다. 입금 문자까지 주시면 확인 즉시 시작합니다.",
+                },
                 { no: "3", title: "3일 작업", body: "정성 검수까지 포함해 3일 안에 끝냅니다. 진행 상황은 수시로 알려 드립니다." },
               ].map((step) => (
                 <li className="flex items-start gap-2.5 rounded-xl bg-[#f8faff] px-3.5 py-3" key={step.no}>
@@ -1079,7 +1603,11 @@ export function SeoAuditApp() {
             </ol>
 
             <div className="mt-3 rounded-2xl border border-[#ffe0c2] bg-[#fff8f1] p-4">
-              <p className="text-[12px] font-black tracking-[0.08em] text-[#b64b00]">무통장 입금 계좌</p>
+              <p className="text-[12px] font-black tracking-[0.08em] text-[#b64b00]">
+                {submitted ? "입금 안내 (신청 접수 완료)" : "입금 안내"}
+              </p>
+              {submitted ? (
+                <>
               <div className="mt-2 grid gap-2">
                 {[
                   { label: "입금 계좌", value: `${salesman365Payment.bank} ${salesman365Payment.accountNumber}` },
@@ -1117,6 +1645,13 @@ export function SeoAuditApp() {
               >
                 입금 후 문자 보내기 {salesman365Payment.phone}
               </a>
+                </>
+              ) : (
+                <p className="mt-2 break-keep rounded-xl border border-[#f2ddc7] bg-white px-3.5 py-3 text-[13.5px] font-semibold leading-6 text-[#6b4d2a]">
+                  신청서를 접수하시면 <strong className="font-black text-[#18243a]">이 자리에서만</strong> 입금 계좌와 금액을
+                  안내해 드립니다. 공개 화면에는 계좌를 적지 않습니다.
+                </p>
+              )}
               <p className="mt-2 text-[11.5px] leading-5 text-[#8a7a63]">
                 입금은 구축비만 먼저 받습니다. 매일 글 발행(월 {salesman365Won(salesman365BlogPlans[0]?.priceKrw ?? 33_000)}부터)은
                 구축이 끝난 다음 달부터 시작합니다. 상담으로 범위가 바뀌면 금액도 그에 맞춰 다시 안내드립니다.
@@ -1189,6 +1724,11 @@ export function SeoAuditApp() {
                     <input
                       autoComplete="name"
                       className="min-h-[56px] rounded-xl border border-[#d5dce7] bg-white px-4 py-3 text-[16.5px] font-semibold text-[#18243a] outline-none focus:border-[#315dff] focus:ring-2 focus:ring-[#315dff]/20"
+                      onFocus={() => {
+                        if (applyTracked.current) return;
+                        applyTracked.current = true;
+                        track("apply_start", "apply");
+                      }}
                       onChange={(event) => setName(event.target.value)}
                       placeholder="홍길동"
                       value={name}

@@ -361,7 +361,7 @@ export default function SeoAuditPage() {
       />
 
       {/* ── 히어로 + 진단 ─────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f4f7ff_0%,#ffffff_62%,#ffffff_100%)]">
+      <section className="relative overflow-x-clip bg-[linear-gradient(180deg,#f4f7ff_0%,#ffffff_62%,#ffffff_100%)]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-24 -top-24 size-[320px] rounded-full bg-[radial-gradient(circle,rgba(49,93,255,0.18)_0%,rgba(255,255,255,0)_70%)]"
@@ -387,23 +387,17 @@ export default function SeoAuditPage() {
               BIZAITO · 무료 홈페이지 진단
             </p>
 
-            <h1 className="mt-4 text-[2rem] font-black leading-[1.18] tracking-tight text-[#121a2e] sm:text-[2.7rem] lg:text-[3.1rem]">
-              홈페이지 만들어 놓고,
+            <h1 className="mt-4 text-[2.05rem] font-black leading-[1.16] tracking-tight text-balance break-keep text-[#121a2e] sm:text-[2.7rem] lg:text-[3.1rem]">
+              당신의 홈페이지는
               <br />
               <span className="bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_45%,#db2777_100%)] bg-clip-text text-transparent">
-                지금 손님 옵니까?
+                몇 점입니까?
               </span>
             </h1>
 
-            <p className="mx-auto mt-4 max-w-[40rem] text-[16.5px] font-bold leading-8 text-[#3f4a5a] sm:text-[18px]">
-              네이버도, 구글도, ChatGPT도 사장님 사이트를 모르고 있을 수 있습니다.
-              <br className="hidden sm:block" />
-              돈은 냈는데 검색에도 AI에도 없고, 카톡으로 보내면 설명 한 줄 없는 링크만 뜹니다.
-            </p>
-            <p className="mx-auto mt-2 max-w-[40rem] text-[15px] leading-7 text-[#5b6779]">
-              광고비를 더 쓰기 전에, 주소만 넣고 5초만 확인해 보세요.
-              <strong className="font-black text-[#18243a]"> 100점 만점 점수와 어디서 새는지</strong>를 그대로 보여 드립니다.
-              가입도, 로그인도, 결제도 없습니다.
+            <p className="mx-auto mt-3 max-w-[36rem] text-[15.5px] font-bold leading-7 break-keep text-[#4b5563] sm:text-[17px]">
+              네이버·구글·ChatGPT가 이 사이트를 읽지 못하면, 손님은 오지 않습니다.{" "}
+              주소만 넣으면 10초 안에 점수와 새는 곳을 그대로 보여 드립니다.
             </p>
           </div>
 
@@ -446,7 +440,7 @@ export default function SeoAuditPage() {
       <section className="border-y border-[#eef1f7] bg-[linear-gradient(160deg,#f7f4ff_0%,#f4f8ff_55%,#fff6fb_100%)] py-12 sm:py-16">
         <Container>
           <p className="text-[12px] font-black tracking-[0.16em] text-[#7a42e8]">WHO IS BEHIND THIS</p>
-          <h2 className="mt-2 text-[1.6rem] font-black leading-tight tracking-tight text-[#121a2e] sm:text-[2.1rem]">
+          <h2 className="mt-2 text-[1.5rem] font-black leading-tight tracking-tight break-keep text-[#121a2e] sm:text-[2.1rem]">
             광고 대행사가 아닙니다.
             <br className="sm:hidden" /> 저도 사장님처럼 장사하는 사람입니다
           </h2>
