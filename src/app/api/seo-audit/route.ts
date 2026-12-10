@@ -60,6 +60,8 @@ export async function POST(request: Request) {
     );
   } catch (error) {
     if (error instanceof SeoAuditError) {
+      // 사장님께는 상태 코드를 보여 주지 않는다. 실제 값은 운영 로그에만 남긴다(주소는 남기지 않는다).
+      if (error.detail) console.warn("[seo-audit] failed", error.code, error.detail);
       const status =
         error.code === "invalid_url" || error.code === "blocked_url" || error.code === "not_html"
           ? 400

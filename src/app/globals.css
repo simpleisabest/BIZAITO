@@ -557,6 +557,16 @@ body {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 14%, transparent), 0 12px 28px color-mix(in srgb, var(--color-primary) 10%, transparent);
 }
 
+/* 2026-12-10: /seo-audit 진단 주소 입력칸.
+   공통 input 규칙이 유틸리티 클래스보다 우선해 min-h·padding이 먹지 않았고,
+   그 탓에 우측 마이크 버튼이 칸 밖으로 삐져나왔다. 이 입력칸만 높이와 오른쪽 여백을 확보한다. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]).seo-audit-url {
+  min-height: 3.5rem; /* 56px */
+  padding-block: 0.625rem;
+  padding-inline: 1rem 4rem;
+  font-size: 1.0625rem; /* 17px */
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animated-search-placeholder {
     transform: none;

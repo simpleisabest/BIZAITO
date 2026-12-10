@@ -15,8 +15,14 @@ import { buildShareText } from "@/lib/i18n/share-copy";
 export function resolveShareTarget(): { url: string; qrSrc: string; path: string } {
   const origin = typeof window === "undefined" ? "https://www.bizaito.com" : window.location.origin;
   const pathname = typeof window === "undefined" ? "/" : window.location.pathname;
+  // 2026-12-10 대표님 확정: seo.bizaito.com 은 무료 진단 도구의 독립 주소다.
+  // 그 주소에서는 화면이 몇 층에 있든 항상 https://seo.bizaito.com (루트)을 공유한다.
+  const host = typeof window === "undefined" ? "" : window.location.hostname.toLowerCase();
+  if (host === "seo.bizaito.com") {
+    return { path: "/", url: "https://seo.bizaito.com", qrSrc: "/brand/share/qr-seo-bizaito.png" };
+  }
   const isSalesman = pathname === "/salesman365" || pathname.startsWith("/salesman365/");
-  // 2026-12-10: 무료 진단(/seo-audit)은 그 도구 자체를 공유해야 의미가 있다.
+  // 무료 진단(/seo-audit)은 그 도구 자체를 공유해야 의미가 있다.
   const isSeoAudit = pathname === "/seo-audit" || pathname.startsWith("/seo-audit/");
   if (isSeoAudit) {
     return { path: "/seo-audit", url: `${origin}/seo-audit`, qrSrc: "/brand/share/qr-seo-audit.png" };

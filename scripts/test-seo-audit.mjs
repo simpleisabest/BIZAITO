@@ -3,11 +3,13 @@ import test from "node:test";
 
 import {
   SeoAuditError,
+  httpFailureMessage,
   isBlockedHostname,
   normalizeAuditUrl,
   parseHtmlSignals,
   scoreAudit,
 } from "../src/lib/seo/audit.ts";
+import { looksLikeAddress, spokenAddress } from "../src/lib/seo/voice.ts";
 
 /* ── 주소 검사(SSRF 방어) ───────────────────────────────────────────── */
 
@@ -214,4 +216,45 @@ test("robots.txt 자리에 HTML 오류 페이지가 오면 실패로 본다", ()
   });
   assert.equal(result.items.find((item) => item.id === "robots")?.status, "fail");
   assert.equal(result.items.find((item) => item.id === "sitemap")?.status, "warn");
+});
+
+/* ── 음성으로 말한 주소(마이크) ─────────────────────────────────────── */
+
+test("음성으로 말한 주소를 도메인 주소로 바꾼다", () => {
+  const cases = [
+    ["www 점 네오라 점 씨오 점 케이알", "www.네오라.co.kr"],
+    ["더블유더블유더블유 비자이토 닷컴", "www.비자이토.com"],
+    ["네이버 다컴", "네이버.com"],
+    ["홈페이지는 example 점 com 입니다", "example.com"],
+    ["www.bizaito.com", "www.bizaito.com"],
+    ["시오케이알", "co.kr"],
+    ["우리회사 점 케이알", "우리회사.kr"],
+    ["shop 닷넷", "shop.net"],
+    ["https://www점비자이토점컴", "https://www.비자이토.com"],
+    ["", ""],
+  ];
+  for (const [spoken, expected] of cases) {
+    assert.equal(spokenAddress(spoken), expected, spoken);
+  }
+});
+
+test("음성 결과가 주소 모양인지 구분한다", () => {
+  assert.equal(looksLikeAddress("www.bizaito.com"), true);
+  assert.equal(looksLikeAddress("www.네오라.co.kr"), true);
+  assert.equal(looksLikeAddress("비자이토닷컴"), false);
+  assert.equal(looksLikeAddress("그냥 말한 문장"), false);
+});
+
+/* ── 오류 안내(상태 코드를 그대로 보여 주지 않는다) ─────────────── */
+
+test("HTTP 상태 코드를 사장님이 읽을 수 있는 말로 바꾼다", () => {
+  for (const status of [400, 404, 410, 429, 500, 502, 521, 522, 530]) {
+    const message = httpFailureMessage(status);
+    assert.ok(message.length > 10, String(status));
+    assert.ok(!/\b\d{3}\b/.test(message), `${status}: ${message}`);
+    assert.ok(!/HTTP|응답을 돌려줬|status/i.test(message), `${status}: ${message}`);
+  }
+  assert.match(httpFailureMessage(530), /찾을 수 없거나/);
+  assert.match(httpFailureMessage(403), /막고 있습니다/);
+  assert.match(httpFailureMessage(404), /홈페이지가 없습니다/);
 });

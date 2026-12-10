@@ -393,6 +393,10 @@ export function NeoraSignupCta() {
           <label className="block">
             <span className={label}>희망 아이디 (내 쇼핑몰 주소)</span>
             <div className="mt-2 flex items-center gap-2">
+              {/* 2026-12-10 대표님 지시: 주소는 왼쪽(먼저), 아이디 입력칸은 오른쪽(뒤) — 읽는 순서대로. */}
+              <span className="shrink-0 rounded-2xl bg-[#F6F3FF] px-3 py-3.5 text-[13.5px] font-bold tracking-tight text-[#4B2FD6] sm:text-[15px]">
+                neora.bizaito.com/p/
+              </span>
               <input
                 value={form.id}
                 onChange={(event) => update("id", event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))}
@@ -400,7 +404,6 @@ export function NeoraSignupCta() {
                 autoComplete="off"
                 className="min-h-[56px] min-w-0 flex-1 rounded-2xl border-2 border-[#E4DFF7] bg-white px-4 text-[17px] outline-none focus:border-[#6D4AFF] focus:ring-4 focus:ring-[#6D4AFF]/20"
               />
-              <span className="shrink-0 rounded-2xl bg-[#F6F3FF] px-3 py-3.5 text-[15px] font-bold text-[#4B2FD6]">neora.bizaito.com/p/</span>
             </div>
             <span className="mt-1.5 block text-[15px] text-[#8a979b]">
               {form.id ? `neora.bizaito.com/p/${form.id} 으로 열립니다.` : "영문 소문자·숫자 3자 이상"}
