@@ -68,6 +68,17 @@ export async function proxy(request: NextRequest) {
     return applyCommonHeaders(request, NextResponse.rewrite(rewritten, { request: { headers: requestHeaders } }));
   }
 
+  /**
+   * 2026-12-10 대표님 지시 — `seo.bizaito.com/favicon.ico` 도 전용 3D 돋보기 아이콘이어야 한다.
+   * 앱 루트의 `src/app/favicon.ico`(BIZAITO 기본 로고)가 모든 호스트에 먼저 잡혀서,
+   * 이 호스트에서만 전용 아이콘으로 바꿔 준다(다른 사이트 파비콘은 그대로).
+   */
+  if (host === "seo.bizaito.com" && request.nextUrl.pathname === "/favicon.ico") {
+    const rewritten = request.nextUrl.clone();
+    rewritten.pathname = "/seo-audit/icon-32.png";
+    return applyCommonHeaders(request, NextResponse.rewrite(rewritten, { request: { headers: requestHeaders } }));
+  }
+
   if (
     request.nextUrl.pathname === "/admin-preview" ||
     request.nextUrl.pathname.startsWith("/admin-preview/") ||
@@ -82,5 +93,8 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+  matcher: [
+    "/favicon.ico",
+    "/((?!_next/static|_next/image|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+  ],
 };
