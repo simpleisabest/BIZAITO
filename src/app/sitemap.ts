@@ -22,9 +22,10 @@ const publicPaths = [
   "/sponsor/first-ad-reward",
   "/physical-ai",
   "/ai-sales",
+  "/salesman365",
 ] as const;
 
-const highPriorityPaths: ReadonlySet<string> = new Set(["/", "/store", "/seller", "/cloudtem/trial", "/studio/ebook"]);
+const highPriorityPaths: ReadonlySet<string> = new Set(["/", "/store", "/seller", "/cloudtem/trial", "/studio/ebook", "/salesman365"]);
 
 /** 셀러가 등록한 상품의 상세·신상품 글도 사이트맵에 자동으로 들어간다. */
 async function sellerSitemapEntries(siteUrl: string): Promise<MetadataRoute.Sitemap> {

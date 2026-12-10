@@ -188,6 +188,29 @@ export default async function StorePage({ searchParams }: StorePageProps) {
               </li>
             ))}
           </ul>
+
+          {/* 2026-12-10 대표님 지시 — 스토어 첫 자리는 온라인 세일즈맨 365(주력). */}
+          <div className="mt-4 overflow-hidden rounded-[22px] bg-[linear-gradient(120deg,#0c1530_0%,#1b2a6b_50%,#4c1d95_100%)] p-5 text-white sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="min-w-0">
+                <p className="text-[11px] font-black tracking-[0.18em] text-[#9ec1ff]">FLAGSHIP · BIZAITO</p>
+                <p className="mt-1.5 text-[1.15rem] font-black leading-6 sm:text-[1.3rem]">
+                  온라인 세일즈맨 365 — Gmail 하나로 30개 언어 자동 영업
+                </p>
+                <p className="mt-1.5 max-w-[42rem] text-[12.5px] leading-6 text-white/75">
+                  아무것도 안 하셔도 됩니다. 구축 550,000원부터, 하루 1~10편 자동 발행·20종 라인업까지
+                  한 번에 세팅합니다.
+                </p>
+              </div>
+              <Link
+                className="interactive-button inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-white px-5 py-3 text-[14px] font-black text-[#123a8c] hover:bg-[#eef3ff]"
+                href="/salesman365"
+              >
+                30초 견적 계산하기
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
         </Container>
       </section>
 

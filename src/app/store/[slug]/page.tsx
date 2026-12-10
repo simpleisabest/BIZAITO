@@ -14,6 +14,7 @@ import { StoreBusinessInfo } from "@/components/store/store-business-info";
 import { Container } from "@/components/ui";
 import { affiliatePolicy } from "@/config/affiliate";
 import { company } from "@/config/company";
+import { findStoreDetail } from "@/config/store-detail";
 import {
   findStoreProduct,
   formatKrw,
@@ -91,6 +92,7 @@ export default async function StoreProductPage({ params }: PageProps) {
 
   const vat = vatBreakdown(product.priceKrw);
   const isEbook = product.kind === "ebook" || product.kind === "coaching";
+  const detail = findStoreDetail(product.slug);
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -127,6 +129,19 @@ export default async function StoreProductPage({ params }: PageProps) {
 
         <section className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,0.85fr)] lg:items-start">
           <div className="min-w-0">
+            {detail ? (
+              <div className="mb-4 overflow-hidden rounded-[20px] border border-[#e6eaf0] bg-white shadow-[0_12px_32px_rgba(15,23,42,0.08)]">
+                <Image
+                  alt={`${product.title} 안내 이미지`}
+                  className="h-auto w-full"
+                  height={900}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 640px"
+                  src={detail.thumbnail}
+                  width={1200}
+                />
+              </div>
+            ) : null}
             <span className="inline-flex rounded-full bg-[#fff2e8] px-3 py-1 text-[11px] font-black text-[#b64b00]">
               {product.badge}
             </span>
@@ -256,6 +271,87 @@ export default async function StoreProductPage({ params }: PageProps) {
             ) : null}
           </aside>
         </section>
+
+        {detail ? (
+          <section aria-labelledby="detail-story" className="mt-12 sm:mt-16">
+            <div className="overflow-hidden rounded-[24px] bg-[linear-gradient(135deg,#0d1b3e_0%,#1b2a6b_50%,#4c1d95_100%)] px-6 py-8 text-white sm:px-9 sm:py-10">
+              <p className="text-[11px] font-black tracking-[0.18em] text-[#9ec1ff]">WHY THIS PRODUCT</p>
+              <p className="mt-3 text-[1.35rem] font-black leading-[1.4] sm:text-[1.6rem]" id="detail-story">
+                “{detail.hook}”
+              </p>
+              <p className="mt-3 max-w-[44rem] text-[13.5px] leading-6 text-white/75">{detail.hookSub}</p>
+            </div>
+
+            <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+              <div className="rounded-[20px] border border-[#f0e2d6] bg-[#fffaf5] p-5">
+                <h2 className="text-[15px] font-black text-[#b45309]">이런 상황이라면</h2>
+                <ul className="mt-3 grid gap-2.5">
+                  {detail.problems.map((problem) => (
+                    <li className="flex gap-2 text-[13px] leading-6 text-[#4b5563]" key={problem}>
+                      <span aria-hidden="true" className="mt-0.5 shrink-0 text-[#b45309]">
+                        !
+                      </span>
+                      <span className="min-w-0">{problem}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rounded-[20px] border border-[#dbe4f7] bg-[#f7faff] p-5">
+                <h2 className="text-[15px] font-black text-[#123a8c]">이 상품이 하는 일</h2>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {detail.features.map((feature) => (
+                    <div className="min-w-0 rounded-xl border border-[#e3e8f2] bg-white p-3.5" key={feature.title}>
+                      <p className="text-[13px] font-black leading-5 text-[#18243a]">{feature.title}</p>
+                      <p className="mt-1 text-[12px] leading-5 text-[#5b6779]">{feature.body}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-4 overflow-hidden rounded-[24px] border border-[#d8efdc] bg-[#f5fbf6] p-5 sm:p-6">
+              <p className="text-[11px] font-black tracking-[0.16em] text-[#15803d]">HOW YOU EARN</p>
+              <h2 className="mt-2 text-[1.15rem] font-black leading-snug text-[#14532d]">
+                {detail.revenue.headline}
+              </h2>
+              <ol className="mt-4 grid gap-2.5 sm:grid-cols-3">
+                {detail.revenue.steps.map((step, index) => (
+                  <li className="rounded-2xl border border-[#d8efdc] bg-white p-4" key={step.title}>
+                    <span
+                      aria-hidden="true"
+                      className="grid size-7 place-items-center rounded-lg bg-[#15803d] text-[11.5px] font-black text-white"
+                    >
+                      {index + 1}
+                    </span>
+                    <p className="mt-2 text-[13px] font-black leading-5 text-[#18243a]">{step.title}</p>
+                    <p className="mt-1 text-[12px] leading-5 text-[#5b6779]">{step.body}</p>
+                  </li>
+                ))}
+              </ol>
+              {detail.revenue.math ? (
+                <dl className="mt-3 grid gap-1.5 rounded-xl bg-white/70 p-3.5 sm:grid-cols-2">
+                  {detail.revenue.math.map((row) => (
+                    <div className="flex flex-wrap items-baseline justify-between gap-1" key={row.label}>
+                      <dt className="text-[12px] text-[#4b5563]">{row.label}</dt>
+                      <dd className="text-[12.5px] font-black text-[#14532d]">{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : null}
+              <p className="mt-3 text-[11px] leading-5 text-[#6b7f70]">{detail.revenue.note}</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <StorePayLink
+                  className="interactive-button inline-flex min-h-11 items-center justify-center rounded-xl bg-[#FF6F0F] px-6 py-3 text-[14.5px] font-black text-white shadow-[0_6px_16px_rgba(255,111,15,0.28)] hover:brightness-95"
+                  slug={product.slug}
+                >
+                  {formatKrw(product.priceKrw)} 바로 결제하기
+                </StorePayLink>
+                <StoreAddToCartButton className="px-5 py-3 text-[13.5px]" slug={product.slug} />
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         <section aria-labelledby="toc-title" className="mt-12 sm:mt-16">
           <h2 className="text-xl font-black tracking-tight text-[#18243a]" id="toc-title">

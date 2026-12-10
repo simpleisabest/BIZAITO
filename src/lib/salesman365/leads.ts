@@ -1,0 +1,186 @@
+/**
+ * 온라인 세일즈맨 365 — 무료 가이드·상담 신청 DB 저장소.
+ *
+ * 왜 D1인가
+ * - 커맨드 센터·접속 통계가 쓰는 Cloudflare D1(`DB`) 바인딩을 그대로 쓴다. 추가 비용 0원.
+ * - 표는 처음 쓸 때 만든다(`CREATE TABLE IF NOT EXISTS`). db/salesman365-leads.sql로 수동 적용도 가능.
+ * - 저장에 실패하면 성공한 척하지 않는다. 라우트가 실패를 돌려주고, 화면은 이메일·문자로
+ *   보내는 길을 함께 안내한다(신청이 사라지는 것보다 낫다).
+ *
+ * 개인정보
+ * - 이름·이메일·연락처·관심 업종만 저장한다. IP·브라우저 지문은 남기지 않는다.
+ * - 광고성 정보 수신 동의는 선택이며, 동의한 경우에만 `marketing_consent = 1`로 남긴다.
+ */
+import { createDbClient, resolveD1 } from "@/lib/d1/d1";
+
+export type Salesman365LeadInput = {
+  name: string;
+  email: string;
+  phone?: string;
+  industry?: string;
+  buildPlan?: string;
+  blogPlan?: string;
+  shortsPlan?: string;
+  estimateBuildKrw?: number;
+  estimateMonthlyKrw?: number;
+  locale?: string;
+  memo?: string;
+  marketingConsent?: boolean;
+  referrer?: string;
+};
+
+export type Salesman365Lead = Salesman365LeadInput & {
+  id: string;
+  createdAt: string;
+};
+
+const CREATE_SQL = `CREATE TABLE IF NOT EXISTS salesman365_leads (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  phone TEXT,
+  industry TEXT,
+  build_plan TEXT,
+  blog_plan TEXT,
+  shorts_plan TEXT,
+  estimate_build_krw INTEGER,
+  estimate_monthly_krw INTEGER,
+  locale TEXT,
+  memo TEXT,
+  marketing_consent INTEGER NOT NULL DEFAULT 0,
+  referrer TEXT,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+)`;
+
+const CREATE_INDEX_SQL = [
+  "CREATE INDEX IF NOT EXISTS salesman365_leads_created_idx ON salesman365_leads (created_at)",
+  "CREATE INDEX IF NOT EXISTS salesman365_leads_email_idx ON salesman365_leads (email)",
+];
+
+let schemaReady: Promise<boolean> | null = null;
+
+async function client() {
+  const db = await resolveD1();
+  if (!schemaReady) {
+    schemaReady = (async () => {
+      await db.prepare(CREATE_SQL).run();
+      for (const statement of CREATE_INDEX_SQL) {
+        await db.prepare(statement).run().catch(() => undefined);
+      }
+      return true;
+    })().catch(() => false);
+  }
+  if (!(await schemaReady)) throw new Error("SALESMAN365_LEAD_SCHEMA");
+  return createDbClient(db);
+}
+
+export function normalizeEmail(value: unknown): string {
+  return typeof value === "string" ? value.trim().toLowerCase() : "";
+}
+
+export function isValidEmail(value: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(value);
+}
+
+function cleanText(value: unknown, max = 120): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim().replace(/\s+/g, " ");
+  if (!trimmed) return undefined;
+  return trimmed.slice(0, max);
+}
+
+function cleanAmount(value: unknown): number | undefined {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) return undefined;
+  return Math.min(Math.round(value), 1_000_000_000);
+}
+
+function newId(): string {
+  const bytes = new Uint8Array(12);
+  globalThis.crypto.getRandomValues(bytes);
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+export type SaveLeadResult =
+  | { ok: true; lead: Salesman365Lead }
+  | { ok: false; error: "invalid_name" | "invalid_email" | "storage_failed" };
+
+export async function saveSalesman365Lead(input: Salesman365LeadInput): Promise<SaveLeadResult> {
+  const name = cleanText(input.name, 60);
+  if (!name) return { ok: false, error: "invalid_name" };
+  const email = normalizeEmail(input.email);
+  if (!isValidEmail(email)) return { ok: false, error: "invalid_email" };
+
+  const lead: Salesman365Lead = {
+    id: newId(),
+    name,
+    email,
+    phone: cleanText(input.phone, 30),
+    industry: cleanText(input.industry, 40),
+    buildPlan: cleanText(input.buildPlan, 60),
+    blogPlan: cleanText(input.blogPlan, 60),
+    shortsPlan: cleanText(input.shortsPlan, 60),
+    estimateBuildKrw: cleanAmount(input.estimateBuildKrw),
+    estimateMonthlyKrw: cleanAmount(input.estimateMonthlyKrw),
+    locale: cleanText(input.locale, 20),
+    memo: cleanText(input.memo, 400),
+    marketingConsent: input.marketingConsent === true,
+    referrer: cleanText(input.referrer, 300),
+    createdAt: new Date().toISOString(),
+  };
+
+  try {
+    const { from } = await client();
+    const { error } = await from("salesman365_leads").insert({
+      id: lead.id,
+      name: lead.name,
+      email: lead.email,
+      phone: lead.phone ?? null,
+      industry: lead.industry ?? null,
+      build_plan: lead.buildPlan ?? null,
+      blog_plan: lead.blogPlan ?? null,
+      shorts_plan: lead.shortsPlan ?? null,
+      estimate_build_krw: lead.estimateBuildKrw ?? null,
+      estimate_monthly_krw: lead.estimateMonthlyKrw ?? null,
+      locale: lead.locale ?? null,
+      memo: lead.memo ?? null,
+      marketing_consent: lead.marketingConsent ? 1 : 0,
+      referrer: lead.referrer ?? null,
+      created_at: lead.createdAt,
+    });
+    if (error) return { ok: false, error: "storage_failed" };
+    return { ok: true, lead };
+  } catch {
+    return { ok: false, error: "storage_failed" };
+  }
+}
+
+export async function listSalesman365Leads(limit = 200): Promise<Salesman365Lead[]> {
+  try {
+    const { from } = await client();
+    const { data, error } = await from("salesman365_leads")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(limit);
+    if (error || !data) return [];
+    const rows = (Array.isArray(data) ? data : [data]) as Record<string, unknown>[];
+    return rows.map((row) => ({
+      id: String(row.id ?? ""),
+      name: String(row.name ?? ""),
+      email: String(row.email ?? ""),
+      phone: (row.phone as string | null) ?? undefined,
+      industry: (row.industry as string | null) ?? undefined,
+      buildPlan: (row.build_plan as string | null) ?? undefined,
+      blogPlan: (row.blog_plan as string | null) ?? undefined,
+      shortsPlan: (row.shorts_plan as string | null) ?? undefined,
+      estimateBuildKrw: (row.estimate_build_krw as number | null) ?? undefined,
+      estimateMonthlyKrw: (row.estimate_monthly_krw as number | null) ?? undefined,
+      locale: (row.locale as string | null) ?? undefined,
+      memo: (row.memo as string | null) ?? undefined,
+      marketingConsent: Number(row.marketing_consent ?? 0) === 1,
+      referrer: (row.referrer as string | null) ?? undefined,
+      createdAt: String(row.created_at ?? ""),
+    }));
+  } catch {
+    return [];
+  }
+}

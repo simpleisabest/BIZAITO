@@ -93,6 +93,12 @@ export type StoreProduct = {
   discountLabel?: string;
   /** 미리 캐싱된 다국어 문안. 없으면 한국어로 폴백한다. */
   translations?: Record<string, StoreTranslation>;
+  /**
+   * 진열에서 숨김(2026-12-10 대표님 지시).
+   * 상세·결제 링크는 그대로 살아 있어 기존 고객의 결제 링크가 깨지지 않는다.
+   * 다시 진열하려면 이 줄만 지우면 된다.
+   */
+  hidden?: boolean;
 };
 
 const ebookRefund: StoreRefundPolicy = {
@@ -453,6 +459,7 @@ export const storeProducts: readonly StoreProduct[] = [
   {
     sku: "NEORA-SHOP-FULL",
     slug: "neora-shop-full",
+    hidden: true, // 2026-12-10 비자이토 본진 진열 제외 — 온라인 세일즈맨 365로 대체
     title: "니오라 사업자 마케팅 쇼핑몰 (일시불)",
     shortTitle: "니오라 쇼핑몰 일시불",
     subtitle: "본사 제품 카탈로그와 30초 진단 퍼널을 내 이름·내 도메인으로",
@@ -520,6 +527,7 @@ export const storeProducts: readonly StoreProduct[] = [
   {
     sku: "NEORA-SHOP-DEPOSIT",
     slug: "neora-shop-deposit",
+    hidden: true, // 2026-12-10 비자이토 본진 진열 제외 — 온라인 세일즈맨 365로 대체
     title: "니오라 쇼핑몰 계약금·잔금 (50%)",
     shortTitle: "니오라 쇼핑몰 계약금·잔금",
     subtitle: "일시불 550,000원의 50% — 계약할 때도, 납품할 때도 같은 275,000원 링크",
@@ -584,6 +592,7 @@ export const storeProducts: readonly StoreProduct[] = [
   {
     sku: "NEORA-SHOP-MONTHLY",
     slug: "neora-shop-monthly",
+    hidden: true, // 2026-12-10 비자이토 본진 진열 제외 — 온라인 세일즈맨 365로 대체
     title: "니오라 사업자 마케팅 쇼핑몰 월 관리비 (1개월)",
     shortTitle: "니오라 월 관리비",
     subtitle: "쇼핑몰 운영·호스팅·결제·알림을 월 33,000원으로",
@@ -641,6 +650,7 @@ export const storeProducts: readonly StoreProduct[] = [
   {
     sku: "NEORA-SHOP-YEARLY",
     slug: "neora-shop-yearly",
+    hidden: true, // 2026-12-10 비자이토 본진 진열 제외 — 온라인 세일즈맨 365로 대체
     title: "니오라 사업자 마케팅 쇼핑몰 연간 관리비 (12개월)",
     shortTitle: "니오라 연간 관리비",
     subtitle: "12개월치를 10개월치 금액으로 — 2개월 무료",
@@ -1021,7 +1031,11 @@ export function findStoreProductBySku(sku: string): StoreProduct | undefined {
   return storeProducts.find((product) => product.sku === sku);
 }
 
-export const storeProductSlugs = storeProducts.map((product) => product.slug);
+/** 진열에 보이는 상품만(2026-12-10 니오라 4종 진열 제외). */
+export const visibleStoreProducts = storeProducts.filter((product) => !product.hidden);
+
+/** 사이트맵·정적 생성 대상 = 진열 상품. 숨긴 상품도 상세 URL은 계속 열린다. */
+export const storeProductSlugs = visibleStoreProducts.map((product) => product.slug);
 
 /**
  * 언어 코드에 맞는 문안을 돌려준다(30개 언어 확장 대비).

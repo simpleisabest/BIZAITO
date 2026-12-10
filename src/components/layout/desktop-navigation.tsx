@@ -13,8 +13,8 @@ export function DesktopNavigation() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="주요 메뉴" className="hidden min-w-0 lg:block">
-      <ul className="flex items-center justify-center gap-1 xl:gap-1.5">
+    <nav aria-label="주요 메뉴" className="hidden min-w-0 xl:block">
+      <ul className="flex items-center justify-center gap-0.5 2xl:gap-1.5">
         {mainNavigation.map((item) => {
           const isCurrent = isCurrentPath(pathname, item.href);
 
@@ -23,7 +23,7 @@ export function DesktopNavigation() {
               <Link
                 href={item.href}
                 aria-current={isCurrent ? "page" : undefined}
-                className={`interactive-button block whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold xl:px-2.5 xl:text-sm ${
+                className={`interactive-button block whitespace-nowrap rounded-lg px-1.5 py-2 text-[11.5px] font-semibold xl:px-2 xl:text-[12.5px] 2xl:px-2.5 2xl:text-sm ${
                   "emphasis" in item && item.emphasis === "primary"
                     ? "bg-brand-gradient text-white shadow-sm hover:shadow-md"
                     : isCurrent

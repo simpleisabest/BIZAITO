@@ -75,9 +75,20 @@ export function SiteNetworkList({ relatedIds = [] }: { relatedIds?: readonly str
         })}
       </ul>
 
-      <p className="mt-4 border-t border-slate-200 pt-3 text-[11px] leading-5 text-slate-400">
-        표시된 12곳은 모두 같은 운영사가 직접 기획·개발·운영합니다.
-      </p>
+      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3">
+        <span className="text-[11px] leading-5 text-slate-400">
+          표시된 12곳은 모두 같은 운영사가 직접 기획·개발·운영합니다.
+        </span>
+        <a
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#fff2e8] px-3 py-1.5 text-[11.5px] font-black text-[#b64b00] ring-1 ring-[#ffd9bd] hover:bg-[#ffe8d6]"
+          href="https://www.daangn.com/kr/group/791226/"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          당근 모임 ‘AIㆍChatGPTㆍCodexㆍClaude’ 함께 보기
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </section>
   );
 }
