@@ -27,6 +27,14 @@ export type Salesman365LeadInput = {
   memo?: string;
   marketingConsent?: boolean;
   referrer?: string;
+  /** 어느 화면에서 들어온 신청인지 — `salesman365`, `seo-audit` … */
+  source?: string;
+  /** 무료 진단에서 받은 홈페이지 주소. */
+  siteUrl?: string;
+  /** 문의 종류 — 예: `무료 HTML·SEO 진단`. */
+  inquiryType?: string;
+  /** 진단 점수(0~100). 진단 신청이 아니면 비운다. */
+  auditScore?: number;
 };
 
 export type Salesman365Lead = Salesman365LeadInput & {
@@ -49,8 +57,24 @@ const CREATE_SQL = `CREATE TABLE IF NOT EXISTS salesman365_leads (
   memo TEXT,
   marketing_consent INTEGER NOT NULL DEFAULT 0,
   referrer TEXT,
+  source TEXT,
+  site_url TEXT,
+  inquiry_type TEXT,
+  audit_score INTEGER,
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 )`;
+
+/**
+ * 2026-12-10: 무료 HTML·SEO 진단(/seo-audit)이 같은 표에 쌓이면서 컬럼 네 개가 늘었다.
+ * 이미 만들어진 표에는 위 CREATE 문이 적용되지 않으므로, 없는 컬럼만 조용히 더한다.
+ * (SQLite는 ADD COLUMN IF NOT EXISTS를 지원하지 않아 실패를 무시한다.)
+ */
+const ADD_COLUMN_SQL = [
+  "ALTER TABLE salesman365_leads ADD COLUMN source TEXT",
+  "ALTER TABLE salesman365_leads ADD COLUMN site_url TEXT",
+  "ALTER TABLE salesman365_leads ADD COLUMN inquiry_type TEXT",
+  "ALTER TABLE salesman365_leads ADD COLUMN audit_score INTEGER",
+] as const;
 
 const CREATE_INDEX_SQL = [
   "CREATE INDEX IF NOT EXISTS salesman365_leads_created_idx ON salesman365_leads (created_at)",
@@ -64,6 +88,9 @@ async function client() {
   if (!schemaReady) {
     schemaReady = (async () => {
       await db.prepare(CREATE_SQL).run();
+      for (const statement of ADD_COLUMN_SQL) {
+        await db.prepare(statement).run().catch(() => undefined);
+      }
       for (const statement of CREATE_INDEX_SQL) {
         await db.prepare(statement).run().catch(() => undefined);
       }
@@ -104,6 +131,11 @@ function cleanAmount(value: unknown): number | undefined {
   return Math.min(Math.round(value), 1_000_000_000);
 }
 
+function cleanScore(value: unknown): number | undefined {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) return undefined;
+  return Math.min(Math.round(value), 100);
+}
+
 function newId(): string {
   const bytes = new Uint8Array(12);
   globalThis.crypto.getRandomValues(bytes);
@@ -135,29 +167,56 @@ export async function saveSalesman365Lead(input: Salesman365LeadInput): Promise<
     memo: cleanText(input.memo, 400),
     marketingConsent: input.marketingConsent === true,
     referrer: cleanText(input.referrer, 300),
+    source: cleanText(input.source, 40),
+    siteUrl: cleanText(input.siteUrl, 300),
+    inquiryType: cleanText(input.inquiryType, 60),
+    auditScore: cleanScore(input.auditScore),
     createdAt: new Date().toISOString(),
+  };
+
+  const baseRow = {
+    id: lead.id,
+    name: lead.name,
+    email: lead.email,
+    phone: lead.phone ?? null,
+    industry: lead.industry ?? null,
+    build_plan: lead.buildPlan ?? null,
+    blog_plan: lead.blogPlan ?? null,
+    shorts_plan: lead.shortsPlan ?? null,
+    estimate_build_krw: lead.estimateBuildKrw ?? null,
+    estimate_monthly_krw: lead.estimateMonthlyKrw ?? null,
+    locale: lead.locale ?? null,
+    memo: lead.memo ?? null,
+    marketing_consent: lead.marketingConsent ? 1 : 0,
+    referrer: lead.referrer ?? null,
+    created_at: lead.createdAt,
   };
 
   try {
     const { from } = await client();
     const { error } = await from("salesman365_leads").insert({
-      id: lead.id,
-      name: lead.name,
-      email: lead.email,
-      phone: lead.phone ?? null,
-      industry: lead.industry ?? null,
-      build_plan: lead.buildPlan ?? null,
-      blog_plan: lead.blogPlan ?? null,
-      shorts_plan: lead.shortsPlan ?? null,
-      estimate_build_krw: lead.estimateBuildKrw ?? null,
-      estimate_monthly_krw: lead.estimateMonthlyKrw ?? null,
-      locale: lead.locale ?? null,
-      memo: lead.memo ?? null,
-      marketing_consent: lead.marketingConsent ? 1 : 0,
-      referrer: lead.referrer ?? null,
-      created_at: lead.createdAt,
+      ...baseRow,
+      source: lead.source ?? null,
+      site_url: lead.siteUrl ?? null,
+      inquiry_type: lead.inquiryType ?? null,
+      audit_score: lead.auditScore ?? null,
     });
-    if (error) return { ok: false, error: "storage_failed" };
+    if (!error) return { ok: true, lead };
+
+    // 옛 표에 컬럼이 없어 실패하면, 신청 자체를 잃지 않도록 기본 컬럼만으로 다시 넣는다.
+    // 진단 정보는 memo에 한 줄로 접어 둔다(관리 화면에서 그대로 읽힌다).
+    const folded = [
+      lead.source ? `[유입] ${lead.source}` : "",
+      lead.siteUrl ? `[진단 주소] ${lead.siteUrl}` : "",
+      lead.inquiryType ? `[문의] ${lead.inquiryType}` : "",
+      typeof lead.auditScore === "number" ? `[진단 점수] ${lead.auditScore}점` : "",
+      lead.memo ?? "",
+    ]
+      .filter(Boolean)
+      .join(" · ")
+      .slice(0, 400);
+    const retry = await from("salesman365_leads").insert({ ...baseRow, memo: folded || null });
+    if (retry.error) return { ok: false, error: "storage_failed" };
     return { ok: true, lead };
   } catch {
     return { ok: false, error: "storage_failed" };
@@ -188,6 +247,10 @@ export async function listSalesman365Leads(limit = 200): Promise<Salesman365Lead
       memo: (row.memo as string | null) ?? undefined,
       marketingConsent: Number(row.marketing_consent ?? 0) === 1,
       referrer: (row.referrer as string | null) ?? undefined,
+      source: (row.source as string | null) ?? undefined,
+      siteUrl: (row.site_url as string | null) ?? undefined,
+      inquiryType: (row.inquiry_type as string | null) ?? undefined,
+      auditScore: (row.audit_score as number | null) ?? undefined,
       createdAt: String(row.created_at ?? ""),
     }));
   } catch {

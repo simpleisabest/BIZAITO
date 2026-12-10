@@ -23,6 +23,7 @@
     "test:news-magazine": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-news-magazine.mjs",
     "test:pixel-tracking": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-pixel-tracking.mjs",
     "test:traffic": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-traffic.mjs",
+    "test:seo-audit": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-seo-audit.mjs",
     "test:neora-partners": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-neora-partners.mjs",
     "backup:snapshot": "node scripts/safety/safety.mjs backup:snapshot",
     "backup:db": "node scripts/safety/safety.mjs backup:db",
