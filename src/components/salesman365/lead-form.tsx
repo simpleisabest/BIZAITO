@@ -50,7 +50,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
         <p className="mt-0.5 break-words text-[15px] font-black leading-6 text-[#18243a]">{value}</p>
       </div>
       <button
-        className="shrink-0 rounded-lg border border-[#d5dce7] bg-[#f7f9fc] px-3 py-2 text-[12.5px] font-bold text-[#123a8c] hover:bg-[#eef3ff]"
+        className="shrink-0 rounded-xl border border-[#d5dce7] bg-[#f7f9fc] px-4 py-2.5 text-[13px] font-bold text-[#123a8c] hover:bg-[#eef3ff]"
         onClick={async () => {
           const ok = await copyPlainText(value);
           if (!ok) return;
@@ -336,7 +336,7 @@ export function Salesman365LeadForm() {
         ) : null}
 
         <button
-          className="flex w-full items-center justify-center gap-1.5 rounded-2xl bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_55%,#db2777_100%)] px-6 py-4 text-[17px] font-black text-white shadow-[0_12px_30px_rgba(49,93,255,0.32)] transition hover:brightness-105 disabled:opacity-60"
+          className="flex min-h-[64px] w-full items-center justify-center gap-1.5 rounded-2xl bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_55%,#db2777_100%)] px-6 py-4 text-[17.5px] font-black text-white shadow-[0_12px_30px_rgba(49,93,255,0.32)] transition hover:brightness-105 disabled:opacity-60"
           disabled={status === "submitting"}
           type="submit"
         >

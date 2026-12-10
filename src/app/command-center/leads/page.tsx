@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { requireAdminAccess } from "@/lib/admin/authorization";
 import { listSalesman365Leads } from "@/lib/salesman365/leads";
+import { readLeadStats } from "@/lib/salesman365/stats";
 
 import { Salesman365LeadsTable } from "./leads-table";
 
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 
 export default async function Salesman365LeadsPage() {
   await requireAdminAccess();
-  const leads = await listSalesman365Leads(300);
+  const [leads, stats] = await Promise.all([listSalesman365Leads(300), readLeadStats()]);
 
   return (
     <main className="min-h-dvh bg-[#f4f6fb] pb-16">
@@ -50,6 +51,35 @@ export default async function Salesman365LeadsPage() {
           >
             신청 페이지 열기 ↗
           </a>
+        </div>
+
+        {stats ? (
+          <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { label: "전체 수집", value: `${stats.totals.all}건` },
+              { label: "최근 7일", value: `${stats.totals.last7Days}건` },
+              { label: "최근 30일", value: `${stats.totals.last30Days}건` },
+              {
+                label: "언어 상위",
+                value:
+                  stats.byLocale
+                    .slice(0, 3)
+                    .map((row) => `${row.locale} ${row.count}`)
+                    .join(" · ") || "-",
+              },
+            ].map((card) => (
+              <div className="rounded-2xl border border-[#e3e8f2] bg-white px-4 py-3.5" key={card.label}>
+                <p className="text-[11.5px] font-bold tracking-[0.08em] text-[#8290a8]">{card.label}</p>
+                <p className="mt-1 text-[18px] font-black text-[#18243a]">{card.value}</p>
+              </div>
+            ))}
+          </div>
+        ) : null}
+
+        <div className="mt-4 rounded-2xl border border-[#dbe4f7] bg-[#f4f7ff] px-4 py-3 text-[12px] leading-5 text-[#123a8c]">
+          통계 API: <code className="rounded bg-white px-1.5 py-0.5 font-mono">GET /api/leads/stats</code>{" "}
+          (커맨드 센터 세션 또는 <code className="rounded bg-white px-1.5 py-0.5 font-mono">LEADS_STATS_TOKEN</code>{" "}
+          베어러 토큰). 미니앱·아침 브리핑이 이 주소로 나라별·사이트별 건수를 당겨옵니다.
         </div>
 
         <div className="mt-5">

@@ -5,6 +5,7 @@ import { Salesman365Calculator } from "@/components/salesman365/estimate-calcula
 import { Salesman365FunnelMotion } from "@/components/salesman365/funnel-motion";
 import { Salesman365Provider } from "@/components/salesman365/funnel-state";
 import { Salesman365LeadForm } from "@/components/salesman365/lead-form";
+import { Salesman365Quiz } from "@/components/salesman365/quiz-funnel";
 import { Container } from "@/components/ui";
 import { company } from "@/config/company";
 import {
@@ -186,14 +187,14 @@ export default function Salesman365Page() {
 
               <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                 <a
-                  className="flex items-center justify-center gap-1.5 rounded-2xl bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_55%,#db2777_100%)] px-6 py-4 text-[16.5px] font-black text-white shadow-[0_14px_34px_rgba(49,93,255,0.34)] transition hover:brightness-105"
+                  className="flex min-h-[64px] items-center justify-center gap-1.5 rounded-2xl bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_55%,#db2777_100%)] px-6 py-4 text-[17px] font-black text-white shadow-[0_14px_34px_rgba(49,93,255,0.34)] transition hover:brightness-105"
                   href="#estimate"
                 >
                   30초 견적 계산하기
                   <span aria-hidden="true">↓</span>
                 </a>
                 <a
-                  className="flex items-center justify-center gap-1.5 rounded-2xl border border-[#cfd9ee] bg-white px-6 py-4 text-[16px] font-black text-[#123a8c] shadow-sm transition hover:bg-[#f4f7ff]"
+                  className="flex min-h-[64px] items-center justify-center gap-1.5 rounded-2xl border border-[#cfd9ee] bg-white px-6 py-4 text-[16.5px] font-black text-[#123a8c] shadow-sm transition hover:bg-[#f4f7ff]"
                   href="#apply"
                 >
                   무료 가이드 받기
@@ -257,6 +258,33 @@ export default function Salesman365Page() {
           ))}
         </Container>
       </section>
+
+      {/* ── 4단계 진단 퀴즈 ──────────────────────────────────── */}
+      <Salesman365Provider>
+        <section
+          aria-labelledby="quiz-title"
+          className="bg-[linear-gradient(180deg,#f7f9ff_0%,#ffffff_100%)] py-12 sm:py-16"
+          id="quiz"
+        >
+          <Container>
+            <div className="mx-auto max-w-[46rem] text-center">
+              <p className="text-[12px] font-black tracking-[0.16em] text-[#7a42e8]">30초 맞춤 진단</p>
+              <h2
+                className="mt-2 text-[1.6rem] font-black leading-[1.25] tracking-tight text-[#121a2e] sm:text-[2rem]"
+                id="quiz-title"
+              >
+                내 사업에 딱 맞는
+                <br className="sm:hidden" /> 온라인 세일즈맨 설계하기
+              </h2>
+              <p className="mt-3 text-[14.5px] leading-7 text-[#4b5563]">
+                업종 · 고민 · 목표 · 발행량, 네 가지만 고르시면 맞춤 구성과 금액을 바로 보여 드립니다.
+              </p>
+            </div>
+            <div className="mt-6">
+              <Salesman365Quiz />
+            </div>
+          </Container>
+        </section>
 
       {/* ── 문제 제기 ────────────────────────────────────────── */}
       <section className="py-12 sm:py-16">
@@ -541,7 +569,6 @@ export default function Salesman365Page() {
       </section>
 
       {/* ── 견적 계산기 ──────────────────────────────────────── */}
-      <Salesman365Provider>
         <section className="bg-[linear-gradient(180deg,#f7f9ff_0%,#eef3ff_100%)] py-12 sm:py-16" id="estimate">
           <Container>
             <p className="text-[12px] font-black tracking-[0.16em] text-[#315dff]">ESTIMATE</p>
@@ -670,13 +697,13 @@ export default function Salesman365Page() {
 
           <div className="mt-6 flex flex-wrap gap-2">
             <a
-              className="rounded-xl bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_100%)] px-5 py-3 text-[14px] font-black text-white shadow-[0_10px_24px_rgba(49,93,255,0.28)]"
+              className="flex min-h-[60px] items-center justify-center rounded-2xl bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_100%)] px-6 py-3.5 text-[16px] font-black text-white shadow-[0_10px_24px_rgba(49,93,255,0.28)]"
               href="#apply"
             >
               무료 가이드 신청하기
             </a>
             <Link
-              className="rounded-xl border border-[#d5dce7] bg-white px-5 py-3 text-[14px] font-bold text-[#123a8c] hover:bg-[#f4f7ff]"
+              className="flex min-h-[60px] items-center justify-center rounded-2xl border border-[#d5dce7] bg-white px-6 py-3.5 text-[15.5px] font-bold text-[#123a8c] hover:bg-[#f4f7ff]"
               href="/store"
             >
               관련 상품 보기
