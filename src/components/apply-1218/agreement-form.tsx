@@ -576,6 +576,18 @@ export function Apply1218Form() {
         </div>
       ) : null}
 
+      <div className="grid gap-1 rounded-xl bg-[#f7f9fd] px-3.5 py-3 text-[12px] leading-5 text-[#5b6779]">
+        <p>
+          <strong className="font-bold text-[#18243a]">작성일</strong>은 접수한 날로 자동
+          기록됩니다.
+        </p>
+        <p>
+          <strong className="font-bold text-[#18243a]">신청자 성명</strong>은 위에 적어 주신
+          성명을 서명으로 갈음합니다.
+        </p>
+        <p className="text-[#8290a8]">제공사: {apply1218.provider}</p>
+      </div>
+
       <button
         className="flex min-h-[60px] w-full items-center justify-center gap-1.5 rounded-2xl bg-[#1b56d6] px-6 py-4 text-[17px] font-black text-white shadow-[0_10px_24px_rgba(27,86,214,0.28)] transition hover:bg-[#1748b8] disabled:opacity-60"
         disabled={status === "submitting"}
