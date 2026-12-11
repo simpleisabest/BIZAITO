@@ -80,7 +80,7 @@ export const salesman365BuildPlans: readonly Salesman365BuildPlan[] = [
     label: "20개 풀패키지",
     priceKrw: 5_500_000,
     perSiteKrw: 275_000,
-    note: "개당 275,000원 · 20종 라인업 전체",
+    note: "20종 라인업 전체 · 검색 점유 최대",
     badge: "개당 최저가",
   },
 ] as const;

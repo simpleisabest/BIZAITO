@@ -14,17 +14,18 @@ import {
   enterpriseProcess,
   enterpriseProofSites,
   enterpriseStack,
-  enterpriseWon,
   neighborhoodPlans,
 } from "@/config/enterprise";
 
 /**
  * B2B AI 영업 풀패키지 — `/enterprise`
  *
- * 2026-12-11 대표님 지시(고객단가 3대 트랙 1번).
- * - 프랜차이즈 본사·병원·세무·인테리어 기업: 구축 500만~1,500만 원 + 월 관리 50만~100만 원.
- * - 동네 병원·학원·세무사·부동산 사장님: 365일 자동 홍보 사이트 월 구독 33만~55만 원.
- * - 구성: 문제 제기 → 실서버 34곳 스토리 → 가치 스택 → 가격 → 실서버 증거 → 절차 → 신청.
+ * 2026-12-11 대표님 지시(고객단가 3대 트랙 1번) → 2026-12-12 어플리케이션 퍼널로 전환.
+ * - 프랜차이즈 본사·병원·세무·인테리어 기업: 본사 1 + 지점 10~100곳 구조.
+ * - 동네 병원·학원·세무사·부동산 사장님: 365일 자동 홍보 사이트 월 구독.
+ * - 순서: 문제 제기 → 실서버 증거 → 가치 스택 → 규모별 구성 → 1분 신청서.
+ * - 공개 화면에는 구축비·월 관리비 가격표를 두지 않는다(대표님 2026-12-12 확정).
+ *   금액은 신청서를 받은 뒤 업종·규모를 보고 개별 안내한다.
  * - 광고(애드센스)는 이 화면에서 싣지 않는다(adsense-script.tsx의 제외 경로에 등록).
  * - 서버 컴포넌트 + 작은 신청 폼 하나로만 구성한다(워커 3MB 한도 근접, 번들 최소화).
  */
@@ -75,13 +76,6 @@ export default function EnterprisePage() {
     },
     areaServed: "KR",
     url: `https://www.bizaito.com${enterpriseMeta.path}`,
-    offers: enterprisePlans.map((plan) => ({
-      "@type": "Offer",
-      name: plan.name,
-      price: plan.buildKrw,
-      priceCurrency: "KRW",
-      description: `구축 1회 · 월 관리 ${enterpriseWon(plan.monthlyKrw)} · VAT 포함`,
-    })),
   };
 
   const faqJsonLd = {
@@ -141,7 +135,7 @@ export default function EnterprisePage() {
               className="flex min-h-[64px] items-center justify-center gap-1.5 rounded-2xl bg-[linear-gradient(120deg,#0f2a6b_0%,#315dff_55%,#7a42e8_100%)] px-6 py-4 text-[17.5px] font-black text-white shadow-[0_14px_34px_rgba(49,93,255,0.32)] transition hover:brightness-105"
               href="#apply"
             >
-              맞춤 견적 신청
+              1분 신청서 쓰기
               <span aria-hidden="true">↓</span>
             </a>
             <a
@@ -282,7 +276,7 @@ export default function EnterprisePage() {
         </Container>
       </section>
 
-      {/* ── 5. 가격 — 기업 트랙 ──────────────────────────────── */}
+      {/* ── 5. 규모별 구성 — 기업 트랙 (가격 비노출) ────────────── */}
       <section className="bg-[linear-gradient(180deg,#f7f9ff_0%,#eef3ff_100%)] py-14 sm:py-20" id="plans">
         <Container>
           <p className="text-[12px] font-black tracking-[0.16em] text-[#315dff]">TRACK A · ENTERPRISE</p>
@@ -291,7 +285,8 @@ export default function EnterprisePage() {
             <br className="sm:hidden" /> 풀패키지
           </h2>
           <p className="mt-3 max-w-[44rem] text-[15px] leading-7 text-[#4b5563]">
-            본사 사이트 하나가 아니라, 지점마다 검색에 서는 구조입니다. 표시 금액은 VAT 포함입니다.
+            본사 사이트 하나가 아니라, 지점마다 검색에 서는 구조입니다. 아래는 지점 수에 따른 구성 예시이고,
+            금액은 신청서를 보신 뒤 업종·지점 수에 맞춰 따로 안내드립니다.
           </p>
 
           <div className="mt-7 grid gap-3.5 lg:grid-cols-3">
@@ -313,12 +308,8 @@ export default function EnterprisePage() {
                 <p className="mt-1.5 text-[1.2rem] font-black leading-6 text-[#0f1a2e]">{plan.name}</p>
                 <p className="mt-0.5 text-[12.5px] font-semibold text-[#6b7891]">{plan.for}</p>
 
-                <p className="mt-4 text-[1.75rem] font-black leading-8 tracking-tight text-[#0f1a2e]">
-                  {enterpriseWon(plan.buildKrw)}
-                  <span className="ml-1 text-[12px] font-bold text-[#8290a8]">구축 1회 · VAT 포함</span>
-                </p>
-                <p className="mt-1 rounded-xl bg-[#eef3ff] px-3 py-2 text-[13px] font-black text-[#123a8c]">
-                  + 월 {enterpriseWon(plan.monthlyKrw)} 관리
+                <p className="mt-4 rounded-xl bg-[#eef3ff] px-3 py-2 text-[13px] font-black text-[#123a8c]">
+                  구축 1회 + 월 운영 · {plan.branches}
                 </p>
 
                 <ul className="mt-3 grid flex-1 gap-1.5">
@@ -340,20 +331,20 @@ export default function EnterprisePage() {
                   }`}
                   href="#apply"
                 >
-                  이 구성으로 상담
+                  이 구성으로 1분 신청
                 </a>
               </div>
             ))}
           </div>
 
           <p className="mt-4 rounded-2xl border border-[#ffe0c2] bg-[#fff7ef] px-4 py-3 text-[12.5px] leading-6 text-[#8a5a2b]">
-            지점이 100곳을 넘거나 업종이 여러 개면 견적을 따로 산정합니다. 기존 홈페이지와 상담 시스템을
+            지점이 100곳을 넘거나 업종이 여러 개면 구성을 따로 잡습니다. 기존 홈페이지와 상담 시스템을
             그대로 살리는 방식도 함께 검토합니다.
           </p>
         </Container>
       </section>
 
-      {/* ── 6. 가격 — 동네 사장님 트랙 ────────────────────────── */}
+      {/* ── 6. 규모별 구성 — 동네 사장님 트랙 (가격 비노출) ─────── */}
       <section className="py-14 sm:py-20">
         <Container>
           <p className="text-[12px] font-black tracking-[0.16em] text-[#0ea5e9]">TRACK B · NEIGHBORHOOD</p>
@@ -363,7 +354,8 @@ export default function EnterprisePage() {
           </h2>
           <p className="mt-3 max-w-[44rem] text-[15px] leading-7 text-[#4b5563]">
             큰 회사만 대상이 아닙니다. 동네에서 장사하시는 사장님도 같은 구조를 월 구독으로 쓰실 수
-            있습니다. 사이트 제작·매일 발행·유지보수가 월 구독에 포함됩니다.
+            있습니다. 사이트 제작·매일 발행·유지보수가 월 구독에 포함되고, 금액은 신청서를 받은 뒤
+            업종과 범위를 보고 안내합니다.
           </p>
 
           <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -392,10 +384,10 @@ export default function EnterprisePage() {
                 ) : null}
                 <p className="text-[12px] font-black tracking-[0.1em] text-[#0ea5e9]">{plan.sites}</p>
                 <p className="mt-1.5 text-[1.2rem] font-black leading-6 text-[#0f1a2e]">{plan.name}</p>
-                <p className="mt-3 text-[1.9rem] font-black leading-9 tracking-tight text-[#0f1a2e]">
-                  월 {enterpriseWon(plan.monthlyKrw)}
+                <p className="mt-3 rounded-xl bg-[#f1f9ff] px-3 py-2 text-[13px] font-black text-[#0b6fa4]">
+                  {plan.posts}
                 </p>
-                <p className="text-[12px] font-bold text-[#8290a8]">VAT 포함 · {plan.posts}</p>
+                <p className="text-[12px] font-bold text-[#8290a8]">월 구독 · {plan.sites}</p>
 
                 <ul className="mt-3 grid flex-1 gap-1.5">
                   {plan.points.map((point) => (
@@ -416,7 +408,7 @@ export default function EnterprisePage() {
                   }`}
                   href="#apply"
                 >
-                  이 구성으로 상담
+                  이 구성으로 1분 신청
                 </a>
               </div>
             ))}
@@ -427,6 +419,44 @@ export default function EnterprisePage() {
             확정). 도메인은 새로 사지 않고 기존 도메인의 서브도메인으로 시작하면 도메인비 0원입니다.
           </p>
         </Container>
+      </section>
+
+      {/* ── 6-2. 시범 1곳 3개월 무료 파일럿 (거절할 수 없는 제안) ── */}
+      <section className="px-4 pb-14 sm:pb-20" id="pilot">
+        <div className="mx-auto max-w-[72rem] overflow-hidden rounded-[28px] bg-[linear-gradient(135deg,#0b1530_0%,#1b2a6b_55%,#4c1d95_100%)] p-6 text-white sm:p-10">
+          <p className="text-[12px] font-black tracking-[0.16em] text-[#9ec1ff]">3개월 무료 시범</p>
+          <h2 className="mt-2 max-w-[26ch] text-[1.5rem] font-black leading-[1.25] tracking-[-0.02em] sm:text-[2rem]">
+            먼저 1곳을 3개월 무료로
+            <br className="sm:hidden" /> 돌려 보시고 정하세요
+          </h2>
+          <p className="mt-3 max-w-[44rem] text-[14.5px] leading-7 text-white/75">
+            긴 제안서를 믿으시라는 말을 하지 않겠습니다. 지점·매장 1곳을 시범으로 3개월 무료 운영하고,
+            발행 편수·검색 노출·상담 건수를 화면으로 보여 드립니다. 성과가 없으면 조건 없이 회수합니다.
+          </p>
+          <ul className="mt-5 grid gap-2 sm:grid-cols-3">
+            {[
+              { title: "1곳만 먼저", body: "본사 전체를 걸지 않아도 됩니다" },
+              { title: "3개월 무료", body: "구축비 없이 시작·운영" },
+              { title: "성과 없으면 회수", body: "위약금·자동결제 없음" },
+            ].map((item) => (
+              <li className="rounded-2xl border border-white/15 bg-white/[0.08] p-4" key={item.title}>
+                <p className="text-[15px] font-black leading-6">{item.title}</p>
+                <p className="mt-1 text-[12.5px] leading-5 text-white/70">{item.body}</p>
+              </li>
+            ))}
+          </ul>
+          <a
+            className="mt-5 inline-flex min-h-[60px] items-center justify-center rounded-2xl bg-white px-7 py-3.5 text-[16.5px] font-black text-[#123a8c] shadow-[0_12px_30px_rgba(0,0,0,0.24)] hover:bg-[#eef3ff]"
+            href="#apply"
+          >
+            시범 1곳 신청하기
+            <span aria-hidden="true" className="ml-1.5">↓</span>
+          </a>
+          <p className="mt-3 text-[11.5px] leading-5 text-white/50">
+            시범 운영은 월 단위로 협의하며, 정식 운영으로 넘어갈 때 금액과 범위를 다시 정합니다. 같은 업종·지역에
+            이미 시범 중인 곳이 있으면 순서를 안내드립니다.
+          </p>
+        </div>
       </section>
 
       {/* ── 7. 절차 ──────────────────────────────────────────── */}
@@ -460,13 +490,13 @@ export default function EnterprisePage() {
       <section className="py-14 sm:py-20" id="apply">
         <Container>
           <div className="max-w-[46rem]">
-            <p className="text-[12px] font-black tracking-[0.16em] text-[#db2777]">GET A QUOTE</p>
+            <p className="text-[12px] font-black tracking-[0.16em] text-[#db2777]">1분 신청서</p>
             <h2 className="mt-2 text-[1.65rem] font-black leading-[1.25] tracking-[-0.02em] text-[#0f1a2e] sm:text-[2.1rem]">
-              맞춤 견적을 받아 보세요
+              성명·연락처·업종만 있으면 됩니다
             </h2>
             <p className="mt-3 text-[15px] leading-7 text-[#4b5563]">
-              회사·상점명과 연락처만 있으면 됩니다. 업종과 지점 수를 보고 1영업일 안에 견적서를 보내
-              드립니다. 신청만으로 결제되지 않습니다.
+              회사·상점명과 연락처를 남겨 주시면 업종과 지점 수를 보고 구성 초안과 비용을 정리해 1영업일 안에
+              연락드립니다. 신청만으로 결제되지 않습니다.
             </p>
           </div>
 
@@ -507,7 +537,7 @@ export default function EnterprisePage() {
               className="flex min-h-[60px] items-center justify-center rounded-2xl bg-[linear-gradient(120deg,#0f2a6b_0%,#315dff_100%)] px-6 py-3.5 text-[16px] font-black text-white shadow-[0_10px_24px_rgba(49,93,255,0.28)]"
               href="#apply"
             >
-              맞춤 견적 신청하기
+              1분 신청서 쓰기
             </a>
             <a
               className="flex min-h-[60px] items-center justify-center gap-2 rounded-2xl bg-[#FEE500] px-6 py-3.5 text-[15.5px] font-black text-[#3c1e1e]"
@@ -567,7 +597,8 @@ export default function EnterprisePage() {
           </dl>
           <p className="mt-3 text-[11.5px] leading-5 text-[#8290a8]">
             검색 노출·상담 건수·매출은 시장·경쟁·콘텐츠 양에 따라 달라지며 특정 순위나 수익을 보장하지
-            않습니다. 광고성 정보는 동의한 분에게만 보냅니다. 표시 금액은 모두 VAT 포함 금액입니다.
+            않습니다. 광고성 정보는 동의한 분에게만 보냅니다. 비용은 상담에서 범위와 함께 확정되며
+            VAT 포함으로 안내합니다.
           </p>
         </Container>
       </section>

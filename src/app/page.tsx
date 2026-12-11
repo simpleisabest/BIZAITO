@@ -156,14 +156,14 @@ function Home() {
                   className="interactive-button inline-flex min-h-12 items-center justify-center gap-1.5 rounded-2xl bg-white px-6 py-3 text-[15px] font-black text-[#123a8c] shadow-lg hover:bg-[#eef3ff]"
                   href="/salesman365"
                 >
-                  30초 견적 계산하기
+                  1분 신청서 쓰기
                   <span aria-hidden="true">→</span>
                 </Link>
                 <Link
                   className="interactive-button inline-flex min-h-12 items-center justify-center rounded-2xl border border-white/30 bg-white/5 px-6 py-3 text-[15px] font-bold text-white hover:bg-white/10"
-                  href="/salesman365#apply"
+                  href="/salesman365#proof"
                 >
-                  무료 가이드 받기
+                  지금 돌아가는 16곳 보기
                 </Link>
               </div>
             </div>
