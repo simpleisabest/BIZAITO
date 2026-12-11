@@ -25,6 +25,7 @@ const publicPaths = [
   "/physical-ai",
   "/ai-sales",
   "/salesman365",
+  "/enterprise",
   "/seo-audit",
 ] as const;
 

@@ -24,6 +24,20 @@ export function resolveShareTarget(): { url: string; qrSrc: string; path: string
   const isSalesman = pathname === "/salesman365" || pathname.startsWith("/salesman365/");
   // 무료 진단(/seo-audit)은 그 도구 자체를 공유해야 의미가 있다.
   const isSeoAudit = pathname === "/seo-audit" || pathname.startsWith("/seo-audit/");
+  // 비밀 프롬프트 뱅크(/bank)는 그 페이지 자체를 공유한다.
+  const isBank = pathname === "/bank" || pathname.startsWith("/bank/");
+  // 기업·프랜차이즈 상담(/enterprise)은 그 제안 페이지 자체를 공유해야 의미가 있다.
+  const isEnterprise = pathname === "/enterprise" || pathname.startsWith("/enterprise/");
+  if (isEnterprise) {
+    return {
+      path: "/enterprise",
+      url: `${origin}/enterprise`,
+      qrSrc: "/brand/share/qr-enterprise.png",
+    };
+  }
+  if (isBank) {
+    return { path: "/bank", url: `${origin}/bank`, qrSrc: "/brand/share/qr-bank.png" };
+  }
   if (isSeoAudit) {
     return { path: "/seo-audit", url: `${origin}/seo-audit`, qrSrc: "/brand/share/qr-seo-audit.png" };
   }
@@ -83,7 +97,9 @@ export function ShareQrDialog({
     const text =
       target.path === "/seo-audit"
         ? `우리 홈페이지가 구글·네이버·AI 검색에 왜 안 뜨는지, 주소만 넣으면 무료로 5초 만에 점수와 진단표를 보여 줍니다.\n${target.url}`
-        : buildShareText(lang || "ko", target.url);
+        : target.path === "/enterprise"
+          ? `본사 1곳과 지점 100곳을 검색에 세우는 B2B AI 영업 패키지입니다. 지점 전용 페이지·자동 블로그·30개 언어·상담 DB까지 한 번에.\n${target.url}`
+          : buildShareText(lang || "ko", target.url);
     try {
       await navigator.clipboard.writeText(text);
     } catch {

@@ -533,6 +533,27 @@ export default function Salesman365Page() {
         </Container>
       </section>
 
+      {/* ── 기업·본사 트랙 연결 (2026-12-11 고객단가 3대 트랙) ──────── */}
+      <section className="border-y border-[#dbe4f7] bg-[#eef3ff] py-8">
+        <Container className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <p className="text-[12px] font-black tracking-[0.14em] text-[#315dff]">FOR HEAD OFFICE · FRANCHISE</p>
+            <p className="mt-1.5 text-[16.5px] font-black leading-6 text-[#0f1a2e]">
+              프랜차이즈 본사·병원·세무·인테리어는 지점까지 필요합니다
+            </p>
+            <p className="mt-1 text-[13px] leading-6 text-[#4b5563]">
+              본사 1곳 + 지점 100곳, 그리고 동네 사장님 월 구독까지 따로 정리했습니다.
+            </p>
+          </div>
+          <Link
+            className="flex min-h-[56px] shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(120deg,#0f2a6b_0%,#315dff_100%)] px-6 py-3 text-[15.5px] font-black text-white shadow-[0_10px_24px_rgba(49,93,255,0.26)]"
+            href="/enterprise"
+          >
+            기업 패키지 보기 →
+          </Link>
+        </Container>
+      </section>
+
       {/* ── 업종별 전용몰 ────────────────────────────────────── */}
       <section className="py-12 sm:py-16">
         <Container>
