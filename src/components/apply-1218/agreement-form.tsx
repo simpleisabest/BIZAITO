@@ -490,6 +490,12 @@ export function Apply1218Form() {
           </span>
         </label>
 
+        {/* 거부 권리는 접히지 않게 항상 보이게 둔다(2026-12-12 대표님 추가 지시). */}
+        <p className="pl-[28px] text-[12px] leading-5 text-[#8290a8]">
+          동의를 거부하실 수 있습니다. 다만 위 항목은 사전 약정 접수에 반드시 필요한 정보라 거부하시면
+          신청이 불가합니다.
+        </p>
+
         {openPrivacy ? (
           <div className="grid gap-1.5 rounded-xl border border-[#e3e8f2] bg-white p-3 text-[12.5px] leading-5 text-[#5b6779]">
             <p>
