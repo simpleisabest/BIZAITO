@@ -26,13 +26,21 @@ export const metadata: Metadata = {
   alternates: { canonical: salesman365Meta.path },
   title: `${salesman365Meta.title} | 24시간 365일 무인 100% 자동화`,
   description:
-    "밤 11시에 손님이 물어봐도 다음 날 아침 계약서까지 와 있습니다. 24시간 365일 무인 100% 자동화. 무료로 먼저 시연해 보세요.",
+    "24시간 365일 고객 유입부터 전화 상담·예약·전자계약까지 100% 무인 자동화. 지금 2주 무료 시연으로 직접 경험해 보세요.",
   openGraph: {
     images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "BIZAITO" }],
-    title: `${salesman365Meta.title} | 24시간 365일 무인 100% 자동화`,
-    description: "손님이 밤에 물어봐도 아침에 계약서까지. 대표님은 손 댈 것 없습니다.",
+    title: "24시간 365일 무인 100% 자동화 | 온라인 세일즈맨 삼육오",
+    description:
+      "고객 유입부터 전화 상담·예약·전자계약까지 100% 무인 자동화. 지금 2주 무료 시연으로 직접 경험해 보세요.",
     type: "website",
     url: `https://www.bizaito.com${salesman365Meta.path}`,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "24시간 365일 무인 100% 자동화 | 온라인 세일즈맨 삼육오",
+    description:
+      "고객 유입부터 전화 상담·예약·전자계약까지 100% 무인 자동화. 지금 2주 무료 시연으로 직접 경험해 보세요.",
+    images: ["/brand/og-bizaito.png"],
   },
 };
 
@@ -51,7 +59,7 @@ const steps = [
   {
     no: "2",
     title: "2주 무료 체험",
-    body: "로고·사진 없어도 저희가 다 세탕합니다. 일정은 달력에 자동으로 올라갑니다.",
+    body: "로고·사진 없어도 저희가 다 세팅합니다. 일정은 달력에 자동으로 올라갑니다.",
   },
   {
     no: "3",
@@ -61,7 +69,7 @@ const steps = [
   {
     no: "4",
     title: "계속하실 때만 계약",
-    body: "전자서명으로 끝납니다. 2주 뒤에 그만하셔도 후해야 없습니다.",
+    body: "전자서명으로 끝납니다. 2주 뒤에 그만하셔도 손해 없습니다.",
   },
 ] as const;
 
@@ -101,7 +109,8 @@ export default function Salesman365Page() {
     "@type": "Service",
     name: salesman365Meta.title,
     serviceType: "매일 글 올리기·손님 응대·계약서까지 대신하는 무인 운영",
-    description: salesman365Meta.description,
+    description:
+      "24시간 365일 고객 유입부터 전화 상담·예약·전자계약까지 100% 무인 자동화. 2주 무료 시연으로 직접 경험할 수 있습니다.",
     provider: {
       "@type": "Organization",
       name: company.legalName,

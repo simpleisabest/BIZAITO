@@ -413,7 +413,7 @@ export function Salesman365LeadForm() {
             <select className={inputClass} onChange={(event) => setShortsId(event.target.value)} value={shorts.id}>
               {salesman365ShortsPlans.map((plan) => (
                 <option key={plan.id} value={plan.id}>
-                  {plan.clipsPerMonth === 0 ? "숏폼 없음" : `${plan.label} · 월 ${plan.clipsPerMonth}편`}
+                  {plan.clipsPerMonth === 0 ? "숏폼 없음" : `${plan.label} 영상`}
                 </option>
               ))}
             </select>

@@ -5,21 +5,21 @@
  * reads like an advert or a smishing link.
  */
 const COPY: Record<string, string> = {
-  ko: "업무 자동화 도구부터 AI 쇼핑몰까지 한곳에 모아둔 플랫폼이에요. 직접 써보거나 사업에 붙이기 전에 먼저 둘러보기 괜찮습니다.",
-  en: "A platform that gathers work automation tools and an AI store in one place. Worth a look before you attach anything to your business.",
-  ja: "業務自動化ツールからAIストアまでを一か所にまとめたプラットフォームです。仕事に組み込む前に、まず眺めてみるのがおすすめです。",
-  es: "Una plataforma que reúne herramientas de automatización y una tienda de IA en un solo lugar. Merece un vistazo antes de sumarla a tu negocio.",
-  de: "Eine Plattform, die Werkzeuge zur Arbeitsautomatisierung und einen KI-Store an einem Ort bündelt. Lohnt einen Blick, bevor du sie im Geschäft einsetzt.",
-  fr: "Une plateforme qui réunit des outils d’automatisation et une boutique d’IA au même endroit. À parcourir avant de l’intégrer à votre activité.",
-  zh: "把业务自动化工具和 AI 商店集中在一处的平台。接入业务之前先看看比较稳妥。",
-  "zh-CN": "把业务自动化工具和 AI 商店集中在一处的平台。接入业务之前先看看比较稳妥。",
-  "zh-TW": "把業務自動化工具和 AI 商店集中在一處的平台。接上業務之前先看看比較妥當。",
-  pt: "Uma plataforma que reúne ferramentas de automação e uma loja de IA em um só lugar. Vale conhecer antes de aplicar no seu negócio.",
-  it: "Una piattaforma che raccoglie strumenti di automazione e uno store di IA in un unico posto. Vale un'occhiata prima di usarla nel lavoro.",
-  id: "Platform yang mengumpulkan alat otomasi kerja dan toko AI di satu tempat. Layak dilihat dulu sebelum dipakai di bisnis.",
-  vi: "Nền tảng gom công cụ tự động hóa công việc và cửa hàng AI về một chỗ. Nên xem qua trước khi áp dụng vào công việc.",
-  hi: "काम के ऑटोमेशन टूल और AI स्टोर एक ही जगह पर। कारोबार में जोड़ने से पहले एक बार देख लेना ठीक रहता है।",
-  ru: "Платформа, где собраны инструменты автоматизации работы и магазин ИИ. Стоит посмотреть, прежде чем подключать к делу.",
+  ko: "24시간 365일 고객 유입부터 전화 상담·예약·전자계약까지 100% 무인 자동화. 지금 2주 무료 시연으로 직접 경험해 보세요.",
+  en: "From customer inflow to phone consultation, booking and e-signature — 100% unmanned automation, 24/7. Try the 2-week free demo yourself.",
+  ja: "集客から電話相談・予約・電子契約まで24時間365日100%無人で自動化。まずは2週間の無料デモをお試しください。",
+  es: "De la captación de clientes a la llamada, la reserva y la firma electrónica: automatización 100% sin personal, 24/7. Prueba la demo gratuita de 2 semanas.",
+  de: "Von der Kundengewinnung über Telefonberatung und Buchung bis zur elektronischen Unterschrift: 100 % automatisierte Abläufe, rund um die Uhr. Testen Sie die 2 Wochen kostenlos.",
+  fr: "De l'acquisition de clients à l'appel, la réservation et la signature électronique : automatisation 100 % sans personnel, 24 h/24. Testez la démo gratuite de 2 semaines.",
+  zh: "从获客到电话咨询、预约、电子签约，24小时365天100%无人自动化。立即体验2周免费演示。",
+  "zh-CN": "从获客到电话咨询、预约、电子签约，24小时365天100%无人自动化。立即体验2周免费演示。",
+  "zh-TW": "從獲客到電話諮詢、預約、電子簽約，24小時365天100%無人自動化。立即體驗2週免費演示。",
+  pt: "Da captação de clientes à ligação, reserva e assinatura eletrônica: automação 100% sem equipe, 24/7. Experimente a demonstração gratuita de 2 semanas.",
+  it: "Dall'acquisizione dei clienti alla chiamata, prenotazione e firma elettronica: automazione 100% senza personale, 24/7. Prova la demo gratuita di 2 settimane.",
+  id: "Dari mendatangkan pelanggan sampai telepon, reservasi, dan tanda tangan elektronik: otomatisasi 100% tanpa staf, 24/7. Coba demo gratis 2 minggu.",
+  vi: "Từ thu hút khách đến tư vấn qua điện thoại, đặt lịch và ký điện tử: tự động hóa 100% không cần nhân sự, 24/7. Dùng thử miễn phí 2 tuần.",
+  hi: "ग्राहक जुटाने से लेकर फोन परामर्श, बुकिंग और ई-हस्ताक्षर तक 24/7 100% बिना स्टाफ ऑटोमेशन. 2 हफ्ते का मुफ़्त डेमो आज़माएँ।",
+  ru: "От привлечения клиентов до звонка, записи и электронной подписи: 100% автоматизация без персонала, круглосуточно. Попробуйте бесплатно 2 недели.",
 };
 
 export function shareTextFor(locale: string): string {
