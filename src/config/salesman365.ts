@@ -81,7 +81,7 @@ export const salesman365BuildPlans: readonly Salesman365BuildPlan[] = [
     priceKrw: 5_500_000,
     perSiteKrw: 275_000,
     note: "20종 라인업 전체 · 검색 점유 최대",
-    badge: "개당 최저가",
+    badge: "최대 구성",
   },
 ] as const;
 
