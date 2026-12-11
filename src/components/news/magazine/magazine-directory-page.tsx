@@ -19,7 +19,7 @@ import { buildSellerProductArticle } from "@/lib/news/seller-articles";
 import { jsonLd } from "@/lib/seo/structured-data";
 import { listLiveSellerProducts } from "@/lib/seller/service";
 
-/** 디렉토리 화면의 메타데이터. 5개 페이지가 같은 함수를 쓴다. */
+/** 디렉토리 화면의 메타데이터. 20개 디렉토리가 같은 함수를 쓴다. */
 export function directoryMetadata(id: MagazineCategoryId): Metadata {
   return magazineDirectoryMetadata(id);
 }
@@ -27,9 +27,8 @@ export function directoryMetadata(id: MagazineCategoryId): Metadata {
 /**
  * `/news/ai` 같은 디렉토리 화면.
  *
- * - 주소는 `ai | it | marketing | business | life` 다섯 개만 받는다.
- * - `/news/[slug]`(글 상세)와 같은 깊이의 정적 세그먼트라 Next가 디렉토리 화면을 먼저 고른다.
- *   덕분에 기존 20개 글 주소는 그대로 200으로 남는다.
+ * - 주소는 magazine.ts의 디렉토리 id 20개를 받는다(`/news/ai` … `/news/life-rental`).
+ * - `/news/[slug]` 라우트가 slug를 보고 디렉토리/글을 나눠 그린다. 기존 글 주소 30개는 그대로다.
  */
 export async function MagazineDirectoryPage({ categoryId }: { categoryId: MagazineCategoryId }) {
   if (!isMagazineCategoryId(categoryId)) notFound();

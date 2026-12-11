@@ -170,7 +170,7 @@ export function magazineDirectoryUrl(id: MagazineCategoryId, siteUrl = magazineS
   return absoluteUrl(magazineDirectoryPath(id), siteUrl);
 }
 
-/** 디렉토리 화면의 title·description·canonical. 5개 페이지가 같은 함수를 쓴다. */
+/** 디렉토리 화면의 title·description·canonical. 20개 디렉토리가 같은 함수를 쓴다. */
 export function magazineDirectoryMetadata(id: MagazineCategoryId): Metadata {
   const category = findMagazineCategory(id);
   const canonical = magazineDirectoryPath(id);
@@ -255,7 +255,7 @@ export function magazineDirectoryCollectionSchema(
   };
 }
 
-/** sitemap.xml에 넣을 5개 디렉토리 URL. */
+/** sitemap.xml에 넣을 20개 디렉토리 URL. */
 export function magazineDirectorySitemapEntries(siteUrl = magazineSiteUrl) {
   return magazineCategories.map((category) => ({
     url: magazineDirectoryUrl(category.id, siteUrl),

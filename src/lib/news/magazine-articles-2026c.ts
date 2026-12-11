@@ -8,7 +8,7 @@ import type { MagazineArticle } from "./magazine";
 export const magazineArticles2026C: readonly MagazineArticle[] = [
   {
     slug: "ai-search-clicks-console-recalc",
-    category: "marketing",
+    category: "marketing-search",
     title: "AI 검색 클릭이 숫자로 열렸다 — 서치콘솔 새 보고서로 내 사이트 유입을 다시 계산하는 순서",
     subtitle:
       "12월 1일부터 구글 서치콘솔에서 AI 오버뷰·AI 모드의 클릭과 평균 클릭률이 보입니다. 발표 직후 나온 143개 사이트 분석은 'AI 클릭 +1%, 일반 검색 클릭 −14%'였습니다. 좋고 나쁨을 정하기 전에, 내 사이트 숫자 세 개를 먼저 확인하는 순서를 정리했습니다.",

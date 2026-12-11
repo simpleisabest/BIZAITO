@@ -9,6 +9,8 @@ import {
   formatMagazineDate,
   magazineAuthor,
   magazineCategories,
+  magazineCategoriesInGroup,
+  magazineCategoryGroups,
   magazineDirectoryPath,
   magazinePath,
   type MagazineArticle,
@@ -72,11 +74,16 @@ export function ArticleCard({ article, index }: { article: MagazineArticle; inde
   );
 }
 
-/** 5개 디렉토리 탭. 모든 지면에서 같은 순서·같은 주소(/news/ai …)를 쓴다. */
+/**
+ * 20개 디렉토리 탭.
+ *
+ * - 모바일(390px)에서는 한 줄 가로 스크롤로 두어 세로로 길어지지 않게 한다.
+ * - sm 이상에서만 줄바꿈한다. 현재 디렉토리는 `aria-current`로 표시한다.
+ */
 function DirectoryTabs({ activeCategory }: { activeCategory: MagazineCategoryId | null }) {
   return (
     <nav aria-label="매거진 디렉토리" className="mt-7">
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex gap-1.5 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0">
         <Link
           aria-current={activeCategory ? undefined : "page"}
           className={`inline-flex min-h-10 shrink-0 items-center rounded-full border px-4 text-[13px] font-bold ${
@@ -182,30 +189,49 @@ export function MagazineIndex({
             </div>
             <div className="rounded-3xl border border-slate-200 bg-[#fbf9f5] p-5">
               <p className="text-[10px] font-black tracking-[0.2em] text-slate-500">
-                {activeCategoryInfo ? "이 디렉토리의 글" : "5개 디렉토리"}
+                {activeCategoryInfo ? "이 디렉토리의 글" : "20개 디렉토리 · 5개 그룹"}
               </p>
-              <ul className="mt-3 space-y-2 text-sm leading-6">
-                {magazineCategories.map((category) => {
-                  const active = activeCategory === category.id;
+              <div className="mt-3 space-y-1.5">
+                {magazineCategoryGroups.map((group) => {
+                  const categories = magazineCategoriesInGroup(group);
+                  const open = activeCategoryInfo?.group === group;
+                  const groupCount = categories.reduce((sum, category) => sum + countMagazineArticles(category.id), 0);
                   return (
-                    <li key={category.id}>
-                      <Link
-                        className={`flex items-baseline justify-between gap-3 rounded-xl px-2 py-1.5 ${
-                          active ? "bg-white ring-1 ring-slate-200" : "hover:bg-white"
-                        }`}
-                        href={magazineDirectoryPath(category.id)}
-                      >
-                        <span className={`${active ? "font-black text-slate-950" : "font-semibold text-slate-700"}`}>
-                          {category.label}
-                        </span>
+                    <details
+                      className="rounded-xl bg-white/70 ring-1 ring-slate-200/70"
+                      key={group}
+                      open={open}
+                    >
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-2.5 py-2 text-[13px] font-black text-slate-800 [&::-webkit-details-marker]:hidden">
+                        <span>{group}</span>
                         <span className="shrink-0 text-[11px] font-bold text-slate-400">
-                          {countMagazineArticles(category.id)}편
+                          {groupCount}편
                         </span>
-                      </Link>
-                    </li>
+                      </summary>
+                      <ul className="space-y-0.5 px-1 pb-2">
+                        {categories.map((category) => {
+                          const active = activeCategory === category.id;
+                          return (
+                            <li key={category.id}>
+                              <Link
+                                className={`flex items-baseline justify-between gap-3 rounded-lg px-2 py-1.5 ${
+                                  active ? "bg-slate-100 font-black text-slate-950" : "text-slate-600 hover:bg-slate-50"
+                                }`}
+                                href={magazineDirectoryPath(category.id)}
+                              >
+                                <span className="text-[12.5px] font-semibold">{category.label}</span>
+                                <span className="shrink-0 text-[10.5px] font-bold text-slate-400">
+                                  {countMagazineArticles(category.id)}
+                                </span>
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </details>
                   );
                 })}
-              </ul>
+              </div>
               <Link
                 className="mt-3 inline-flex text-[11px] font-bold text-slate-500 underline underline-offset-4 hover:text-slate-900"
                 href="/news"

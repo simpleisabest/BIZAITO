@@ -12,7 +12,7 @@ import type { MagazineArticle } from "./magazine";
 export const magazineArticles2026G: readonly MagazineArticle[] = [
   {
     slug: "ai-copywriting-3hours",
-    category: "ai",
+    category: "ai-prompt",
     title: "상세페이지 문구, AI로 3시간에 끝내는 순서 — 프롬프트보다 먼저 할 일",
     subtitle:
       "AI에게 '잘 써 줘'라고 하면 누구나 쓰는 문장이 나옵니다. 내 가게의 사실 5개를 먼저 뽑아 두면 같은 AI로도 다른 결과가 나옵니다. 3시간 안에 상세페이지 한 장을 끝내는 순서를 정리했습니다.",
@@ -203,7 +203,7 @@ export const magazineArticles2026G: readonly MagazineArticle[] = [
   },
   {
     slug: "phone-scan-contract-pdf",
-    category: "it",
+    category: "it-docs",
     title: "휴대폰으로 계약서를 PDF로 남기는 5단계 — 3년 뒤에도 찾을 수 있게",
     subtitle:
       "스캔 앱으로 찍어 두면 끝이라고 생각하기 쉽습니다. 하지만 파일 이름이 IMG_20261210이면 3년 뒤에는 찾지 못합니다. 촬영부터 보관까지, 나중에 열 수 있는 형태로 남기는 순서입니다.",
@@ -739,7 +739,7 @@ export const magazineArticles2026G: readonly MagazineArticle[] = [
   },
   {
     slug: "winter-electricity-bill-order",
-    category: "life",
+    category: "life-cost",
     title: "겨울 전기요금, 고지서를 보기 전에 줄이는 순서 — 난방·대기전력·계약 확인",
     subtitle:
       "12월 고지서를 받고 놀란 뒤에야 알게 됩니다. 이번 달에 바로 할 수 있는 세 가지와, 내 요금제 구간을 확인하는 방법을 정리했습니다. 숫자는 가정으로만 계산합니다.",
@@ -909,7 +909,7 @@ export const magazineArticles2026G: readonly MagazineArticle[] = [
   },
   {
     slug: "online-salesman-365-franchise",
-    category: "business",
+    category: "business-shop",
     title: "프랜차이즈·청소·에어컨·전국 지점 사업자를 위한 '온라인 세일즈맨 365' — 구조와 비용 3단계",
     subtitle:
       "본사는 브랜드를 만들고, 지점은 현장을 뛰고, 사원은 고객을 만납니다. 그런데 온라인에는 아무 흔적이 남지 않는 경우가 많습니다. 본사·지점·사원별 전용몰과 365일 자동 발행을 묶는 시스템의 구조와, 비용이 어떻게 나뉘는지 정리했습니다.",

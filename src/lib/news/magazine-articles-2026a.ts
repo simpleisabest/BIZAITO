@@ -497,7 +497,7 @@ export const magazineArticles2026A: readonly MagazineArticle[] = [
   },
   {
     slug: "ai-search-aeo-writing",
-    category: "marketing",
+    category: "marketing-search",
     title: "AI 검색에 인용되는 글쓰기 — AEO·GEO 7가지 체크",
     subtitle:
       "챗GPT·퍼플렉시티 같은 AI 검색은 링크 목록 대신 ‘요약’을 보여 줍니다. 인용되려면 질문에 바로 답하고, 표와 출처로 근거를 남겨야 합니다. 사람이 읽고 AI가 인용하는 글의 구조를 정리했습니다.",
@@ -657,7 +657,7 @@ export const magazineArticles2026A: readonly MagazineArticle[] = [
   },
   {
     slug: "lead-magnet-ebook-30pages",
-    category: "business",
+    category: "business-ebook",
     title: "30쪽 리드 마그넷 전자책 — 만들기보다 ‘배포 동선’이 먼저입니다",
     subtitle:
       "전자책을 만들어도 다운로드 화면이 없으면 DB는 남지 않습니다. 30쪽 구성, 폼 5칸, 즉시 발송까지 한 줄로 잇는 순서와 파일 전달 방법을 정리했습니다.",

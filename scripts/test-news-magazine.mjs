@@ -59,16 +59,31 @@ test("매거진 글은 6편 이상이고 slug가 유일하다", () => {
   assert.equal(new Set(slugs).size, slugs.length, "slug 중복");
 });
 
-test("디렉토리는 ai·it·marketing·business·life 다섯 개이고 주소는 /news/<id>", () => {
-  assert.deepEqual(
-    magazineCategories.map((category) => category.id),
-    ["ai", "it", "marketing", "business", "life"],
-  );
+test("디렉토리는 20개(5개 그룹 × 4개)이고 주소는 /news/<id>", () => {
+  assert.equal(magazineCategories.length, 20);
+  const ids = magazineCategories.map((category) => category.id);
+  assert.equal(new Set(ids).size, 20, "디렉토리 id 중복");
+  // 기존 5개 주소는 그대로 남는다.
+  for (const legacy of ["ai", "it", "marketing", "business", "life"]) {
+    assert.ok(ids.includes(legacy), `${legacy}: 사라진 기존 디렉토리`);
+  }
   for (const category of magazineCategories) {
     assert.equal(magazineDirectoryPath(category.id), `/news/${category.id}`);
     assert.ok(category.label.length >= 2, `${category.id}: 라벨`);
+    assert.ok(category.shortLabel.length >= 1, `${category.id}: 짧은 이름`);
     assert.ok(category.description.length >= 15, `${category.id}: 설명`);
     assert.ok(category.intro.length >= 40, `${category.id}: 소개 문단`);
+    assert.ok(category.metaDescription.length >= 60, `${category.id}: 메타 설명`);
+    assert.ok(category.headline.length >= 6, `${category.id}: 헤드라인`);
+    assert.ok(category.badgeLabel.length >= 3, `${category.id}: 배지`);
+    assert.ok(category.group.length >= 1, `${category.id}: 그룹`);
+  }
+  assert.deepEqual(
+    [...new Set(magazineCategories.map((category) => category.group))],
+    ["AI", "IT", "마케팅", "창업", "생활"],
+  );
+  for (const group of ["AI", "IT", "마케팅", "창업", "생활"]) {
+    assert.equal(magazineCategories.filter((category) => category.group === group).length, 4, `${group}: 4개가 아님`);
   }
 });
 
@@ -78,16 +93,19 @@ test("기존 20개 글 주소가 모두 남아 있다(URL 유지)", () => {
   }
 });
 
-test("모든 디렉토리가 3편 이상이고 분류가 섞이지 않는다", () => {
+test("20개 디렉토리 어디에도 빈 곳이 없고 분류가 섞이지 않는다", () => {
+  let assigned = 0;
   for (const category of magazineCategories) {
     const filtered = listMagazineArticles(category.id);
-    assert.ok(filtered.length >= 3, `${category.label}: ${filtered.length}편 (3편 이상 필요)`);
+    assigned += filtered.length;
+    assert.ok(filtered.length >= 1, `${category.label}: ${filtered.length}편 (최소 1편 필요)`);
     assert.ok(
       filtered.every((article) => article.category === category.id),
       `${category.label}: 다른 디렉토리 글이 섞임`,
     );
     assert.ok(filtered.length < allMagazineArticles.length);
   }
+  assert.equal(assigned, allMagazineArticles.length, "글 하나가 두 디렉토리에 속했거나 빠졌다");
   assert.equal(listMagazineArticles(null).length, allMagazineArticles.length);
 });
 
@@ -145,7 +163,7 @@ test("글 하단 운영 사이트 목록은 지시받은 12곳과 주소를 그�
     newsNetworkSites.map((site) => site.domain),
     [
       "bizaito.com",
-      "neora.bizaito.com",
+      "bizaito.com/salesman365",
       "rental.bizaito.com",
       "play.bizaito.com",
       "sajumaster.club",
@@ -160,7 +178,7 @@ test("글 하단 운영 사이트 목록은 지시받은 12곳과 주소를 그�
   );
   for (const site of newsNetworkSites) {
     assert.match(site.url, /^https:\/\//, `${site.domain}: https 아님`);
-    assert.ok(site.url.includes(site.domain), `${site.domain}: 주소 불일치`);
+    assert.ok(site.url.includes(site.domain.replace(/^www\./, "")), `${site.domain}: 주소 불일치`);
     assert.ok(site.summary.length >= 8, `${site.domain}: 설명 없음`);
   }
 });
@@ -253,17 +271,26 @@ test("목록 CollectionPage ItemList는 지금 보이는 글과 순서가 같다
   );
 });
 
-test("디렉토리 화면 파일 5개가 실제로 있다", async () => {
+test("디렉토리·글 주소는 /news/[slug] 한 라우트가 겸하고, 정적 디렉토리를 두지 않는다", async () => {
   const { existsSync } = await import("node:fs");
   const { fileURLToPath } = await import("node:url");
   const appDir = fileURLToPath(new URL("../src/app/news", import.meta.url));
+  assert.ok(existsSync(`${appDir}/[slug]/page.tsx`), "글·디렉토리 라우트 없음");
+  // 정적 세그먼트를 다시 만들면 카테고리와 글 주소가 갈라지므로, 없어야 한다.
   for (const category of magazineCategories) {
-    assert.ok(existsSync(`${appDir}/${category.id}/page.tsx`), `/news/${category.id} 라우트 없음`);
+    assert.ok(!existsSync(`${appDir}/${category.id}/page.tsx`), `/news/${category.id} 정적 라우트가 남아 있음`);
   }
-  assert.ok(existsSync(`${appDir}/[slug]/page.tsx`), "글 상세 라우트 없음");
+  // 디렉토리 id와 글 slug가 겹치면 한쪽이 가려진다.
+  const postSlugs = new Set(allMagazineArticles.map((article) => article.slug));
+  for (const category of magazineCategories) {
+    assert.ok(!postSlugs.has(category.id), `${category.id}: 글 slug와 겹침`);
+  }
+  const source = (await import("node:fs")).readFileSync(`${appDir}/[slug]/page.tsx`, "utf8");
+  assert.ok(source.includes("generateStaticParams"), "generateStaticParams 없음");
+  assert.ok(source.includes("isMagazineCategoryId"), "디렉토리 분기 없음");
 });
 
-test("sitemap.xml에 디렉토리 5개와 모든 /news/[slug]가 들어간다", async () => {
+test("sitemap.xml에 디렉토리 20개와 모든 /news/[slug]가 들어간다", async () => {
   const siteUrl = "https://bizaito.com";
   const entries = await sitemap();
   const urls = entries.map((entry) => entry.url);
@@ -271,9 +298,10 @@ test("sitemap.xml에 디렉토리 5개와 모든 /news/[slug]가 들어간다", 
   assert.ok(urls.includes(`${siteUrl}/news`), "/news 없음");
 
   const directories = magazineDirectorySitemapEntries(siteUrl);
+  assert.equal(directories.length, 20);
   assert.deepEqual(
     directories.map((entry) => entry.url),
-    ["ai", "it", "marketing", "business", "life"].map((id) => `${siteUrl}/news/${id}`),
+    magazineCategories.map((category) => `${siteUrl}/news/${category.id}`),
   );
   for (const entry of directories) {
     assert.ok(urls.includes(entry.url), `${entry.url} 없음`);

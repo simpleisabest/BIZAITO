@@ -12,7 +12,7 @@ import type { MagazineArticle } from "./magazine";
 export const magazineArticles2026D: readonly MagazineArticle[] = [
   {
     slug: "agent-context-portable-assets",
-    category: "ai",
+    category: "ai-agent",
     title: "AI 비서를 갈아타도 일이 남는 구조 — 12월 8일 '상호운용 컨텍스트' 연합이 밝힌 4가지와 내 업무 자산 정리법",
     subtitle:
       "오픈AI·마이크로소프트·엔비디아·노션이 12월 7일(현지) '상호운용 컨텍스트' 서한을 공개했습니다. 따라오는 것은 지시·스킬·플러그인·문서이고, 대화 기록과 메모리는 각 서비스에 남습니다. 1인 사업자가 오늘 자기 컴퓨터에 만들 여섯 칸과 90분 실행 순서를 정리했습니다.",

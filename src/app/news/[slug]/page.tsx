@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { MagazineArticleView } from "@/components/news/magazine/magazine-article-view";
-import { allMagazineArticles, findMagazineArticle, type MagazineArticle } from "@/lib/news/magazine";
+import { MagazineDirectoryPage, directoryMetadata } from "@/components/news/magazine/magazine-directory-page";
+import {
+  allMagazineArticles,
+  findMagazineArticle,
+  isMagazineCategoryId,
+  magazineCategories,
+  type MagazineArticle,
+} from "@/lib/news/magazine";
 import { buildSellerProductArticle } from "@/lib/news/seller-articles";
 import {
   magazineArticleSchema,
@@ -17,14 +24,22 @@ type ArticlePageProps = {
   params: Promise<{ slug: string }>;
 };
 
+/**
+ * `/news/{slug}` 한 라우트가 두 가지를 겸한다.
+ *
+ * - `slug`가 20개 디렉토리 id(ai·it·marketing-*)면 → 디렉토리 화면
+ * - 그 밖의 slug면 → 글 상세(정적 글 먼저, 없으면 셀러 상품의 '신상품' 자동 글)
+ *
+ * 디렉토리를 정적 세그먼트로 두지 않아 라우트 파일과 번들이 함께 늘지 않고,
+ * 기존 글 주소(`/news/{slug}`)와 디렉토리 주소(`/news/{id}`)가 모두 그대로 유지된다.
+ */
 export function generateStaticParams() {
-  return allMagazineArticles.map((article) => ({ slug: article.slug }));
+  return [
+    ...magazineCategories.map((category) => ({ slug: category.id })),
+    ...allMagazineArticles.map((article) => ({ slug: article.slug })),
+  ];
 }
 
-/**
- * 글 조회 — 정적 매거진 글을 먼저 찾고, 없으면 셀러가 등록한 상품의
- * '신상품' 자동 글을 만든다. (상품을 등록하면 /news 글이 자동 발행)
- */
 async function resolveArticle(slug: string): Promise<MagazineArticle | undefined> {
   const staticArticle = findMagazineArticle(slug);
   if (staticArticle) return staticArticle;
@@ -35,6 +50,7 @@ async function resolveArticle(slug: string): Promise<MagazineArticle | undefined
 
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
+  if (isMagazineCategoryId(slug)) return directoryMetadata(slug);
   const article = await resolveArticle(slug);
   if (!article) return { title: "글을 찾을 수 없습니다", robots: { index: false, follow: false } };
   const url = magazineArticleUrl(article);
@@ -66,6 +82,11 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 
 export default async function MagazineArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
+
+  if (isMagazineCategoryId(slug)) {
+    return <MagazineDirectoryPage categoryId={slug} />;
+  }
+
   const article = await resolveArticle(slug);
   if (!article) notFound();
 

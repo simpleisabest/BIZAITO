@@ -6,9 +6,10 @@ import { usePathname } from "next/navigation";
 /**
  * Google AdSense 로더.
  *
- * 2026-12-09 대표님 확정: /neora(니오라 사업자 전용몰 안내)에는 광고를 싣지 않는다.
- *   - 애드센스 심사 중인 bizaito.com의 다른 화면(메인·/news·/store 등)은 그대로 둔다.
- *   - /neora 는 사업자에게 카톡·문자로 보내는 단독 세일즈 페이지라 광고가 붙으면 신뢰가 깨진다.
+ * 2026-12-11 대표님 확정 3분할: 광고는 /news·/blog 같은 콘텐츠 화면에만 싣는다.
+ *   - ON : /news, /news/{디렉토리·글}, /blog
+ *   - OFF: /store·/salesman365·/neora 등 전환·세일즈 화면(광고가 붙으면 신뢰와 전환이 깨진다)
+ *   - 그 밖의 화면(메인 등)은 기존 동작을 유지한다.
  *
  * 서버 렌더 단계에서 경로를 알 수 있도록 클라이언트 컴포넌트로 감싼다.
  * usePathname 값은 SSR에서도 현재 경로로 채워지므로 /neora 응답 HTML에는
@@ -19,7 +20,7 @@ const ADSENSE_CLIENT = "ca-pub-6775676862232694";
 const ADSENSE_SCRIPT_SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
 
 /** 광고를 싣지 않는 경로 목록(하위 경로 포함). */
-const ADSENSE_EXCLUDED_PATHS = ["/neora"] as const;
+const ADSENSE_EXCLUDED_PATHS = ["/neora", "/store", "/salesman365"] as const;
 
 export function isAdSenseExcludedPath(pathname: string | null | undefined): boolean {
   if (!pathname) return false;

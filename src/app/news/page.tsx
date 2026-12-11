@@ -9,9 +9,9 @@ import { jsonLd } from "@/lib/seo/structured-data";
 import { listLiveSellerProducts } from "@/lib/seller/service";
 
 const pageDescription =
-  "1인 사업자가 광고비를 아끼고, 연락처를 남기고, 팔리는 구조를 만드는 마케팅 스토리 매거진. AI 실무·IT 도구·마케팅·1인 창업·생활 지원금 5개 디렉토리를 실행 순서와 체크리스트로 정리합니다.";
+  "1인 사업자가 광고비를 아끼고, 연락처를 남기고, 팔리는 구조를 만드는 마케팅 스토리 매거진. AI·IT·마케팅·창업·생활 5개 그룹 20개 디렉토리를 실행 순서와 체크리스트로 정리합니다.";
 
-const pageTitle = "비자이토 매거진 — AI·마케팅·창업·생활 5개 디렉토리";
+const pageTitle = "비자이토 매거진 — AI·IT·마케팅·창업·생활 20개 디렉토리";
 
 export const metadata: Metadata = {
   title: pageTitle,

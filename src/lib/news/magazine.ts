@@ -15,7 +15,27 @@ import { magazineArticles } from "./magazine-articles";
  * 매거진 디렉토리 5개. `id`가 곧 주소(`/news/ai`)가 된다.
  * 기존 글 URL(`/news/[slug]`)은 그대로 두고, 글을 디렉토리로만 다시 묶었다.
  */
-export type MagazineCategoryId = "ai" | "it" | "marketing" | "business" | "life";
+export type MagazineCategoryId =
+  | "ai"
+  | "ai-prompt"
+  | "ai-image"
+  | "ai-agent"
+  | "it"
+  | "it-tools"
+  | "it-cost"
+  | "it-docs"
+  | "marketing"
+  | "marketing-search"
+  | "marketing-ad"
+  | "marketing-crm"
+  | "business"
+  | "business-ebook"
+  | "business-shop"
+  | "business-legal"
+  | "life"
+  | "life-grant"
+  | "life-cost"
+  | "life-rental";
 
 export type MagazineCategory = Readonly<{
   id: MagazineCategoryId;
@@ -36,9 +56,18 @@ export type MagazineCategory = Readonly<{
   tone: string;
   /** 커버 그라데이션 시작·끝 색 */
   gradient: readonly [string, string];
+  /** 탭을 묶는 상위 그룹(디렉토리 목록의 소제목) */
+  group: "AI" | "IT" | "마케팅" | "창업" | "생활";
 }>;
 
+/**
+ * 매거진 디렉토리 20개 — 2026-12-11 확장.
+ * 5개 그룹(AI·IT·마케팅·창업·생활) × 4개 주제.
+ * 기존 5개(ai·it·marketing·business·life) 주소는 그대로 두고 15개를 더했다.
+ * `id`가 곧 주소(`/news/ai`)이고, 글 주소(`/news/[slug]`)는 그대로다.
+ */
 export const magazineCategories: readonly MagazineCategory[] = [
+  // ── AI ─────────────────────────────────────────────
   {
     id: "ai",
     label: "AI 실무·자동화",
@@ -52,7 +81,54 @@ export const magazineCategories: readonly MagazineCategory[] = [
     badgeLabel: "AI PRACTICE",
     tone: "bg-sky-50 text-sky-700 ring-sky-100",
     gradient: ["#0b4a6f", "#0ea5e9"],
+    group: "AI",
   },
+  {
+    id: "ai-prompt",
+    label: "AI 프롬프트·글쓰기",
+    shortLabel: "프롬프트",
+    description: "프롬프트보다 먼저 정할 재료, AI로 문구와 콘텐츠를 끝내는 순서",
+    headline: "AI는 질문보다\n재료가 먼저입니다.",
+    intro:
+      "AI 글쓰기가 잘 안 되는 이유는 프롬프트 문장보다 '무엇을 넣고 무엇을 뺄지'에 있습니다. 상세페이지 문구, 블로그 글, 30일치 콘텐츠를 AI로 만들 때 먼저 준비할 재료와 검수 순서를 정리합니다.",
+    metaDescription:
+      "AI로 상세페이지 문구·블로그·30일 콘텐츠를 만드는 순서. 프롬프트보다 먼저 준비할 재료와 사람이 검수할 지점을 정리했습니다.",
+    badgeLabel: "AI WRITING",
+    tone: "bg-cyan-50 text-cyan-700 ring-cyan-100",
+    gradient: ["#0e7490", "#22d3ee"],
+    group: "AI",
+  },
+  {
+    id: "ai-image",
+    label: "AI 이미지·상품 사진",
+    shortLabel: "이미지",
+    description: "스마트폰 사진과 AI 보정으로 상세페이지 이미지를 만드는 법",
+    headline: "사진 한 장이\n상세페이지를 바꿉니다.",
+    intro:
+      "상품 사진은 촬영 장비보다 순서가 중요합니다. 스마트폰으로 찍은 사진을 AI로 보정하고, 배경·크기·용도를 정해 상세페이지에 넣는 과정을 실제 작업 순서로 정리합니다.",
+    metaDescription:
+      "스마트폰 사진과 AI 보정으로 쇼핑몰 상세페이지 이미지를 만드는 순서. 촬영·보정·배치까지 작업 단위로 정리했습니다.",
+    badgeLabel: "AI IMAGE",
+    tone: "bg-teal-50 text-teal-700 ring-teal-100",
+    gradient: ["#115e59", "#14b8a6"],
+    group: "AI",
+  },
+  {
+    id: "ai-agent",
+    label: "AI 비서·에이전트",
+    shortLabel: "에이전트",
+    description: "AI를 갈아타도 남는 업무 자산과 반복 행정 자동화",
+    headline: "AI를 갈아타도\n일이 남게.",
+    intro:
+      "AI 도구는 계속 바뀝니다. 도구가 바뀌어도 남는 것은 내 업무 자산(문서·템플릿·기록)입니다. 견적서·세금계산서 같은 반복 행정을 자동화하고, 상호운용 컨텍스트를 정리하는 방법을 다룹니다.",
+    metaDescription:
+      "AI 도구를 바꿔도 남는 업무 자산 정리법과 견적서·세금계산서 반복 행정 자동화 순서를 다룬 비자이토 매거진입니다.",
+    badgeLabel: "AI AGENT",
+    tone: "bg-indigo-50 text-indigo-700 ring-indigo-100",
+    gradient: ["#312e81", "#6366f1"],
+    group: "AI",
+  },
+  // ── IT ─────────────────────────────────────────────
   {
     id: "it",
     label: "IT·웹·도구",
@@ -66,50 +142,245 @@ export const magazineCategories: readonly MagazineCategory[] = [
     badgeLabel: "IT & TOOLS",
     tone: "bg-indigo-50 text-indigo-700 ring-indigo-100",
     gradient: ["#1e1b4b", "#4f46e5"],
+    group: "IT",
   },
   {
+    id: "it-tools",
+    label: "무료 도구·생산성",
+    shortLabel: "도구",
+    description: "설치·회원가입 없이 5분에 끝내는 PDF·이미지·텍스트 도구",
+    headline: "설치하지 말고\n5분에 끝냅니다.",
+    intro:
+      "PDF 합치기, 이미지 자르기, 글자수 세기처럼 자주 쓰지만 돈을 내기 아까운 작업을 무료 도구로 끝내는 순서를 정리합니다. 어떤 파일이 올라가는지, 결과물을 어디에 두어야 다시 찾기 쉬운지도 함께 다룹니다.",
+    metaDescription:
+      "PDF·이미지·글자수 같은 반복 작업을 설치 없이 5분에 끝내는 무료 도구 사용 순서와 파일 관리법을 정리했습니다.",
+    badgeLabel: "FREE TOOLS",
+    tone: "bg-blue-50 text-blue-700 ring-blue-100",
+    gradient: ["#1e3a8a", "#3b82f6"],
+    group: "IT",
+  },
+  {
+    id: "it-cost",
+    label: "구독료·SaaS 비용",
+    shortLabel: "구독료",
+    description: "안 쓰는 구독을 찾아 월 고정비를 줄이는 점검 순서",
+    headline: "안 쓰는 구독이\n가장 비쌉니다.",
+    intro:
+      "매달 빠져나가는 구독료는 한 번에 정리하지 않으면 계속 남습니다. 결제 내역에서 구독을 골라내고, 남길 것과 지울 것을 판단해 월 고정비를 줄이는 순서를 정리합니다.",
+    metaDescription:
+      "안 쓰는 SaaS·구독을 찾아 월 고정비를 줄이는 점검 순서. 결제 내역 확인부터 해지·대체 도구 선택까지 정리했습니다.",
+    badgeLabel: "SAAS COST",
+    tone: "bg-slate-50 text-slate-700 ring-slate-200",
+    gradient: ["#334155", "#64748b"],
+    group: "IT",
+  },
+  {
+    id: "it-docs",
+    label: "문서·계약서 보관",
+    shortLabel: "문서",
+    description: "휴대폰으로 계약서를 PDF로 남기고 3년 뒤에도 찾는 법",
+    headline: "3년 뒤에도\n찾을 수 있어야 합니다.",
+    intro:
+      "계약서·견적서·영수증은 종이로 두면 잃어버리고, 아무 폴더에나 넣으면 다시 찾지 못합니다. 휴대폰으로 스캔해 이름 규칙에 맞춰 보관하고, 필요할 때 바로 꺼내는 방법을 다룹니다.",
+    metaDescription:
+      "휴대폰으로 계약서·영수증을 PDF로 남기고 3년 뒤에도 찾을 수 있게 보관하는 5단계와 파일 이름 규칙을 정리했습니다.",
+    badgeLabel: "DOCS & ARCHIVE",
+    tone: "bg-gray-50 text-gray-700 ring-gray-200",
+    gradient: ["#292524", "#78716c"],
+    group: "IT",
+  },
+  // ── 마케팅 ─────────────────────────────────────────
+  {
     id: "marketing",
-    label: "마케팅·검색·전환",
+    label: "마케팅·전환",
     shortLabel: "마케팅",
-    description: "구글·네이버 검색에서 클릭을 DB와 결제로 잇는 퍼널",
+    description: "클릭을 DB와 결제로 잇는 퍼널과 리뷰·재구매 동선",
     headline: "검색에서 온 사람이\n고객으로 남게.",
     intro:
-      "구글·네이버 검색과 블로그·플레이스에서 들어온 사람을 연락처와 결제로 잇는 동선을 다룹니다. 광고 예산 배분, DB 폼, 리뷰, 재구매 메시지까지 숫자와 체크리스트로 정리합니다.",
+      "광고·리뷰·프로모션으로 들어온 사람을 연락처와 결제로 잇는 동선을 다룹니다. 예산 배분, 리뷰 요청 시점, 연말 프로모션처럼 매출이 걸린 한 달의 실행 순서를 정리합니다.",
     metaDescription:
-      "검색과 블로그·플레이스에서 온 사람을 연락처와 결제로 잇는 동선. 광고 예산·DB 폼·리뷰·재구매 메시지를 체크리스트로 정리했습니다.",
-    badgeLabel: "MARKETING & SEARCH",
+      "광고·리뷰·프로모션으로 온 사람을 연락처와 결제로 잇는 동선. 예산 배분·리뷰·재구매 메시지를 체크리스트로 정리했습니다.",
+    badgeLabel: "MARKETING & FUNNEL",
     tone: "bg-violet-50 text-violet-700 ring-violet-100",
     gradient: ["#2a1a6e", "#7a42e8"],
+    group: "마케팅",
   },
+  {
+    id: "marketing-search",
+    label: "검색·SEO·AI 인용",
+    shortLabel: "검색",
+    description: "구글·네이버·AI 검색에서 인용되고 클릭되는 글과 플레이스",
+    headline: "검색이 인용하는\n글을 씁니다.",
+    intro:
+      "구글·네이버 검색과 AI 검색(AEO·GEO)에서 인용되려면 글의 구조가 다릅니다. 플레이스 상위 노출 점검, AI 검색 인용용 글쓰기, 서치콘솔 지표 다시 계산하는 순서를 다룹니다.",
+    metaDescription:
+      "구글·네이버·AI 검색에서 인용되고 클릭되는 글 구조와 플레이스 점검, 서치콘솔 지표 해석 순서를 정리했습니다.",
+    badgeLabel: "SEARCH & SEO",
+    tone: "bg-purple-50 text-purple-700 ring-purple-100",
+    gradient: ["#4c1d95", "#a855f7"],
+    group: "마케팅",
+  },
+  {
+    id: "marketing-ad",
+    label: "광고·예산 설계",
+    shortLabel: "광고",
+    description: "30만 원으로 시작하는 광고 실험과 예산 배분",
+    headline: "광고는 소재보다\n배분입니다.",
+    intro:
+      "처음 광고를 켤 때 정할 것은 소재가 아니라 '돈을 어떻게 나눌지'입니다. 14일 배분표, 3일마다 판단하는 기준, 광고비가 새는 지점을 찾는 순서를 정리합니다.",
+    metaDescription:
+      "작은 예산으로 광고를 시작할 때의 14일 배분표와 판단 기준, 광고비가 새는 지점을 찾는 순서를 정리한 비자이토 매거진입니다.",
+    badgeLabel: "AD BUDGET",
+    tone: "bg-fuchsia-50 text-fuchsia-700 ring-fuchsia-100",
+    gradient: ["#701a75", "#d946ef"],
+    group: "마케팅",
+  },
+  {
+    id: "marketing-crm",
+    label: "DB·고객관리",
+    shortLabel: "DB",
+    description: "폼 5칸·자동 발송·카카오 채널로 재구매를 만드는 법",
+    headline: "연락처가 남아야\n다음이 있습니다.",
+    intro:
+      "문의는 오는데 연락처가 남지 않으면 다음 연락을 할 수 없습니다. DB 폼 설계, 1·3·7일 자동 발송, 카카오 채널 자동응답으로 재구매 동선을 만드는 방법을 다룹니다.",
+    metaDescription:
+      "문의 연락처를 남기는 DB 폼 5칸과 1·3·7일 자동 발송, 카카오 채널 재구매 동선 설계를 실행 순서로 정리했습니다.",
+    badgeLabel: "DB & CRM",
+    tone: "bg-rose-50 text-rose-700 ring-rose-100",
+    gradient: ["#881337", "#f43f5e"],
+    group: "마케팅",
+  },
+  // ── 창업 ───────────────────────────────────────────
   {
     id: "business",
     label: "1인 창업·수익화",
     shortLabel: "창업",
-    description: "전자책·쇼핑몰·렌탈·자동화로 매출 구조를 만드는 법",
+    description: "월 매출 기준선과 혼자 팔아도 남는 구조 만들기",
     headline: "혼자 팔아도\n구조가 남아야 합니다.",
     intro:
-      "전자책·쇼핑몰·렌탈·자동화로 매출 구조를 만드는 법을 다룹니다. 상품 사다리, 판매 화면, 정산 구조, 법적 고지까지 1인 사업자가 직접 처리해야 하는 부분을 실제 순서로 정리합니다.",
+      "1인 사업자가 '부업'과 '본업'을 가르는 기준, 매출 구조를 만드는 순서를 다룹니다. 상품 사다리, 고정비, 남는 시간까지 숫자로 계산해 언제 본업으로 넘어갈지 판단하는 방법을 정리합니다.",
     metaDescription:
-      "전자책·쇼핑몰·렌탈·자동화로 매출 구조를 만드는 법. 상품 사다리·판매 화면·정산·법적 고지를 실행 순서로 정리했습니다.",
+      "1인 사업자의 월 매출 기준선과 상품 사다리, 고정비 구조로 부업과 본업을 가르는 판단 기준을 숫자로 정리했습니다.",
     badgeLabel: "SOLO BUSINESS",
     tone: "bg-orange-50 text-orange-700 ring-orange-100",
     gradient: ["#7c2d12", "#ea580c"],
+    group: "창업",
   },
   {
-    id: "life",
-    label: "생활·지원금",
-    shortLabel: "생활",
-    description: "정부 지원금·고정비 절약·일상 궁금증을 확인하는 순서",
-    headline: "받을 수 있는 돈과\n새는 돈을 먼저 봅니다.",
+    id: "business-ebook",
+    label: "전자책·리드 마그넷",
+    shortLabel: "전자책",
+    description: "기획부터 39,000원 판매까지, 배포 동선을 먼저 보는 법",
+    headline: "만들기보다\n배포가 먼저입니다.",
     intro:
-      "정부 지원금 공고문을 읽는 순서, 매달 새는 고정비를 줄이는 점검, 집에서 바로 확인할 수 있는 생활 문제 해결을 다룹니다. 확인되지 않은 금액은 쓰지 않고, 어디서 원문을 확인해야 하는지 함께 적습니다.",
+      "전자책은 만드는 일보다 '누구에게 어떤 순서로 보여 줄지'가 매출을 가릅니다. 30쪽 리드 마그넷 설계, 첫 30일 역산 일정, 판매 화면과 환불 고지까지 실행 순서로 정리합니다.",
     metaDescription:
-      "정부 지원금 공고문 읽는 순서, 새는 고정비 점검, 집에서 확인하는 생활 문제 해결을 원문 확인 절차와 함께 정리했습니다.",
-    badgeLabel: "LIFE & GRANTS",
+      "전자책·리드 마그넷을 기획해 판매까지 가는 30일 일정과 배포 동선, 판매 화면·환불 고지 순서를 정리했습니다.",
+    badgeLabel: "EBOOK",
+    tone: "bg-amber-50 text-amber-700 ring-amber-100",
+    gradient: ["#78350f", "#f59e0b"],
+    group: "창업",
+  },
+  {
+    id: "business-shop",
+    label: "쇼핑몰·결제·분양",
+    shortLabel: "쇼핑몰",
+    description: "직원 없이 쇼핑몰을 돌리는 세팅과 프랜차이즈 분양 구조",
+    headline: "쇼핑몰은\n혼자 돌아가야 합니다.",
+    intro:
+      "상품 등록·결제·배송·정산을 혼자 처리하려면 세팅 순서가 중요합니다. 쇼핑몰 첫 주 세팅, 본사 플랫폼과 사업자별 분양 구조, 지점 사업자를 위한 온라인 세일즈 구조를 다룹니다.",
+    metaDescription:
+      "직원 없이 쇼핑몰을 돌리는 첫 주 세팅 순서와 본사 플랫폼·사업자 분양 구조, 지점 사업자용 온라인 세일즈 비용을 정리했습니다.",
+    badgeLabel: "SHOP & FRANCHISE",
+    tone: "bg-red-50 text-red-700 ring-red-100",
+    gradient: ["#7f1d1d", "#ef4444"],
+    group: "창업",
+  },
+  {
+    id: "business-legal",
+    label: "법적 리스크·고지",
+    shortLabel: "법률",
+    description: "광고·DB·전자책에서 실제로 걸리는 것과 사전 고지",
+    headline: "팔기 전에\n걸리는 것을 먼저 봅니다.",
+    intro:
+      "1인 사업자가 실제로 문제가 되는 지점은 광고 표현, 개인정보 수집·이용 동의, 전자책 환불 고지입니다. 무엇을 어떻게 적어야 하는지, 어떤 문구를 쓰면 안 되는지 체크리스트로 정리합니다.",
+    metaDescription:
+      "1인 사업자가 광고·DB·전자책에서 실제로 걸리는 법적 지점과 사전 고지 문구, 쓰면 안 되는 표현을 체크리스트로 정리했습니다.",
+    badgeLabel: "LEGAL CHECK",
+    tone: "bg-stone-50 text-stone-700 ring-stone-200",
+    gradient: ["#1c1917", "#57534e"],
+    group: "창업",
+  },
+  // ── 생활 ───────────────────────────────────────────
+  {
+    id: "life",
+    label: "생활·살림",
+    shortLabel: "생활",
+    description: "집에서 생기는 문제를 5분에 확인하고 해결하는 순서",
+    headline: "집에서 생긴 문제는\n집에서 먼저 확인합니다.",
+    intro:
+      "프린터가 오프라인일 때, 스캐너가 안 잡힐 때처럼 집과 사무실에서 바로 생기는 문제를 다룹니다. 수리 기사를 부르기 전에 5분 안에 확인할 순서와, 그대로 안 되면 무엇을 준비해 연락할지 정리합니다.",
+    metaDescription:
+      "프린터·스캐너 등 집에서 생기는 문제를 5분에 확인하는 순서와 수리 전 준비 사항을 정리한 비자이토 매거진 생활 디렉토리입니다.",
+    badgeLabel: "LIFE & HOME",
     tone: "bg-emerald-50 text-emerald-700 ring-emerald-100",
     gradient: ["#064e3b", "#10b981"],
+    group: "생활",
+  },
+  {
+    id: "life-grant",
+    label: "정부 지원금",
+    shortLabel: "지원금",
+    description: "공고문 다섯 줄 읽는 법과 신청 전 확인 순서",
+    headline: "공고문은\n다섯 줄이면 충분합니다.",
+    intro:
+      "지원금은 정보를 먼저 본 사람이 가져갑니다. 다만 공고문에는 자격·제외 업종·증빙이 흩어져 있어, 다섯 줄만 먼저 읽고 준비할 가치가 있는지 판단하는 순서를 정리합니다.",
+    metaDescription:
+      "정부 지원금 공고문에서 먼저 볼 다섯 줄과 신청 전 확인 순서, 자격·제외 업종·증빙을 확인하는 방법을 정리했습니다.",
+    badgeLabel: "GRANTS",
+    tone: "bg-lime-50 text-lime-700 ring-lime-100",
+    gradient: ["#365314", "#84cc16"],
+    group: "생활",
+  },
+  {
+    id: "life-cost",
+    label: "고정비·절약",
+    shortLabel: "고정비",
+    description: "전기·통신·구독료를 고지서 보기 전에 줄이는 순서",
+    headline: "고지서를 보기 전에\n줄입니다.",
+    intro:
+      "겨울 전기요금, 통신비, 구독료는 고지서를 받은 뒤에는 손쓸 수 없는 경우가 많습니다. 난방·대기전력·계약 조건을 미리 확인해 다음 고지서를 낮추는 순서를 정리합니다.",
+    metaDescription:
+      "겨울 전기요금과 통신·구독료를 고지서 받기 전에 줄이는 점검 순서. 난방·대기전력·계약 조건 확인법을 정리했습니다.",
+    badgeLabel: "FIXED COST",
+    tone: "bg-green-50 text-green-700 ring-green-100",
+    gradient: ["#14532d", "#22c55e"],
+    group: "생활",
+  },
+  {
+    id: "life-rental",
+    label: "렌탈·구독 비교",
+    shortLabel: "렌탈",
+    description: "정수기·공기청정기를 살까 빌릴까, 총액으로 비교",
+    headline: "월 요금이 아니라\n총액으로 봅니다.",
+    intro:
+      "정수기·공기청정기 같은 생활 가전은 '월 2만 원' 광고와 실제 납입 총액이 다릅니다. 설치비·관리비·필터값을 더한 36개월 총액으로 사는 것과 빌리는 것을 비교하는 방법을 정리합니다.",
+    metaDescription:
+      "정수기·공기청정기를 살지 빌릴지 36개월 총액으로 비교하는 5단계. 설치비·관리비·필터값까지 더해 계산합니다.",
+    badgeLabel: "RENTAL",
+    tone: "bg-emerald-50 text-emerald-700 ring-emerald-100",
+    gradient: ["#065f46", "#34d399"],
+    group: "생활",
   },
 ] as const;
+
+/** 디렉토리 목록의 그룹 순서 */
+export const magazineCategoryGroups = ["AI", "IT", "마케팅", "창업", "생활"] as const;
+
+/** 같은 그룹의 디렉토리 — 디렉토리 화면의 '같은 그룹' 목록에 쓴다. */
+export function magazineCategoriesInGroup(group: MagazineCategory["group"]): readonly MagazineCategory[] {
+  return magazineCategories.filter((category) => category.group === group);
+}
 
 export const magazineAuthor = {
   name: "유광호",
@@ -252,10 +523,25 @@ export const magazineCtas: Readonly<Record<MagazineCtaId, MagazineCta>> = {
  */
 export const magazineDirectoryCtas: Readonly<Record<MagazineCategoryId, readonly MagazineCtaId[]>> = {
   ai: ["store-all", "store-ebook", "store-funnel", "store-coach", "cloudtem", "site-dbtalk", "site-neostools"],
+  "ai-prompt": ["store-all", "store-ebook", "store-coach", "store-funnel", "site-dbtalk"],
+  "ai-image": ["store-all", "store-ebook", "cloudtem", "site-neostools"],
+  "ai-agent": ["store-all", "store-ebook", "store-coach", "store-funnel", "site-dbtalk"],
   it: ["store-all", "site-neostools", "site-backlink", "site-fixworld", "cloudtem"],
+  "it-tools": ["site-neostools", "store-all", "site-fixworld", "cloudtem"],
+  "it-cost": ["store-all", "site-neostools", "cloudtem", "site-backlink"],
+  "it-docs": ["site-neostools", "store-all", "site-fixworld"],
   marketing: ["store-all", "store-funnel", "store-ebook", "store-coach", "site-backlink", "site-dbtalk"],
+  "marketing-search": ["store-all", "store-funnel", "store-ebook", "site-backlink", "site-dbtalk"],
+  "marketing-ad": ["store-all", "store-funnel", "store-ebook", "store-coach"],
+  "marketing-crm": ["store-all", "store-funnel", "store-ebook", "site-dbtalk", "site-neostools"],
   business: ["store-all", "store-ebook", "store-coach", "store-funnel", "store-franchise", "store-neora", "cloudtem", "site-neora"],
-  life: ["site-fund365", "site-rental", "site-fixworld", "site-neostools", "store-all"],
+  "business-ebook": ["store-ebook", "store-coach", "store-all", "cloudtem"],
+  "business-shop": ["store-franchise", "store-neora", "store-all", "cloudtem", "site-neora"],
+  "business-legal": ["store-all", "store-ebook", "store-coach", "site-neostools"],
+  life: ["site-fixworld", "site-fund365", "site-rental", "site-neostools", "store-all"],
+  "life-grant": ["site-fund365", "site-rental", "store-all", "site-fixworld"],
+  "life-cost": ["site-fund365", "site-rental", "store-all", "site-fixworld", "site-neostools"],
+  "life-rental": ["site-rental", "site-fund365", "store-all", "site-fixworld"],
 };
 
 /** 제휴 고지 문구. CTA를 그리는 모든 곳에서 같은 문장을 쓴다. */

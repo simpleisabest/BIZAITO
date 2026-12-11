@@ -12,7 +12,7 @@ import type { MagazineArticle } from "./magazine";
 export const magazineArticles2026E: readonly MagazineArticle[] = [
   {
     slug: "group-mall-100-operators-cost",
-    category: "business",
+    category: "business-shop",
     title:
       "한 명이 사업자 100명의 쇼핑몰을 여는 구조 — 12월 9일 스토어에 올라온 세 갈래 상품을 비용표로 비교",
     subtitle:

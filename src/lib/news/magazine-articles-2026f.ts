@@ -11,7 +11,7 @@ import type { MagazineArticle } from "./magazine";
 export const magazineArticles2026F: readonly MagazineArticle[] = [
   {
     slug: "free-online-tools-no-install",
-    category: "it",
+    category: "it-tools",
     title: "설치 없이 쓰는 무료 도구 — PDF·이미지·글자수를 5분에 끝내는 순서",
     subtitle:
       "PDF 합치기 하나 하려고 프로그램을 설치하고, 이미지 압축하려고 결제 화면을 지나치는 일이 반복됩니다. 브라우저에서 바로 끝나는 무료 도구를 고르는 기준과, 민감한 서류를 올리기 전에 확인할 것을 정리했습니다.",
@@ -213,7 +213,7 @@ export const magazineArticles2026F: readonly MagazineArticle[] = [
   },
   {
     slug: "gov-grant-notice-5-lines",
-    category: "life",
+    category: "life-grant",
     title: "정부 지원금 공고문, 다섯 줄만 먼저 봅니다 — 신청 전 확인 순서",
     subtitle:
       "지원금은 많이 아는 것보다 내가 조건에 맞는지 빨리 확인하는 것이 중요합니다. 공고문에서 먼저 봐야 하는 다섯 줄과, 신청 직전에 서류가 어긋나는 지점을 순서대로 정리했습니다.",
@@ -406,7 +406,7 @@ export const magazineArticles2026F: readonly MagazineArticle[] = [
   },
   {
     slug: "appliance-buy-or-rent-total-cost",
-    category: "life",
+    category: "life-rental",
     title: "정수기·공기청정기, 살까 빌릴까 — 총액으로 비교하는 5단계",
     subtitle:
       "월 렌탈료만 보면 판단이 반대로 뒤집힙니다. 약정 기간·철거비·소모품·중도해지 위약금까지 넣어 총액을 계산하고, 계약서에서 확인해야 할 다섯 줄을 정리했습니다.",
