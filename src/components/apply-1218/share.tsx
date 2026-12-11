@@ -91,22 +91,25 @@ export function Apply1218QrCard() {
 
   return (
     <div className="rounded-3xl border border-[#e3e8f2] bg-[#f7f9fd] p-5">
-      <div className="flex items-center gap-4">
+      <p className="text-[15px] font-black tracking-tight text-[#101828]">현장에서 바로 접수</p>
+      <p className="mt-1 text-[12.5px] leading-5 text-[#5b6779]">
+        휴대폰 카메라로 QR을 비추면 이 접수 페이지가 열립니다. 옆자리 사장님께도 그대로 보여
+        주세요.
+      </p>
+      <div className="mt-3 flex items-center gap-4">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           alt={`${apply1218.url} QR 코드`}
-          className="size-[112px] shrink-0 rounded-xl border border-[#e3e8f2] bg-white p-1.5"
-          height={112}
+          className="size-[104px] shrink-0 rounded-xl border border-[#e3e8f2] bg-white p-1.5"
+          height={104}
           src="/brand/share/qr-apply-1218.png"
-          width={112}
+          width={104}
         />
-        <div className="min-w-0">
-          <p className="text-[15px] font-black tracking-tight text-[#101828]">현장에서 바로 접수</p>
-          <p className="mt-1 text-[12.5px] leading-5 text-[#5b6779]">
-            휴대폰 카메라로 QR을 비추면 이 접수 페이지가 열립니다. 옆자리 사장님께도 그대로
-            보여 주세요.
+        <div className="min-w-0 flex-1">
+          <p className="text-[11.5px] font-bold tracking-[0.04em] text-[#8290a8]">접수 주소</p>
+          <p className="mt-0.5 break-all text-[12.5px] font-bold leading-5 text-[#123a8c]">
+            {apply1218.url}
           </p>
-          <p className="mt-1.5 break-all text-[11.5px] font-bold text-[#123a8c]">{apply1218.url}</p>
         </div>
       </div>
       <button

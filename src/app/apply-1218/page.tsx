@@ -78,8 +78,10 @@ export default function Apply1218Page() {
 
           <p className="mt-4 text-[15px] leading-[1.7] text-[#5b6779] sm:text-[16px]">
             업종에 맞는 핵심 기능 1종과 명함·상담 폼이 붙은 전용 반응형 웹페이지를 만들어
-            드립니다. <strong className="font-bold text-[#18243a]">제작비 0원, 서버비 0원.</strong>{" "}
-            3개월 뒤 연장하지 않으시면 위약금 없이 사이트와 서브도메인을 회수합니다.
+            드립니다.{" "}
+            <strong className="whitespace-nowrap font-bold text-[#18243a]">제작비 0원,</strong>{" "}
+            <strong className="whitespace-nowrap font-bold text-[#18243a]">서버비 0원.</strong> 3개월 뒤
+            연장하지 않으시면 위약금 없이 사이트와 서브도메인을 회수합니다.
           </p>
 
           <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -208,19 +210,19 @@ export default function Apply1218Page() {
         <footer className="border-t border-[#eef1f6] pt-6 pb-8">
           <dl className="grid gap-1 text-[12px] leading-5 text-[#7b879b]">
             <div className="flex gap-2">
-              <dt className="w-[74px] shrink-0 font-bold text-[#5b6779]">제공사</dt>
+              <dt className="w-[92px] shrink-0 font-bold text-[#5b6779]">제공사</dt>
               <dd>비자이토(BIZAITO) 대표 유광호</dd>
             </div>
             <div className="flex gap-2">
-              <dt className="w-[74px] shrink-0 font-bold text-[#5b6779]">사업자등록번호</dt>
+              <dt className="w-[92px] shrink-0 font-bold text-[#5b6779]">사업자등록번호</dt>
               <dd>{company.businessNumber}</dd>
             </div>
             <div className="flex gap-2">
-              <dt className="w-[74px] shrink-0 font-bold text-[#5b6779]">사업장 주소</dt>
+              <dt className="w-[92px] shrink-0 font-bold text-[#5b6779]">사업장 주소</dt>
               <dd>{company.address}</dd>
             </div>
             <div className="flex gap-2">
-              <dt className="w-[74px] shrink-0 font-bold text-[#5b6779]">문의</dt>
+              <dt className="w-[92px] shrink-0 font-bold text-[#5b6779]">문의</dt>
               <dd className="break-all">
                 <a className="underline underline-offset-2" href={`mailto:${company.email}`}>
                   {company.email}
@@ -237,7 +239,7 @@ export default function Apply1218Page() {
               </dd>
             </div>
             <div className="flex gap-2">
-              <dt className="w-[74px] shrink-0 font-bold text-[#5b6779]">개인정보</dt>
+              <dt className="w-[92px] shrink-0 font-bold text-[#5b6779]">개인정보</dt>
               <dd>
                 <Link className="underline underline-offset-2" href="/privacy">
                   개인정보처리방침

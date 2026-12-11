@@ -49,7 +49,11 @@ export function RouteAwareShell({
   const isFunnelRoute =
     pathname === "/cloudtem" ||
     pathname === "/cloudtem/trial" ||
-    pathname.startsWith("/cloudtem/trial/");
+    pathname.startsWith("/cloudtem/trial/") ||
+    // 2026-12-12: 12/18 사전 약정 접수(/apply-1218)는 약정서 한 장으로 끝나는 화면이다.
+    // 위 배너·검색·사이트 메뉴·대형 푸터를 걷어내고, 접수와 공유에만 시선을 모은다.
+    pathname === "/apply-1218" ||
+    pathname.startsWith("/apply-1218/");
 
   // 외부 링크 브리지(/cloudtem, /daangn)는 짧은 화면 하나로 끝난다.
   // 메뉴·푸터·챗봇 없이 큰 카피와 CTA만 보여 주고 곧바로 이동한다.
