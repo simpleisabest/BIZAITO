@@ -96,6 +96,7 @@ export default async function Salesman365LeadsPage() {
               locale: lead.locale ?? "",
               marketingConsent: lead.marketingConsent === true,
               memo: lead.memo ?? "",
+              details: lead.details ?? "",
               createdAt: lead.createdAt,
             }))}
           />

@@ -35,10 +35,22 @@ export type Salesman365LeadInput = {
   inquiryType?: string;
   /** 진단 점수(0~100). 진단 신청이 아니면 비운다. */
   auditScore?: number;
+  /**
+   * 신청 화면이 함께 보내는 세부 항목(JSON). 2026-12-12 `/apply-1218` 사전 약정서가 처음 쓴다.
+   * 업종·직함·희망 도메인처럼 표 컬럼으로 만들기엔 화면마다 다른 항목을 한 칸에 구조화해 둔다.
+   * 키·값은 호출하는 라우트가 정리해서 넘긴다.
+   */
+  details?: Record<string, string>;
 };
 
-export type Salesman365Lead = Salesman365LeadInput & {
+/**
+ * 저장된 신청 한 건.
+ * `details`만 입력(객체)과 다르게 저장된 JSON 문자열이다(표 컬럼 `details TEXT`).
+ */
+export type Salesman365Lead = Omit<Salesman365LeadInput, "details"> & {
   id: string;
+  /** 저장된 세부 항목(JSON 문자열). 없으면 undefined. */
+  details?: string;
   createdAt: string;
 };
 
@@ -61,6 +73,7 @@ const CREATE_SQL = `CREATE TABLE IF NOT EXISTS salesman365_leads (
   site_url TEXT,
   inquiry_type TEXT,
   audit_score INTEGER,
+  details TEXT,
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 )`;
 
@@ -74,6 +87,7 @@ const ADD_COLUMN_SQL = [
   "ALTER TABLE salesman365_leads ADD COLUMN site_url TEXT",
   "ALTER TABLE salesman365_leads ADD COLUMN inquiry_type TEXT",
   "ALTER TABLE salesman365_leads ADD COLUMN audit_score INTEGER",
+  "ALTER TABLE salesman365_leads ADD COLUMN details TEXT",
 ] as const;
 
 const CREATE_INDEX_SQL = [
@@ -171,6 +185,7 @@ export async function saveSalesman365Lead(input: Salesman365LeadInput): Promise<
     siteUrl: cleanText(input.siteUrl, 300),
     inquiryType: cleanText(input.inquiryType, 60),
     auditScore: cleanScore(input.auditScore),
+    details: input.details ? JSON.stringify(input.details).slice(0, 4000) : undefined,
     createdAt: new Date().toISOString(),
   };
 
@@ -200,6 +215,7 @@ export async function saveSalesman365Lead(input: Salesman365LeadInput): Promise<
       site_url: lead.siteUrl ?? null,
       inquiry_type: lead.inquiryType ?? null,
       audit_score: lead.auditScore ?? null,
+      details: lead.details ?? null,
     });
     if (!error) return { ok: true, lead };
 
@@ -251,6 +267,7 @@ export async function listSalesman365Leads(limit = 200): Promise<Salesman365Lead
       siteUrl: (row.site_url as string | null) ?? undefined,
       inquiryType: (row.inquiry_type as string | null) ?? undefined,
       auditScore: (row.audit_score as number | null) ?? undefined,
+      details: (row.details as string | null) ?? undefined,
       createdAt: String(row.created_at ?? ""),
     }));
   } catch {

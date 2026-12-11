@@ -28,6 +28,16 @@ export function resolveShareTarget(): { url: string; qrSrc: string; path: string
   const isBank = pathname === "/bank" || pathname.startsWith("/bank/");
   // 기업·프랜차이즈 상담(/enterprise)은 그 제안 페이지 자체를 공유해야 의미가 있다.
   const isEnterprise = pathname === "/enterprise" || pathname.startsWith("/enterprise/");
+  // 12/18 사전 약정 접수(/apply-1218)는 그 접수 화면 자체를 공유해야 의미가 있다.
+  // 2026-12-12: 모임 현장에서 링크를 돌려야 하므로 QR도 이 주소 전용 PNG를 쓴다.
+  const isApply1218 = pathname === "/apply-1218" || pathname.startsWith("/apply-1218/");
+  if (isApply1218) {
+    return {
+      path: "/apply-1218",
+      url: "https://www.bizaito.com/apply-1218",
+      qrSrc: "/brand/share/qr-apply-1218.png",
+    };
+  }
   if (isEnterprise) {
     return {
       path: "/enterprise",
@@ -99,7 +109,9 @@ export function ShareQrDialog({
         ? `우리 홈페이지가 구글·네이버·AI 검색에 왜 안 뜨는지, 주소만 넣으면 무료로 5초 만에 점수와 진단표를 보여 줍니다.\n${target.url}`
         : target.path === "/enterprise"
           ? `본사 1곳과 지점 100곳을 검색에 세우는 B2B AI 영업 패키지입니다. 지점 전용 페이지·자동 블로그·30개 언어·상담 DB까지 한 번에.\n${target.url}`
-          : buildShareText(lang || "ko", target.url);
+          : target.path === "/apply-1218"
+            ? `업종에 맞는 홈페이지를 3개월 동안 0원으로 써 보실 수 있습니다. 제작비·서버비 0원, 3개월 뒤 원치 않으시면 위약금 없이 종료됩니다. 12월 18일 모임 참석자 중 업종별 선착순 10명.\n${target.url}`
+            : buildShareText(lang || "ko", target.url);
     try {
       await navigator.clipboard.writeText(text);
     } catch {

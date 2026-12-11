@@ -32,6 +32,8 @@ type LeadBody = {
   referrer?: unknown;
   privacyConsent?: unknown;
   marketingConsent?: unknown;
+  /** `/apply-1218` 같은 화면이 보내는 세부 항목(문자열 값만). */
+  details?: unknown;
 };
 
 const recent = new Map<string, number[]>();
@@ -57,6 +59,29 @@ function rateLimited(key: string): boolean {
 
 function text(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
+
+/**
+ * 화면이 보낸 세부 항목을 문자열 맵으로만 받는다(2026-12-12).
+ * - 객체·배열을 그대로 저장하면 관리 화면에서 읽기 어렵고, 이상한 값이 쌓이면 지우기도 번거롭다.
+ * - 키 40자·값 300자·키 40개로 제한해 한 건이 표를 부풀리지 않게 한다.
+ */
+function detailMap(value: unknown): Record<string, string> | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
+  const entries: [string, string][] = [];
+  for (const [key, raw] of Object.entries(value as Record<string, unknown>)) {
+    const cleanKey = key.trim().slice(0, 40);
+    const cleanValue =
+      typeof raw === "string"
+        ? raw.trim().slice(0, 300)
+        : typeof raw === "number" || typeof raw === "boolean"
+          ? String(raw).slice(0, 300)
+          : "";
+    if (!cleanKey || !cleanValue) continue;
+    entries.push([cleanKey, cleanValue]);
+    if (entries.length >= 40) break;
+  }
+  return entries.length ? Object.fromEntries(entries) : undefined;
 }
 
 export async function POST(request: Request) {
@@ -92,6 +117,7 @@ export async function POST(request: Request) {
     locale: text(body.locale),
     referrer: text(body.referrer),
     marketingConsent: body.marketingConsent === true,
+    details: detailMap(body.details),
   });
 
   if (!result.ok) {

@@ -14,8 +14,46 @@ export type Salesman365LeadRow = {
   locale: string;
   marketingConsent: boolean;
   memo: string;
+  /** `/apply-1218` 사전 약정서가 보낸 세부 항목(JSON 문자열). */
+  details?: string;
   createdAt: string;
 };
+
+/**
+ * 세부 항목(JSON)을 관리 화면에서 읽히는 줄로 바꾼다.
+ * 2026-12-12 `/apply-1218`처럼 화면마다 다른 항목을 보내므로, 표에 컬럼을 늘리는 대신
+ * 신청 한 건 안에서 펼쳐 보게 한다.
+ */
+const DETAIL_LABELS: Record<string, string> = {
+  title: "직함",
+  companyName: "상호명",
+  industry: "업종",
+  kakao: "카카오톡",
+  address: "사업장 주소",
+  businessNumber: "사업자등록번호",
+  domain: "희망 도메인",
+  license: "등록·심의필",
+  privacyConsent: "개인정보 동의",
+  marketingConsent: "프로모션 동의",
+  agreementConsent: "회수·책임 확인",
+  submittedAt: "작성 시각",
+  page: "접수 화면",
+};
+
+function detailLines(json?: string): { label: string; value: string }[] {
+  if (!json) return [];
+  try {
+    const parsed = JSON.parse(json) as Record<string, unknown>;
+    return Object.entries(parsed)
+      .filter(([, value]) => typeof value === "string" && value.trim() !== "")
+      .map(([key, value]) => ({
+        label: DETAIL_LABELS[key] ?? key,
+        value: key === "submittedAt" ? formatWhen(String(value)) : String(value),
+      }));
+  } catch {
+    return [{ label: "세부 항목", value: json }];
+  }
+}
 
 function csvCell(value: string): string {
   const normalized = value.replace(/\r?\n/g, " ");
@@ -35,6 +73,7 @@ function toCsv(rows: Salesman365LeadRow[]): string {
     "언어",
     "광고 수신",
     "메모",
+    "세부 항목",
   ];
   const body = rows.map((row) =>
     [
@@ -49,6 +88,9 @@ function toCsv(rows: Salesman365LeadRow[]): string {
       row.locale,
       row.marketingConsent ? "동의" : "미동의",
       row.memo,
+      detailLines(row.details)
+        .map((line) => `${line.label} ${line.value}`)
+        .join(" · "),
     ].map(csvCell),
   );
   return [header.map(csvCell).join(","), ...body.map((line) => line.join(","))].join("\n");
@@ -147,6 +189,21 @@ export function Salesman365LeadsTable({ leads }: { leads: Salesman365LeadRow[] }
                 <td className="px-3 py-2.5 text-[#4b5563]">
                   <span className="block max-w-[220px]">{lead.plan || "-"}</span>
                   {lead.memo ? <span className="mt-1 block max-w-[220px] text-[11.5px] text-[#8290a8]">{lead.memo}</span> : null}
+                  {lead.details ? (
+                    <details className="mt-1 max-w-[240px]">
+                      <summary className="cursor-pointer text-[11px] font-bold text-[#123a8c]">
+                        세부 항목 보기
+                      </summary>
+                      <ul className="mt-1 grid gap-0.5 text-[11px] leading-4 text-[#5b6779]">
+                        {detailLines(lead.details).map((line) => (
+                          <li className="flex gap-1" key={line.label}>
+                            <span className="shrink-0 font-bold text-[#8290a8]">{line.label}</span>
+                            <span className="break-all">{line.value}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  ) : null}
                 </td>
                 <td className="px-3 py-2.5 text-right whitespace-nowrap font-semibold text-[#18243a]">
                   {won(lead.estimateBuildKrw)}
@@ -190,6 +247,21 @@ export function Salesman365LeadsTable({ leads }: { leads: Salesman365LeadRow[] }
             </p>
             {lead.phone ? <p className="mt-1 text-[12px] text-[#4b5563]">{lead.phone}</p> : null}
             {lead.memo ? <p className="mt-1 text-[11.5px] leading-5 text-[#8290a8]">{lead.memo}</p> : null}
+            {lead.details ? (
+              <details className="mt-1">
+                <summary className="cursor-pointer text-[11.5px] font-bold text-[#123a8c]">
+                  세부 항목 보기
+                </summary>
+                <ul className="mt-1 grid gap-0.5 text-[11.5px] leading-5 text-[#5b6779]">
+                  {detailLines(lead.details).map((line) => (
+                    <li className="flex gap-1.5" key={line.label}>
+                      <span className="shrink-0 font-bold text-[#8290a8]">{line.label}</span>
+                      <span className="break-all">{line.value}</span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
             <p className="mt-1.5 text-[11px] text-[#9aa6b8]">
               광고 수신 {lead.marketingConsent ? "동의" : "미동의"} · {lead.locale || "ko"}
             </p>

@@ -20,7 +20,14 @@ const ADSENSE_CLIENT = "ca-pub-6775676862232694";
 const ADSENSE_SCRIPT_SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
 
 /** 광고를 싣지 않는 경로 목록(하위 경로 포함). */
-const ADSENSE_EXCLUDED_PATHS = ["/neora", "/store", "/salesman365", "/enterprise"] as const;
+const ADSENSE_EXCLUDED_PATHS = [
+  "/neora",
+  "/store",
+  "/salesman365",
+  "/enterprise",
+  // 2026-12-12: 12/18 사전 약정 접수(/apply-1218)는 약정서 화면이다. 광고가 붙으면 서명 화면의 신뢰가 깨진다.
+  "/apply-1218",
+] as const;
 
 export function isAdSenseExcludedPath(pathname: string | null | undefined): boolean {
   if (!pathname) return false;
