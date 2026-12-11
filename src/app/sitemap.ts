@@ -18,6 +18,8 @@ const publicPaths = [
   "/data",
   "/contact",
   "/faq",
+  "/terms",
+  "/privacy",
   "/sponsor",
   "/sponsor/first-ad-reward",
   "/physical-ai",

@@ -395,11 +395,11 @@ export default function AffiliatePage() {
               <p className="mt-2">
                 파트너는 게시물에 경제적 이해관계를 표시해야 하며, 허위·과장 표현으로 수익을
                 보장해서는 안 됩니다.{" "}
-                <Link className="font-semibold text-primary hover:text-primary-hover" href="/legal#terms">
+                <Link className="font-semibold text-primary hover:text-primary-hover" href="/terms">
                   이용약관
                 </Link>
                 과{" "}
-                <Link className="font-semibold text-primary hover:text-primary-hover" href="/legal#privacy-policy">
+                <Link className="font-semibold text-primary hover:text-primary-hover" href="/privacy">
                   개인정보처리방침
                 </Link>
                 을 함께 확인해 주세요.

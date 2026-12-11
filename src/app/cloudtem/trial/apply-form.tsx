@@ -267,7 +267,7 @@ export function CloudtemApplyForm() {
         <span className="text-xs leading-5 text-[#475569]">
           신청 접수를 위해 이름·연락처·이메일을 수집·이용하는 데 동의합니다. 수집한 정보는 무료 체험
           안내 목적으로만 사용하며, 목적이 끝나면 지체 없이 파기합니다. 자세한 내용은{" "}
-          <Link className="font-semibold text-[#0284c7] hover:underline" href="/legal#privacy-policy">
+          <Link className="font-semibold text-[#0284c7] hover:underline" href="/privacy">
             개인정보처리방침
           </Link>
           을 확인해 주세요.

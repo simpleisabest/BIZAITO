@@ -14,10 +14,10 @@ export function StoreBusinessInfo({ compact = false }: { compact?: boolean }) {
           사업자 정보
         </h2>
         <div className="flex flex-wrap gap-3 text-xs font-semibold text-[#697386]">
-          <Link className="hover:text-[#FF6F0F]" href="/legal#terms">
+          <Link className="hover:text-[#FF6F0F]" href="/terms">
             이용약관
           </Link>
-          <Link className="hover:text-[#FF6F0F]" href="/legal#privacy-policy">
+          <Link className="hover:text-[#FF6F0F]" href="/privacy">
             개인정보처리방침
           </Link>
           <Link className="hover:text-[#FF6F0F]" href="/store/refund">

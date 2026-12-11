@@ -308,7 +308,7 @@ export function CheckoutForm({
                     <br />
                     수집 항목: 이름·이메일·휴대폰(선택) · 이용 목적: 주문 처리·결제 확인·다운로드 안내 · 보유 기간:
                     전자상거래법상 보존 기간.{" "}
-                    <Link className="font-semibold text-[#697386] underline underline-offset-2" href="/legal#privacy-policy">
+                    <Link className="font-semibold text-[#697386] underline underline-offset-2" href="/privacy">
                       개인정보처리방침
                     </Link>
                   </span>

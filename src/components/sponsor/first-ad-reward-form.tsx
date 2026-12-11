@@ -239,7 +239,7 @@ export function FirstAdRewardForm({ initialSpendKrw }: { initialSpendKrw: number
         <span>
           리워드 지급 확인을 위한 개인정보(사업자명·사업자등록번호·담당자 이름·연락처·이메일) 수집·이용에 동의합니다.
           보관 기간은 접수일로부터 1년이며{" "}
-          <Link className="font-semibold text-primary underline" href="/legal#privacy-policy">
+          <Link className="font-semibold text-primary underline" href="/privacy">
             개인정보처리방침
           </Link>
           을 따릅니다.

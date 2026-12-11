@@ -112,7 +112,7 @@ export function SocialConsentGate({
         </label>
         <ConsentOption
           checked={acceptedTerms}
-          href="/legal#terms"
+          href="/terms"
           label="[필수] BIZAITO 이용약관 동의"
           name="requiredTerms"
           onChange={(checked) => {

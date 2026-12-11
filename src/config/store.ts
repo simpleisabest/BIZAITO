@@ -1006,7 +1006,7 @@ export const storeMeta = {
   tagline: "결제하면 바로 받는 실전 자료와 세팅",
   description:
     "광고·DB·판매를 직접 돌리는 1인 사업자를 위한 전자책과 세팅 상품. 비회원 구매, 결제 즉시 다운로드, 24시간·3회 서명 링크.",
-  supportEmail: "simpleisabest@gmail.com",
+  supportEmail: "asizio@naver.com",
   downloadHours: 24,
   downloadMaxUses: 3,
   maxQuantityPerItem: 10,

@@ -17,10 +17,10 @@ export function FunnelFooter() {
             운영사 {company.legalName} · {company.representative}
           </p>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-[#475569]">
-            <Link className="hover:text-[#0369a1]" href="/legal#terms">
+            <Link className="hover:text-[#0369a1]" href="/terms">
               이용약관
             </Link>
-            <Link className="hover:text-[#0369a1]" href="/legal#privacy-policy">
+            <Link className="hover:text-[#0369a1]" href="/privacy">
               개인정보처리방침
             </Link>
             <Link className="hover:text-[#0369a1]" href="/faq">

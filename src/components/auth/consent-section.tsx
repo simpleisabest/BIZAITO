@@ -35,11 +35,11 @@ export function ConsentSection({ onChange }: ConsentSectionProps) {
       <legend className="sr-only">회원가입 약관 동의</legend>
       <ConsentRow checked={allAccepted} label="전체 동의" onChange={setAll} emphasized />
       <div className="border-t border-border pt-2" />
-      <ConsentRow checked={terms} label="[필수] BIZAITO 이용약관 동의" href="/legal#terms" onChange={setTerms} />
+      <ConsentRow checked={terms} label="[필수] BIZAITO 이용약관 동의" href="/terms" onChange={setTerms} />
       <ConsentRow checked={privacyConsent} label="[필수] 개인정보 수집 및 이용 동의" href="/legal#privacy-consent" onChange={setPrivacyConsent} />
       <p className="flex min-h-10 items-center justify-between gap-2 text-sm text-text-secondary">
         <span>개인정보 처리방침은 별도 동의 항목이 아닌 공개 정책 문서입니다.</span>
-        <Link className="min-h-10 shrink-0 px-1 text-xs font-semibold text-primary" href="/legal#privacy-policy" target="_blank">보기</Link>
+        <Link className="min-h-10 shrink-0 px-1 text-xs font-semibold text-primary" href="/privacy" target="_blank">보기</Link>
       </p>
       <div className="border-t border-border pt-2" />
       <ConsentRow checked={emailAdvertising} label="[선택] 마케팅 정보 수신 동의" href="/legal#marketing-email" onChange={setEmailAdvertising} />
