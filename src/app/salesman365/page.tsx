@@ -45,34 +45,34 @@ const facts = [
 const steps = [
   {
     no: "1",
-    title: "신청서 1분",
-    body: "성명·전화번호·이메일, 세 개만 적으시면 됩니다. 돈은 안 나갑니다.",
+    title: "세 가지만 적기",
+    body: "성명·전화번호·이메일. 돈은 안 나갑니다.",
   },
   {
     no: "2",
-    title: "전자서명",
-    body: "휴대폰으로 본인 확인하고 그 자리에서 서명합니다. 종이 계약서 없습니다.",
+    title: "2주 무료 체험",
+    body: "로고·사진 없어도 저희가 다 세탕합니다. 일정은 달력에 자동으로 올라갑니다.",
   },
   {
     no: "3",
-    title: "저희가 다 만들어 드립니다",
-    body: "로고·사진 없어도 괜찮습니다. 일정은 달력에 자동으로 올라갑니다.",
+    title: "문의가 오는지 보기",
+    body: "2주만 돌려도 문의가 들어오는지 바로 확인하실 수 있습니다. 새 문의는 카카오톡·문자로 바로 옵니다.",
   },
   {
     no: "4",
-    title: "매일 알아서 올라갑니다",
-    body: "새 문의는 대표님 휴대폰으로 바로 알림이 갑니다. 확인만 하세요.",
+    title: "계속하실 때만 계약",
+    body: "전자서명으로 끝납니다. 2주 뒤에 그만하셔도 후해야 없습니다.",
   },
 ] as const;
 
 const faq = [
   {
     q: "정말 아무것도 안 해도 되나요?",
-    a: "네. 준비하실 것은 Gmail 하나입니다. 글 올리기, 손님 응대, 신청서 받기, 계약서까지 저희가 다 합니다. 대표님은 알림만 확인하시면 됩니다.",
+    a: "네. 준비하실 것은 Gmail 하나입니다. 글 올리기, 손님 응대, 신청서 받기까지 저희가 다 합니다.",
   },
   {
     q: "얼마인가요?",
-    a: "업종과 범위에 따라 달라서 지금 바로 알려드리기 어렵습니다. 무료 시연을 먼저 해 보시고, 그다음 맞춤으로 안내드립니다.",
+    a: "먼저 2주 무료로 해 보세요. 그동안 오는 문의를 보고 계속하실지 정하시면 되고, 비용은 그때 업종에 맞춰 안내드립니다.",
   },
   {
     q: "언제부터 손님이 오나요?",
@@ -149,12 +149,16 @@ export default function Salesman365Page() {
                 <br className="hidden sm:block" /> 다음 날 아침 계약서까지 와 있습니다.
               </p>
 
-              <div className="mt-9 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
-                <a className={primaryButton} href="#demo">
-                  무료로 시연해 보기
+              <p className="mt-4 text-[16.5px] font-semibold text-[#1B64DA]">
+                2주 무료 체험 · 카드 등록 없음
+              </p>
+
+              <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+                <a className={primaryButton} href="#apply">
+                  2주 무료로 해 보기
                 </a>
-                <a className={secondaryButton} href="#apply">
-                  상담 신청서 쓰기
+                <a className={secondaryButton} href="#demo">
+                  먼저 시연해 보기
                 </a>
               </div>
             </div>
@@ -184,8 +188,7 @@ export default function Salesman365Page() {
                 손님이 안 옵니다
               </h2>
               <p className="mt-5 text-[17.5px] font-medium leading-[1.75] text-[#4E5968] sm:text-[18.5px]">
-                만들기만 하고 글이 안 올라가면, 검색에도 안 나옵니다. 글이 매일 쌓여야 손님이 찾아옵니다.
-                그 일을 저희가 대신합니다. 대표님 손 댈 것 없이, 매일 알아서.
+                만들기만 하고 글이 안 올라가면 검색에도 안 나옵니다. 그 일을 저희가 대신합니다. 대표님 손 댈 것 없이, 매일 알아서.
               </p>
             </div>
           </Container>
@@ -215,7 +218,7 @@ export default function Salesman365Page() {
 
             <div className="mt-12 text-center">
               <a className={primaryButton} href="#apply">
-                우리 업종으로 신청하기
+                2주 무료로 해 보기
               </a>
             </div>
           </Container>
@@ -229,8 +232,8 @@ export default function Salesman365Page() {
                 사람 없이 세팅까지 다 해 드립니다.
               </p>
               <p className="mt-4 text-[17.5px] leading-[1.75] text-[#4E5968] sm:text-[18.5px]">
-                인테리어, 병원, 학원, 식당, 미용실, 부동산, 청소, 렌탈. 하는 일만 다를 뿐 필요한 건 같습니다.
-                업종에 맞는 말투와 질문으로 바꿔서 그대로 만들어 드립니다.
+                인테리어, 병원, 학원, 식당, 미용실, 부동산, 청소, 렌탈. 하는 일만 다를 뿐입니다. 업종 말투만
+                바꿔서 그대로 만들어 드립니다.
               </p>
             </div>
           </Container>
@@ -304,11 +307,11 @@ export default function Salesman365Page() {
           <Container>
             <div className="mx-auto max-w-[46rem]">
               <h2 className="text-[1.9rem] font-bold leading-[1.3] tracking-[-0.03em] text-[#191F28] sm:text-[2.5rem]">
-                세 가지만 적어 주세요
+                2주 무료로 해 보세요
               </h2>
               <p className="mt-4 text-[17.5px] font-medium leading-[1.75] text-[#4E5968] sm:text-[18.5px]">
-                성명·전화번호·이메일입니다. 전화는 온라인 세일즈맨 365 담당자 지니가 받습니다. 접수되면
-                전자서명으로 바로 이어지고, 신청만으로 돈이 나가지 않습니다.
+                성명·전화번호·이메일, 세 가지만 적어 주세요. 전화는 온라인 세일즈맨 삼육오 담당자 지니가
+                받습니다. 신청만으로 돈이 나가지 않고, 2주 뒤에 그만하셔도 됩니다.
               </p>
 
               <div className="mt-8">
@@ -347,7 +350,7 @@ export default function Salesman365Page() {
 
               <div className="mt-8 flex flex-col gap-2.5 sm:flex-row">
                 <a className={primaryButton} href="#apply">
-                  무료로 시연해 보기
+                  2주 무료로 해 보기
                 </a>
                 <Link className={secondaryButton} href="/enterprise">
                   지점이 여러 곳이면

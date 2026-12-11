@@ -176,11 +176,11 @@ export function Salesman365LeadForm() {
           <div className="rounded-2xl border border-[#E8F3FF] bg-[#F7FBFF] p-5">
             <p className="text-[13.5px] font-bold text-[#3182F6]">다음 단계</p>
             <p className="mt-1.5 text-[19px] font-bold leading-[1.45] text-[#191F28]">
-              전자서명으로 계약을 마칩니다
+              전자서명하면 2주 무료 체험이 시작됩니다
             </p>
             <p className="mt-2 text-[15.5px] leading-[1.7] text-[#4E5968]">
-              휴대폰 본인확인을 거쳐 그 자리에서 서명하시면 됩니다. 종이 계약서를 주고받지 않습니다. 지금
-              하지 않으셔도 되고, 안내 문자로 같은 주소를 다시 보내 드립니다.
+              휴대폰 본인확인을 거쳐 그 자리에서 서명하시면 됩니다. 종이 계약서는 없습니다. 지금 하지
+              않으셔도 되고, 안내 문자로 같은 주소를 다시 보내 드립니다.
             </p>
             <a
               className="mt-4 flex min-h-[56px] w-full items-center justify-center rounded-2xl bg-[#3182F6] px-5 py-3.5 text-[16.5px] font-bold text-white shadow-[0_10px_22px_rgba(49,130,246,0.26)] transition hover:bg-[#1B64DA]"
@@ -188,7 +188,7 @@ export function Salesman365LeadForm() {
               rel="noopener noreferrer"
               target="_blank"
             >
-              전자서명 하러 가기
+              전자서명 하고 2주 무료 시작
             </a>
             <p className="mt-2.5 text-[12.5px] leading-[1.6] text-[#8B95A1]">
               본인확인이 되지 않으면 서명이 완료되지 않습니다. 서명 전에 계약 내용을 꼭 확인해 주세요.
@@ -196,9 +196,9 @@ export function Salesman365LeadForm() {
           </div>
 
           <ol className="grid gap-2 rounded-2xl bg-[#F2F4F6] p-4 text-[15px] leading-[1.7] text-[#4E5968]">
-            <li>1. 남겨 주신 업종·희망 구성을 보고 준비물과 구성 초안을 정리합니다.</li>
-            <li>2. 편하신 시간(문자·전화·카톡)으로 한 번 연락드립니다. 반복 전화는 드리지 않습니다.</li>
-            <li>3. 전자서명으로 계약을 마치면 세팅이 시작되고, 비용은 그 전에 확정해 안내드립니다.</li>
+            <li>1. 남겨 주신 업종을 보고 2주 무료 체험 구성을 바로 정리합니다.</li>
+            <li>2. 고르신 시간대(오전·오후)에만 전화드리고, 그 외 시간은 문자로 안내드립니다.</li>
+            <li>3. 2주 뒤에 계속하실지 정하시면 됩니다. 그만하셔도 후해야 없습니다.</li>
           </ol>
 
           <div className="rounded-2xl bg-[#F2F4F6] p-4">
@@ -469,15 +469,15 @@ export function Salesman365LeadForm() {
           </p>
         ) : null}
 
-        <button
-          className="flex min-h-[64px] w-full items-center justify-center gap-1.5 rounded-2xl bg-[#3182F6] px-6 py-4 text-[18px] font-bold text-white shadow-[0_12px_28px_rgba(49,130,246,0.3)] transition hover:bg-[#1B64DA] active:translate-y-px disabled:opacity-60"
-          disabled={status === "submitting"}
-          type="submit"
-        >
-          {status === "submitting" ? "접수 중…" : "상담 신청서 보내기"}
-        </button>
+          <button
+            className="flex min-h-[64px] w-full items-center justify-center gap-1.5 rounded-2xl bg-[#3182F6] px-6 py-4 text-[18px] font-bold text-white shadow-[0_12px_28px_rgba(49,130,246,0.3)] transition hover:bg-[#1B64DA] active:translate-y-px disabled:opacity-60"
+            disabled={status === "submitting"}
+            type="submit"
+          >
+            {status === "submitting" ? "접수 중…" : "2주 무료 체험 신청하기"}
+          </button>
         <p className="text-center text-[13px] leading-[1.6] text-[#8B95A1]">
-          신청은 무료입니다. 상담·구성 안내만으로 결제되지 않습니다.
+          신청은 무료입니다. 카드 등록도, 결제도 없습니다.
         </p>
       </form>
 
