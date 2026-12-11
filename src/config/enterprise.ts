@@ -8,7 +8,7 @@
  * - 금액은 VAT 포함 금액으로 적고, 계산기·신청서·상담 안내가 같은 숫자를 쓴다.
  * - 근거 없는 실적·수익 보장 문구는 쓰지 않는다.
  *   34개 = 독립 도메인 18곳 + 서브도메인 16곳(2026-12-11 실측).
- *   DREAMTRIA는 어떤 형태로도 넣지 않는다.
+ *   노출 제외 대상 사이트는 어떤 형태로도 넣지 않는다.
  */
 
 export type EnterprisePlan = {
@@ -138,7 +138,7 @@ export const neighborhoodPlans: readonly NeighborhoodPlan[] = [
   },
 ] as const;
 
-/** 지금 서버에서 돌아가는 사이트 — 실제 주소만. (DREAMTRIA 제외) */
+/** 지금 서버에서 돌아가는 사이트 — 실제 주소만. */
 export type EnterpriseProofSite = {
   name: string;
   url: string;
