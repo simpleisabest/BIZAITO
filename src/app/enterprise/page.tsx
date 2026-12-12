@@ -4,6 +4,7 @@ import Link from "next/link";
 import { EnterpriseLeadForm } from "@/components/enterprise/lead-form";
 import { Container } from "@/components/ui";
 import { company } from "@/config/company";
+import { perfectProofSites } from "@/config/seo-proof-sites";
 import {
   enterpriseContact,
   enterpriseFaq,
@@ -217,7 +218,7 @@ export default function EnterprisePage() {
           <p className="mt-3 max-w-[42rem] text-[14.5px] leading-7 text-white/70">
             저는 에이전시가 아닙니다. 사이트를 직접 만들고 직접 운영하는 사람입니다.
             지금 이 순간 서버에서 돌아가는 사이트가 34곳 — 독립 도메인 18곳과 서브도메인 16곳입니다.
-            그중 25곳은 제가 만든 무료 진단 도구로 직접 재서 100점을 받은 사이트입니다.
+            그중 {perfectProofSites.length}곳은 제가 만든 무료 진단 도구로 직접 재서 100점을 받은 사이트입니다.
           </p>
 
           <ul className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
