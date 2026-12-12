@@ -133,7 +133,7 @@ function DemoPlayer({
       {/* 연출용 휴대폰 화면 */}
       <div className="mx-auto w-full max-w-[400px] lg:max-w-[420px]">
         <div className="rounded-[2.4rem] border border-[#E5E8EB] bg-white p-2.5 shadow-[0_28px_70px_rgba(25,31,40,0.14)]">
-          <div className="overflow-hidden rounded-[1.9rem] bg-[#F2F4F6]">
+          <div className="overflow-hidden rounded-[1.9rem] bg-[#F7F8FA]">
             {/* 화면 상단 */}
             <div className="flex items-center gap-3 bg-white px-4 py-3.5">
               <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#E8F3FF] text-[12px] font-bold text-[#1B64DA]">
@@ -153,7 +153,7 @@ function DemoPlayer({
             {/* 대화 */}
             <div
               aria-live="polite"
-              className="flex min-h-[372px] flex-col gap-2.5 px-3.5 pb-4 pt-4 sm:min-h-[396px]"
+              className="flex min-h-[330px] flex-col gap-2.5 px-3.5 pb-4 pt-4 sm:min-h-[360px]"
             >
               <p className="mx-auto rounded-full bg-white/70 px-3 py-1 text-[11.5px] font-medium text-[#8B95A1]">
                 신청서에 적어 두신 정보를 그대로 불러왔습니다

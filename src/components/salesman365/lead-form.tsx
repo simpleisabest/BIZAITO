@@ -366,7 +366,7 @@ export function Salesman365LeadForm() {
 
         <fieldset className="grid gap-2.5">
           <legend className={`mb-1 ${labelClass}`}>희망 구성 (사이트 수)</legend>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-2">
             {salesman365BuildPlans.map((plan) => {
               const selected = buildId === plan.id;
               return (
