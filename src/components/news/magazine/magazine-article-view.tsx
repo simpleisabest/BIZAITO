@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { AffiliateRecommendation } from "@/components/affiliate/affiliate-recommendation";
 import {
   findMagazineCategory,
   formatMagazineDate,
@@ -206,6 +207,10 @@ export function MagazineArticleView({ article }: { article: MagazineArticle }) {
               )}
 
               <SiteNetworkList relatedIds={article.familySiteIds ?? []} />
+
+              <div className="mt-10">
+                <AffiliateRecommendation category={article.category} variant="magazine" />
+              </div>
 
               {article.hashtags && article.hashtags.length > 0 ? (
                 <section aria-labelledby="magazine-hashtags" className="mt-10 border-t border-slate-200 pt-6">

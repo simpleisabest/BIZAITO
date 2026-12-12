@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { SelfServeActions } from "@/components/consult/self-serve-actions";
+import { AffiliateRecommendation } from "@/components/affiliate/affiliate-recommendation";
 import { Container } from "@/components/ui";
 import { findProduct, type MarketplaceProduct } from "@/config/marketplace";
 
@@ -247,6 +248,13 @@ export default async function ToolsPage({ searchParams }: ToolsPageProps) {
               />
             </div>
           </div>
+
+          <AffiliateRecommendation
+            className="mt-6"
+            heading="도구를 고른 뒤 필요한 것"
+            limit={2}
+            variant="app"
+          />
         </Container>
       </section>
     </div>

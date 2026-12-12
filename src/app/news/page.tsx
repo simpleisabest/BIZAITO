@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { AffiliateRecommendation } from "@/components/affiliate/affiliate-recommendation";
+import { AffiliwireRadar } from "@/components/affiliate/affiliwire-radar";
 import { MagazineIndex } from "@/components/news/magazine/magazine-index";
 import { SponsorBanner } from "@/components/sponsor/sponsor-banner";
 import { allMagazineArticles, listMagazineArticles } from "@/lib/news/magazine";
@@ -57,6 +59,12 @@ export default async function NewsPage() {
         latestDate={latestDate}
         sponsor={<SponsorBanner slotId="news-top" />}
       />
+      <div className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <AffiliateRecommendation heading="매거진을 실행으로 옮길 때 쓰는 도구" variant="magazine" />
+          <AffiliwireRadar variant="magazine" />
+        </div>
+      </div>
     </>
   );
 }
