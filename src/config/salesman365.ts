@@ -80,8 +80,8 @@ export const salesman365BuildPlans: readonly Salesman365BuildPlan[] = [
     label: "20개 풀패키지",
     priceKrw: 5_500_000,
     perSiteKrw: 275_000,
-    note: "개당 275,000원 · 20종 라인업 전체",
-    badge: "개당 최저가",
+    note: "20종 라인업 전체 · 검색 점유 최대",
+    badge: "최대 구성",
   },
 ] as const;
 
@@ -551,8 +551,8 @@ export const salesman365Industries = [
 export const salesman365Steps = [
   {
     no: "01",
-    title: "무료 상담·가이드 신청",
-    body: "아래 신청서에 이름과 이메일만 남겨 주세요. 견적과 준비물을 메일로 보내 드립니다.",
+    title: "1분 신청서 접수",
+    body: "성명·연락처·이메일과 희망 모델만 남겨 주세요. 업종·규모에 맞춘 구성 초안과 준비물을 보내 드립니다.",
   },
   {
     no: "02",

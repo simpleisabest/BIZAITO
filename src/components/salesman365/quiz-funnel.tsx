@@ -6,7 +6,6 @@ import {
   findSalesman365BlogPlan,
   findSalesman365BuildPlan,
   findSalesman365ShortsPlan,
-  salesman365Won,
 } from "@/config/salesman365";
 
 import { ShareQrTrigger } from "@/components/share/qr-panel";
@@ -289,15 +288,11 @@ export function Salesman365Quiz() {
                 ))}
               </dl>
 
-              <div className="mt-3 grid gap-2 rounded-2xl bg-[linear-gradient(120deg,#0d1b3e_0%,#1b2a6b_55%,#4c1d95_100%)] p-4 text-white">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[13px] text-white/75">초기 구축비 (VAT 포함)</span>
-                  <span className="text-[20px] font-black">{salesman365Won(build.priceKrw)}</span>
-                </div>
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[13px] text-white/75">월 구독료 (VAT 포함)</span>
-                  <span className="text-[20px] font-black">{salesman365Won(blog.priceKrw + shorts.priceKrw)}</span>
-                </div>
+              <div className="mt-3 rounded-2xl bg-[linear-gradient(120deg,#0d1b3e_0%,#1b2a6b_55%,#4c1d95_100%)] p-4 text-white">
+                <p className="text-[13px] font-bold leading-6 text-white/85">
+                  금액은 신청서를 남겨 주시면 업종·규모를 보고 한 번에 안내드립니다. 이 화면에서는
+                  구성을 먼저 맞춰 보세요.
+                </p>
               </div>
 
               <ul className="mt-3 grid gap-2">
@@ -328,7 +323,7 @@ export function Salesman365Quiz() {
                   className="flex min-h-[60px] w-full items-center justify-center rounded-2xl border border-[#d5dce7] bg-white px-6 py-3.5 text-[16px] font-bold text-[#123a8c] hover:bg-[#f4f7ff]"
                   href="#estimate"
                 >
-                  견적 계산기에서 직접 조정
+                  구성 설계에서 직접 조정
                 </a>
                 <ShareQrTrigger label="QR 코드로 휴대폰에서 열기" />
                 <button
