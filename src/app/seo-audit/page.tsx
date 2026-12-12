@@ -86,12 +86,12 @@ export async function generateMetadata(): Promise<Metadata> {
     // 3D 노트북·돋보기 전용 아이콘(대표님 제공, 바깥 흰 여백을 잘라 꽉 차게 가공).
     icons: {
       icon: [
-        { url: "/seo-audit/icon-32.png?v=20261210", sizes: "32x32", type: "image/png" },
-        { url: "/seo-audit/icon-192.png?v=20261210", sizes: "192x192", type: "image/png" },
-        { url: "/seo-audit/icon-512.png?v=20261210", sizes: "512x512", type: "image/png" },
+        { url: "/seo-audit/icon-32.png?v=20261213", sizes: "32x32", type: "image/png" },
+        { url: "/seo-audit/icon-192.png?v=20261213", sizes: "192x192", type: "image/png" },
+        { url: "/seo-audit/icon-512.png?v=20261213", sizes: "512x512", type: "image/png" },
       ],
       shortcut: [{ url: "/favicon.ico?v=20261210", type: "image/png" }],
-      apple: [{ url: "/seo-audit/apple-touch-icon.png?v=20261210", sizes: "180x180", type: "image/png" }],
+      apple: [{ url: "/seo-audit/apple-touch-icon.png?v=20261213", sizes: "180x180", type: "image/png" }],
     },
     manifest: "/seo-audit/manifest.webmanifest",
   };
