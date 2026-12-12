@@ -14,6 +14,7 @@ import {
   type StorePaymentMode,
 } from "./domain";
 import { fetchPortOnePayment, getStorePaymentMode, isTestChannel, paymentMatchesOrder } from "./portone";
+import { markPartnerReferralPaidSafe, recordOrderReferrals } from "../partner/hooks";
 import { getStoreRepository } from "./repository";
 
 export type CreateOrderResult =
@@ -24,6 +25,8 @@ export async function createStoreOrder(input: {
   lines: unknown;
   buyer: BuyerInput;
   mode?: StorePaymentMode;
+  /** 제휴 링크(`?ref=`)로 들어온 파트너 코드. 없으면 빈 문자열. */
+  partnerRef?: string;
 }): Promise<CreateOrderResult> {
   const mode = input.mode ?? getStorePaymentMode();
   const buyer = normalizeBuyer(input.buyer);
@@ -76,6 +79,16 @@ export async function createStoreOrder(input: {
         },
         createdAt: now.toISOString(),
       });
+
+      // 제휴 링크로 들어온 주문이면 추천 기록을 남긴다.
+      // 기록 실패가 결제·다운로드를 막지 않는다(결제 흐름이 우선).
+      await recordOrderReferrals({
+        isTest: saved.isTest,
+        items: saved.items.map((item) => ({ amountKrw: item.amountKrw, slug: item.slug })),
+        orderNo: saved.orderNo,
+        partnerRef: input.partnerRef,
+      });
+
       return { ok: true, order: saved };
     } catch (error) {
       if (String(error).includes("collision")) continue;
@@ -217,6 +230,10 @@ export async function confirmStorePayment(input: {
   if (testPayment) {
     return { ok: true, order: updated, alreadyPaid: false, download: null, emailSent: false, testPayment: true };
   }
+
+  // 결제가 확인된 주문의 추천 기록을 정산 대상(PAID)으로 바꾼다.
+  // 파트너 기록이 없거나 DB에 닿지 못해도 결제·다운로드는 그대로 진행한다.
+  await markPartnerReferralPaidSafe(updated.orderNo, paidAt);
 
   const download = await issueDownloadLink(updated, { ip: input.ip });
   let emailSent = false;

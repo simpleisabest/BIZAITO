@@ -462,8 +462,12 @@ const flagshipServiceListings: readonly StoreListing[] = [
 export const storeListings: readonly StoreListing[] = [
   ...flagshipServiceListings,
   ...storeProducts.filter((product) => !product.hidden).map(storeProductToListing),
-  ...marketplaceProducts.map(marketplaceProductToListing),
-  ...freeAppListings,
+  // 2026-12-11 대표님 지시 — 도메인 연결·활성화 전(`preparing`) 상품은 스토어에 걸지 않는다.
+  // "도메인 연결 후 열립니다" 카드가 진열되면 방문자는 빈 매장을 본다. 활성화 후 넣는다.
+  ...marketplaceProducts
+    .filter((product) => !product.hidden && product.status === "live")
+    .map(marketplaceProductToListing),
+  ...freeAppListings.filter((product) => product.status === "live"),
 ];
 
 export function isStoreSort(value: string | undefined): value is StoreSort {

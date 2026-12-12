@@ -3,6 +3,8 @@
 import { useState } from "react";
 
 import { formatRate } from "@/config/affiliate";
+import { partnerRateFor } from "@/config/partner";
+import { readPartnerRef, savePartnerRef } from "@/lib/store/partner-ref";
 
 /** 무료 상품 다운로드 — 로그인 확인은 서버가 한다. */
 export function SellerDownloadButton({ slug, fileName }: { slug: string; fileName?: string | null }) {
@@ -104,7 +106,10 @@ export function AffiliateCopyButton({
   const [copied, setCopied] = useState(false);
 
   async function copy() {
-    const link = `${window.location.origin}/store/${slug}?ref=${affiliateCode()}`;
+    // 파트너 포털에서 정한 코드가 있으면 그 코드를 쓰고, 없으면 브라우저 임시 코드를 만든다.
+    const code = readPartnerRef() || affiliateCode();
+    savePartnerRef(code);
+    const link = `https://www.bizaito.com/store/${slug}?ref=${code}`;
     try {
       await navigator.clipboard.writeText(link);
       setCopied(true);
@@ -114,7 +119,8 @@ export function AffiliateCopyButton({
     }
   }
 
-  if (rate <= 0) return null;
+  const displayRate = partnerRateFor(slug, rate) ?? rate;
+  if (displayRate <= 0) return null;
 
   return (
     <div
@@ -122,9 +128,9 @@ export function AffiliateCopyButton({
         tone === "dark" ? "border-white/20 bg-white/5 text-white" : "border-[#dcd4ff] bg-[#f7f4ff] text-[#3b1d80]"
       }`}
     >
-      <p className="text-[13px] font-black">이 상품 추천 링크 복사하고 {formatRate(rate)} 수익 받기</p>
+      <p className="text-[13px] font-black">이 상품 추천 링크 복사하고 {formatRate(displayRate)} 보상 받기</p>
       <p className={`mt-1 text-[11.5px] leading-5 ${tone === "dark" ? "text-white/70" : "text-[#5b4b8a]"}`}>
-        내 링크로 판매되면 제휴 수수료가 정산됩니다. 링크는 내 브라우저에만 저장됩니다.
+        내 링크로 판매되면 보상이 지급됩니다. 정식 파트너 코드는 파트너 포털에서 만들 수 있고, 링크는 내 브라우저에만 저장됩니다.
       </p>
       <button
         className={`mt-2.5 w-full rounded-lg py-2.5 text-[12.5px] font-black ${

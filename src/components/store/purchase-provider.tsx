@@ -458,15 +458,29 @@ export function StoreAddToCartButton({
   );
 }
 
-export function StoreBuyBar({ slug }: { slug: string }) {
+export function StoreBuyBar({ slug, priceKrw }: { slug: string; priceKrw?: number }) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e6eaf0] bg-white/95 px-4 py-3 backdrop-blur sm:hidden">
-      <Link
-        className="flex w-full items-center justify-center gap-2 touch-manipulation rounded-xl bg-[#FF6F0F] py-3.5 text-[16px] font-black text-white shadow-[0_6px_16px_rgba(255,111,15,0.3)]"
-        href={`/store/checkout?product=${encodeURIComponent(slug)}`}
-      >
-        바로 결제하기
-      </Link>
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e2e8f0] bg-white/95 px-3 pb-[max(10px,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur sm:hidden">
+      <div className="flex items-center gap-2">
+        {typeof priceKrw === "number" ? (
+          <div className="min-w-0 shrink-0 pl-1 pr-1">
+            <p className="text-[10px] font-bold text-[#94a3b8]">판매가</p>
+            <p className="text-[15px] font-black leading-5 text-[#0F172A]">{priceKrw.toLocaleString("ko-KR")}원</p>
+          </div>
+        ) : null}
+        <Link
+          className="flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-[#cbd5e1] bg-white px-3 text-[12.5px] font-bold text-[#0F172A] touch-manipulation"
+          href="/store/cart"
+        >
+          장바구니
+        </Link>
+        <Link
+          className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#FF6F0F] px-4 text-[15px] font-black text-white shadow-[0_6px_16px_rgba(255,111,15,0.3)] touch-manipulation"
+          href={`/store/checkout?product=${encodeURIComponent(slug)}`}
+        >
+          구매하기
+        </Link>
+      </div>
     </div>
   );
 }

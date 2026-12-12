@@ -17,6 +17,7 @@ import {
   storeCategories,
 } from "../src/config/store-catalog.ts";
 import { storeProducts } from "../src/config/store.ts";
+import { marketplaceProducts } from "../src/config/marketplace.ts";
 import { isValidStorePrice } from "../src/config/store-categories.ts";
 
 test("카테고리는 정해진 순서로 중복 없이 존재한다", () => {
@@ -72,20 +73,41 @@ test("열린 상품만 링크를 갖고, 준비 중 상품은 링크가 없다",
     }
     assert.ok(listing.href, `${listing.slug} 링크 누락`);
     if (listing.linkKind === "internal") {
-      assert.ok(listing.href.startsWith("/store/"), `${listing.slug} 내부 링크 오류`);
+      // 내부 링크는 상세(/store/...) 또는 대표 서비스 퍼널(/salesman365)이다.
+      assert.ok(listing.href.startsWith("/"), `${listing.slug} 내부 링크 오류`);
     } else {
       assert.match(listing.href, /^https:\/\//, `${listing.slug} 외부 링크 오류`);
     }
   }
 });
 
+test("활성화 전(preparing) 상품은 스토어 진열에서 빠진다", () => {
+  for (const listing of storeListings) {
+    assert.equal(listing.status, "live", `${listing.slug} 가 활성화 전인데 진열됨`);
+    assert.ok(listing.href, `${listing.slug} 활성 상품인데 링크 누락`);
+  }
+  const preparing = marketplaceProducts.filter((product) => product.status !== "live");
+  for (const product of preparing) {
+    assert.equal(findStoreListing(product.slug), null, `${product.slug} 미활성 상품이 진열됨`);
+  }
+  const live = marketplaceProducts.filter((product) => product.status === "live");
+  for (const product of live) {
+    assert.ok(findStoreListing(product.slug), `${product.slug} 활성 상품이 진열되지 않음`);
+  }
+});
+
 test("전자책·세팅 상품은 상세 페이지와 같은 slug로 연결된다", () => {
-  for (const product of storeProducts) {
+  // 2026-12-11 대표님 지시 — 진열에서 숨긴 상품(hidden)은 스토어 목록에 올리지 않는다.
+  // 상세·결제 링크는 그대로 살아 있다.
+  for (const product of storeProducts.filter((item) => !item.hidden)) {
     const listing = findStoreListing(product.slug);
     assert.ok(listing, `${product.slug} 진열 누락`);
     assert.equal(listing.href, `/store/${product.slug}`);
     assert.equal(listing.category, product.category);
     assert.equal(listing.price.kind, product.priceKrw === 0 ? "free" : "paid");
+  }
+  for (const product of storeProducts.filter((item) => item.hidden)) {
+    assert.ok(!findStoreListing(product.slug), `${product.slug} 숨긴 상품이 진열됨`);
   }
   // 대표님이 확정한 4단 사다리가 그대로 진열된다.
   assert.deepEqual(
@@ -108,7 +130,8 @@ test("검색은 이름·소개·태그를 모두 뒤지고 대소문자를 가�
     "소개·태그에 있는 낱말도 검색된다",
   );
   const english = searchStoreListings(storeListings, "sound talk");
-  assert.equal(english[0]?.slug, "sound-talk-talk");
+  // 2026-12-11 대표님 지시: 도메인 연결 전(preparing) 무료 앱은 진열하지 않는다(활성화 후 넣는다).
+  assert.equal(english.length, 0, "활성화 전 무료 앱은 진열·검색되지 않는다");
   assert.equal(searchStoreListings(storeListings, "없는상품검색어").length, 0);
 });
 
@@ -174,7 +197,7 @@ test("개수 집계는 전체 = 무료 + 유료 + 별도 견적이다", () => {
   const counts = countStoreListings(storeListings);
   assert.equal(counts.total, storeListings.length);
   assert.equal(counts.free + counts.paid + counts.quote, counts.total);
-  assert.equal(counts.paid, 12, "유료는 확정된 12개 상품(전자책·세팅 4 + 니오라 4 + 프라임 3 + 프랜차이즈 1)");
+  assert.equal(counts.paid, 9, "유료 9개 상품(숨김 처리한 니오라 4종 제외)");
 });
 
 test("스토어 링크는 빈 값을 빼고 필요한 값만 담는다", () => {

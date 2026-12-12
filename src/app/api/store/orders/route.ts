@@ -12,6 +12,7 @@ type OrderRequestBody = {
   name?: unknown;
   email?: unknown;
   phone?: unknown;
+  ref?: unknown;
   consentMarketing?: unknown;
   consentWithdrawalLimited?: unknown;
   consentPrivacy?: unknown;
@@ -42,6 +43,7 @@ export async function POST(request: Request) {
 
   const result = await createStoreOrder({
     lines: body.items,
+    partnerRef: typeof body.ref === "string" ? body.ref : undefined,
     buyer: {
       name: body.name,
       email: body.email,

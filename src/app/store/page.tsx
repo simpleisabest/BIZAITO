@@ -33,10 +33,20 @@ export const metadata: Metadata = {
   alternates: { canonical: "/store" },
   title: "스토어 · 디지털 상품과 앱",
   description: pageDescription,
-  openGraph: { images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "BIZAITO" }], 
-    description: pageDescription,
-    title: "BIZAITO 스토어 · 무료는 체험, 유료는 바로",
+  openGraph: {
+    description: "광고는 켰는데 DB가 안 남는다면 — 랜딩·폼·문자·결제까지 자동으로 잇는 전자책·세팅·AI 도구. 무료는 바로, 유료는 결제 후 바로.",
+    images: [{ alt: "BIZAITO 스토어 · 광고는 켰는데 DB가 안 남는다면", height: 630, url: "/brand/og-store.png", width: 1200 }],
+    locale: "ko_KR",
+    siteName: "BIZAITO",
+    title: "광고는 켰는데, DB가 안 남는다면",
     type: "website",
+    url: "/store",
+  },
+  twitter: {
+    card: "summary_large_image",
+    description: "전자책·세팅·AI 도구 — 무료는 체험, 유료는 결제 후 바로",
+    images: ["/brand/og-store.png"],
+    title: "광고는 켰는데, DB가 안 남는다면",
   },
 };
 
@@ -173,16 +183,24 @@ export default async function StorePage({ searchParams }: StorePageProps) {
                 받습니다. 카테고리별로 자동 진열되고, 검색과 필터로 원하는 것만 골라 보세요.
               </p>
             </div>
-            <StoreCartLink className="mt-1" />
+            <div className="mt-1 flex flex-wrap items-center gap-2">
+              <StoreCartLink />
+              <Link
+                className="interactive-button inline-flex min-h-9 items-center rounded-full border border-[#d5dce7] bg-white px-3.5 text-[12.5px] font-bold text-[#18243a] hover:border-[#FF6F0F] hover:text-[#c2410c]"
+                href="/store/partner"
+              >
+                판매자·마케터 포털
+              </Link>
+            </div>
           </div>
 
           <div className="mt-5 max-w-[680px]">
             <StoreSearchBar filters={filters} />
           </div>
 
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-4">
             {trustPoints.map((point) => (
-              <li className="rounded-xl border border-[#f0e2d6] bg-white/80 px-4 py-2.5" key={point.title}>
+              <li className="rounded-xl border border-[#f0e2d6] bg-white/80 px-3.5 py-2.5" key={point.title}>
                 <p className="text-[12.5px] font-bold text-[#18243a]">{point.title}</p>
                 <p className="mt-0.5 text-[11.5px] leading-5 text-[#8290a8]">{point.line}</p>
               </li>
@@ -242,14 +260,14 @@ export default async function StorePage({ searchParams }: StorePageProps) {
           <Container>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-[#dbe4f0] bg-[#f4f8ff] px-4 py-3 text-[13px]">
               <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-[#1d4ed8]">
-                제휴 링크로 접속
+                파트너 추천 링크로 접속
               </span>
               {requestedProduct ? (
                 <span className="font-bold text-[#18243a]">{requestedProduct.name}</span>
               ) : null}
               {partnerCode ? <span className="text-[#697386]">파트너 코드 {partnerCode}</span> : null}
               <span className="text-[11.5px] text-[#8290a8]">
-                이 링크로 구매가 일어나면 제휴 파트너에게 수수료가 정산됩니다.
+                이 링크로 구매하시면 소개한 파트너에게 보상이 지급됩니다. 결제 금액은 같습니다.
               </span>
             </div>
           </Container>
@@ -450,15 +468,23 @@ export default async function StorePage({ searchParams }: StorePageProps) {
             <div className="min-w-0">
               <p className="text-[14px] font-black text-[#18243a]">내 상품도 스토어에 올릴 수 있습니다</p>
               <p className="mt-0.5 text-[12.5px] leading-5 text-[#8a5a2b]">
-                무료(0원) 또는 9,900원 이상 유료 상품. 판매 수수료는 정률 10%(PG 포함)입니다.
+                무료(0원) 또는 9,900원 이상 유료 상품. 판매 조건은 입점 안내에서 확인하세요.
               </p>
             </div>
-            <Link
-              className="interactive-button inline-flex min-h-10 shrink-0 items-center rounded-xl bg-[#18243a] px-4 text-[13px] font-bold text-white hover:bg-[#0f172a]"
-              href="/seller"
-            >
-              입점 안내 보기
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                className="interactive-button inline-flex min-h-10 items-center rounded-xl bg-[#18243a] px-4 text-[13px] font-bold text-white hover:bg-[#0f172a]"
+                href="/seller"
+              >
+                입점 안내 보기
+              </Link>
+              <Link
+                className="interactive-button inline-flex min-h-10 items-center rounded-xl border border-[#d5dce7] bg-white px-4 text-[13px] font-bold text-[#18243a] hover:bg-[#f7f9fc]"
+                href="/store/partner"
+              >
+                판매자·마케터 포털
+              </Link>
+            </div>
           </div>
 
           <div className="mt-6 grid gap-4 lg:grid-cols-2">

@@ -50,6 +50,7 @@ export const mainNavigation = [
 const supportNavigation = [
   { id: "faq", label: "자주 묻는 질문", href: "/faq" },
   { id: "seller", label: "입점·광고 문의", href: "/seller" },
+  { id: "partner", label: "파트너 포털 (판매자·마케터)", href: "/store/partner" },
   { id: "sponsor", label: "월간 스폰서 입찰", href: "/sponsor" },
   { id: "first-ad-reward", label: "첫광고 리워드", href: "/sponsor/first-ad-reward" },
   { id: "contact", label: "고객지원", href: "/contact" },

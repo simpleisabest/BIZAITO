@@ -214,8 +214,8 @@ export function PaymentPanel({
           ))}
         </div>
         <p className="mt-2 text-[11px] leading-5 text-[#8290a8]">
-          간편결제는 계약된 PG 채널에서 지원하는 수단(카카오페이·토스페이 등)만 표시됩니다.
-          실시간 계좌이체·가상계좌는 결제대행사(KG이니시스) 계약에서 활성화된 경우에 열리며, 입금 확인 후 현금영수증을 발급합니다.
+          간편결제는 카드사·결제사에서 지원하는 수단(카카오페이·토스페이 등)만 표시됩니다.
+          실시간 계좌이체·가상계좌는 결제 계약에서 활성화된 경우에 열리며, 입금 확인 후 현금영수증을 발급합니다.
         </p>
         {installmentAllowed ? (
           <p className="mt-2 rounded-xl bg-[#fbfcfe] px-4 py-3 text-[11px] leading-5 text-[#697386]">

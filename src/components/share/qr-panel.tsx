@@ -103,9 +103,12 @@ export function ShareQrDialog({
 
   const copy = useCallback(async () => {
     const lang = (typeof document !== "undefined" ? document.documentElement.lang : "") || locale;
+    const currentPath = typeof window === "undefined" ? target.path : window.location.pathname;
     // 진단 도구는 "이런 걸 무료로 봐준다"는 한 문장과 함께 보낸다(마크다운 기호 없음).
     const text =
-      target.path === "/seo-audit"
+      currentPath.startsWith("/store")
+        ? `1인 사업자에게 필요한 전자책·세팅·AI 도구를 모았습니다. 무료는 바로 써 보고, 유료는 결제하면 바로 받습니다.\n${target.url}`
+        : target.path === "/seo-audit"
         ? `우리 홈페이지가 구글·네이버·AI 검색에 왜 안 뜨는지, 주소만 넣으면 무료로 5초 만에 점수와 진단표를 보여 줍니다.\n${target.url}`
         : target.path === "/enterprise"
           ? `본사 1곳과 지점 100곳을 검색에 세우는 B2B AI 영업 패키지입니다. 지점 전용 페이지·자동 블로그·30개 언어·상담 DB까지 한 번에.\n${target.url}`

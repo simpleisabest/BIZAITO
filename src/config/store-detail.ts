@@ -224,7 +224,7 @@ export const storeDetails: Readonly<Record<string, StoreDetail>> = {
     ],
     features: [
       { title: "운영·호스팅 유지", body: "쇼핑몰과 도메인 연결, 인증서 갱신을 대신합니다." },
-      { title: "결제 연동 운영", body: "포트원(PG) 연동 상태를 유지하고 점검합니다." },
+      { title: "결제 연동 운영", body: "카드 결제 연동 상태를 유지하고 점검합니다." },
       { title: "관리비 알림 웹푸시", body: "D-3·D-1·D-0·연체 안내를 자동으로 보냅니다." },
       { title: "월 1개월 단위", body: "필요한 만큼만 결제하고 언제든 멈출 수 있습니다." },
     ],
@@ -340,7 +340,7 @@ export const storeDetails: Readonly<Record<string, StoreDetail>> = {
     ],
     features: [
       { title: "회원·로그인", body: "회원별 예약·구매 이력을 쌓습니다." },
-      { title: "예약·주문·결제", body: "포트원(PG) 결제를 붙여 예약과 결제를 한 흐름으로 만듭니다." },
+      { title: "예약·주문·결제", body: "카드 결제를 붙여 예약과 결제를 한 흐름으로 만듭니다." },
       { title: "AI 자동화", body: "반복 문의·안내 문안을 자동으로 처리합니다." },
       { title: "70개국어 확장", body: "해외 고객을 받을 준비까지 포함합니다." },
     ],
@@ -371,7 +371,7 @@ export const storeDetails: Readonly<Record<string, StoreDetail>> = {
     features: [
       { title: "본사 공통 카탈로그", body: "본사가 상품·가격을 고치면 지점 페이지에 함께 반영됩니다." },
       { title: "지점별 고유 주소·DB", body: "지점마다 자기 주소와 자기 신청 DB를 가집니다." },
-      { title: "지점별 결제", body: "지점이 자기 포트원(PG) 계정으로 직접 결제받습니다." },
+      { title: "지점별 결제", body: "지점이 자기 결제 계정으로 직접 결제받습니다." },
       { title: "통합 관리 화면", body: "본사는 지점별 주문·문의를 한 곳에서 봅니다." },
     ],
     revenue: {
