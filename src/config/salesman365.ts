@@ -607,8 +607,8 @@ export const salesman365Payment = {
   accountNumber: "1002-2933-0860",
   accountHolder: "유광호(비자이토)",
   phone: "010-8040-7997",
-  emailKo: "asizio@naver.com",
-  emailEn: "simpleisabest@gmail.com",
+  emailKo: "support@bizaito.com",
+  emailEn: "support@bizaito.com",
 } as const;
 
 export const salesman365Meta = {

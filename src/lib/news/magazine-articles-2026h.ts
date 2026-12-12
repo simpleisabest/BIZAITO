@@ -160,7 +160,7 @@ export const magazineArticles2026H: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
         ],
       },
@@ -338,7 +338,7 @@ export const magazineArticles2026H: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
         ],
       },
@@ -517,7 +517,7 @@ export const magazineArticles2026H: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
         ],
       },
@@ -694,7 +694,7 @@ export const magazineArticles2026H: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "상담·제작 문의는 asizio@naver.com으로 주시면 됩니다. 업종과 지점 수, 현재 쓰는 사이트, 지역 검색에서 겪는 문제를 함께 적어 주시면 필요한 구성부터 정리해 드립니다.",
+            text: "상담·제작 문의는 support@bizaito.com으로 주시면 됩니다. 업종과 지점 수, 현재 쓰는 사이트, 지역 검색에서 겪는 문제를 함께 적어 주시면 필요한 구성부터 정리해 드립니다.",
           },
           {
             type: "list",
@@ -706,7 +706,7 @@ export const magazineArticles2026H: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
         ],
       },
@@ -880,7 +880,7 @@ export const magazineArticles2026H: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
         ],
       },

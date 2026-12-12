@@ -423,7 +423,7 @@ function winnerNotice(bid: SponsorBid, slot: SponsorSlot, round: AuctionRound, r
       `입찰 금액: ${bid.amountKrw.toLocaleString("ko-KR")}원 (부가세 별도)`,
       `결제 기한: ${paymentDueAt}`,
       "기한 안에 결제가 확인되지 않으면 다음 순위 광고주에게 자리가 넘어갑니다.",
-      "결제 링크는 운영자가 확인 후 보내 드립니다. 문의: simpleisabest@gmail.com",
+      "결제 링크는 운영자가 확인 후 보내 드립니다. 문의: support@bizaito.com",
     ].join("\n"),
   };
 }

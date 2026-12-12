@@ -31,7 +31,7 @@ export const partnerProgram = {
   /** 정산 지급일 안내 문구. 실제 지급은 확인된 정산 내역 기준. */
   payoutSchedule: "구매 확정 후 7~14일 환불 대기 → 매월 10일 지급",
   /** 문의 창구. */
-  supportEmail: "asizio@naver.com",
+  supportEmail: "support@bizaito.com",
   kakaoChannelUrl: "https://pf.kakao.com/_TxhpeX",
 } as const;
 

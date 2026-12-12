@@ -80,8 +80,8 @@ export default function PrivacyPage() {
                 010-8040-7997
               </a>{" "}
               ·{" "}
-              <a className="font-semibold text-primary underline underline-offset-2" href="mailto:asizio@naver.com">
-                asizio@naver.com
+              <a className="font-semibold text-primary underline underline-offset-2" href="mailto:support@bizaito.com">
+                support@bizaito.com
               </a>
             </p>
             <p className="mt-1 text-[12px] leading-5 text-text-muted">

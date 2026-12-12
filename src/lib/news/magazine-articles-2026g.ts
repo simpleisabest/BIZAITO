@@ -165,7 +165,7 @@ export const magazineArticles2026G: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
           {
             type: "list",
@@ -340,11 +340,11 @@ export const magazineArticles2026G: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
           {
             type: "list",
@@ -517,11 +517,11 @@ export const magazineArticles2026G: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
           {
             type: "list",
@@ -697,11 +697,11 @@ export const magazineArticles2026G: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
           {
             type: "list",
@@ -867,11 +867,11 @@ export const magazineArticles2026G: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
           {
             type: "list",
@@ -1044,7 +1044,7 @@ export const magazineArticles2026G: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
           {
             type: "paragraph",
