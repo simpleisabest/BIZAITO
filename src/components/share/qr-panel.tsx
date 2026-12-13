@@ -51,6 +51,15 @@ export function resolveShareTarget(): { url: string; qrSrc: string; path: string
   if (isSeoAudit) {
     return { path: "/seo-audit", url: `${origin}/seo-audit`, qrSrc: "/brand/share/qr-seo-audit.png" };
   }
+  // 2026-12-14: 100% 자동수익 랜딩(/autorevenue)은 그 신청 페이지 자체를 공유한다.
+  const isAutorevenue = pathname === "/autorevenue" || pathname.startsWith("/autorevenue/");
+  if (isAutorevenue) {
+    return {
+      path: "/autorevenue",
+      url: `${origin}/autorevenue`,
+      qrSrc: "/brand/share/qr-autorevenue.png",
+    };
+  }
   return {
     path: isSalesman ? "/salesman365" : "/",
     url: `${origin}${isSalesman ? "/salesman365" : "/"}`,
