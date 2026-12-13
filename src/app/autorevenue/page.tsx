@@ -20,6 +20,9 @@ import "./autorevenue.css";
  *    사장님이 얻는 결과와 혜택만 쉬운 말로 쓴다.
  *  - 첫 화면 최상단은 대표님이 직접 그려 주신 3D 그림 그대로 올린다(자르지 않는다).
  *  - 라이트 모드 기본, 머리말의 토글(소프트 다크 #1E2433) · 공유 버튼 · 바닥글 사업자 정보 포함.
+ *  - 2026-12-14 추가 지시: 제일 아래 영어 SEO 문단은 삭제하고, 바닥글은
+ *    `© BIZAITO · 이용약관 · 개인정보 · 사업자정보 보기 ▾` 1줄로 접어 두었다가
+ *    누르면 상호·대표·사업자번호·통신판매업·주소·이메일·전화·수익 미보장 고지가 펼쳐진다.
  *
  * 법적 안전
  *  - 수익·검색 노출을 보장하지 않는다고 바닥글에 분명히 적는다.
@@ -531,12 +534,6 @@ export default function AutorevenuePage() {
               </details>
             ))}
           </div>
-
-          <p className="ar-lead mt-5 text-[0.8rem] font-medium leading-[1.7]">
-            <span className="font-extrabold text-[var(--ar-ink)]">For global visitors — </span>
-            Build 24/7 digital real estate with automated blog monetization: make money online through AI passive
-            income, high-ticket affiliate marketing and side hustle automation, published in 30 languages.
-          </p>
         </div>
       </section>
 
@@ -577,58 +574,75 @@ export default function AutorevenuePage() {
         </div>
       </section>
 
-      {/* ── 바닥글: 사업자 정보 · 약관 · 고지 ─────────────────────── */}
-      <footer className="ar-foot px-4 py-9">
-        <div className="mx-auto w-full max-w-[46rem]">
-          <dl className="grid gap-1 sm:grid-cols-2">
-            <div className="flex gap-1.5">
-              <dt className="font-bold">상호</dt>
-              <dd>{company.legalName}</dd>
-            </div>
-            <div className="flex gap-1.5">
-              <dt className="font-bold">대표</dt>
-              <dd>{company.representative}</dd>
-            </div>
-            <div className="flex gap-1.5">
-              <dt className="font-bold">사업자등록번호</dt>
-              <dd>{company.businessNumber}</dd>
-            </div>
-            <div className="flex gap-1.5">
-              <dt className="font-bold">통신판매업 신고</dt>
-              <dd>{company.mailOrderNumber}</dd>
-            </div>
-            <div className="flex gap-1.5 sm:col-span-2">
-              <dt className="font-bold">주소</dt>
-              <dd className="min-w-0">{company.address}</dd>
-            </div>
-            <div className="flex gap-1.5">
-              <dt className="font-bold">이메일</dt>
-              <dd>
-                <a href={`mailto:${company.email}`}>{company.email}</a>
-              </dd>
-            </div>
-            <div className="flex gap-1.5">
-              <dt className="font-bold">전화</dt>
-              <dd>{company.phone}</dd>
-            </div>
-          </dl>
+      {/* ── 바닥글: 1줄로 접힌 사업자 정보 · 약관 · 고지(누르면 펼쳐짐) ── */}
+      <footer className="ar-foot px-4 py-3.5">
+        <details className="ar-foot-details mx-auto w-full max-w-[46rem]">
+          <summary className="ar-foot-summary flex cursor-pointer list-none flex-wrap items-center gap-x-1.5 gap-y-0.5 font-bold">
+            <span className="whitespace-nowrap">
+              © {company.copyrightYear} {company.serviceName}
+            </span>
+            <span aria-hidden="true">·</span>
+            <Link className="whitespace-nowrap" href="/terms">
+              이용약관
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link className="whitespace-nowrap" href="/privacy">
+              개인정보
+            </Link>
+            <span aria-hidden="true">·</span>
+            <span className="ar-foot-toggle whitespace-nowrap">사업자정보 보기</span>
+            <span aria-hidden="true" className="ar-foot-caret">
+              ▾
+            </span>
+          </summary>
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-bold">
-            <Link href="/terms">이용약관</Link>
-            <Link href="/privacy">개인정보처리방침</Link>
-            <Link href="/contact">문의하기</Link>
+          <div className="mt-3">
+            <dl className="grid gap-1 sm:grid-cols-2">
+              <div className="flex gap-1.5">
+                <dt className="font-bold">상호</dt>
+                <dd>{company.legalName}</dd>
+              </div>
+              <div className="flex gap-1.5">
+                <dt className="font-bold">대표</dt>
+                <dd>{company.representative}</dd>
+              </div>
+              <div className="flex gap-1.5">
+                <dt className="font-bold">사업자등록번호</dt>
+                <dd>{company.businessNumber}</dd>
+              </div>
+              <div className="flex gap-1.5">
+                <dt className="font-bold">통신판매업 신고</dt>
+                <dd>{company.mailOrderNumber}</dd>
+              </div>
+              <div className="flex gap-1.5 sm:col-span-2">
+                <dt className="font-bold">주소</dt>
+                <dd className="min-w-0">{company.address}</dd>
+              </div>
+              <div className="flex gap-1.5">
+                <dt className="font-bold">이메일</dt>
+                <dd>
+                  <a href={`mailto:${company.email}`}>{company.email}</a>
+                </dd>
+              </div>
+              <div className="flex gap-1.5">
+                <dt className="font-bold">전화</dt>
+                <dd>{company.phone}</dd>
+              </div>
+            </dl>
+
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-bold">
+              <Link href="/terms">이용약관</Link>
+              <Link href="/privacy">개인정보처리방침</Link>
+              <Link href="/contact">문의하기</Link>
+            </div>
+
+            <ul className="mt-4 grid gap-1.5">
+              {disclaimers.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
           </div>
-
-          <ul className="mt-4 grid gap-1.5">
-            {disclaimers.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-
-          <p className="mt-4 font-bold">
-            © {company.copyrightYear} {company.legalName}
-          </p>
-        </div>
+        </details>
       </footer>
     </div>
   );

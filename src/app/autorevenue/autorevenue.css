@@ -597,3 +597,41 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* 바닥글은 1줄로 접혀 있고, 누르면 사업자 정보가 펼쳐진다. */
+.ar-foot-details {
+  display: block;
+}
+
+.ar-foot-summary {
+  padding: 0.15rem 0;
+  color: var(--ar-sub);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.ar-foot-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ar-foot-toggle {
+  color: var(--ar-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ar-foot-caret {
+  display: inline-block;
+  color: var(--ar-sub);
+  transition: transform 0.18s ease;
+}
+
+.ar-foot-details[open] .ar-foot-caret {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-foot-caret {
+    transition: none;
+  }
+}
