@@ -21,3 +21,9 @@
 | `industrial-robot-arm.jpg` | Modern industrial robot in action during a technology exhibition | CC BY 2.0 | Shixart1985 (Wikimedia Commons) |
 | `data-center-rack.jpg` | Rear of rack at NERSC data center - closeup | CC0 1.0 | Derrick Coetzee (Wikimedia Commons) |
 | `smart-glasses-case.jpg` | Ray-Ban Meta Gen 1 smart glasses with charging case | CC BY 4.0 | CCadio (Wikimedia Commons) |
+
+2026-12-14 추가분입니다.
+
+| 파일 | 원본 | 라이선스 | 저작자 |
+| --- | --- | --- | --- |
+| `electricity-meter.jpg` | Electricity meter at the author's house in Segamat, Johor | 퍼블릭 도메인(저작자 공개) | Hezery99 (Wikimedia Commons) |
