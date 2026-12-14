@@ -3,10 +3,12 @@ import test from "node:test";
 
 import {
   SeoAuditError,
+  auditWebsite,
   httpFailureMessage,
   isBlockedHostname,
   normalizeAuditUrl,
   parseHtmlSignals,
+  redirectBlockedGuide,
   scoreAudit,
 } from "../src/lib/seo/audit.ts";
 import { looksLikeAddress, spokenAddress } from "../src/lib/seo/voice.ts";
@@ -257,4 +259,81 @@ test("HTTP 상태 코드를 사장님이 읽을 수 있는 말로 바꾼다", ()
   assert.match(httpFailureMessage(530), /찾을 수 없거나/);
   assert.match(httpFailureMessage(403), /막고 있습니다/);
   assert.match(httpFailureMessage(404), /홈페이지가 없습니다/);
+});
+
+/* ── 같은 주소를 반복 이동하는 사이트(2026-12-12 대표님 지시) ─────────── */
+
+function stubFetch(handler) {
+  const original = globalThis.fetch;
+  globalThis.fetch = handler;
+  return () => {
+    globalThis.fetch = original;
+  };
+}
+
+test("같은 주소로 되돌아가는 무한 이동은 쉬운 말 오류로 알린다", async () => {
+  const restore = stubFetch(async (input) => new Response(null, { status: 302, headers: { location: String(input) } }));
+  try {
+    await assert.rejects(
+      () => auditWebsite("https://www.oson5.com"),
+      (error) => {
+        assert.ok(error instanceof SeoAuditError);
+        assert.equal(error.code, "redirect_loop");
+        assert.equal(error.detail, "loop");
+        assert.match(error.message, /이 사이트가 같은 주소를 반복 이동해 검색 로봇이 못 들어가고 있습니다/);
+        assert.match(error.message, /치명적 오류/);
+        assert.ok(!/리다이렉트|HTTP|302/.test(error.message), error.message);
+        return true;
+      },
+    );
+  } finally {
+    restore();
+  }
+});
+
+test("정상적인 주소 정리(다른 주소로 넘기기)는 실패로 보지 않는다", async () => {
+  const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>정상 사이트</title></head><body>안녕하세요</body></html>`;
+  const restore = stubFetch(async (input) => {
+    const url = String(input);
+    if (url === "http://example.co.kr/") {
+      return new Response(null, { status: 301, headers: { location: "https://example.co.kr/" } });
+    }
+    if (url === "https://example.co.kr/") {
+      return new Response(null, { status: 302, headers: { location: "https://www.example.co.kr/" } });
+    }
+    if (url.endsWith("/robots.txt")) {
+      return new Response("User-agent: *\nAllow: /", { status: 200, headers: { "content-type": "text/plain" } });
+    }
+    if (url.endsWith("/sitemap.xml")) {
+      return new Response("<urlset><url><loc>https://www.example.co.kr/</loc></url></urlset>", {
+        status: 200,
+        headers: { "content-type": "application/xml" },
+      });
+    }
+    return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
+  });
+  try {
+    const result = await auditWebsite("http://example.co.kr");
+    assert.equal(result.finalUrl, "https://www.example.co.kr/");
+    assert.equal(result.httpStatus, 200);
+    assert.ok(result.score > 0);
+  } finally {
+    restore();
+  }
+});
+
+test("접속 불가 안내는 개발자 용어 없이 원인·해결을 함께 준다", () => {
+  const loop = redirectBlockedGuide("www.oson5.com", "loop");
+  assert.match(loop.headline, /같은 주소를 반복 이동/);
+  assert.match(loop.reason, /쿠키 없는 검색 로봇/);
+  assert.match(loop.reason, /서버와 호스팅 설정을 점검/);
+  assert.equal(loop.flow.length, 3);
+  assert.ok(loop.fixes.length >= 2);
+  assert.match(loop.requestText, /www\.oson5\.com/);
+  const chain = redirectBlockedGuide("www.example.com", "chain");
+  assert.match(chain.headline, /주소를 계속 바꿔/);
+  for (const guide of [loop, chain]) {
+    const text = [guide.headline, guide.reason, ...guide.flow, ...guide.fixes, guide.requestText].join(" ");
+    assert.ok(!/리다이렉트|HTTP 상태|302|301/i.test(text), text);
+  }
 });

@@ -27,12 +27,12 @@ export type StoreCategory = {
 export const storeCategories: readonly StoreCategory[] = [
   {
     id: "ebook",
-    label: "전자책·가이드",
+    label: "전자책·템플릿",
     description: "결제하면 바로 받는 실전 자료·세팅 키트",
   },
   {
     id: "agent",
-    label: "AI 에이전트",
+    label: "AI 자동화 툴",
     description: "광고·DB·커머스의 반복 업무를 대신하는 AI",
   },
   {
@@ -42,17 +42,17 @@ export const storeCategories: readonly StoreCategory[] = [
   },
   {
     id: "pwa",
-    label: "PWA·모바일앱",
+    label: "PWA·앱",
     description: "홈 화면에 설치해 쓰는 웹앱과 무료 도구",
   },
   {
     id: "automation",
-    label: "자동화·마케팅",
-    description: "퍼널·SEO·발송을 자동으로 잇는 상품",
+    label: "수익형 블로그·자동화",
+    description: "퍼널·SEO·발송·블로그 수익화를 자동으로 잇는 상품",
   },
   {
     id: "education",
-    label: "교육·강의",
+    label: "강의·컨설팅",
     description: "AI 바이브 코딩과 자동화 창업 과정",
   },
 ];

@@ -4,6 +4,11 @@
 @source "../../packages/global-i18n-70/src";
 
 :root {
+  /*
+    하단 안전 여백 — 안드로이드 하단 바(3버튼·제스처)에 하단 버튼·챗 런처가 가리지 않게
+    최소 28px 보장. 인셋을 0으로 돌려주는 엣지투엣지 웹뷰는 layout.tsx 스크립트가 56px 로 올린다.
+  */
+  --sab: max(28px, env(safe-area-inset-bottom, 0px));
   /* Brand colors: clear blue builds trust, vivid violet adds a future-facing accent. */
   --brand-primary: #123a8c;
   --brand-primary-hover: #0e2f73;
@@ -184,14 +189,14 @@ textarea {
 
 .chatbot-launcher {
   right: max(1rem, env(safe-area-inset-right));
-  bottom: max(1rem, calc(env(safe-area-inset-bottom) + 1rem));
+  bottom: max(1rem, var(--sab));
   transition: opacity 120ms ease, transform 120ms ease;
 }
 
 @media (min-width: 40rem) {
   .chatbot-launcher {
     right: 1.5rem;
-    bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 1rem));
+    bottom: max(1.5rem, var(--sab));
   }
 }
 
@@ -411,7 +416,7 @@ body:has(select:focus) .chatbot-launcher {
     border-bottom: 0;
     border-left: 0;
     border-radius: 1.25rem 1.25rem 0 0;
-    padding-bottom: env(safe-area-inset-bottom);
+    padding-bottom: var(--sab);
     transform: translateY(24px) scale(0.99);
     transform-origin: center bottom;
   }
@@ -445,7 +450,26 @@ body {
 :root[data-font-scale="small"] { --font-scale: .9; }
 :root[data-font-scale="large"] { --font-scale: 1.1; }
 :root[data-font-scale="xlarge"] { --font-scale: 1.2; }
-:root[data-theme="dark"] { --background:#0f172a; --surface:#172033; --surface-subtle:#202c42; --foreground:#f1f5f9; --text-secondary:#cbd5e1; --text-muted:#94a3b8; --border:#334155; --border-strong:#475569; }
+/* 2026-12-11 대표님 확정 — 다크는 완전 검정이 아니라 소프트 슬레이트(#1E2433)다.
+   까만 화면·네온은 쓰지 않고, 카드가 한 단씩 떠 보이는 정도로만 밝기를 올린다. */
+:root[data-theme="dark"] {
+  --background:#1E2433;
+  --surface:#262E42;
+  --surface-subtle:#2B3550;
+  --foreground:#EDF1F9;
+  --text-secondary:#C4CDDD;
+  --text-muted:#96A1B6;
+  --border:#333D55;
+  --border-strong:#46536F;
+  --brand-primary:#9DB8FF;
+  --brand-primary-hover:#C2D3FF;
+  --brand-primary-soft:#2A3550;
+  --success-soft:#16281F;
+  --warning-soft:#2B2418;
+  --error-soft:#2E1B1E;
+  --focus-ring:#8FA8FF;
+  --focus-ring-offset:#1E2433;
+}
 :root[data-theme="dark"] .bg-white { background-color: var(--surface); }
 :root[data-reduce-motion="true"] *, :root[data-reduce-motion="true"] *::before, :root[data-reduce-motion="true"] *::after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
 
@@ -938,6 +962,32 @@ button.store-sheet-backdrop {
   }
 }
 
+/* 라이트 / 소프트 다크 토글 — 공유 버튼과 같은 크기·결로 머리말에 놓는다. */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  min-height: 2.35rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--foreground);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.theme-toggle-btn:hover {
+  border-color: var(--focus-ring);
+  color: var(--focus-ring);
+}
+.theme-toggle-btn:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.theme-toggle-btn .theme-icon-dark { display: none; }
+:root[data-theme="dark"] .theme-toggle-btn .theme-icon-light { display: none; }
+:root[data-theme="dark"] .theme-toggle-btn .theme-icon-dark { display: block; }
+
 .share-btn {
   display: inline-flex;
   align-items: center;
@@ -1001,3 +1051,262 @@ button.store-sheet-backdrop {
     animation: none;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   seo.bizaito.com 무료 진단 화면의 소프트 다크 (2026-12-11).
+
+   이 화면은 마케팅 랜딩이라 색이 Tailwind 임의값(#hex)으로 박혀 있다.
+   다크에서는 카드 표면·테두리·글자색만 소프트 슬레이트(#1E2433 계열)로 짝을 맞춰
+   바꾸고, 브랜드 그라데이션(파랑→보라→분홍)과 카카오 노랑 버튼은 그대로 둔다.
+   ──────────────────────────────────────────────────────────────────────────── */
+[data-theme="dark"] .seo-audit-page { background-color: #1E2433; }
+
+/* 표면 — 흰 카드와 옅은 파랑/보라 배경 */
+[data-theme="dark"] .seo-audit-page [class*="bg-[#fbfcff]"],
+[data-theme="dark"] .seo-audit-page [class*="bg-[#f8faff]"],
+[data-theme="dark"] .seo-audit-page [class*="bg-[#f7f9ff]"],
+[data-theme="dark"] .seo-audit-page [class*="bg-[#f7f9fc]"],
+[data-theme="dark"] .seo-audit-page [class*="bg-[#f4f7ff]"] { background-color: #232C40; }
+
+[data-theme="dark"] .seo-audit-page [class*="bg-[#eef3ff]"],
+[data-theme="dark"] .seo-audit-page [class*="bg-[#eff6ff]"],
+[data-theme="dark"] .seo-audit-page [class*="bg-[#f7f0ff]"],
+[data-theme="dark"] .seo-audit-page [class*="bg-[#fff0f6]"],
+[data-theme="dark"] .seo-audit-page [class*="bg-[#fff8f1]"],
+[data-theme="dark"] .seo-audit-page [class*="bg-[#fffaf1]"] { background-color: #2A3550; }
+
+[data-theme="dark"] .seo-audit-page [class*="bg-[#eef2f9]"],
+[data-theme="dark"] .seo-audit-page [class*="bg-[#eef1f7]"],
+[data-theme="dark"] .seo-audit-page [class*="bg-[#f1f4fa]"] { background-color: #242E42; }
+
+[data-theme="dark"] .seo-audit-page [class*="bg-[#ecfdf3]"],
+[data-theme="dark"] .seo-audit-page [class*="bg-[#f2fdf6]"] { background-color: #16281F; }
+
+[data-theme="dark"] .seo-audit-page [class*="bg-[#fef2f2]"] { background-color: #2E1B1E; }
+[data-theme="dark"] .seo-audit-page [class*="bg-[#fff8eb]"],
+[data-theme="dark"] .seo-audit-page [class*="bg-[#fff3e2]"] { background-color: #2B2418; }
+[data-theme="dark"] .seo-audit-page [class*="bg-[#dbe4f7]"] { background-color: #2E3A55; }
+[data-theme="dark"] .seo-audit-page [class*="bg-[#c7d0e0]"] { background-color: #4A5570; }
+
+/* 본문 글자 — 진한 남색 → 밝은 회백색 */
+[data-theme="dark"] .seo-audit-page [class*="text-[#121a2e]"],
+[data-theme="dark"] .seo-audit-page [class*="text-[#18243a]"],
+[data-theme="dark"] .seo-audit-page [class*="text-[#0b2540]"] { color: #EDF1F9; }
+
+[data-theme="dark"] .seo-audit-page [class*="text-[#3f4a5a]"],
+[data-theme="dark"] .seo-audit-page [class*="text-[#4b5563]"],
+[data-theme="dark"] .seo-audit-page [class*="text-[#475569]"] { color: #C9D2E0; }
+
+[data-theme="dark"] .seo-audit-page [class*="text-[#5b6779]"],
+[data-theme="dark"] .seo-audit-page [class*="text-[#8290a8]"],
+[data-theme="dark"] .seo-audit-page [class*="text-[#94a3b8]"],
+[data-theme="dark"] .seo-audit-page [class*="text-[#98a2b3]"],
+[data-theme="dark"] .seo-audit-page [class*="text-[#a6afbd]"],
+[data-theme="dark"] .seo-audit-page [class*="text-[#8a94a6]"],
+[data-theme="dark"] .seo-audit-page [class*="text-[#64748b]"],
+[data-theme="dark"] .seo-audit-page [class*="text-[#c0c8d6]"] { color: #9AA5B8; }
+
+[data-theme="dark"] .seo-audit-page [class*="text-[#a8b2c4]"] { color: #8C97AC; }
+[data-theme="dark"] .seo-audit-page [class*="text-[#123a8c]"],
+[data-theme="dark"] .seo-audit-page [class*="text-[#1d4ed8]"] { color: #A8C0FF; }
+[data-theme="dark"] .seo-audit-page [class*="text-[#315dff]"] { color: #8FA8FF; }
+[data-theme="dark"] .seo-audit-page [class*="text-[#0369a1]"] { color: #7CC3EE; }
+
+/* 성공·경고·오류 배지 */
+[data-theme="dark"] .seo-audit-page [class*="text-[#067647]"],
+[data-theme="dark"] .seo-audit-page [class*="text-[#0b6b47]"] { color: #63D69A; }
+[data-theme="dark"] .seo-audit-page [class*="text-[#0b3b28]"],
+[data-theme="dark"] .seo-audit-page [class*="text-[#3f6b57]"],
+[data-theme="dark"] .seo-audit-page [class*="text-[#6b8a7c]"] { color: #A7E3BF; }
+[data-theme="dark"] .seo-audit-page [class*="text-[#b45309]"],
+[data-theme="dark"] .seo-audit-page [class*="text-[#92400e]"] { color: #F3C36A; }
+[data-theme="dark"] .seo-audit-page [class*="text-[#6b4d2a]"],
+[data-theme="dark"] .seo-audit-page [class*="text-[#8a7a63]"] { color: #D9BE97; }
+[data-theme="dark"] .seo-audit-page [class*="text-[#b91c1c]"],
+[data-theme="dark"] .seo-audit-page [class*="text-[#b42318]"] { color: #F8A4A4; }
+[data-theme="dark"] .seo-audit-page [class*="text-[#b64b00]"] { color: #FFB27A; }
+[data-theme="dark"] .seo-audit-page [class*="text-[#6d28d9]"],
+[data-theme="dark"] .seo-audit-page [class*="text-[#7a42e8]"] { color: #B9A2FF; }
+[data-theme="dark"] .seo-audit-page [class*="text-[#db2777]"] { color: #FF8FC0; }
+
+/* 테두리 */
+[data-theme="dark"] .seo-audit-page [class*="border-[#eef1f7]"],
+[data-theme="dark"] .seo-audit-page [class*="border-[#e6ebf5]"],
+[data-theme="dark"] .seo-audit-page [class*="border-[#e3e8f2]"] { border-color: #333D55; }
+[data-theme="dark"] .seo-audit-page [class*="border-[#dbe4f7]"],
+[data-theme="dark"] .seo-audit-page [class*="border-[#d5dce7]"],
+[data-theme="dark"] .seo-audit-page [class*="border-[#cfd9ee]"],
+[data-theme="dark"] .seo-audit-page [class*="border-[#e2e8f0]"],
+[data-theme="dark"] .seo-audit-page [class*="border-[#f1f4fa]"],
+[data-theme="dark"] .seo-audit-page [class*="border-[#c9d8ff]"] { border-color: #3C4763; }
+[data-theme="dark"] .seo-audit-page [class*="border-[#bbe9cd]"] { border-color: #2F6244; }
+[data-theme="dark"] .seo-audit-page [class*="border-[#f2ddc7]"],
+[data-theme="dark"] .seo-audit-page [class*="border-[#fde3b0]"],
+[data-theme="dark"] .seo-audit-page [class*="border-[#ffe0c2]"] { border-color: #5A4629; }
+[data-theme="dark"] .seo-audit-page [class*="border-[#fecaca]"],
+[data-theme="dark"] .seo-audit-page [class*="border-[#fcc9c9]"] { border-color: #6B323A; }
+[data-theme="dark"] .seo-audit-page [class*="border-[#e0d7fb]"],
+[data-theme="dark"] .seo-audit-page [class*="border-[#ffd9e6]"] { border-color: #4E4270; }
+[data-theme="dark"] .seo-audit-page [class*="border-[#bfdbfe]"] { border-color: #34567A; }
+[data-theme="dark"] .seo-audit-page [class*="border-[#18243a]"] { border-color: #C9D2E0; }
+
+/* 옅은 파스텔 그라데이션 배경 → 같은 결의 어두운 그라데이션 */
+[data-theme="dark"] .seo-audit-page [class*="#f4f7ff_"],
+[data-theme="dark"] .seo-audit-page [class*="#f7f9ff_"],
+[data-theme="dark"] .seo-audit-page [class*="#fbf6ff_"],
+[data-theme="dark"] .seo-audit-page [class*="#fff7fb_"],
+[data-theme="dark"] .seo-audit-page [class*="#fff6fb_"],
+[data-theme="dark"] .seo-audit-page [class*="#f2fdf6_"],
+[data-theme="dark"] .seo-audit-page [class*="#f4f8ff_"],
+[data-theme="dark"] .seo-audit-page [class*="#f4f9ff_"],
+[data-theme="dark"] .seo-audit-page [class*="#fff5f9_"],
+[data-theme="dark"] .seo-audit-page [class*="#f7f4ff_"],
+[data-theme="dark"] .seo-audit-page [class*="#eef3ff_"],
+[data-theme="dark"] .seo-audit-page [class*="#f7f0ff_"] {
+  background-image: linear-gradient(160deg, #242E44 0%, #1E2433 100%);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   사이트 공통 소프트 다크 (2026-12-11).
+
+   BIZAITO 화면 곳곳은 토큰(bg-surface 등) 대신 임의 hex 로 색이 박혀 있다.
+   다크에서 흰 카드만 남아 눈이 부시지 않도록, 가장 많이 쓰는 표면·글자·테두리만
+   짝을 맞춰 바꾼다. 브랜드 오렌지(#FF6F0F)·카카오 노랑(#FEE500)·브랜드
+   그라데이션은 그대로 둔다(색 자체가 상징이거나, 어두운 배경에서도 읽힌다).
+   ──────────────────────────────────────────────────────────────────────────── */
+[data-theme="dark"] [class*="bg-white/"] { background-color: rgba(38, 46, 66, 0.86); }
+
+[data-theme="dark"] [class*="bg-[#f7f9fc]"],
+[data-theme="dark"] [class*="bg-[#fbfcfe]"],
+[data-theme="dark"] [class*="bg-[#f8fbff]"],
+[data-theme="dark"] [class*="bg-[#f4f7fc]"],
+[data-theme="dark"] [class*="bg-[#f8faff]"],
+[data-theme="dark"] [class*="bg-[#fbfcff]"],
+[data-theme="dark"] [class*="bg-[#f7f9ff]"],
+[data-theme="dark"] [class*="bg-[#f4f7ff]"] { background-color: #232C40; }
+
+[data-theme="dark"] [class*="bg-[#f1f5f9]"],
+[data-theme="dark"] [class*="bg-[#eef3ff]"],
+[data-theme="dark"] [class*="bg-[#edf2ff]"],
+[data-theme="dark"] [class*="bg-[#F6F3FF]"],
+[data-theme="dark"] [class*="bg-[#F4F2EE]"] { background-color: #2A3550; }
+
+[data-theme="dark"] [class*="bg-[#fff7ef]"],
+[data-theme="dark"] [class*="bg-[#fff2e8]"],
+[data-theme="dark"] [class*="bg-[#fffaf5]"] { background-color: #2C2519; }
+
+[data-theme="dark"] [class*="bg-[#fef2f2]"] { background-color: #2E1B1E; }
+[data-theme="dark"] [class*="bg-[#eaf8ee]"],
+[data-theme="dark"] [class*="bg-[#ecfdf3]"],
+[data-theme="dark"] [class*="bg-[#f2fdf6]"] { background-color: #16281F; }
+
+[data-theme="dark"] [class*="text-[#18243a]"],
+[data-theme="dark"] [class*="text-[#121a2e]"],
+[data-theme="dark"] [class*="text-[#0b2540]"],
+[data-theme="dark"] [class*="text-[#14121A]"] { color: #EDF1F9; }
+
+[data-theme="dark"] [class*="text-[#334155]"],
+[data-theme="dark"] [class*="text-[#4b5563]"],
+[data-theme="dark"] [class*="text-[#475569]"],
+[data-theme="dark"] [class*="text-[#3f4a5a]"] { color: #C9D2E0; }
+
+[data-theme="dark"] [class*="text-[#697386]"],
+[data-theme="dark"] [class*="text-[#8290a8]"],
+[data-theme="dark"] [class*="text-[#5b6779]"],
+[data-theme="dark"] [class*="text-[#8B8F99]"],
+[data-theme="dark"] [class*="text-[#5F6470]"],
+[data-theme="dark"] [class*="text-[#94a3b8]"] { color: #9AA5B8; }
+
+[data-theme="dark"] [class*="text-[#123a8c]"],
+[data-theme="dark"] [class*="text-[#0e2f73]"] { color: #A8C0FF; }
+[data-theme="dark"] [class*="text-[#315dff]"] { color: #8FA8FF; }
+[data-theme="dark"] [class*="text-[#15803d]"],
+[data-theme="dark"] [class*="text-[#067647]"] { color: #63D69A; }
+[data-theme="dark"] [class*="text-[#b91c1c]"] { color: #F8A4A4; }
+[data-theme="dark"] [class*="text-[#b45309]"] { color: #F3C36A; }
+[data-theme="dark"] [class*="text-[#c2410c]"],
+[data-theme="dark"] [class*="text-[#b64b00]"] { color: #FFB27A; }
+[data-theme="dark"] [class*="text-[#8a5a2b]"] { color: #D9BE97; }
+[data-theme="dark"] [class*="text-[#7a42e8]"] { color: #B9A2FF; }
+
+[data-theme="dark"] [class*="border-[#e6eaf0]"],
+[data-theme="dark"] [class*="border-[#e5e7eb]"],
+[data-theme="dark"] [class*="border-[#f1f5f9]"] { border-color: #333D55; }
+[data-theme="dark"] [class*="border-[#d5dce7]"],
+[data-theme="dark"] [class*="border-[#cfd9ee]"],
+[data-theme="dark"] [class*="border-[#e2e8f0]"],
+[data-theme="dark"] [class*="border-[#e6ebf5]"] { border-color: #3C4763; }
+
+/* 흰색으로 빠지는 옅은 그라데이션 카드도 다크에서는 어두운 면으로 바꾼다. */
+[data-theme="dark"] [class*="linear-gradient("][class*="#ffffff"],
+[data-theme="dark"] [class*="linear-gradient("][class*="#f4f7ff"],
+[data-theme="dark"] [class*="linear-gradient("][class*="#f7f9ff"],
+[data-theme="dark"] [class*="linear-gradient("][class*="#fbfcff"],
+[data-theme="dark"] [class*="linear-gradient("][class*="#f0f9ff"],
+[data-theme="dark"] [class*="linear-gradient("][class*="#f5f3ff"],
+[data-theme="dark"] [class*="linear-gradient("][class*="#ecfdf5"],
+[data-theme="dark"] [class*="linear-gradient("][class*="#fff7ef"] {
+  background-image: linear-gradient(160deg, #242E44 0%, #1E2433 100%);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   비자이토 마켓플레이스(/store) 클릭뱅크형 화면의 소프트 다크 (2026-12-14).
+   카드 표면·테두리·글자만 #1E2433 계열로 짝을 맞추고, 수수료 배지의 주황과
+   브랜드 남색은 그대로 둔다(숫자가 가장 세게 보여야 하는 화면이다).
+   ──────────────────────────────────────────────────────────────────────────── */
+[data-theme="dark"] .store-market { background-color: #1E2433; }
+[data-theme="dark"] .store-market-hero {
+  border-color: #333D55;
+  background-image: linear-gradient(180deg, #242E44 0%, #1E2433 88%);
+}
+[data-theme="dark"] .market-card { border-color: #333D55; background-color: #262E42; }
+[data-theme="dark"] .market-promote { background-color: #262E42; color: #EDF1F9; }
+
+[data-theme="dark"] .store-market [class*="text-[#0F172A]"],
+[data-theme="dark"] .market-promote [class*="text-[#0F172A]"] { color: #EDF1F9; }
+[data-theme="dark"] .store-market [class*="text-[#7b8798]"],
+[data-theme="dark"] .store-market [class*="text-[#8b98ab]"],
+[data-theme="dark"] .store-market [class*="text-[#98a9b5]"],
+[data-theme="dark"] .store-market [class*="text-[#a3aebf]"],
+[data-theme="dark"] .market-promote [class*="text-[#7b8798]"],
+[data-theme="dark"] .market-promote [class*="text-[#8b98ab]"] { color: #9AA5B8; }
+[data-theme="dark"] .store-market [class*="text-[#4b5a72]"] { color: #B9C4D8; }
+[data-theme="dark"] .store-market [class*="text-[#2b4bd0]"],
+[data-theme="dark"] .market-promote [class*="text-[#2b4bd0]"] { color: #A8C0FF; }
+
+[data-theme="dark"] .store-market [class*="border-[#e3e9f2]"],
+[data-theme="dark"] .store-market [class*="border-[#e8edf5]"],
+[data-theme="dark"] .store-market [class*="border-[#eef1f7]"],
+[data-theme="dark"] .store-market [class*="border-[#dde3ec]"],
+[data-theme="dark"] .store-market [class*="border-[#dbe2ec]"],
+[data-theme="dark"] .store-market [class*="border-[#c7d3e6]"],
+[data-theme="dark"] .market-promote [class*="border-[#e6eaf0]"],
+[data-theme="dark"] .market-promote [class*="border-[#cbd5e1]"] { border-color: #333D55; }
+
+[data-theme="dark"] .store-market [class*="bg-[#eef2f8]"] { background-color: #2A3550; }
+[data-theme="dark"] .store-market [class*="bg-[#fbfcfe]"],
+[data-theme="dark"] .store-market [class*="bg-[#f8fafc]"],
+[data-theme="dark"] .market-promote [class*="bg-[#fbfcfe]"],
+[data-theme="dark"] .market-promote [class*="bg-[#f8fafc]"] { background-color: #232C40; }
+[data-theme="dark"] .store-market [class*="bg-[#fff2e6]"],
+[data-theme="dark"] .market-promote [class*="bg-[#fff1e6]"] { background-color: #3A2A18; }
+[data-theme="dark"] .store-market [class*="text-[#b64b00]"] { color: #FFB37A; }
+[data-theme="dark"] .store-market [class*="ring-[#ffd3ae]"] { --tw-ring-color: #6B4A22; }
+[data-theme="dark"] .store-market [class*="border-[#ffd3ae]"] { border-color: #6B4A22; }
+
+/* 가로 스크롤 칩 줄(정렬·카테고리)은 스크롤바를 감춘다 — 모바일에서 회색 막대가
+   상품을 가리는 것이 더 거슬린다(스크롤 동작은 그대로, 2026-12-14). */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* 2026-12-14 마켓/파트너/로그인 공통 — 옅은 회색 입력면과 남색 글자를 다크에서도 읽히게. */
+[data-theme="dark"] [class*="bg-[#F1F4F8]"],
+[data-theme="dark"] [class*="bg-[#f1f4f8]"] { background-color: #2A3550; }
+[data-theme="dark"] [class*="bg-[#F6F8FB]"],
+[data-theme="dark"] [class*="bg-[#f6f8fb]"] { background-color: #232C40; }
+[data-theme="dark"] [class*="text-[#0F172A]"] { color: #EDF1F9; }
+[data-theme="dark"] [class*="text-[#5B6779]"],
+[data-theme="dark"] [class*="text-[#5b6779]"] { color: #C4CDDD; }
+[data-theme="dark"] [class*="text-[#9AA6B8]"],
+[data-theme="dark"] [class*="text-[#9aa6b8]"] { color: #9AA5B8; }
+[data-theme="dark"] [class*="ring-[#c9d8ff]"] { --tw-ring-color: #3C4763; }

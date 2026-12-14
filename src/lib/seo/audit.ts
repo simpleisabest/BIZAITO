@@ -94,17 +94,22 @@ export type SeoAuditErrorCode =
   | "blocked_url"
   | "fetch_failed"
   | "timeout"
-  | "not_html";
+  | "not_html"
+  /** 같은 주소로 되돌아가거나 주소 이동이 끝없이 이어져 첫 화면을 열지 못함(치명적). */
+  | "redirect_loop";
 
 export class SeoAuditError extends Error {
   readonly code: SeoAuditErrorCode;
   /** 운영 로그에만 쓰는 상세 값(HTTP 상태 코드 등). 사장님 화면에는 보내지 않는다. */
   readonly detail?: string;
-  constructor(code: SeoAuditErrorCode, message: string, detail?: string) {
+  /** 진단하려던 사이트 주소(안내 문장에 사이트 이름을 넣기 위해). */
+  readonly host?: string;
+  constructor(code: SeoAuditErrorCode, message: string, detail?: string, host?: string) {
     super(message);
     this.name = "SeoAuditError";
     this.code = code;
     this.detail = detail;
+    this.host = host;
   }
 }
 
@@ -115,6 +120,79 @@ export class SeoAuditError extends Error {
  * 오타(`www.neokr.kr`)나 주소가 사라진 경우가 대부분이라, 먼저 철자를 확인하게 안내한다.
  * 실제 코드는 SeoAuditError.detail 로 남겨 운영에서만 본다.
  */
+/**
+ * 검색 로봇이 들어가지 못하는 사이트에 보여 줄 안내 — 2026-12-12 대표님 지시.
+ *
+ * “주소 이동(리다이렉트)이 너무 많아 진단을 멈췄습니다” 같은 개발자 말 대신,
+ * 사장님이 바로 이해하는 원인과 서버에 요청할 일을 한 묶음으로 돌려준다.
+ */
+export type SeoAuditBlockedGuide = {
+  /** 화면 맨 위 한 문장 — 무슨 일이 일어나고 있는지. */
+  headline: string;
+  /** 왜 그런지 — 쉬운 설명. */
+  reason: string;
+  /** 손님·검색 로봇에게 실제로 벌어지는 일(3단계). */
+  flow: string[];
+  /** 서버·호스팅에서 손볼 일. */
+  fixes: string[];
+  /** 서버 관리자에게 그대로 보낼 문장(복사용 순수 텍스트). */
+  requestText: string;
+};
+
+const REDIRECT_GUIDE_REASON =
+  "쿠키 없는 검색 로봇(구글·네이버)이나 해외 접속을 차단·반복 이동시키는 서버 설정 문제일 가능성이 높습니다. 이 상태에서는 검색 노출이 되지 않으므로 서버와 호스팅 설정을 점검해야 합니다.";
+
+function redirectRequestText(host: string, kind: "loop" | "chain"): string {
+  const where = host ? `${host} 사이트` : "저희 홈페이지";
+  if (kind === "loop") {
+    return [
+      `안녕하세요. ${where}가 접속할 때마다 같은 주소로 계속 되돌아가는 상태입니다.`,
+      "(예: 주소를 열면 서버가 다시 같은 주소로 보내기를 끝없이 반복합니다.)",
+      "일반 컴퓨터에서는 열려도 검색 로봇(쿠키 없는 접속)과 해외 접속에서는 화면이 열리지 않아, 구글·네이버 검색에 노출되지 않고 있습니다.",
+      "서버의 주소 이동 설정과 해외·봇 차단 설정을 점검해 주세요.",
+    ].join(" ");
+  }
+  return [
+    `안녕하세요. ${where}가 접속할 때마다 주소를 계속 바꿔 다른 곳으로 보내고 있습니다.`,
+    "(예: 주소를 열면 서버가 다른 주소로 넘기고, 그 주소가 다시 또 다른 주소로 넘기는 일이 끝없이 이어집니다.)",
+    "검색 로봇(구글·네이버)은 끝까지 들어가지 못해 검색 결과에 사이트가 나오지 않습니다.",
+    "서버의 주소 이동 규칙이 서로 맞물려 반복되지 않는지 점검해 주세요.",
+  ].join(" ");
+}
+
+export function redirectBlockedGuide(host: string, kind: "loop" | "chain" = "loop"): SeoAuditBlockedGuide {
+  return {
+    headline:
+      kind === "loop"
+        ? "이 사이트가 같은 주소를 반복 이동해 검색 로봇이 못 들어가고 있습니다"
+        : "이 사이트가 접속할 때마다 주소를 계속 바꿔 검색 로봇이 들어가지 못하고 있습니다",
+    reason: REDIRECT_GUIDE_REASON,
+    flow: [
+      "손님이 주소를 눌러 사이트에 들어옵니다.",
+      kind === "loop"
+        ? "서버가 ‘이 주소로 다시 가세요’라며 같은 주소를 계속 돌려보냅니다."
+        : "서버가 다른 주소로 넘기고, 그 주소가 다시 또 다른 주소로 넘기는 일이 끝없이 이어집니다.",
+      "브라우저와 검색 로봇(구글·네이버)은 결국 포기합니다. 그래서 검색 결과에 이 사이트가 나오지 않습니다.",
+    ],
+    fixes: [
+      "홈페이지를 관리하는 업체(또는 호스팅사)에 ‘같은 주소로 계속 되돌아가는 상태’라고 알려 주세요. 아래 문장을 그대로 보내셔도 됩니다.",
+      "검색 로봇(쿠키 없는 접속)·해외 접속을 막는 보안 설정이나 방화벽 규칙이 있는지 함께 확인해 주세요.",
+      "휴대폰 데이터(와이파이를 끈 상태)에서도 첫 화면이 열리는지 확인해 보세요. 열리지 않으면 손님도 들어올 수 없습니다.",
+    ],
+    requestText: redirectRequestText(host, kind),
+  };
+}
+
+/**
+ * 오류 하나를 사장님 화면용 안내로 바꾼다. 지금은 무한 이동만 카드로 보여 준다.
+ */
+export function blockedGuideFor(error: SeoAuditError): (SeoAuditBlockedGuide & { kind: "redirect" }) | null {
+  if (error.code !== "redirect_loop") return null;
+  const kind = error.detail === "chain" ? "chain" : "loop";
+  const host = (error.host ?? "").trim();
+  return { kind: "redirect", ...redirectBlockedGuide(host, kind) };
+}
+
 export function httpFailureMessage(status: number): string {
   if (status === 401 || status === 403 || status === 407) {
     return "홈페이지가 외부 접속을 막고 있습니다. 주소가 맞다면 사이트 관리자에게 문의해 주세요.";
@@ -374,9 +452,26 @@ async function fetchResource(url: string, timeoutMs: number, maxBytes: number): 
   }
 }
 
-/** 리다이렉트를 직접 따라가며 홉마다 SSRF 검사를 다시 한다. */
+/** 같은 주소인지 비교할 때 쓰는 열쇠 — 끝 슬래시·#조각 차이는 같은 주소로 본다. */
+function redirectKey(url: URL): string {
+  const copy = new URL(url.toString());
+  copy.hash = "";
+  if (copy.pathname === "") copy.pathname = "/";
+  return copy.toString();
+}
+
+/**
+ * 주소 이동을 직접 따라가며 홉마다 SSRF 검사를 다시 한다.
+ *
+ * 2026-12-12 대표님 지시: `www.oson5.com`처럼 **같은 주소로 되돌아가는(무한 이동)** 사이트는
+ * “리다이렉트가 너무 많다”는 개발자 말 대신, 검색 로봇이 못 들어간다는 사실을 쉬운 말로 알린다.
+ *  - 같은 주소가 다시 나오면 즉시 멈춘다(서버에 쓸데없는 요청을 더 보내지 않는다).
+ *  - 서로 다른 주소를 계속 넘기는 경우(4번 초과)는 `chain`으로 구분해 안내 문장을 조금 바꾼다.
+ *  - http→https→www 같은 정상 정리 이동은 주소가 모두 달라 걸리지 않는다.
+ */
 async function fetchPage(start: URL): Promise<FetchedPage> {
   let current = start;
+  const seen = new Set<string>([redirectKey(start)]);
   for (let hop = 0; hop <= MAX_REDIRECTS; hop += 1) {
     const page = await fetchResource(current.toString(), HTML_TIMEOUT_MS, MAX_HTML_BYTES);
     if (page.status >= 300 && page.status < 400) {
@@ -392,6 +487,17 @@ async function fetchPage(start: URL): Promise<FetchedPage> {
       if (next.hostname && isBlockedHostname(next.hostname)) {
         throw new SeoAuditError("blocked_url", "홈페이지가 내부망 주소로 넘겨 주려 했습니다. 안전을 위해 진단을 멈췄습니다.");
       }
+      const key = redirectKey(next);
+      if (seen.has(key)) {
+        // 같은 주소로 다시 돌아왔다 = 무한 이동. 여기서 멈추고 사장님께 쉬운 말로 알린다.
+        throw new SeoAuditError(
+          "redirect_loop",
+          redirectBlockedGuide(next.host, "loop").headline + " (치명적 오류)",
+          "loop",
+          next.host,
+        );
+      }
+      seen.add(key);
       current = next;
       continue;
     }
@@ -400,7 +506,12 @@ async function fetchPage(start: URL): Promise<FetchedPage> {
     }
     return page;
   }
-  throw new SeoAuditError("fetch_failed", "주소 이동(리다이렉트)이 너무 많아 진단을 멈췄습니다.");
+  throw new SeoAuditError(
+    "redirect_loop",
+    redirectBlockedGuide(start.host, "chain").headline + " (치명적 오류)",
+    "chain",
+    start.host,
+  );
 }
 
 /* ── HTML 읽기 ─────────────────────────────────────────────────────── */
@@ -984,7 +1095,7 @@ export async function auditWebsite(rawUrl: string): Promise<SeoAuditResult> {
   ]);
 
   const notes: string[] = [];
-  if (finalUrl !== target.toString()) notes.push(`입력한 주소가 ${finalUrl} 로 연결되어, 그 주소를 기준으로 살펴봤습니다.`);
+  if (finalUrl !== target.toString()) notes.push(`입력하신 주소가 ${finalUrl} 로 바뀌어, 그 주소를 기준으로 살펴봤습니다.`);
   if (page.truncated) notes.push("첫 화면 분량이 매우 많아 앞부분만 살펴봤습니다.");
 
   const result = scoreAudit({

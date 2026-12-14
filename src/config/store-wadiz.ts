@@ -24,7 +24,7 @@ export const storeHeroStats: Readonly<Record<string, StoreHeroStat>> = {
   "prime-coding-lab-starter": { label: "제작 기간", value: "3~5일" },
   "prime-coding-lab-business": { label: "게시판·다국어·포트폴리오·신청 폼", value: "4종" },
   "prime-coding-lab-ai": { label: "회원·예약·결제 연동", value: "3종" },
-  "franchise-network-mall": { label: "그룹 규모 기준", value: "100인" },
+  "franchise-network-mall": { label: "그룹 규모 기준", value: "10인" },
 };
 
 /** 작동 증거 — 실제로 열리는 화면을 그대로 보여 준다(스크린샷 대신 주소). */
@@ -119,10 +119,16 @@ export const storeEvidence: Readonly<Record<string, readonly StoreEvidence[]>> =
   ],
   "franchise-network-mall": [
     {
-      body: "그룹 단위 분양 구조는 상담 전에 실제 분양몰 화면으로 확인할 수 있습니다.",
+      body: "본사·사업자 분양 구조는 상담 전에 실제 분양몰 화면으로 확인할 수 있습니다.",
       cta: "니오라 파트너몰 보기",
       href: "/neora",
       title: "분양몰 실제 화면",
+    },
+    {
+      body: "수익형 사이트 4개가 실제로 어떻게 글을 발행하는지는 이 사이트에서 바로 볼 수 있습니다.",
+      cta: "비자이토 뉴스 보기",
+      href: "/news",
+      title: "자동 발행 실제 화면",
     },
   ],
 };

@@ -3,24 +3,33 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { FamilyProofGrid } from "@/components/seo-audit/family-proof-grid";
-import { VoiceAddressButton } from "@/components/seo-audit/voice-address-button";
 import { ShareQrTrigger } from "@/components/share/qr-panel";
 import { salesman365BlogPlans, salesman365Payment, salesman365Won } from "@/config/salesman365";
-import type { SeoAuditResult } from "@/lib/seo/audit";
+import type { SeoAuditBlockedGuide, SeoAuditResult } from "@/lib/seo/audit";
 
 /**
  * `/seo-audit` 무료 HTML·SEO 진단 퍼널의 화면.
  *
  * 2026-12-10 대표님 지시(마케팅 설계자 퍼널 전면 개편)
  *  - **진단 전에는 금액·상품 카드를 아예 그리지 않는다.** 첫 화면은 후크 → 문제 제기 →
- *    단 하나의 무료 행동(주소 입력 · 음성 마이크 · 무료 진단)에만 집중한다.
+ *    단 하나의 무료 행동(주소 입력 · 원샷 지우기 · 무료 진단)에만 집중한다.
  *  - 진단이 끝나면 러셀 브런슨 《마케팅 설계자》식 순서로만 설득한다.
  *      1단계 점수(충격) → 2단계 새는 곳(문제 구체화) → 3단계 만든 사람과 실측 증거(스토리·신뢰)
  *      → 4단계 받으시는 것(가치 스택) → 5단계 맨 마지막에만 금액과 신청.
  *  - 50대 이상 사장님이 보기 편하게 입력창 56px, 본문 16~17px, 큰 점수·굵은 제목.
  */
 
-type Phase = "idle" | "loading" | "done" | "error";
+type Phase = "idle" | "loading" | "done" | "error" | "blocked";
+
+/**
+ * 2026-12-12 대표님 지시 — "같은 주소를 반복 이동해 검색 로봇이 못 들어가는" 사이트의 결과.
+ * 진단 실패 문구 한 줄 대신, 점수 0점 카드에 원인·해결 가이드를 그린다.
+ */
+type BlockedResult = {
+  url: string;
+  host: string;
+  guide: SeoAuditBlockedGuide;
+};
 
 /**
  * 가치 사다리 다음 칸(무인 유입 시스템)의 목적지.
@@ -348,7 +357,8 @@ export function SeoAuditApp() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState("");
   const [result, setResult] = useState<SeoAuditResult | null>(null);
-  const [voiceNotice, setVoiceNotice] = useState("");
+  /** 접속 불가(무한 이동) 진단 결과 — 점수 카드로 보여 준다. */
+  const [blocked, setBlocked] = useState<BlockedResult | null>(null);
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -374,6 +384,7 @@ export function SeoAuditApp() {
   const applyTracked = useRef(false);
   const resultRef = useRef<HTMLDivElement | null>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
+  const urlInputRef = useRef<HTMLInputElement | null>(null);
 
   /** 화면 진입·이탈 지점(스크롤 깊이) 기록 — 0원 자체 분석. */
   useEffect(() => {
@@ -472,6 +483,18 @@ export function SeoAuditApp() {
     await auditAddress(url);
   }
 
+  /** 접속 불가 카드를 닫고 입력 화면으로 돌아간다. */
+  function resetBlocked() {
+    setBlocked(null);
+    setPhase("idle");
+    setError("");
+    setUrl("");
+    window.setTimeout(() => {
+      document.getElementById("audit-start")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      urlInputRef.current?.focus();
+    }, 60);
+  }
+
   /**
    * 주소 하나를 실제로 진단한다.
    * 2026-12-10 대표님 지시 — “지금 바로 www.bizaito.com 점수 재보기” 버튼도 이 함수를 그대로 쓴다.
@@ -489,6 +512,7 @@ export function SeoAuditApp() {
     setPhase("loading");
     setError("");
     setResult(null);
+    setBlocked(null);
     setSubmitted(null);
     track("audit_start", "input", { url: trimmed.slice(0, 60) });
 
@@ -499,8 +523,33 @@ export function SeoAuditApp() {
         body: JSON.stringify({ url: trimmed }),
       });
       const payload = (await response.json().catch(() => null)) as
-        | { ok?: boolean; message?: string; audit?: SeoAuditResult }
+        | {
+            ok?: boolean;
+            message?: string;
+            audit?: SeoAuditResult | null;
+            blocked?: { code?: string; host?: string } & SeoAuditBlockedGuide;
+          }
         | null;
+      if (response.ok && payload?.ok && payload.blocked?.headline) {
+        // 같은 주소를 반복 이동하는 사이트 — 실패가 아니라 ‘접속 불가’ 진단 결과로 보여 준다.
+        setBlocked({
+          url: trimmed,
+          host: payload.blocked.host || trimmed,
+          guide: {
+            headline: payload.blocked.headline,
+            reason: payload.blocked.reason,
+            flow: payload.blocked.flow ?? [],
+            fixes: payload.blocked.fixes ?? [],
+            requestText: payload.blocked.requestText ?? "",
+          },
+        });
+        track("audit_blocked", "result", { reason: payload.blocked.code ?? "redirect_loop" });
+        setPhase("blocked");
+        window.setTimeout(() => {
+          document.getElementById("audit-blocked")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 120);
+        return;
+      }
       if (!response.ok || !payload?.ok || !payload.audit) {
         setError(payload?.message ?? "진단하지 못했습니다. 주소를 확인하고 다시 시도해 주세요.");
         track("audit_error", "error", { reason: (payload?.message ?? "").slice(0, 40) });
@@ -544,8 +593,13 @@ export function SeoAuditApp() {
         body: JSON.stringify({ url: target }),
       });
       const payload = (await response.json().catch(() => null)) as
-        | { ok?: boolean; message?: string; audit?: SeoAuditResult }
+        | { ok?: boolean; message?: string; audit?: SeoAuditResult; blocked?: { headline?: string } }
         | null;
+      if (response.ok && payload?.ok && payload.blocked?.headline) {
+        setRivalError(`${payload.blocked.headline} — 점수를 매길 수 없습니다.`);
+        setRivalPhase("error");
+        return;
+      }
       if (!response.ok || !payload?.ok || !payload.audit) {
         setRivalError(payload?.message ?? "경쟁사 사이트를 재지 못했습니다. 주소를 확인해 주세요.");
         setRivalPhase("error");
@@ -655,7 +709,7 @@ export function SeoAuditApp() {
               <label className="text-[13.5px] font-black text-[#18243a]" htmlFor="audit-url">
                 진단할 홈페이지 주소
               </label>
-              <span className="text-[11.5px] font-bold text-[#8290a8]">말로 하시려면 오른쪽 마이크를 누르세요</span>
+              <span className="text-[11.5px] font-bold text-[#8290a8]">주소를 넣고 10초면 끝납니다</span>
             </div>
             <div className="relative">
               <input
@@ -663,32 +717,48 @@ export function SeoAuditApp() {
                 className="seo-audit-url min-h-[56px] w-full rounded-2xl border-2 border-[#d5dce7] bg-white py-3 pl-4 pr-16 text-[17px] font-bold text-[#18243a] outline-none placeholder:font-semibold placeholder:text-[#a8b2c4] focus:border-[#315dff] focus:ring-4 focus:ring-[#315dff]/15"
                 id="audit-url"
                 inputMode="url"
-                onChange={(event) => {
-                  setUrl(event.target.value);
-                  setVoiceNotice("");
-                }}
+                onChange={(event) => setUrl(event.target.value)}
                 placeholder="www.내회사.co.kr"
+                ref={urlInputRef}
                 type="text"
                 value={url}
               />
-              <VoiceAddressButton
-                disabled={phase === "loading"}
-                onNotice={setVoiceNotice}
-                onText={(text) => {
-                  setUrl(text);
-                  if (phase === "error") {
+              {/* 2026-12-11 대표님 지시 — 음성(마이크) 버튼을 빼고, 입력칸을 한 번에 비우는
+                  휴지통 버튼을 같은 자리에 둔다. 다른 주소로 다시 진단할 때 백스페이스를
+                  여러 번 누르지 않아도 되고, 누르면 바로 입력칸에 커서가 돌아간다. */}
+              <button
+                aria-label="입력한 주소 모두 지우기"
+                className="absolute right-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-xl border border-[#e3e8f2] bg-[#f4f7ff] text-[#5b6779] transition hover:border-[#cfd9ee] hover:bg-[#eef3ff] hover:text-[#123a8c] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-[#e3e8f2] disabled:hover:bg-[#f4f7ff] disabled:hover:text-[#5b6779]"
+                disabled={!url || phase === "loading"}
+                onClick={() => {
+                  setUrl("");
+                  if (phase === "error" || phase === "blocked") {
                     setPhase("idle");
                     setError("");
+                    setBlocked(null);
                   }
+                  urlInputRef.current?.focus();
                 }}
-              />
+                title="입력한 주소 모두 지우기"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  className="size-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M4 7h16" />
+                  <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                  <path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12" />
+                  <path d="M10 11v6M14 11v6" />
+                </svg>
+              </button>
             </div>
-            <p
-              aria-live="polite"
-              className={voiceNotice ? "text-[12.5px] font-semibold leading-5 text-[#123a8c]" : "sr-only"}
-            >
-              {voiceNotice}
-            </p>
           </div>
           <button
             className="flex min-h-[64px] w-full items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_55%,#db2777_100%)] px-6 py-4 text-[18px] font-black text-white shadow-[0_14px_34px_rgba(49,93,255,0.34)] transition hover:brightness-105 disabled:opacity-70"
@@ -745,7 +815,7 @@ export function SeoAuditApp() {
         ) : null}
 
         {/* 진단 전 안내 — 약속만 한다. 금액·상품은 진단이 끝난 뒤 맨 마지막에 한 번만 나온다. */}
-        {!done ? (
+        {!done && phase !== "blocked" ? (
           <div className="mt-4 rounded-2xl border border-[#e6ebf5] bg-[#fbfcff] p-4">
             <p className="text-[13px] font-black text-[#18243a]">주소만 넣으면 이 세 가지가 바로 나옵니다</p>            <ul className="mt-2 grid gap-1.5">
               {[
@@ -767,6 +837,119 @@ export function SeoAuditApp() {
           </div>
         ) : null}
       </div>
+
+      {/*
+       * 2026-12-12 대표님 지시 — 접속 불가(같은 주소 반복 이동) 결과 카드.
+       * “리다이렉트가 너무 많습니다” 한 줄 대신 0점 카드 + 원인 3단계 + 서버에 요청할 문장까지.
+       */}
+      {phase === "blocked" && blocked ? (
+        <div className="mt-6 scroll-mt-24" id="audit-blocked">
+          <section className="overflow-hidden rounded-[28px] border-2 border-[#f4b8b8] bg-[linear-gradient(160deg,#fff5f5_0%,#fffaf3_58%,#f7f9ff_100%)] px-4 py-7 shadow-[0_24px_60px_rgba(180,35,24,0.12)] sm:px-7 sm:py-9">
+            <p className="text-center text-[12px] font-black tracking-[0.16em] text-[#b42318]">진단 결과 · 접속 불가</p>
+            <h2 className="mx-auto mt-2 max-w-[34rem] text-center text-[19px] font-black leading-[1.5] break-keep text-[#121a2e] sm:text-[24px]">
+              {blocked.guide.headline}
+            </h2>
+            <div className="mt-3 flex justify-center">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#f4b8b8] bg-white px-3.5 py-1.5 text-[12.5px] font-black text-[#b42318]">
+                ⚠ 치명적 오류 · 검색 노출 0점
+              </span>
+            </div>
+
+            <div className="mt-5 grid place-items-center">
+              <ScoreRing score={0} variant="hero" />
+            </div>
+            <p className="mx-auto mt-3 max-w-[30rem] break-keep text-center text-[13px] font-bold leading-6 text-[#8a4a44]">
+              검색 로봇이 첫 화면을 열지 못해 <strong className="font-black text-[#b42318]">측정할 수 있는 항목이 하나도 없습니다.</strong>
+              <br className="sm:hidden" /> 그래서 점수를 0점으로 표시합니다.
+            </p>
+            <div className="mt-3 flex flex-wrap justify-center gap-2">
+              <span className="rounded-full border border-[#e3e8f2] bg-white px-3 py-1 text-[12.5px] font-bold text-[#5b6779]">
+                {blocked.host}
+              </span>
+              <span className="rounded-full border border-[#e3e8f2] bg-white px-3 py-1 text-[12.5px] font-bold text-[#5b6779]">
+                접속 불가
+              </span>
+            </div>
+
+            <div className="mt-5 rounded-2xl border border-[#f6d6cf] bg-white p-4">
+              <p className="text-[14.5px] font-black leading-6 text-[#18243a]">왜 이렇게 됐나요?</p>
+              <p className="mt-1.5 break-keep text-[13.5px] leading-7 text-[#4b5563]">{blocked.guide.reason}</p>
+            </div>
+
+            <div className="mt-3 rounded-2xl border border-[#e6ebf5] bg-white p-4">
+              <p className="text-[14.5px] font-black leading-6 text-[#18243a]">지금 손님과 검색 로봇에게 벌어지는 일</p>
+              <ol className="mt-2.5 grid gap-1.5">
+                {blocked.guide.flow.map((line, index) => (
+                  <li className="flex items-start gap-2.5" key={line}>
+                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-[#fdf0ee] text-[11.5px] font-black text-[#b42318]">
+                      {index + 1}
+                    </span>
+                    <span className="min-w-0 break-keep text-[13.5px] leading-6 text-[#3f4a5a]">{line}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="mt-3 rounded-2xl border border-[#c9d8ff] bg-[#f4f7ff] p-4">
+              <p className="text-[14.5px] font-black leading-6 text-[#123a8c]">고치는 방법</p>
+              <ol className="mt-2.5 grid gap-2">
+                {blocked.guide.fixes.map((line, index) => (
+                  <li className="flex items-start gap-2.5" key={line}>
+                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-white text-[11.5px] font-black text-[#123a8c]">
+                      {index + 1}
+                    </span>
+                    <span className="min-w-0 break-keep text-[13.5px] leading-6 text-[#3f4a5a]">{line}</span>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="mt-3 rounded-xl border border-[#dbe4f7] bg-white p-3.5">
+                <p className="text-[12px] font-black tracking-[0.08em] text-[#8290a8]">서버 관리자에게 보낼 문장</p>
+                <p className="mt-1.5 break-keep rounded-lg bg-[#f8faff] px-3 py-2.5 text-[13px] font-semibold leading-6 text-[#3f4a5a]">
+                  {blocked.guide.requestText}
+                </p>
+                <button
+                  className="mt-2 flex min-h-[48px] w-full items-center justify-center rounded-xl border border-[#315dff] bg-white px-4 py-2.5 text-[13.5px] font-black text-[#123a8c] hover:bg-[#f4f7ff]"
+                  onClick={async () => {
+                    const ok = await copyPlainText(blocked.guide.requestText);
+                    if (!ok) return;
+                    setCopied("blocked-request");
+                    window.setTimeout(() => setCopied(""), 1800);
+                  }}
+                  type="button"
+                >
+                  {copied === "blocked-request" ? "복사됨 — 붙여넣기만 하세요" : "이 문장 복사하기"}
+                </button>
+                <p className="mt-1.5 text-center text-[11.5px] leading-5 text-[#8290a8]">
+                  복사한 문장을 카톡·메일로 그대로 보내시면 됩니다.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-4 grid gap-2 sm:grid-cols-2">
+              <button
+                className="flex min-h-[56px] w-full items-center justify-center gap-1.5 rounded-2xl bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_55%,#db2777_100%)] px-4 py-3 text-[15.5px] font-black text-white shadow-[0_12px_28px_rgba(49,93,255,0.28)] hover:brightness-105"
+                onClick={resetBlocked}
+                type="button"
+              >
+                다른 주소 진단하기
+                <span aria-hidden="true">↑</span>
+              </button>
+              <a
+                className="flex min-h-[56px] w-full items-center justify-center gap-1.5 rounded-2xl bg-[#FEE500] px-4 py-3 text-[15px] font-black text-[#3c1e1e]"
+                href="https://pf.kakao.com/_TxhpeX"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                카카오톡으로 도움 받기
+              </a>
+            </div>
+            <p className="mt-3 text-center text-[12px] leading-5 text-[#8a7a63]">
+              서버 설정을 고친 뒤 다시 진단하시면 점수가 바로 나옵니다. 진단은 공개된 첫 화면만 열어 봅니다.
+            </p>
+          </section>
+        </div>
+      ) : null}
 
       {/* ── 진단 후: 1단계 ~ 5단계 설득 퍼널 (금액은 5단계 맨 마지막) ───── */}
       {done ? (

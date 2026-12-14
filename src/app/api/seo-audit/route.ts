@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { SeoAuditError, auditWebsite } from "@/lib/seo/audit";
+import { SeoAuditError, auditWebsite, blockedGuideFor } from "@/lib/seo/audit";
 
 /**
  * POST /api/seo-audit — 공개 홈페이지 실시간 무료 진단.
@@ -62,6 +62,19 @@ export async function POST(request: Request) {
     if (error instanceof SeoAuditError) {
       // 사장님께는 상태 코드를 보여 주지 않는다. 실제 값은 운영 로그에만 남긴다(주소는 남기지 않는다).
       if (error.detail) console.warn("[seo-audit] failed", error.code, error.detail);
+
+      /**
+       * 2026-12-12 대표님 지시 — 같은 주소를 반복 이동하는 사이트는 "진단 실패"가 아니라
+       * **접속 불가 진단 결과**로 돌려준다. 화면은 점수 0점 카드에 원인·해결 가이드를 그린다.
+       */
+      const guide = blockedGuideFor(error);
+      if (guide) {
+        return NextResponse.json(
+          { ok: true, audit: null, blocked: { code: error.code, host: error.host ?? "", ...guide } },
+          { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } },
+        );
+      }
+
       const status =
         error.code === "invalid_url" || error.code === "blocked_url" || error.code === "not_html"
           ? 400

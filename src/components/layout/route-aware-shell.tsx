@@ -27,6 +27,8 @@ export function RouteAwareShell({
   const bannerLang = /^[a-z]{2}(-[A-Za-z]{2})?$/.test(firstSegment) ? firstSegment : "ko";
 
   const isProtectedAdminRoute =
+    pathname === "/bank/admin" ||
+    pathname.startsWith("/bank/admin/") ||
     pathname === "/command" ||
     pathname.startsWith("/command/") ||
     pathname === "/admin" ||
@@ -38,6 +40,8 @@ export function RouteAwareShell({
   const isMemberWorkspace = pathname === "/my" || pathname.startsWith("/my/");
   // 로그인·가입 화면은 입력창과 체크박스가 화면 끝까지 차므로 챗봇 런처를 띄우지 않는다.
   const isCredentialFormRoute =
+    pathname === "/bank/login" ||
+    pathname === "/bank/account" ||
     pathname === "/signup" ||
     pathname === "/login" ||
     pathname.startsWith("/signup/") ||
@@ -53,7 +57,11 @@ export function RouteAwareShell({
     // 2026-12-12: 12/18 사전 약정 접수(/apply-1218)는 약정서 한 장으로 끝나는 화면이다.
     // 위 배너·검색·사이트 메뉴·대형 푸터를 걷어내고, 접수와 공유에만 시선을 모은다.
     pathname === "/apply-1218" ||
-    pathname.startsWith("/apply-1218/");
+    pathname.startsWith("/apply-1218/") ||
+    // 2026-12-14: 100% 자동수익 랜딩(/autorevenue)은 첫 화면이 3D 후킹 그림이어야 한다.
+    // 위 배너·사이트 메뉴·대형 푸터를 걷어내고, 그림 → 비교 → 신청 버튼 한 줄로만 이어진다.
+    pathname === "/autorevenue" ||
+    pathname.startsWith("/autorevenue/");
 
   // 외부 링크 브리지(/cloudtem, /daangn)는 짧은 화면 하나로 끝난다.
   // 메뉴·푸터·챗봇 없이 큰 카피와 CTA만 보여 주고 곧바로 이동한다.
@@ -82,10 +90,12 @@ export function RouteAwareShell({
   }
 
   if (isFunnelRoute) {
+    // 2026-12-14: 100% 자동수익 랜딩은 챗봇 버튼도 두지 않는다(신청 버튼 하나에만 시선이 모이게).
+    const hideAssistant = pathname === "/autorevenue" || pathname.startsWith("/autorevenue/");
     return (
       <>
         <main className="flex min-w-0 w-full flex-1 flex-col">{children}</main>
-        {assistant}
+        {hideAssistant ? null : assistant}
       </>
     );
   }

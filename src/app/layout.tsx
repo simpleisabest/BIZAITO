@@ -150,6 +150,27 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       lang="ko"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script async src="https://stats.bizaito.com/t.js" data-site="biz" />
+        {/* 라이트 / 소프트 다크 — 첫 페인트 전에 저장된 선택을 칠해 흰 화면이 번쩍이지 않게 한다.
+            키는 components/layout/theme-toggle.tsx 의 THEME_STORAGE_KEY 와 같아야 한다. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){try{if(window.localStorage.getItem("bizaito-theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark";}}catch(e){}})();',
+          }}
+        />
+        {/*
+          안드로이드 엣지투엣지 웹뷰는 env(safe-area-inset-bottom)을 0px 로 돌려줘
+          하단 고정 바·챗 런처가 시스템 바에 반쯤 가린다. 인셋이 0이고 화면이
+          빠짐없이 쓰이면 --sab 를 56px 로 올린다(--sab 기본값은 globals.css :root).
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){function f(){try{var d=document.documentElement;var p=document.createElement('span');p.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:env(safe-area-inset-bottom,0px)';document.body.appendChild(p);var ins=p.getBoundingClientRect().height;p.remove();if(ins>=12)return;if(!/Android/i.test(navigator.userAgent||''))return;var sh=screen.height||0;var sa=!!(window.matchMedia&&(window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches));if(!sa&&sh>0&&window.innerHeight<sh-40)return;d.style.setProperty('--sab','56px');d.setAttribute('data-sab-fallback','1');}catch(e){}}function go(){if(!document.body){document.addEventListener('DOMContentLoaded',f,{once:true});return;}f();setTimeout(f,500);}go();window.addEventListener('orientationchange',function(){setTimeout(f,500);});})();`,
+          }}
+        />
+      </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         {/* 검색엔진·AI가 읽는 업체 기본 정보(구조화 데이터). 본문 맨 앞에 둔다. */}
         <script

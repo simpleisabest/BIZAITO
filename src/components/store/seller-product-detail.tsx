@@ -337,7 +337,7 @@ export function SellerProductDetail({
       </Container>
 
       {/* 모바일 하단 고정 구매바 */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e2e8f0] bg-white/95 px-3 pb-[max(10px,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur sm:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e2e8f0] bg-white/95 px-3 pb-[var(--sab)] pt-2.5 backdrop-blur sm:hidden">
         <div className="flex items-center gap-2">
           <div className="min-w-0 shrink-0 pl-1 pr-1">
             <p className="text-[10px] font-bold text-[#94a3b8]">판매가</p>

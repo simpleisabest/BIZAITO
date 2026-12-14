@@ -12,6 +12,8 @@ import { Logo } from "./logo";
 import { MobileNavigation } from "./mobile-navigation";
 import { LanguageSelector } from "./language-selector";
 import { ShareButton } from "./share-button";
+import { ThemeToggle } from "./theme-toggle";
+import { SHOW_LANGUAGE_SELECTOR } from "@/config/features";
 
 export type HeaderProps = {
   initialIsAuthenticated: boolean;
@@ -54,10 +56,16 @@ export function Header({ initialIsAuthenticated }: HeaderProps) {
         >
           {/* 390px 폰에서는 로고·계정·공유·메뉴만으로도 한 줄이 꽉 차서 언어 버튼이 화면을 밀어냈다.
               폰에서는 ☰ 메뉴 안의 언어 선택기를 쓰고, 태블릿(sm)부터 헤더에 함께 보여 준다. */}
-          <div className="hidden sm:block">
-            <LanguageSelector pathname={pathname} />
-          </div>
+          {/* 2026-12-10: 애드센스 승인 전까지 언어·국기 선택기만 숨긴다(코드 보존, 플래그로 복구). */}
+          {SHOW_LANGUAGE_SELECTOR ? (
+            <div className="hidden sm:block">
+              <LanguageSelector pathname={pathname} />
+            </div>
+          ) : null}
           {actions ?? <GuestAuthActions />}
+        </div>
+        <div className="shrink-0">
+          <ThemeToggle />
         </div>
         <div className="shrink-0">
           <ShareButton />

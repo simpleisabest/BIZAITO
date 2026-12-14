@@ -12,6 +12,13 @@
  * 화면에 숫자를 직접 쓰지 않고 항상 여기의 값과 함수를 쓴다.
  */
 import { storeListings, type StoreListing } from "./store-catalog";
+import {
+  buildPartnerLink as buildHopLink,
+  isValidPartnerCode,
+  normalizePartnerCode,
+} from "../lib/partner/hoplink";
+
+export { isValidPartnerCode, normalizePartnerCode };
 
 export const partnerProgram = {
   /** 단일 단계만 허용(2단계 이상 금지). */
@@ -178,19 +185,6 @@ export function findPartnerProduct(slug: string | undefined) {
 
 const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
-/**
- * 파트너 코드 정규화 — 대문자·숫자만, 4~12자.
- * 링크의 `?ref=` 값과 신청서 코드가 같은 규칙을 쓴다.
- */
-export function normalizePartnerCode(value: unknown) {
-  if (typeof value !== "string") return "";
-  return value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
-}
-
-export function isValidPartnerCode(code: string) {
-  return /^[A-Z0-9]{4,12}$/.test(code);
-}
-
 /** 이름·이메일에서 사람이 읽을 수 있는 기본 코드를 만든다(중복이면 뒤에 숫자를 붙인다). */
 export function suggestPartnerCode(seed: string) {
   const base = seed
@@ -205,12 +199,12 @@ export function suggestPartnerCode(seed: string) {
   return `${body.slice(0, 6)}${tail}`.slice(0, 12);
 }
 
-/** 제휴 링크 — 항상 서비스 루트 주소로 만든다(하위 경로 공유 금지 원칙). */
+/** 제휴 링크 — 파트너 코드가 없으면 빈 문자열(상품이 없을 때의 기본 상품으로 보정). */
 export function buildPartnerLink(slug: string, code: string) {
   const normalized = normalizePartnerCode(code);
   const product = slug || partnerProducts[0]?.slug || "";
   if (!normalized || !product) return "";
-  return `https://www.bizaito.com/store/${product}?ref=${normalized}`;
+  return buildHopLink(product, normalized);
 }
 
 /** 화면 표기용 퍼센트. */

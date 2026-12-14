@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { buildShareText } from "@/lib/i18n/share-copy";
 
@@ -51,6 +52,16 @@ export function resolveShareTarget(): { url: string; qrSrc: string; path: string
   if (isSeoAudit) {
     return { path: "/seo-audit", url: `${origin}/seo-audit`, qrSrc: "/brand/share/qr-seo-audit.png" };
   }
+  // 2026-12-14: 100% 자동수익 랜딩(/autorevenue)은 그 신청 페이지 자체를 공유해야 의미가 있다.
+  // 블로그 글 하단 배너로도 쓰므로, 받은 사람이 바로 신청 화면으로 오게 한다.
+  const isAutorevenue = pathname === "/autorevenue" || pathname.startsWith("/autorevenue/");
+  if (isAutorevenue) {
+    return {
+      path: "/autorevenue",
+      url: `${origin}/autorevenue`,
+      qrSrc: "/brand/share/qr-autorevenue.png",
+    };
+  }
   return {
     path: isSalesman ? "/salesman365" : "/",
     url: `${origin}${isSalesman ? "/salesman365" : "/"}`,
@@ -83,6 +94,10 @@ export function ShareQrDialog({
   locale?: string;
 }) {
   const [copied, setCopied] = useState(false);
+  // 상단바처럼 backdrop-filter 가 있는 요소 안에서 그리면 position:fixed 가 그 요소 기준이 되어
+  // 창이 화면 밖으로 밀린다(2026-12-14 /autorevenue 에서 확인). body 로 옮겨 화면 기준으로 띄운다.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   // 창이 열릴 때마다(렌더 시점) 현재 주소 기준으로 계산한다.
   // SSR에서는 닫혀 있어 아예 그려지지 않으므로 값이 어긋나지 않는다.
   const target = resolveShareTarget();
@@ -114,7 +129,9 @@ export function ShareQrDialog({
           ? `본사 1곳과 지점 100곳을 검색에 세우는 B2B AI 영업 패키지입니다. 지점 전용 페이지·자동 블로그·30개 언어·상담 DB까지 한 번에.\n${target.url}`
           : target.path === "/apply-1218"
             ? `업종에 맞는 홈페이지를 3개월 동안 0원으로 써 보실 수 있습니다. 제작비·서버비 0원, 3개월 뒤 원치 않으시면 위약금 없이 종료됩니다. 12월 18일 모임 참석자 중 업종별 선착순 10명.\n${target.url}`
-            : buildShareText(lang || "ko", target.url);
+            : target.path === "/autorevenue"
+              ? `직원 없이 24시간 365일 돌아가는 수익형 블로그입니다. 블로그가 내 자산이 되어 매일 손님을 데려옵니다. 시중 일반 대행사의 1/10 비용입니다.\n${target.url}`
+              : buildShareText(lang || "ko", target.url);
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -126,7 +143,7 @@ export function ShareQrDialog({
 
   if (!open) return null;
 
-  return (
+  const dialog = (
     <div className="fixed inset-0 z-[95] flex items-end justify-center sm:items-center">
       <button
         aria-label="공유 창 닫기"
@@ -185,7 +202,7 @@ export function ShareQrDialog({
           </button>
           <a
             className="flex min-h-[56px] items-center justify-center rounded-2xl border border-[#d5dce7] bg-white px-4 py-3 text-[15.5px] font-black text-[#18243a] hover:bg-[#f7f9fc]"
-            download={`bizaito-qr-${target.path === "/" ? "main" : target.path === "/seo-audit" ? "seo-audit" : "salesman365"}.png`}
+            download={`bizaito-qr-${target.path === "/" ? "main" : target.path.replaceAll("/", "")}.png`}
             href={target.qrSrc}
           >
             QR 저장
@@ -197,6 +214,8 @@ export function ShareQrDialog({
       </div>
     </div>
   );
+
+  return mounted ? createPortal(dialog, document.body) : dialog;
 }
 
 /** 퍼널 결과·신청 완료 화면에서 쓰는 ‘QR로 열기’ 버튼. */

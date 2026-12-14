@@ -5,7 +5,7 @@
     "COMMAND_CENTER_GOOGLE_CLIENT_ID": "16624837259-mu2ct9umjbilf8sbo1ruhbbasuha78n3.apps.googleusercontent.com",
     "NEXT_PUBLIC_SITE_URL": "https://www.bizaito.com"
   },
-  "main": ".open-next/worker.js",
+  "main": "./worker.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "d1_databases": [

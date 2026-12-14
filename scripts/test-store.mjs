@@ -52,7 +52,7 @@ test("확정 가격 사다리와 VAT 분리가 일치한다", () => {
       ["PRIME-STARTER", 770000],
       ["PRIME-BUSINESS", 1320000],
       ["PRIME-AI", 2970000],
-      ["FRANCHISE-MALL", 3300000],
+      ["FRANCHISE-MALL", 11000000],
     ],
   );
   const yearly = storeProducts.find((product) => product.sku === "NEORA-SHOP-YEARLY");

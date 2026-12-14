@@ -460,7 +460,7 @@ export function StoreAddToCartButton({
 
 export function StoreBuyBar({ slug, priceKrw }: { slug: string; priceKrw?: number }) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e2e8f0] bg-white/95 px-3 pb-[max(10px,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur sm:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e2e8f0] bg-white/95 px-3 pb-[var(--sab)] pt-2.5 backdrop-blur sm:hidden">
       <div className="flex items-center gap-2">
         {typeof priceKrw === "number" ? (
           <div className="min-w-0 shrink-0 pl-1 pr-1">

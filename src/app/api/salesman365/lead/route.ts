@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { saveSalesman365Lead } from "@/lib/salesman365/leads";
+import { scheduleGoogleContactSync } from "@/lib/contacts/google-contacts";
 
 /**
  * 온라인 세일즈맨 365 — 무료 가이드·상담 신청 접수.
@@ -94,6 +95,21 @@ export async function POST(request: Request) {
           : "신청을 저장하지 못했습니다. 아래 이메일이나 문자로 보내 주시면 바로 접수합니다.";
     return NextResponse.json({ ok: false, message }, { status: 400 });
   }
+
+  scheduleGoogleContactSync({
+    name: result.lead.name,
+    phone: result.lead.phone,
+    email: result.lead.email,
+    source: `BIZAITO:${result.lead.source ?? "leads"}`,
+    memo: [
+      result.lead.industry,
+      result.lead.inquiryType,
+      result.lead.siteUrl,
+      result.lead.memo,
+    ]
+      .filter(Boolean)
+      .join(" · "),
+  });
 
   return NextResponse.json(
     {

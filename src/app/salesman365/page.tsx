@@ -26,12 +26,12 @@ export const metadata: Metadata = {
   alternates: { canonical: salesman365Meta.path },
   title: `${salesman365Meta.title} | 24시간 365일 무인 100% 자동화`,
   description:
-    "24시간 365일 고객 유입부터 전화 상담·예약·전자계약까지 100% 무인 자동화. 지금 2주 무료 시연으로 직접 경험해 보세요.",
+    "24시간 365일 고객 유입부터 웹 상담·예약·전자계약까지 100% 무인 자동화. 도입 상담은 전화 없이 신청서로 받습니다.",
   openGraph: {
     images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "BIZAITO" }],
     title: "24시간 365일 무인 100% 자동화 | 온라인 세일즈맨 삼육오",
     description:
-      "고객 유입부터 전화 상담·예약·전자계약까지 100% 무인 자동화. 지금 2주 무료 시연으로 직접 경험해 보세요.",
+      "고객 유입부터 웹 상담·예약·전자계약까지 100% 무인 자동화. 도입 상담은 전화 없이 신청서로 받습니다.",
     type: "website",
     url: `https://www.bizaito.com${salesman365Meta.path}`,
   },
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "24시간 365일 무인 100% 자동화 | 온라인 세일즈맨 삼육오",
     description:
-      "고객 유입부터 전화 상담·예약·전자계약까지 100% 무인 자동화. 지금 2주 무료 시연으로 직접 경험해 보세요.",
+      "고객 유입부터 웹 상담·예약·전자계약까지 100% 무인 자동화. 도입 상담은 전화 없이 신청서로 받습니다.",
     images: ["/brand/og-bizaito.png"],
   },
 };
@@ -58,18 +58,18 @@ const steps = [
   },
   {
     no: "2",
-    title: "2주 무료 체험",
-    body: "로고·사진 없어도 저희가 다 세팅합니다. 일정은 달력에 자동으로 올라갑니다.",
+    title: "구축 상담",
+    body: "범위와 금액은 상담에서 먼저 안내합니다. 로고·사진 없어도 저희가 다 세팅합니다.",
   },
   {
     no: "3",
     title: "문의가 오는지 보기",
-    body: "2주만 돌려도 문의가 들어오는지 바로 확인하실 수 있습니다. 새 문의는 카카오톡·문자로 바로 옵니다.",
+    body: "세팅이 끝나면 문의가 들어오는지 바로 확인하실 수 있습니다. 새 문의는 카카오톡·문자로 바로 옵니다.",
   },
   {
     no: "4",
     title: "계속하실 때만 계약",
-    body: "전자서명으로 끝납니다. 2주 뒤에 그만하셔도 손해 없습니다.",
+    body: "전자서명으로 끝납니다. 범위와 금액을 확인하신 뒤에만 진행합니다.",
   },
 ] as const;
 
@@ -80,7 +80,7 @@ const faq = [
   },
   {
     q: "얼마인가요?",
-    a: "먼저 2주 무료로 해 보세요. 그동안 오는 문의를 보고 계속하실지 정하시면 되고, 비용은 그때 업종에 맞춰 안내드립니다.",
+    a: "비용은 상담에서 업종과 범위에 맞춰 먼저 안내드립니다. 금액을 확인하신 뒤에만 진행하시면 됩니다.",
   },
   {
     q: "언제부터 손님이 오나요?",
@@ -110,7 +110,7 @@ export default function Salesman365Page() {
     name: salesman365Meta.title,
     serviceType: "매일 글 올리기·손님 응대·계약서까지 대신하는 무인 운영",
     description:
-      "24시간 365일 고객 유입부터 전화 상담·예약·전자계약까지 100% 무인 자동화. 2주 무료 시연으로 직접 경험할 수 있습니다.",
+      "24시간 365일 고객 유입부터 웹 상담·예약·전자계약까지 100% 무인 자동화. 도입 상담은 신청서로 접수됩니다.",
     provider: {
       "@type": "Organization",
       name: company.legalName,
@@ -159,12 +159,12 @@ export default function Salesman365Page() {
               </p>
 
               <p className="mt-4 text-[16.5px] font-semibold text-[#1B64DA]">
-                2주 무료 체험 · 카드 등록 없음
+                도입 상담 · 구축 견적은 상담에서
               </p>
 
               <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
                 <a className={primaryButton} href="#apply">
-                  2주 무료로 해 보기
+                  도입 상담 신청
                 </a>
                 <a className={secondaryButton} href="#demo">
                   먼저 시연해 보기
@@ -213,7 +213,7 @@ export default function Salesman365Page() {
                 <br className="sm:hidden" /> 바로 눌러 보세요
               </h2>
               <p className="mx-auto mt-6 max-w-[36rem] text-[18.5px] font-bold leading-[1.65] text-[#191F28] sm:text-[20px]">
-                지금 직접 눌러 보시고 전화 받아 보시는 이 과정 자체가, 대표님 사업에 그대로 들어가는 24시간
+                지금 직접 눌러 보시는 이 과정 자체가, 대표님 사업에 그대로 들어가는 24시간
                 무인 시스템입니다.
               </p>
               <p className="mx-auto mt-3 text-[16.5px] font-medium text-[#6B7684]">
@@ -227,7 +227,7 @@ export default function Salesman365Page() {
 
             <div className="mt-12 text-center">
               <a className={primaryButton} href="#apply">
-                2주 무료로 해 보기
+                도입 상담 신청
               </a>
             </div>
           </Container>
@@ -316,11 +316,11 @@ export default function Salesman365Page() {
           <Container>
             <div className="mx-auto max-w-[46rem]">
               <h2 className="text-[1.9rem] font-bold leading-[1.3] tracking-[-0.03em] text-[#191F28] sm:text-[2.5rem]">
-                2주 무료로 해 보세요
+                도입 상담 신청서를 보내 주세요
               </h2>
               <p className="mt-4 text-[17.5px] font-medium leading-[1.75] text-[#4E5968] sm:text-[18.5px]">
-                성명·전화번호·이메일, 세 가지만 적어 주세요. 전화는 온라인 세일즈맨 삼육오 담당자 지니가
-                받습니다. 신청만으로 돈이 나가지 않고, 2주 뒤에 그만하셔도 됩니다.
+                성명·전화번호·이메일, 세 가지만 적어 주세요. 접수된 내용은 담당자 지니가 웹 상담과
+                문자·알림톡으로 안내합니다. 상담과 견적 안내까지는 비용이 없습니다.
               </p>
 
               <div className="mt-8">
@@ -359,7 +359,7 @@ export default function Salesman365Page() {
 
               <div className="mt-8 flex flex-col gap-2.5 sm:flex-row">
                 <a className={primaryButton} href="#apply">
-                  2주 무료로 해 보기
+                  도입 상담 신청
                 </a>
                 <Link className={secondaryButton} href="/enterprise">
                   지점이 여러 곳이면

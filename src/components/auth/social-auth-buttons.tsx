@@ -43,11 +43,9 @@ const socialProviders: ReadonlyArray<{
   },
 ];
 
-// 로그인 순서: Google → Apple → 이메일.
-// Apple은 Provider 설정 전까지 비활성 상태로 노출한다.
-const visibleSocialProviders = socialProviders.filter(
-  ({ id }) => id === "google" || id === "apple",
-);
+// 대표님 확정(2026-12-08~12): 유료 Apple 로그인은 모든 사이트에서 빼고,
+// 무료 Google + 이메일 두 가지만 기본 제공한다.
+const visibleSocialProviders = socialProviders.filter(({ id }) => id === "google");
 
 type SocialAuthButtonsProps = {
   nextPath?: string;
@@ -129,7 +127,7 @@ export function SocialAuthButtons({ nextPath = "/", title = "간편 회원가입
           className="absolute -bottom-16 left-1/3 size-32 rounded-full bg-[#f97316]/10 blur-3xl"
         />
 
-        <div className="relative flex items-center justify-between gap-3 px-3 sm:px-4 mb-3">
+        <div className="relative mb-3 flex items-center justify-between gap-3 px-3 sm:px-4">
           <p className="text-xs font-bold tracking-[0.16em] text-primary">{title}</p>
           <span className="flex items-center gap-1.5" aria-hidden="true">
             <span className="size-1.5 rounded-full bg-primary" />

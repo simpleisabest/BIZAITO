@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { saveSalesman365Lead } from "@/lib/salesman365/leads";
+import { scheduleGoogleContactSync } from "@/lib/contacts/google-contacts";
 
 /**
  * POST /api/tablet/lead — 태블릿 플레이(tablet.challenzia.com) 기관 도입 상담 접수.
@@ -138,6 +139,21 @@ export async function POST(request: Request) {
           : "신청을 저장하지 못했습니다. 문자나 메일로 보내 주시면 바로 접수합니다.";
     return NextResponse.json({ ok: false, message }, { status: 400, headers });
   }
+
+  scheduleGoogleContactSync({
+    name: result.lead.name,
+    phone: result.lead.phone,
+    email: result.lead.email,
+    source: `BIZAITO:${result.lead.source ?? "leads"}`,
+    memo: [
+      result.lead.industry,
+      result.lead.inquiryType,
+      result.lead.siteUrl,
+      result.lead.memo,
+    ]
+      .filter(Boolean)
+      .join(" · "),
+  });
 
   return NextResponse.json(
     { ok: true, lead: { id: result.lead.id, name: result.lead.name } },

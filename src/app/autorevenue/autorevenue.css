@@ -1,0 +1,629 @@
+/*
+  /autorevenue — 24시간 365일 100% 완전 자동 수익 플랫폼(수익형 블로그) 랜딩.
+
+  색은 이 화면 안에서만 쓰는 변수로 잡는다.
+  - 라이트 모드가 기본이고, 머리말의 토글이 <html data-theme="dark"> 로 바꾸면
+    아래 변수만 소프트 다크(#1E2433 계열)로 갈아타므로 모든 요소가 함께 따라온다.
+  - 빨강(일반 대행사) / 파랑(비자이토)은 어두운 배경에서도 읽히도록 각각 어두운 쪽 색을 따로 둔다.
+*/
+.arev {
+  /*
+    한글 글꼴을 먼저 잡아 준다. 기본 글꼴(Geist)에는 한글 글자가 없어서,
+    기기에 따라 엉뚱한 대체 글꼴로 그려지는 일을 막는다.
+  */
+  font-family:
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    "Noto Sans KR",
+    "Noto Sans CJK KR",
+    var(--font-geist-sans),
+    system-ui,
+    sans-serif;
+  --ar-bg: #ffffff;
+  --ar-wash: #f4f6fa;
+  --ar-card: #ffffff;
+  --ar-ink: #0b1526;
+  --ar-sub: #4b5768;
+  --ar-muted: #7c8798;
+  --ar-line: #e6eaf0;
+  --ar-brand: #1d4ed8;
+  --ar-brand-ink: #12307f;
+  --ar-brand-soft: #eaf1ff;
+  --ar-good: #0b5fd0;
+  --ar-good-soft: #eef4ff;
+  --ar-good-line: #bfd6ff;
+  --ar-bad: #d92d20;
+  --ar-bad-soft: #fff2f0;
+  --ar-bad-line: #ffc9c2;
+  --ar-gold: #f59e0b;
+  --ar-bar: #cfdcf5;
+  --ar-bar-top: #93b4ef;
+  --ar-shadow: 0 10px 28px rgba(16, 32, 64, 0.08);
+
+  background: var(--ar-bg);
+  color: var(--ar-ink);
+}
+
+:root[data-theme="dark"] .arev {
+  --ar-bg: #1e2433;
+  --ar-wash: #232b3d;
+  --ar-card: #262e42;
+  --ar-ink: #edf1f9;
+  --ar-sub: #b9c3d6;
+  --ar-muted: #93a0b8;
+  --ar-line: #333d54;
+  --ar-brand: #6f9bff;
+  --ar-brand-ink: #cbdcff;
+  --ar-brand-soft: #24314f;
+  --ar-good: #8fb4ff;
+  --ar-good-soft: #22304c;
+  --ar-good-line: #3c5480;
+  --ar-bad: #ff8f84;
+  --ar-bad-soft: #34222a;
+  --ar-bad-line: #5d3638;
+  --ar-gold: #f3c36a;
+  --ar-bar: #34405c;
+  --ar-bar-top: #4f6a9e;
+  --ar-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* ── 머리말 ─────────────────────────────────────────────── */
+.ar-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--ar-line);
+  background: color-mix(in srgb, var(--ar-bg) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(12px);
+}
+
+.ar-topbar-inner {
+  margin: 0 auto;
+  display: flex;
+  min-width: 0;
+  width: 100%;
+  max-width: 72rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 1rem;
+}
+
+/* ── 공통 ───────────────────────────────────────────────── */
+.ar-wash {
+  background: var(--ar-wash);
+}
+
+.ar-card {
+  border: 1px solid var(--ar-line);
+  border-radius: 1.25rem;
+  background: var(--ar-card);
+}
+
+.ar-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  background: var(--ar-brand-soft);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ar-brand);
+}
+
+.ar-lead {
+  color: var(--ar-sub);
+}
+
+/* ── 첫 화면 ────────────────────────────────────────────── */
+.ar-hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.25rem;
+  box-shadow: var(--ar-shadow);
+}
+
+.ar-h1 {
+  font-weight: 800;
+  word-break: keep-all;
+  letter-spacing: -0.045em;
+  line-height: 1.16;
+  color: var(--ar-ink);
+}
+
+.ar-h1-accent {
+  color: var(--ar-brand);
+}
+
+/* ── 버튼 ───────────────────────────────────────────────── */
+.ar-cta {
+  display: flex;
+  min-height: 62px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 1.1rem;
+  background: linear-gradient(180deg, #2a6bff 0%, #1d4ed8 100%);
+  padding: 0.9rem 1.25rem;
+  font-size: 1.06rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(29, 78, 216, 0.3);
+  transition: transform 120ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.ar-cta:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 14px 30px rgba(29, 78, 216, 0.36);
+}
+
+.ar-cta:active {
+  transform: translateY(1px);
+}
+
+.ar-cta-big {
+  min-height: 72px;
+  font-size: 1.16rem;
+}
+
+.ar-cta-ghost {
+  display: flex;
+  min-height: 56px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  border: 1px solid var(--ar-line);
+  background: var(--ar-card);
+  padding: 0.8rem 1.1rem;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ar-sub);
+}
+
+/* ── 그래프 ─────────────────────────────────────────────── */
+.ar-chart {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 1rem;
+  background:
+    linear-gradient(to top, transparent 0, transparent calc(100% - 1px), var(--ar-line) calc(100% - 1px)) 0 0 / 100% 25% repeat-y;
+  padding-top: 0.5rem;
+}
+
+.ar-bars {
+  display: flex;
+  height: 100%;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.ar-bar {
+  position: relative;
+  flex: 1 1 0;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, var(--ar-bar-top) 0%, var(--ar-bar) 100%);
+  min-height: 6px;
+}
+
+.ar-curve {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ar-month-row {
+  display: flex;
+  gap: 2px;
+  margin-top: 0.4rem;
+  font-size: 0.63rem;
+  font-weight: 700;
+  color: var(--ar-muted);
+}
+
+.ar-month-row span {
+  flex: 1 1 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ar-sub);
+}
+
+.ar-legend i {
+  display: inline-block;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+
+.ar-legend .sw-bar {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--ar-bar-top), var(--ar-bar));
+}
+
+.ar-legend .sw-line {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ar-gold);
+}
+
+/* ── 비교표 ─────────────────────────────────────────────── */
+.ar-cmp-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.ar-cmp-title {
+  border-radius: 0.9rem;
+  word-break: keep-all;
+  padding: 0.7rem 0.5rem;
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.ar-cmp-title-bad {
+  background: var(--ar-bad-soft);
+  border: 1px solid var(--ar-bad-line);
+  color: var(--ar-bad);
+}
+
+.ar-cmp-title-good {
+  background: var(--ar-good-soft);
+  border: 1px solid var(--ar-good-line);
+  color: var(--ar-good);
+}
+
+.ar-cmp-row + .ar-cmp-row {
+  border-top: 1px dashed var(--ar-line);
+  padding-top: 0.9rem;
+  margin-top: 0.9rem;
+}
+
+.ar-cmp-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--ar-muted);
+}
+
+.ar-cmp-cell {
+  border-radius: 0.85rem;
+  word-break: keep-all;
+  padding: 0.7rem 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  height: 100%;
+}
+
+.ar-cmp-bad {
+  background: var(--ar-bad-soft);
+  color: var(--ar-bad);
+  border: 1px solid var(--ar-bad-line);
+}
+
+.ar-cmp-good {
+  background: var(--ar-good-soft);
+  color: var(--ar-good);
+  border: 1px solid var(--ar-good-line);
+  font-weight: 800;
+}
+
+/* ── 가격 ───────────────────────────────────────────────── */
+.ar-price {
+  font-size: clamp(3rem, 15vw, 4.2rem);
+  font-weight: 800;
+  word-break: keep-all;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: var(--ar-ink);
+}
+
+.ar-price-note {
+  font-size: clamp(1rem, 4.2vw, 1.2rem);
+  font-weight: 800;
+  color: var(--ar-brand);
+}
+
+.ar-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--ar-line);
+  background: var(--ar-card);
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--ar-sub);
+}
+
+/* ── 배너 그림 ──────────────────────────────────────────── */
+.ar-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  box-shadow: var(--ar-shadow);
+}
+
+/* ── 실시간 가동 현황판 + 회원 다이얼 ──────────────────────── */
+.ar-live {
+  border: 1px solid var(--ar-line);
+  border-radius: 1.25rem;
+  background: var(--ar-card);
+  padding: 0.9rem 0.85rem 0.95rem;
+  box-shadow: var(--ar-shadow);
+}
+
+.ar-live-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.2rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ar-sub);
+}
+
+.ar-live-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #12b76a;
+}
+
+.ar-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2px solid rgba(18, 183, 106, 0.45);
+  animation: ar-live-pulse 1.8s ease-out infinite;
+}
+
+@keyframes ar-live-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.ar-live-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.ar-live-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  padding: 0.62rem 0.5rem 0.68rem;
+  text-align: center;
+  color: #ffffff;
+  isolation: isolate;
+}
+
+.ar-live-card-1 {
+  background: linear-gradient(155deg, #0ea472 0%, #0b7ec4 100%);
+}
+
+.ar-live-card-2 {
+  background: linear-gradient(155deg, #ff8a1f 0%, #e2382f 100%);
+}
+
+.ar-live-card-3 {
+  background: linear-gradient(155deg, #7c4dff 0%, #3248d8 100%);
+}
+
+.ar-live-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ar-live-num {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: clamp(1.22rem, 5.6vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.ar-live-unit {
+  margin-left: 1px;
+  font-size: 0.72em;
+  font-weight: 800;
+  opacity: 0.92;
+}
+
+/* 다이얼 — 위에서 아래로 찰칵 내려앉는 전환 */
+.ar-dial {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+  overflow: hidden;
+  border-radius: 0.95rem;
+  background: var(--ar-wash);
+  padding: 0.78rem 0.85rem;
+}
+
+.ar-dial-track {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.45rem;
+  animation: ar-dial-snap 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ar-dial-snap {
+  0% {
+    transform: translateY(70%);
+    opacity: 0;
+    filter: blur(1.5px);
+  }
+  62% {
+    transform: translateY(-7%);
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.ar-dial-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ar-ink);
+}
+
+.ar-dial-note {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ar-muted);
+}
+
+.ar-dial-badge {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.ar-dial-badge-live {
+  background: #e6f8ef;
+  color: #0a7a4a;
+}
+
+.ar-dial-badge-setting {
+  background: #e8f0ff;
+  color: #1a4fc4;
+}
+
+.ar-dial-badge-applied {
+  background: #efeafd;
+  color: #5b34c4;
+}
+
+:root[data-theme="dark"] .ar-dial-badge-live {
+  background: #14352a;
+  color: #6ee7a8;
+}
+
+:root[data-theme="dark"] .ar-dial-badge-setting {
+  background: #1d2c4d;
+  color: #9dbcff;
+}
+
+:root[data-theme="dark"] .ar-dial-badge-applied {
+  background: #2a2447;
+  color: #c3b1ff;
+}
+
+.ar-dial-count {
+  flex: 0 0 auto;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--ar-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-live-dot::after,
+  .ar-dial-track {
+    animation: none;
+  }
+}
+
+/* ── 바닥글 ─────────────────────────────────────────────── */
+.ar-foot {
+  border-top: 1px solid var(--ar-line);
+  background: var(--ar-wash);
+  color: var(--ar-muted);
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.ar-foot a {
+  color: var(--ar-sub);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ── 운영 구조 섹션 (2026-12-15 보강) ───────────────────────── */
+.ar-track-no {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 0.7rem;
+  background: color-mix(in srgb, var(--ar-brand) 14%, transparent);
+  color: var(--ar-brand);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.ar-step-dot {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 3.5rem;
+  height: 2rem;
+  padding: 0 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ar-gold) 20%, transparent);
+  color: #7a5200;
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
