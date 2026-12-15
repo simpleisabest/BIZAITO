@@ -161,6 +161,63 @@ export function MagazineBlocks({ blocks }: { blocks: readonly MagazineBlock[] })
               </figure>
             );
           }
+          case "embed": {
+            return (
+              <section
+                className="mt-6 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5"
+                key={key}
+              >
+                <p className="text-[10px] font-black tracking-[0.18em] text-orange-600">
+                  {block.label ?? "직접 눌러보세요"}
+                </p>
+                {block.note ? (
+                  <p className="mt-2 text-[13px] leading-6 text-slate-600">{block.note}</p>
+                ) : null}
+                {block.tool ? (
+                  <div className="mt-3">
+                    <p className="text-sm font-black text-slate-900">{block.tool.title}</p>
+                    <iframe
+                      className="mt-2 w-full rounded-xl border border-slate-200 bg-white"
+                      loading="lazy"
+                      src={block.tool.src}
+                      style={{ height: 520 }}
+                      title={block.tool.title}
+                    />
+                  </div>
+                ) : null}
+                {block.game ? (
+                  <div className="mt-4">
+                    <p className="text-sm font-black text-slate-900">{block.game.title}</p>
+                    <iframe
+                      className="mt-2 w-full rounded-xl border border-slate-200 bg-white"
+                      loading="lazy"
+                      src={block.game.src}
+                      style={{ height: 560 }}
+                      title={block.game.title}
+                    />
+                  </div>
+                ) : null}
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <a
+                    className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[13px] font-bold text-slate-800"
+                    href="https://neostools.com/ko"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    더 많은 도구 하러 가기
+                  </a>
+                  <a
+                    className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[13px] font-bold text-slate-800"
+                    href="https://challenzia.com"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    더 많은 게임 하러 가기
+                  </a>
+                </div>
+              </section>
+            );
+          }
           case "callout": {
             const style = calloutStyles[block.tone];
             return (

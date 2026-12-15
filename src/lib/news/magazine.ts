@@ -563,6 +563,14 @@ export type MagazineBlock =
       head: readonly string[];
       rows: readonly (readonly string[])[];
     }>
+  | Readonly<{
+      /** 네오스툴즈 도구·챌린지아 미니게임을 본문에 직접 임베드한다(2026-12-15 지시). */
+      type: "embed";
+      label?: string;
+      note?: string;
+      tool?: Readonly<{ src: string; title: string }>;
+      game?: Readonly<{ src: string; title: string }>;
+    }>
   | Readonly<{ type: "callout"; tone: "note" | "tip" | "warning"; title: string; text: string }>
   | Readonly<{
       type: "image";
