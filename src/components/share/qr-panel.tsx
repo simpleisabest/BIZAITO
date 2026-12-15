@@ -83,7 +83,7 @@ export function shareMessage(target: { path: string }, lang: string): string {
     return "업종에 맞는 홈페이지를 3개월 동안 0원으로 써 보실 수 있습니다. 제작비·서버비 0원, 3개월 뒤 원치 않으시면 위약금 없이 종료됩니다. 12월 18일 모임 참석자 중 업종별 선착순 10명.";
   }
   if (target.path === "/autorevenue") {
-    return "직원 없이 24시간 365일 돌아가는 수익형 블로그입니다. 블로그가 내 자산이 되어 매일 손님을 데려옵니다. 시중 일반 대행사의 1/10 비용입니다.";
+    return "직원 없이 24시간 365일 돌아가는 수익형 블로그입니다. 매일 새 글이 쌓여 1년에 7,000편 이상이 검색 자산이 됩니다.";
   }
   if (target.path.startsWith("/store")) {
     return "1인 사업자에게 필요한 전자책·세팅·AI 도구를 모았습니다. 무료는 바로 써 보고, 유료는 결제하면 바로 받습니다.";
@@ -237,7 +237,7 @@ function ShareDialogBody({
       <div
         aria-labelledby="share-qr-title"
         aria-modal="true"
-        className="relative w-full max-w-[420px] rounded-t-[24px] bg-white px-5 pb-6 pt-5 shadow-2xl sm:rounded-[24px]"
+        className="share-sheet relative w-full max-w-[420px] rounded-t-[24px] bg-white px-5 pb-6 pt-5 shadow-2xl sm:rounded-[24px]"
         role="dialog"
       >
         <div className="flex items-center justify-between gap-2">

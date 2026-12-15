@@ -1310,3 +1310,16 @@ button.store-sheet-backdrop {
 [data-theme="dark"] [class*="text-[#9AA6B8]"],
 [data-theme="dark"] [class*="text-[#9aa6b8]"] { color: #9AA5B8; }
 [data-theme="dark"] [class*="ring-[#c9d8ff]"] { --tw-ring-color: #3C4763; }
+
+/* ── 공유 창(2026-12-15 #90870) — 다크 모드에서도 주소·소셜 이름이 또렷하게 ── */
+[data-theme="dark"] .share-sheet { background-color: #232b3d; color: #edf1f9; }
+[data-theme="dark"] .share-sheet [class*="bg-white"] { background-color: #262e42; }
+[data-theme="dark"] .share-sheet [class*="bg-[#fbfcfe]"] { background-color: #1b2231; }
+[data-theme="dark"] .share-sheet [class*="hover:bg-[#f7f9fc]"]:hover { background-color: #2c3550; }
+[data-theme="dark"] .share-sheet [class*="border-[#e6eaf0]"],
+[data-theme="dark"] .share-sheet [class*="border-[#c9d4e4]"] { border-color: #333d54; }
+[data-theme="dark"] .share-sheet [class*="text-[#18243a]"] { color: #edf1f9; }
+[data-theme="dark"] .share-sheet [class*="text-[#33415c]"] { color: #d7dfee; }
+[data-theme="dark"] .share-sheet [class*="text-[#123a8c]"] { color: #cbdbff; }
+[data-theme="dark"] .share-sheet [class*="text-[#697386]"] { color: #b9c3d6; }
+[data-theme="dark"] .share-sheet [class*="text-[#8290a8]"] { color: #93a0b8; }

@@ -26,7 +26,7 @@ import "./autorevenue.css";
  * 2026-12-14 대표님 지시(#78193 · #78264 · #78309).
  *  - 《마케팅 설계자》 순서 그대로: 강한 첫 문장 → 왜 블로그가 자산인가(복리 그래프)
  *    → 일반 대행사(빨강) vs 비자이토(파랑) 비교 → 가격(??? 원) → 배너 → 마지막 신청 버튼.
- *  - 구체 금액은 어디에도 쓰지 않는다. 오직 `??? 원`과 "시중 일반 대행사의 1/10 비용"만.
+ *  - 구체 금액은 어디에도 쓰지 않는다. 가격 자리에는 `별도 상담 문의`만 둔다(#91214로 비용 비교 문구 제거).
  *  - 개발·기술 용어(AI·크롤러·API·DB·PWA·퍼널 등)는 한 글자도 쓰지 않는다.
  *    사장님이 얻는 결과와 혜택만 쉬운 말로 쓴다.
  *  - 첫 화면 최상단은 대표님이 직접 그려 주신 3D 그림 그대로 올린다(자르지 않는다).
@@ -51,7 +51,7 @@ function applyUrlFor(ref: string): string {
 export const metadata: Metadata = {
   title: "24시간 365일 100% 완전 자동 수익 플랫폼 | 비자이토 수익형 블로그",
   description:
-    "직장인 부업·N잡으로 시작하는 수익형 블로그. 블로그 자동화로 24시간 365일 무인 자동 수익을 만듭니다. 시중 대행사 1/10 비용.",
+    "직장인 부업·N잡으로 시작하는 수익형 블로그. 매일 자동으로 글이 올라가 1년에 7,000편 이상이 검색에 쌓입니다. 지금 바로 신청하세요.",
   keywords: [
     "돈 벌기",
     "고수익",
@@ -97,10 +97,12 @@ export const metadata: Metadata = {
     siteName: "비자이토",
     title: "24시간 365일 100% 완전 자동 수익 플랫폼 | 수익형 블로그",
     description:
-      "직원 없이 24시간 365일 돌아가는 수익형 블로그. 블로그가 내 자산이 되어 매일 손님을 데려옵니다. 시중 대행사 1/10 비용.",
+      "직원 없이 24시간 365일 돌아가는 수익형 블로그. 매일 새 글이 쌓여 1년에 7,000편 이상이 검색 자산이 됩니다.",
     images: [
       {
-        url: "/images/autorevenue-og.jpg",
+        // 2026-12-15(#91214): 카톡 미리보기에 옛 '온라인 부동산' 그림이 남아 있어
+        // 새 수익형 블로그 그림으로 바꾸고 ?v= 로 카톡 캐시를 무력화한다.
+        url: "/images/autorevenue-og-v2.jpg?v=20261215",
         width: 1200,
         height: 630,
         alt: "24시간 365일 100% 완전 자동 수익 플랫폼 · 수익형 블로그 · 비자이토",
@@ -112,7 +114,7 @@ export const metadata: Metadata = {
     title: "24시간 365일 100% 완전 자동 수익 플랫폼 | 수익형 블로그",
     description:
       "직원 없이 24시간 365일 돌아가는 수익형 블로그. 블로그가 내 자산이 되어 매일 손님을 데려옵니다.",
-    images: ["/images/autorevenue-og.jpg"],
+    images: ["/images/autorevenue-og-v2.jpg?v=20261215"],
   },
 };
 
@@ -126,11 +128,6 @@ const visitors = [6, 16, 30, 50, 78, 112, 155, 205, 265, 335, 415, 505] as const
  * 문안은 `src/config/sales-policy.ts` 한 곳에서 /salesman365와 함께 쓴다.
  */
 const comparisons = [
-  {
-    label: "비용",
-    bad: "매달 수십만~수백만 원, 계속 나갑니다",
-    good: `시중 일반 대행사의 1/10 수준 · ${PUBLIC_BUILD_PRICE_LABEL}`,
-  },
   // 발행량은 수익형 블로그 전용 수치(연 평균 7,000편 이상)로 앞세운다 — 대표님 지시(#91038).
   ...agencyComparisonRows.map((row) =>
     row.id === "volume"
@@ -158,9 +155,11 @@ const operatingTracks = [
   {
     no: "01",
     title: "매일 자동으로 올라가는 글",
+    /** 핵심 수치 한 줄 — 어르신·모바일에서도 바로 읽히게 크게(#91115·#91137) */
+    stat: "하루 1편~20편 · 월 최고 600편 · 연 7,000편 이상",
     body:
-      "업종과 지역 키워드를 한 번 잡아 두면, 시스템이 매일 새 글을 쓰고 내 도메인에 올립니다. 하루 1편이면 1년에 365편, 3년이면 1,095편이 검색 안에 남습니다. 글은 사라지지 않고, 쌓인 만큼 검색에서 발견될 자리가 늘어납니다.",
-    tags: ["하루 1~5편", "업종·지역 키워드", "30개국어 자동 번역"],
+      "업종과 지역의 황금 키워드를 한 번 잡아 두면, 비자이토만의 특급 비법 스킬로 매일 새 글을 써서 내 도메인에 올립니다. 하루 1편~20편, 월 최고 600편(연 7,000편 이상)이 검색 안에 쌓입니다. 글은 사라지지 않고, 쌓인 만큼 검색에서 발견될 자리가 늘어납니다.",
+    tags: ["하루 1~20편 · 월 최고 600편", "황금 키워드 포진", "비자이토만의 특급 비법 스킬로 포스팅", "30개국어 자동 번역"],
   },
   {
     no: "02",
@@ -225,7 +224,7 @@ const faq = [
   },
   {
     q: "얼마인가요?",
-    a: "시중 일반 대행사의 1/10 수준입니다. 업종과 규모에 따라 달라서 금액을 먼저 정해 두지 않았습니다.",
+    a: "업종과 규모에 따라 달라서 금액을 먼저 정해 두지 않았습니다. 신청서를 남겨 주시면 범위에 맞춰 한 번에 안내드립니다.",
   },
   {
     q: "언제부터 손님이 오나요?",
@@ -528,7 +527,12 @@ export default async function AutorevenuePage({
                     <p className="text-[1.05rem] font-extrabold tracking-[-0.02em] text-[var(--ar-ink)]">
                       {track.title}
                     </p>
-                    <p className="ar-lead mt-3 text-[0.92rem] font-medium leading-[1.95]">{track.body}</p>
+                    {"stat" in track && track.stat ? (
+                      <p className="mt-3 text-[1.08rem] font-extrabold leading-[1.55] tracking-[-0.01em] text-[var(--ar-good)]">
+                        {track.stat}
+                      </p>
+                    ) : null}
+                    <p className="ar-lead mt-3 text-[0.95rem] font-medium leading-[1.95]">{track.body}</p>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {track.tags.map((tag) => (
                         <span className="ar-chip" key={tag}>{tag}</span>
@@ -691,7 +695,7 @@ export default async function AutorevenuePage({
 
           <div className="ar-card mx-auto mt-6 max-w-[32rem] px-5 py-8">
             <p className="ar-price-quote">{PUBLIC_BUILD_PRICE_LABEL}</p>
-            <p className="ar-price-note mt-3">시중 일반 대행사의 1/10 비용</p>
+            <p className="ar-price-note mt-3">금액은 상담에서 정합니다</p>
             <p className="ar-lead mx-auto mt-4 max-w-[24rem] text-[0.92rem] font-medium leading-[1.9]">
               {publicPriceGateNote}
             </p>
