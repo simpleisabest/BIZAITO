@@ -22,7 +22,10 @@ export function resolveShareTarget(): { url: string; qrSrc: string; path: string
   // 그 주소에서는 화면이 몇 층에 있든 항상 https://seo.bizaito.com (루트)을 공유한다.
   const host = typeof window === "undefined" ? "" : window.location.hostname.toLowerCase();
   if (host === "seo.bizaito.com") {
-    return { path: "/", url: "https://seo.bizaito.com", qrSrc: "/brand/share/qr-seo-bizaito.png" };
+    // 2026-12-15 대표님 지시(#91708): 이 주소의 공유 문구는 진단기 본래 문구여야 한다.
+    // path 를 "/" 로 두면 shareMessage 가 비자이토 기본(영업) 문구로 떨어져, 진단기를 공유한
+    // 사람에게 세일즈맨365 소개가 나갔다. path 를 진단기 표식으로 넘겨 문구를 분리한다.
+    return { path: "/seo-audit", url: "https://seo.bizaito.com", qrSrc: "/brand/share/qr-seo-bizaito.png" };
   }
   const isSalesman = pathname === "/salesman365" || pathname.startsWith("/salesman365/");
   // 무료 진단(/seo-audit)은 그 도구 자체를 공유해야 의미가 있다.
