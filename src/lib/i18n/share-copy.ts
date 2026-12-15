@@ -5,7 +5,7 @@
  * reads like an advert or a smishing link.
  */
 const COPY: Record<string, string> = {
-  ko: "24시간 365일 고객 유입부터 웹 상담·예약·전자계약까지 100% 무인 자동화. 도입 상담은 전화 없이 신청서로 받습니다.",
+  ko: "24시간 365일 고객 유입부터 웹 상담·예약·전자계약까지 100% 무인 자동화. 번거로운 전화 대기 없이, 1분 웹 신청서로 바로 도입 접수됩니다.",
   en: "From customer inflow to web consultation, booking and e-signature — 100% unmanned automation, 24/7. Apply for a consultation online, no phone call needed.",
   ja: "集客からウェブ相談・予約・電子契約まで24時間365日100%無人で自動化。導入相談は電話なしで申込フォームから受け付けます。",
   es: "De la captación de clientes a la consulta web, la reserva y la firma electrónica: automatización 100% sin personal, 24/7. Solicita la consulta por formulario, sin llamadas.",
