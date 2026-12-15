@@ -4,6 +4,7 @@ export * from "./data-deadline-board";
 export * from "./data-policy-list";
 export * from "./grant-card";
 export * from "./data-distribution";
+export * from "./data-next-step";
 export * from "./data-practice-grid";
 export * from "./data-method";
 export * from "./format";

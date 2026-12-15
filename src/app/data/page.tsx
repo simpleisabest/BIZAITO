@@ -7,6 +7,7 @@ import {
   DataFilterBar,
   DataGuideList,
   DataMethod,
+  DataNextStep,
   DataPolicyList,
   DataPracticeGrid,
   DataRadarHero,
@@ -137,6 +138,8 @@ export default async function DataPage({ searchParams }: DataPageProps) {
             </nav>
           ) : null}
         </section>
+
+        <DataNextStep />
 
         {!isFiltering ? <DataPolicyList entries={policyEntries} /> : null}
         <DataDistribution summary={summary} />
