@@ -10,6 +10,7 @@
  *   링크이므로 CTA 옆에 고지 문구를 함께 출력한다. (표시광고법)
  */
 import { magazineArticles } from "./magazine-articles";
+import { UPGRADE_2026_12 } from "./magazine-upgrade-2026-12";
 
 /**
  * 매거진 디렉토리 5개. `id`가 곧 주소(`/news/ai`)가 된다.
@@ -631,9 +632,17 @@ export type MagazineArticle = Readonly<{
   relatedSlugs: readonly string[];
 }>;
 
-export const allMagazineArticles: readonly MagazineArticle[] = [...magazineArticles].sort(
-  (a, b) => b.publishedAt.localeCompare(a.publishedAt),
-);
+export const allMagazineArticles: readonly MagazineArticle[] = [...magazineArticles]
+  .map((article) => {
+    const extra = UPGRADE_2026_12[article.slug];
+    if (!extra) return article;
+    return {
+      ...article,
+      sections: [...article.sections, ...extra],
+      updatedAt: article.updatedAt < "2026-12-15" ? "2026-12-15" : article.updatedAt,
+    };
+  })
+  .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
 export function isMagazineCategoryId(value: string | null | undefined): value is MagazineCategoryId {
   return magazineCategories.some((category) => category.id === value);
