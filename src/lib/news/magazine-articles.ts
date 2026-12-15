@@ -11,6 +11,7 @@ import { magazineArticles2026I } from "./magazine-articles-2026i";
 import { magazineArticles2026J } from "./magazine-articles-2026j";
 import { magazineArticles2026K } from "./magazine-articles-2026k";
 import { magazineArticles2026L } from "./magazine-articles-2026l";
+import { magazineArticles2026M } from "./magazine-articles-2026m";
 
 /**
  * BIZAITO 매거진 오리지널 글.
@@ -1444,4 +1445,5 @@ export const magazineArticles: readonly MagazineArticle[] = [
   ...magazineArticles2026J,
   ...magazineArticles2026K,
   ...magazineArticles2026L,
+  ...magazineArticles2026M,
 ];
