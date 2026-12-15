@@ -46,26 +46,32 @@ export function DataNextStep() {
         </p>
       </div>
 
-      <ul className="mt-4 grid min-w-0 gap-2.5 md:grid-cols-3">
+      <ul className="mt-4 grid min-w-0 gap-2 md:grid-cols-3">
         {NEXT_STEPS.map((step) => {
           const internal = step.href.startsWith("/");
           const className =
-            "interactive-card flex h-full min-w-0 flex-col rounded-xl border border-border bg-white p-4 shadow-sm hover:border-primary";
+            "group flex min-w-0 items-center gap-3 rounded-xl border border-border bg-white px-4 py-3.5 shadow-sm transition-colors hover:border-primary";
+          const body = (
+            <>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[11px] font-bold tracking-[0.14em] text-primary">{step.eyebrow}</span>
+                <span className="mt-0.5 block text-sm font-bold leading-6 text-foreground">{step.label}</span>
+                <span className="mt-0.5 hidden text-xs leading-5 text-text-secondary sm:block">{step.description}</span>
+              </span>
+              <span aria-hidden="true" className="text-base font-bold text-primary transition-transform group-hover:translate-x-0.5">
+                {internal ? "→" : "↗"}
+              </span>
+            </>
+          );
           return (
             <li className="min-w-0" key={step.eyebrow}>
               {internal ? (
                 <Link className={className} href={step.href}>
-                  <p className="text-[11px] font-bold tracking-[0.14em] text-primary">{step.eyebrow}</p>
-                  <p className="mt-1.5 text-sm font-bold leading-6 text-foreground">{step.label}</p>
-                  <p className="mt-1 text-xs leading-5 text-text-secondary">{step.description}</p>
-                  <span className="mt-auto pt-3 text-sm font-bold text-primary">바로 가기 →</span>
+                  {body}
                 </Link>
               ) : (
                 <a className={className} href={step.href} rel="noopener noreferrer" target="_blank">
-                  <p className="text-[11px] font-bold tracking-[0.14em] text-primary">{step.eyebrow}</p>
-                  <p className="mt-1.5 text-sm font-bold leading-6 text-foreground">{step.label}</p>
-                  <p className="mt-1 text-xs leading-5 text-text-secondary">{step.description}</p>
-                  <span className="mt-auto pt-3 text-sm font-bold text-primary">바로 가기 ↗</span>
+                  {body}
                 </a>
               )}
             </li>
