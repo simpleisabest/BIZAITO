@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { getStoreRepository } from "@/lib/store/repository";
 import type { StoreOrderEvent } from "@/lib/store/domain";
 import { orderNoFromPaymentId } from "@/lib/store/domain";
+import { markPartnerReferralCancelledSafe } from "@/lib/partner/hooks";
 import { parseWebhookEvent, verifyPortOneWebhook } from "@/lib/store/portone";
 import { confirmStorePayment } from "@/lib/store/service";
 
@@ -63,6 +64,7 @@ export async function POST(request: Request) {
         createdAt: new Date().toISOString(),
       };
       await repository.addEvent(audit);
+      if (event.type === "Transaction.Cancelled") await markPartnerReferralCancelledSafe(order.orderNo);
     }
     return NextResponse.json({ ok: true });
   }

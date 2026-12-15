@@ -443,9 +443,9 @@ export const magazineCtas: Readonly<Record<MagazineCtaId, MagazineCta>> = {
     sponsored: false,
   },
   "store-franchise": {
-    label: "프랜차이즈·네트워크 그룹 패키지 보기",
+    label: "네트워크·프랜차이즈 전용 수익형 블로그 보기",
     href: "/store/franchise-network-mall",
-    description: "본사 플랫폼 1개 + 사업자별 쇼핑몰 분양 · 100인 이상 · 구축 3,300,000원",
+    description: "네트워크 홈페이지 1개 + 수익형 사이트 4개 · 10인 이상 · 결제 11,000,000원",
     sponsored: false,
   },
   "store-neora": {

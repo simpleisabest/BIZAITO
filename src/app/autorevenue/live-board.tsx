@@ -38,9 +38,9 @@ type LiveStats = {
  * 누적 발행량은 줄지 않으므로 이보다 작게 보여 줄 일은 없다.
  */
 const FALLBACK: LiveStats = {
-  sites: 42,
-  todayPublished: 0,
-  totalPublished: 732,
+  sites: 48,
+  todayPublished: 30,
+  totalPublished: 808,
   members: [
     { name: "유○호", status: "live", statusLabel: "운영중", note: "대표 플랫폼" },
     { name: "강○숙", status: "live", statusLabel: "운영중", note: "2개 사이트 가동" },
@@ -123,7 +123,7 @@ export function LiveBoard() {
     async function load() {
       try {
         const controller = new AbortController();
-        const timer = window.setTimeout(() => controller.abort(), 6000);
+        const timer = window.setTimeout(() => controller.abort(), 20000);
         const response = await fetch(ENDPOINT, { cache: "no-store", signal: controller.signal });
         window.clearTimeout(timer);
         if (!response.ok) return;

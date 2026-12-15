@@ -36,7 +36,7 @@ function fail(status: number, error: string, message: string): ServiceFailure {
 }
 
 const storageUnavailableMessage =
-  "지금은 입점 저장소에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요. (반복되면 simpleisabest@gmail.com으로 알려 주세요.)";
+  "지금은 입점 저장소에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요. (반복되면 support@bizaito.com으로 알려 주세요.)";
 
 /**
  * 서비스 URL이 실제로 열리는지 확인한다(빈 껍데기·홍보 링크만 있는 등록 차단).

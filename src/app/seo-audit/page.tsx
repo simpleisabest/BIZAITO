@@ -6,6 +6,7 @@ import { SeoAuditApp } from "@/components/seo-audit/audit-app";
 import { FamilyProofGrid } from "@/components/seo-audit/family-proof-grid";
 import { Container } from "@/components/ui";
 import { businessInfoRows, company } from "@/config/company";
+import { perfectProofSites, SEO_PROOF_MEASURED_AT } from "@/config/seo-proof-sites";
 import { AUDIT_CATEGORY_META } from "@/lib/seo/audit";
 
 /**
@@ -85,12 +86,12 @@ export async function generateMetadata(): Promise<Metadata> {
     // 3D 노트북·돋보기 전용 아이콘(대표님 제공, 바깥 흰 여백을 잘라 꽉 차게 가공).
     icons: {
       icon: [
-        { url: "/seo-audit/icon-32.png?v=20261210", sizes: "32x32", type: "image/png" },
-        { url: "/seo-audit/icon-192.png?v=20261210", sizes: "192x192", type: "image/png" },
-        { url: "/seo-audit/icon-512.png?v=20261210", sizes: "512x512", type: "image/png" },
+        { url: "/seo-audit/icon-32.png?v=20261213", sizes: "32x32", type: "image/png" },
+        { url: "/seo-audit/icon-192.png?v=20261213", sizes: "192x192", type: "image/png" },
+        { url: "/seo-audit/icon-512.png?v=20261213", sizes: "512x512", type: "image/png" },
       ],
       shortcut: [{ url: "/favicon.ico?v=20261210", type: "image/png" }],
-      apple: [{ url: "/seo-audit/apple-touch-icon.png?v=20261210", sizes: "180x180", type: "image/png" }],
+      apple: [{ url: "/seo-audit/apple-touch-icon.png?v=20261213", sizes: "180x180", type: "image/png" }],
     },
     manifest: "/seo-audit/manifest.webmanifest",
   };
@@ -183,12 +184,11 @@ const industries = [
   },
 ] as const;
 
-const shortformSteps = [
-  { label: "블로그 글", detail: "이미 쌓인 글을 그대로 씁니다" },
-  { label: "숏폼 대본", detail: "30~60초로 줄이고 자막·음성을 붙입니다" },
-  { label: "9:16 영상", detail: "세로 규격으로 만들고 썸네일까지" },
-  { label: "릴스 · 쇼츠 · 틱톡", detail: "같은 내용을 채널별로 동시에" },
-] as const;
+/**
+ * 2026-12-11 대표님 지시: `shortform.bizaito.com` 숏폼 SaaS는 서비스가 완성될 때까지
+ * 이 화면에서 노출하지 않는다. 아래 `숏폼 확장` 섹션·순환망 카드·증거 갤러리 항목을
+ * 모두 제거했다(되살릴 때는 git 이력 참고).
+ */
 
 /** 하단 트래픽 순환망 — 대표님이 직접 운영하는 서비스만. DREAMTRIA·니오라는 제외한다. */
 const networkSites = [
@@ -201,16 +201,6 @@ const networkSites = [
     tag: "대표 사업",
     href: "/salesman365",
     external: false,
-  },
-  {
-    name: "숏폼 SaaS",
-    host: "shortform.bizaito.com",
-    icon: "/family-icons/shortform.png",
-    tone: "#db2777",
-    summary: "글과 사진을 9:16 숏폼 영상으로 바꿔 릴스·쇼츠에 올리는 도구",
-    tag: "영상",
-    href: "https://shortform.bizaito.com",
-    external: true,
   },
   {
     name: "챌린지아",
@@ -321,6 +311,8 @@ const faq = [
 ] as const;
 
 export default function SeoAuditPage() {
+  /** 숫자는 그리드 타일 수 하나에서만 나온다 — 문구와 실제 타일이 어긋나지 않게. */
+  const proofCount = perfectProofSites.length;
   const appJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -351,7 +343,7 @@ export default function SeoAuditPage() {
   };
 
   return (
-    <div className="bg-white">
+    <div className="seo-audit-page bg-white">
       <script
         dangerouslySetInnerHTML={{ __html: JSON.stringify(appJsonLd).replaceAll("<", "\\u003c") }}
         type="application/ld+json"
@@ -459,7 +451,7 @@ export default function SeoAuditPage() {
               </p>
               <p className="break-keep">
                 그래서 말이 아니라 숫자로 보여 드립니다. 아래 사이트는 전부 같은 방식으로 만들었고, 지금 이 화면의 진단 도구로
-                직접 잰 점수입니다. 비자이토 본 사이트를 포함해 <strong className="font-black text-[#067647]">25곳이 지금 100점</strong>입니다.
+                직접 잰 점수입니다. 비자이토 본 사이트를 포함해 <strong className="font-black text-[#067647]">{proofCount}곳이 지금 100점</strong>입니다.
               </p>
               <a
                 className="mt-1 inline-flex min-h-[52px] w-full max-w-[340px] items-center justify-center gap-1.5 rounded-full bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_55%,#db2777_100%)] px-5 py-3 text-[15px] font-black text-white shadow-[0_10px_24px_rgba(49,93,255,0.28)] hover:brightness-105"
@@ -471,10 +463,10 @@ export default function SeoAuditPage() {
             </div>
 
             <div className="rounded-3xl border border-white bg-white/85 p-4 shadow-[0_14px_34px_rgba(15,27,62,0.07)]">
-              <p className="text-[11.5px] font-black tracking-[0.14em] text-[#7a42e8]">실측 · 2026-12-11</p>
+              <p className="text-[11.5px] font-black tracking-[0.14em] text-[#7a42e8]">실측 · {SEO_PROOF_MEASURED_AT}</p>
               <div className="mt-2.5 grid grid-cols-3 gap-2">
                 {[
-                  { value: "25", label: "100점 사이트" },
+                  { value: String(proofCount), label: "100점 사이트" },
                   { value: "100점", label: "본 사이트 점수" },
                   { value: "3일", label: "작업 기간" },
                 ].map((stat) => (
@@ -485,14 +477,14 @@ export default function SeoAuditPage() {
                 ))}
               </div>
               <p className="mt-3 break-keep text-[13px] font-bold leading-6 text-[#3f4a5a]">
-                지금 운영 중인 사이트 <strong className="font-black text-[#067647]">25곳 모두</strong>가 이 도구로 잰 100점입니다.
+                지금 운영 중인 사이트 <strong className="font-black text-[#067647]">{proofCount}곳 모두</strong>가 이 도구로 잰 100점입니다.
                 99점 이하는 이 목록에 올리지 않습니다.
               </p>
               <a
                 className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#d5dce7] bg-white px-3 py-2.5 text-[13px] font-black text-[#123a8c] hover:bg-[#f7f9ff]"
                 href="#family-proof"
               >
-                100점 사이트 25곳 보기
+                100점 사이트 {proofCount}곳 보기
                 <span aria-hidden="true">↓</span>
               </a>
             </div>
@@ -617,69 +609,6 @@ export default function SeoAuditPage() {
           <p className="mt-3 text-[12px] leading-5 text-[#8290a8]">
             검색 순위와 매출을 보장하지 않습니다. 검색엔진과 AI가 읽기 좋은 구조를 만들고, 글이 쌓이게 하는 일을 합니다.
           </p>
-        </Container>
-      </section>
-
-      {/* ── 숏폼 확장 ─────────────────────────────────────── */}
-      <section className="py-12 sm:py-16">
-        <Container>
-          <div className="grid gap-8 rounded-[28px] border border-[#e6ebf5] bg-[linear-gradient(150deg,#fff7fb_0%,#f6f4ff_55%,#f4f9ff_100%)] p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_260px] lg:items-center">
-            <div className="min-w-0">
-              <p className="text-[12px] font-black tracking-[0.16em] text-[#db2777]">BLOG → SHORTS</p>
-              <h2 className="mt-2 text-[1.55rem] font-black leading-[1.3] tracking-tight text-[#121a2e] sm:text-[2rem]">
-                블로그 글, 영상으로도 나가야 합니다
-              </h2>
-              <p className="mt-2.5 max-w-[40rem] text-[14.5px] leading-7 text-[#4b5563]">
-                같은 내용을 <strong className="font-black text-[#18243a]">9:16 숏폼 영상</strong>으로 다시 만들어
-                릴스·쇼츠·틱톡에 올립니다. 글은 검색에 걸리고, 영상은 알고리즘에 걸립니다. 한 번 쓴 글을 두 번 일하게 만드는 것입니다.
-              </p>
-
-              <ol className="mt-4 grid gap-2 sm:grid-cols-2">
-                {shortformSteps.map((step, index) => (
-                  <li className="flex items-start gap-2.5 rounded-xl border border-white bg-white/85 px-3.5 py-3" key={step.label}>
-                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#7a42e8_0%,#db2777_100%)] text-[11.5px] font-black text-white">
-                      {index + 1}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[14px] font-black leading-5 text-[#18243a]">{step.label}</p>
-                      <p className="mt-0.5 text-[12.5px] leading-5 text-[#5b6779]">{step.detail}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                <a
-                  className="inline-flex min-h-[52px] items-center justify-center gap-1.5 rounded-full bg-[linear-gradient(120deg,#7a42e8_0%,#db2777_100%)] px-5 py-3 text-[14.5px] font-black text-white shadow-[0_10px_24px_rgba(219,39,119,0.28)] hover:brightness-105"
-                  href="https://shortform.bizaito.com"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  숏폼 SaaS 살펴보기
-                  <span aria-hidden="true">↗</span>
-                </a>
-                <p className="text-[12px] text-[#8290a8]">shortform.bizaito.com · 별도 서비스입니다</p>
-              </div>
-            </div>
-
-            <div className="mx-auto w-full max-w-[220px] lg:mx-0">
-              <div className="rounded-[26px] border-4 border-[#18243a] bg-[linear-gradient(160deg,#315dff_0%,#7a42e8_55%,#db2777_100%)] p-2.5 shadow-[0_20px_44px_rgba(15,27,62,0.22)]">
-                <div className="relative grid aspect-[9/16] place-items-center overflow-hidden rounded-[18px] bg-[linear-gradient(180deg,rgba(255,255,255,0.18)_0%,rgba(255,255,255,0.04)_100%)]">
-                  <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(circle_at_50%_100%,rgba(255,255,255,0.35)_0%,rgba(255,255,255,0)_70%)]" />
-                  <span
-                    aria-hidden="true"
-                    className="relative grid size-14 place-items-center rounded-full bg-white/85 text-[22px] text-[#18243a] shadow-lg"
-                  >
-                    ▶
-                  </span>
-                  <span className="absolute inset-x-3 bottom-3 rounded-lg bg-black/25 px-2 py-1.5 text-center text-[10.5px] font-black text-white">
-                    9:16 · 자막 · 음성
-                  </span>
-                </div>
-              </div>
-              <p className="mt-2 text-center text-[11.5px] font-bold text-[#8290a8]">릴스 · 쇼츠 · 틱톡</p>
-            </div>
-          </div>
         </Container>
       </section>
 
@@ -814,10 +743,10 @@ export default function SeoAuditPage() {
           </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12.5px] font-semibold text-[#475569]">
-            <Link className="hover:text-[#0369a1]" href="/legal#terms">
+            <Link className="hover:text-[#0369a1]" href="/terms">
               이용약관
             </Link>
-            <Link className="hover:text-[#0369a1]" href="/legal#privacy-policy">
+            <Link className="hover:text-[#0369a1]" href="/privacy">
               개인정보처리방침
             </Link>
             <Link className="hover:text-[#0369a1]" href="/faq">

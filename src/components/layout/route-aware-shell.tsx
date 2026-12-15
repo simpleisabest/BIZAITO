@@ -27,6 +27,8 @@ export function RouteAwareShell({
   const bannerLang = /^[a-z]{2}(-[A-Za-z]{2})?$/.test(firstSegment) ? firstSegment : "ko";
 
   const isProtectedAdminRoute =
+    pathname === "/bank/admin" ||
+    pathname.startsWith("/bank/admin/") ||
     pathname === "/command" ||
     pathname.startsWith("/command/") ||
     pathname === "/admin" ||
@@ -38,6 +40,8 @@ export function RouteAwareShell({
   const isMemberWorkspace = pathname === "/my" || pathname.startsWith("/my/");
   // 로그인·가입 화면은 입력창과 체크박스가 화면 끝까지 차므로 챗봇 런처를 띄우지 않는다.
   const isCredentialFormRoute =
+    pathname === "/bank/login" ||
+    pathname === "/bank/account" ||
     pathname === "/signup" ||
     pathname === "/login" ||
     pathname.startsWith("/signup/") ||
@@ -86,7 +90,7 @@ export function RouteAwareShell({
   }
 
   if (isFunnelRoute) {
-    // 2026-12-14: 자동수익 랜딩은 챗봇 버튼도 두지 않는다(신청 버튼 하나에만 시선이 모이게).
+    // 2026-12-14: 100% 자동수익 랜딩은 챗봇 버튼도 두지 않는다(신청 버튼 하나에만 시선이 모이게).
     const hideAssistant = pathname === "/autorevenue" || pathname.startsWith("/autorevenue/");
     return (
       <>

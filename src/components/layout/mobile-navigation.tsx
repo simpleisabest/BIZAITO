@@ -7,6 +7,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { mainNavigation } from "@/config/navigation";
 
 import { GlobalLanguagePicker } from "./global-language-picker";
+import { SHOW_LANGUAGE_SELECTOR } from "@/config/features";
 
 function isCurrentPath(pathname: string, href: string) {
   return href === "/" ? pathname === href : pathname.startsWith(`${href}/`) || pathname === href;
@@ -67,12 +68,14 @@ export function MobileNavigation({ actions }: MobileNavigationProps) {
                 {actions}
               </div>
             ) : null}
-            <div className="mb-4 rounded-xl border border-border bg-surface-subtle p-3">
-              <p className="text-[11px] font-bold tracking-[0.14em] text-text-muted">Language · 언어</p>
-              <div className="mt-2">
-                <GlobalLanguagePicker variant="menu" />
+            {SHOW_LANGUAGE_SELECTOR ? (
+              <div className="mb-4 rounded-xl border border-border bg-surface-subtle p-3">
+                <p className="text-[11px] font-bold tracking-[0.14em] text-text-muted">Language · 언어</p>
+                <div className="mt-2">
+                  <GlobalLanguagePicker variant="menu" />
+                </div>
               </div>
-            </div>
+            ) : null}
             <ul className="grid gap-1">
             {mainNavigation.map((item) => {
               const isCurrent = isCurrentPath(pathname, item.href);

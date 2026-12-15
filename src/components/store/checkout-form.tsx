@@ -13,6 +13,7 @@ import {
   vatBreakdown,
 } from "@/config/store";
 import type { StorePaymentMode } from "@/lib/store/domain";
+import { readPartnerRef } from "@/lib/store/partner-ref";
 
 type SubmitState = "idle" | "submitting" | "error";
 
@@ -91,6 +92,7 @@ export function CheckoutForm({
           name,
           email,
           phone,
+          ref: readPartnerRef(),
           consentWithdrawalLimited: consentWithdrawal,
           consentPrivacy,
           consentMarketing,
@@ -379,7 +381,7 @@ export function CheckoutForm({
                 {submitState === "submitting" ? "주문 생성 중…" : "결제하기"}
               </button>
               <p className="mt-2 text-center text-[11px] leading-4 text-[#8290a8]">
-                다음 단계에서 카드·간편결제로 결제합니다. 결제는 포트원 V2를 통해 처리됩니다.
+                다음 단계에서 카드·간편결제로 결제합니다. 카드 정보는 비자이토에 저장되지 않습니다.
               </p>
               <p className="mt-2 text-center text-[11px] leading-4 text-[#8290a8]">
                 문의: {storeMeta.supportEmail}

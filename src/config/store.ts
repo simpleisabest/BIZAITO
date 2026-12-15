@@ -469,12 +469,12 @@ export const storeProducts: readonly StoreProduct[] = [
     highlight: true,
     priceKrw: 550000,
     summary:
-      "니오라 본사 제품 53종 카탈로그와 30초 맞춤 진단 퍼널을 사업자 고유 분양 ID·개인 도메인에 세팅합니다. 사업자별 포트원(PG) 직접 결제, 자체 블로그 자동 발행, 관리비 알림 웹푸시까지 한 번에 열립니다.",
+      "니오라 본사 제품 53종 카탈로그와 30초 맞춤 진단 퍼널을 사업자 고유 분양 ID·개인 도메인에 세팅합니다. 사업자별 카드 결제(사업자 본인 계정), 자체 블로그 자동 발행, 관리비 알림 웹푸시까지 한 번에 열립니다.",
     includes: [
       "사업자 전용 마케팅 쇼핑몰 1개 (고유 분양 ID · 개인 도메인 연결)",
       "본사 공식 제품 카탈로그 53종 + 공식 갤러리 이미지",
       "30초 맞춤 진단 DB 퍼널 (훅 → 설명 → CTA → 동의 제출 → 5초 입장)",
-      "사업자별 포트원(PG) 직접 결제 · 택배 배송지 관리자 전달",
+      "사업자별 카드 결제 · 택배 배송지 관리자 전달",
       "자체 블로그 자동 발행 · 비공개 티스토리·네이버 홍보 도우미",
       "관리비 알림 웹푸시 (D-3 · D-1 · D-0 · 연체 · 14일 일시중지)",
       revisionPolicy,
@@ -507,7 +507,7 @@ export const storeProducts: readonly StoreProduct[] = [
       ],
     },
     refundPolicy: serviceRefund,
-    purchaseNote: `${serviceNote} 도메인·문자·PG 수수료 같은 실비는 별도입니다.`,
+    purchaseNote: `${serviceNote} 도메인·문자·결제 수수료 같은 실비는 별도입니다.`,
     consultationRecommended: false,
     translations: {
       en: {
@@ -540,7 +540,7 @@ export const storeProducts: readonly StoreProduct[] = [
       "니오라 사업자 마케팅 쇼핑몰(일시불 550,000원)을 50%씩 두 번에 나누어 결제합니다. 계약할 때 계약금 50%(275,000원), 납품(오픈 검수) 단계에서 잔금 50%(275,000원)를 같은 결제 링크로 냅니다.",
     includes: [
       "일시불 상품과 동일한 구성 (쇼핑몰 개설 · 카탈로그 53종 · 진단 퍼널)",
-      "사업자별 포트원(PG) 직접 결제 · 배송지 전달",
+      "사업자별 카드 결제 · 배송지 전달",
       "자체 블로그 자동 발행 · 홍보 도우미",
       "관리비 알림 웹푸시",
       "계약금 275,000원 + 잔금 275,000원 (합계 550,000원)",
@@ -605,7 +605,7 @@ export const storeProducts: readonly StoreProduct[] = [
       "개설된 니오라 사업자 쇼핑몰의 운영 관리비 1개월분입니다. 호스팅·도메인 연결 유지, 결제 연동, 관리비 알림 웹푸시 운영을 포함합니다.",
     includes: [
       "쇼핑몰 운영·호스팅 유지 (1개월)",
-      "포트원(PG) 결제 연동 운영",
+      "카드 결제 연동 운영",
       "관리비 알림 웹푸시 (D-3 · D-1 · D-0 · 연체 안내)",
       "제품 카탈로그·가격 변경 반영",
       "운영 문의 대응",
@@ -665,7 +665,7 @@ export const storeProducts: readonly StoreProduct[] = [
       "월 관리비 33,000원 × 12개월(정가 396,000원)을 10개월치인 330,000원에 이용합니다. 2개월분(66,000원)이 할인됩니다.",
     includes: [
       "쇼핑몰 운영·호스팅 12개월",
-      "포트원(PG) 결제 연동 운영",
+      "카드 결제 연동 운영",
       "관리비 알림 웹푸시 12개월",
       "제품 카탈로그·가격 변경 반영",
       "2개월 무료 (정가 396,000원 → 330,000원)",
@@ -852,20 +852,20 @@ export const storeProducts: readonly StoreProduct[] = [
     slug: "prime-coding-lab-ai",
     title: "프라임 코딩 랩 · 확장형 (맞춤 AI·결제형)",
     shortTitle: "프라임 확장형",
-    subtitle: "회원·예약·결제·AI 자동화 + 70개국어 글로벌 다국어",
+    subtitle: "회원·예약·결제·AI 자동화 + 30개국어 글로벌 다국어",
     kind: "service",
     category: "saas",
     badge: "AI·결제형",
     highlight: false,
     priceKrw: 2970000,
     summary:
-      "비즈니스 구성을 모두 포함하고 회원 DB·로그인, 예약·주문·결제 연동, AI 자동화(상담·콘텐츠), 70개국어 글로벌 다국어 지원을 기본으로 넣습니다. 범위 협의 후 일정을 확정합니다.",
+      "비즈니스 구성을 모두 포함하고 회원 DB·로그인, 예약·주문·결제 연동, AI 자동화(상담·콘텐츠), 30개국어 글로벌 다국어 지원을 기본으로 넣습니다. 범위 협의 후 일정을 확정합니다.",
     includes: [
       "비즈니스 구성 전체",
       "회원 DB·로그인",
-      "예약·주문·결제 연동 (포트원 PG)",
+      "예약·주문·결제 연동",
       "AI 자동화 (상담 응대 · 콘텐츠 생성)",
-      "70개국어 글로벌 다국어 지원 기본 포함",
+      "30개국어 글로벌 다국어 지원 기본 포함",
       "범위 협의 후 일정 확정",
       "월 관리비 별도",
       revisionPolicy,
@@ -880,7 +880,7 @@ export const storeProducts: readonly StoreProduct[] = [
           "1. 결제 · 요구사항 협의 (기능·범위 확정)",
           "2. 구조 설계 · 일정 확정",
           "3. 제작 (회원 · 예약 · 결제 · AI)",
-          "4. 70개국어 다국어 세팅 · 검수 · 수정 3회",
+          "4. 30개국어 다국어 세팅 · 검수 · 수정 3회",
           "5. 오픈 · 운영 인수인계",
         ],
       },
@@ -899,71 +899,80 @@ export const storeProducts: readonly StoreProduct[] = [
     },
     refundPolicy: serviceRefund,
     purchaseNote:
-      "도메인 구매·갱신 실비, PG 결제 수수료, 대규모 DB·트래픽 비용은 별도입니다. 범위는 착수 전 협의로 확정합니다. 오픈 후 운영 관리는 월 관리비 별도로 진행합니다.",
+      "도메인 구매·갱신 실비, 카드 결제 수수료, 대규모 DB·트래픽 비용은 별도입니다. 범위는 착수 전 협의로 확정합니다. 오픈 후 운영 관리는 월 관리비 별도로 진행합니다.",
     consultationRecommended: true,
     translations: {
       en: {
         title: "Prime Coding Lab — AI & Payments Platform",
         summary:
-          "Business plus member accounts, booking and payments through PortOne, AI automation for support and content, and 70-language global support as standard.",
+          "Business plus member accounts, booking and payments through PortOne, AI automation for support and content, and 30-language global support as standard.",
       },
       ja: {
         title: "プライムコーディングラボ 拡張型（AI・決済）",
         summary:
-          "ビジネス一式に会員DB・ログイン、予約・注文・PortOne決済連携、AI自動化、70言語のグローバル多言語対応を標準搭載。",
+          "ビジネス一式に会員DB・ログイン、予約・注文・PortOne決済連携、AI自動化、30言語のグローバル多言語対応を標準搭載。",
       },
     },
     publishedAt: "2026-12-08",
     popularity: 80,
   },
   /* ─────────────────────────────────────────────────────────────
-   * 프랜차이즈·네트워크 그룹 전용 (2026-12-08 대표님 지시)
+   * 네트워크·프랜차이즈 전용 수익형 블로그 (2026-12-15 대표님 지시로 상품·요금 전면 개편)
    * ───────────────────────────────────────────────────────────── */
   {
     sku: "FRANCHISE-MALL",
     slug: "franchise-network-mall",
-    title: "프랜차이즈·네트워크 그룹 전용 마케팅 쇼핑몰 구축 패키지 (100인 이상 기준)",
-    shortTitle: "프랜차이즈 그룹 패키지",
-    subtitle: "본사가 그룹 전체를 열고, 소속 사업자마다 자기 쇼핑몰을 받는 구조",
+    title: "네트워크ㆍ프랜챠이즈 전용 수익형 블로그",
+    shortTitle: "네트워크 수익형 블로그",
+    subtitle: "네트워크 + 자동 수익형 블로그 결합 상품",
     kind: "service",
     category: "automation",
-    badge: "그룹 100명 이상",
+    badge: "그룹 10명 이상",
     highlight: true,
-    priceKrw: 3300000,
+    priceKrw: 11000000,
     summary:
-      "프랜차이즈·네트워크 그룹이 본사 플랫폼을 열고 소속 사업자에게 개별 쇼핑몰을 나눠 주는 구조를 구축합니다. 30초 진단 퍼널, 본사 제품 카탈로그, 사업자별 분양 ID·개인 도메인, 사업자별 PG 직접 결제, 블로그 자동 발행, 관리비 알림 웹푸시를 그룹 단위로 세팅합니다. 70개 언어 자동 번역·현지화로 해외 마케팅까지 지원하고, 초기 그룹 구축비 + 사업자별 분양비 + 월 관리비의 3단계 수익 구조로 수익을 설계합니다.",
+      "네트워크 본사가 그룹 전용 홈페이지 1개와 수익형 사이트 4개를 함께 받는 결합 상품입니다. 본사 홈페이지에서 소속 사업자를 받고, 수익형 사이트 4개는 자동으로 글을 발행해 광고·제휴 수익을 만듭니다. 사업자별 분양 ID·개인 도메인, 사업자별 카드 결제, 관리비 알림 웹푸시까지 그룹 단위로 세팅하고, 30개 언어 자동 번역·현지화로 해외 고객 응대·마케팅을 지원합니다. 초기 그룹 구축비 + 사업자별 분양비 + 월 관리비의 3단계 수익 구조로 설계합니다.",
     includes: [
+      "네트워크 전용 홈페이지 1개 (본사 대표 사이트 · 사업자 분양 구조)",
+      "수익형 사이트 4개 (자동 발행 · 광고·제휴 수익 구조)",
       "30초 맞춤 진단 DB 퍼널 (훅 → 설명 → CTA → 건너뛰기/동의 제출 → 5초 입장)",
-      "본사 제품 카탈로그 + 사업자별 고유 분양 ID·개인 도메인 연결",
-      "사업자별 포트원(PG) 직접 결제 & 택배 주소 관리자 전달",
+      "소속 사업자별 고유 분양 ID·개인 도메인 연결",
+      "사업자별 카드 결제 & 택배 주소 관리자 전달",
       "자체 블로그 자동 발행 + 비공개 티스토리·네이버 홍보 도우미 (사진 3장·순수 텍스트·추천 링크·해시태그)",
       "관리비 알림 웹푸시 (D-3 · D-1 · D-0 · 연체 · 14일 일시중지)",
-      "70개 언어 자동 번역·현지화로 글로벌 마케팅 지원",
+      "30개 언어 자동 번역·현지화로 글로벌 마케팅 지원",
       "초기 그룹 구축비 + 사업자별 분양비 + 월 관리비의 3단계 수익 구조",
       revisionPolicy,
     ],
     delivery: "계약 후 그룹 규모·범위 협의 · 일정 확정",
     fulfillment:
-      "결제 후 1영업일 안에 그룹 규모와 요구사항 협의 일정을 잡습니다. 본사 플랫폼을 먼저 열고, 소속 사업자 쇼핑몰을 순차 개설합니다.",
+      "결제 후 1영업일 안에 그룹 규모와 요구사항 협의 일정을 잡습니다. 네트워크 전용 홈페이지를 먼저 열고, 수익형 사이트 4개와 소속 사업자 사이트를 순차 개설합니다.",
     toc: [
       {
         label: "요금 구조",
         items: [
-          "최초 그룹 전용 플랫폼 구축비 3,000,000원 (VAT 별도 · 최소 사업자 100명 이상 그룹 기준)",
-          "소속 사업자당 개별 쇼핑몰 제작비 50,000원~ (VAT 별도 · 그룹 규모 협의)",
-          "소속 사업자당 월 관리비 30,000원 (VAT 별도)",
-          "이 상품 결제 금액 3,300,000원 (구축비 300만 원 + 부가세 300,000원)",
+          "최초 그룹 전용 플랫폼 구축비 10,000,000원 (VAT 별도 · 최소 사업자 10명 이상 그룹 기준)",
+          "소속 사업자당 개별 쇼핑몰 제작비 500,000원 (VAT 별도 · 그룹 규모 협의)",
+          "소속 사업자당 월 관리비 500,000원 (VAT 별도) 후불",
+          "이 상품 결제 금액 11,000,000원 (구축비 1,000만 원 + 부가세 1,000,000원)",
           "3단계 수익 구조 — ① 초기 그룹 구축비 ② 사업자별 분양비(제작비) ③ 월 관리비",
-          "70개 언어 자동 번역·현지화로 해외 고객 응대·마케팅 지원",
+          "30개 언어 자동 번역·현지화로 해외 고객 응대·마케팅 지원",
+        ],
+      },
+      {
+        label: "구성",
+        items: [
+          "네트워크 전용 홈페이지 1개",
+          "수익형 사이트 4개",
         ],
       },
       {
         label: "진행 순서",
         items: [
           "1. 결제 · 그룹 규모 협의 (1영업일)",
-          "2. 본사 플랫폼·카탈로그 설계",
+          "2. 네트워크 홈페이지·수익형 사이트 설계",
           "3. 진단 퍼널·사업자 분양 구조 세팅",
-          "4. 사업자별 도메인·PG 연결",
+          "4. 사업자별 도메인·카드 결제 연결",
           "5. 검수 · 수정 3회 → 오픈 · 운영 인수인계",
         ],
       },
@@ -971,29 +980,29 @@ export const storeProducts: readonly StoreProduct[] = [
     preview: [],
     audience: {
       forWhom: [
-        "100명 이상 사업자를 가진 프랜차이즈·네트워크 그룹 본사",
-        "소속 사업자에게 개별 쇼핑몰을 나눠 주려는 본사",
-        "본사 제품을 그룹 전체 채널로 유통하려는 기업",
+        "최소 사업자 10명 이상 네트워크·프랜차이즈 그룹 본사",
+        "본사 홈페이지와 수익형 블로그를 함께 갖추려는 그룹",
+        "소속 사업자에게 개별 사이트를 나눠 주려는 본사",
       ],
       notForWhom: [
-        "사업자 100명 미만의 소규모 그룹(별도 견적 협의)",
-        "개인 사업자 1인의 쇼핑몰만 필요한 경우(니오라 일시불 이용)",
+        "사업자 10명 미만의 소규모 그룹(별도 견적 협의)",
+        "개인 사업자 1인의 사이트만 필요한 경우(프라임코딩랩·니오라 이용)",
       ],
     },
     refundPolicy: serviceRefund,
     purchaseNote:
-      "최초 구축비 3,000,000원 + 부가세 10%(300,000원)입니다. 소속 사업자당 쇼핑몰 제작비(50,000원~)와 월 관리비(30,000원)는 구축 후 그룹 규모에 맞춰 별도 청구됩니다.",
+      "최초 구축비 10,000,000원 + 부가세 10%(1,000,000원) = 결제 금액 11,000,000원입니다. 소속 사업자당 쇼핑몰 제작비(500,000원)와 월 관리비(500,000원)는 VAT 별도로, 구축 후 그룹 규모에 맞춰 매월 후불 청구됩니다.",
     consultationRecommended: true,
     translations: {
       en: {
-        title: "Franchise & Network Group Marketing Mall (100+ operators)",
+        title: "Network & Franchise Revenue Blog (10+ operators)",
         summary:
-          "A head-office platform that issues each member operator their own storefront on their own domain, with per-operator PortOne checkout, catalog, blog publishing and billing push alerts.",
+          "A package combining one network-only homepage with four revenue blog sites, per-operator storefronts on their own domains, per-operator checkout and billing alerts, plus 30-language automatic translation and localization.",
       },
       ja: {
-        title: "フランチャイズ・ネットワークグループ向けモール構築（100事業者以上）",
+        title: "ネットワーク・フランチャイズ専用収益ブログ（10事業者以上）",
         summary:
-          "本部プラットフォームから加盟事業者ごとに個別モールを発行。事業者別PortOne決済、カタログ、ブログ自動投稿、管理費プッシュ通知まで構築します。",
+          "ネットワーク専用ホームページ1本と収益型サイト4本を組み合わせた商品です。事業者ごとの個別モール発行、事業者別決済、管理費通知に加え、30言語の自動翻訳・ローカライズまで対応します。",
       },
     },
     publishedAt: "2026-12-08",
@@ -1006,7 +1015,7 @@ export const storeMeta = {
   tagline: "결제하면 바로 받는 실전 자료와 세팅",
   description:
     "광고·DB·판매를 직접 돌리는 1인 사업자를 위한 전자책과 세팅 상품. 비회원 구매, 결제 즉시 다운로드, 24시간·3회 서명 링크.",
-  supportEmail: "asizio@naver.com",
+  supportEmail: "support@bizaito.com",
   downloadHours: 24,
   downloadMaxUses: 3,
   maxQuantityPerItem: 10,

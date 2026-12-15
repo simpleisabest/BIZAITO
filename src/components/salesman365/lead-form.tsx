@@ -43,7 +43,7 @@ const eSignUrl = "https://law.neostools.com/sign/";
 const callWindows = [
   { id: "morning", label: "오전", note: "9시~12시" },
   { id: "afternoon", label: "오후", note: "1시~6시" },
-  { id: "text", label: "문자 안내만", note: "전화 없이 문자로" },
+  { id: "text", label: "아무 때나", note: "접수 즉시 문자·알림톡" },
 ] as const;
 
 type CallWindowId = (typeof callWindows)[number]["id"];
@@ -163,8 +163,8 @@ export function Salesman365LeadForm() {
           </h3>
           <p className="mt-2 text-[16.5px] leading-[1.7] text-[#4E5968]">
             {lead.name}님, {callWindow === "text"
-              ? `문자로만 안내드립니다. 남겨 주신 ${salesman365Payment.emailKo} 또는 휴대폰으로 안내 문자가 갑니다.`
-              : `고르신 ${callWindows.find((item) => item.id === callWindow)?.label} 시간대에 ${salesman365Payment.phone} 또는 남겨 주신 번호로 전화드립니다. 그 외 시간은 문자로 안내드립니다.`}
+              ? `접수 즉시 안내드립니다. 남겨 주신 ${salesman365Payment.emailKo} 또는 휴대폰으로 안내 문자가 갑니다.`
+              : `고르신 ${callWindows.find((item) => item.id === callWindow)?.label} 시간대에 남겨 주신 번호로 문자·알림톡을 보내 드립니다.`}
           </p>
           <p className="mt-3 inline-flex rounded-full bg-[#F2F4F6] px-3.5 py-1.5 text-[13px] font-semibold tracking-[0.04em] text-[#4E5968]">
             접수번호 {lead.id.slice(0, 8).toUpperCase()}
@@ -176,7 +176,7 @@ export function Salesman365LeadForm() {
           <div className="rounded-2xl border border-[#E8F3FF] bg-[#F7FBFF] p-5">
             <p className="text-[13.5px] font-bold text-[#3182F6]">다음 단계</p>
             <p className="mt-1.5 text-[19px] font-bold leading-[1.45] text-[#191F28]">
-              전자서명하면 2주 무료 체험이 시작됩니다
+              전자서명하면 도입 상담이 시작됩니다
             </p>
             <p className="mt-2 text-[15.5px] leading-[1.7] text-[#4E5968]">
               휴대폰 본인확인을 거쳐 그 자리에서 서명하시면 됩니다. 종이 계약서는 없습니다. 지금 하지
@@ -188,7 +188,7 @@ export function Salesman365LeadForm() {
               rel="noopener noreferrer"
               target="_blank"
             >
-              전자서명 하고 2주 무료 시작
+              전자서명 하고 상담 시작
             </a>
             <p className="mt-2.5 text-[12.5px] leading-[1.6] text-[#8B95A1]">
               본인확인이 되지 않으면 서명이 완료되지 않습니다. 서명 전에 계약 내용을 꼭 확인해 주세요.
@@ -196,9 +196,9 @@ export function Salesman365LeadForm() {
           </div>
 
           <ol className="grid gap-2 rounded-2xl bg-[#F2F4F6] p-4 text-[15px] leading-[1.7] text-[#4E5968]">
-            <li>1. 남겨 주신 업종을 보고 2주 무료 체험 구성을 바로 정리합니다.</li>
-            <li>2. 고르신 시간대(오전·오후)에만 전화드리고, 그 외 시간은 문자로 안내드립니다.</li>
-            <li>3. 2주 뒤에 계속하실지 정하시면 됩니다. 그만하셔도 후해야 없습니다.</li>
+            <li>1. 남겨 주신 업종을 보고 필요한 구성을 바로 정리합니다.</li>
+            <li>2. 고르신 시간대에만 문자·알림톡으로 안내드립니다.</li>
+            <li>3. 범위와 금액을 확인하신 뒤에만 진행합니다.</li>
           </ol>
 
           <div className="rounded-2xl bg-[#F2F4F6] p-4">
@@ -349,7 +349,7 @@ export function Salesman365LeadForm() {
             })}
           </div>
           <p className="text-[13.5px] leading-[1.6] text-[#8B95A1]">
-            고르신 시간대에만 전화드립니다. 그 외 시간은 문자로만 안내드리고, 밤늦게 전화드리지 않습니다.
+            고르신 시간대에 문자·알림톡으로 안내드리고, 밤늦게는 보내지 않습니다.
           </p>
           <label className="mt-1 flex items-start gap-2.5 rounded-2xl bg-[#F2F4F6] px-4 py-3.5 text-[14.5px] leading-[1.6] text-[#4E5968]">
             <input
@@ -474,7 +474,7 @@ export function Salesman365LeadForm() {
             disabled={status === "submitting"}
             type="submit"
           >
-            {status === "submitting" ? "접수 중…" : "2주 무료 체험 신청하기"}
+            {status === "submitting" ? "접수 중…" : "도입 상담 신청하기"}
           </button>
         <p className="text-center text-[13px] leading-[1.6] text-[#8B95A1]">
           신청은 무료입니다. 카드 등록도, 결제도 없습니다.
@@ -512,7 +512,7 @@ export function Salesman365LeadForm() {
           <p className="text-[16px] font-bold text-[#191F28]">이렇게 진행됩니다</p>
           <ol className="mt-3 grid gap-2 text-[15px] leading-[1.65] text-[#4E5968]">
             <li>1. 신청서 접수 → 구성 초안 정리</li>
-            <li>2. 문자·전화·카톡 한 번으로 범위 확인</li>
+            <li>2. 문자·카톡 한 번으로 범위 확인</li>
             <li>3. 전자서명으로 계약 → 세팅 시작</li>
             <li>4. 매일 자동 발행, 매달 리포트</li>
           </ol>

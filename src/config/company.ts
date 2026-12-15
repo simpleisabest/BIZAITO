@@ -20,7 +20,7 @@ export const company = {
   businessNumber: "496-11-03655",
   mailOrderNumber: "제2026-서울강서-3410호",
   address: "서울특별시 강서구 금낭화로23길 25, 604동 403호",
-  email: "asizio@naver.com",
+  email: "support@bizaito.com",
   /** 카카오톡 채널 ‘비자이토’ — 클릭하면 바로 채팅 상담으로 연결된다. */
   kakaoChannelUrl: "https://pf.kakao.com/_TxhpeX",
   phone: "010-8040-7997",

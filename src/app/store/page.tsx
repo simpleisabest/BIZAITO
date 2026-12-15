@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { headers } from "next/headers";
 
-import { StoreListingGrid } from "@/components/store/store-listing-card";
 import { StoreCartLink } from "@/components/store/purchase-provider";
+import { MarketGrid } from "@/components/store/market/market-card";
 import { StoreSearchBar } from "@/components/store/store-search-bar";
 import { StoreBusinessInfo } from "@/components/store/store-business-info";
 import { Container } from "@/components/ui";
+import { marketCopy } from "@/config/market-copy";
 import { storeMeta } from "@/config/store";
-import { sellerProductToListing } from "@/lib/seller/listing";
-import { listLiveSellerProducts, sellerReviewStats } from "@/lib/seller/service";
 import {
   countStoreListings,
-  filterStoreListings,
   findStoreListing,
   groupStoreListingsByCategory,
   isStoreCategory,
@@ -25,50 +24,34 @@ import {
   type StoreCategoryId,
   type StoreListingFilters,
 } from "@/config/store-catalog";
+import { filterMarketListings, marketMetrics, marketRateRange } from "@/config/store-market";
+import { localeFromPath } from "@/lib/i18n/language-targets";
+import { sellerProductToListing } from "@/lib/seller/listing";
+import { listLiveSellerProducts, sellerReviewStats } from "@/lib/seller/service";
 
 const pageDescription =
-  "전자책·AI 에이전트·SaaS·PWA까지, 1인 사업자에게 필요한 디지털 상품과 앱을 한곳에서 찾는 BIZAITO 스토어. 무료는 바로 체험하고, 유료(9,900원~)는 결제 확인 후 바로 받습니다.";
+  "비자이토(BIZAITO) 마켓플레이스 — 전자책·AI 자동화 툴·SaaS·강의를 골라 내 링크로 소개하면 판매의 20~50%를 받습니다. 수수료율·건당 수익·인기 지수로 비교하고, 홍보 링크·QR·문구를 1초 만에 받으세요.";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/store" },
-  title: "스토어 · 디지털 상품과 앱",
+  title: "마켓플레이스 · 수수료 20~50% 파트너 마켓",
   description: pageDescription,
-  openGraph: { images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "BIZAITO" }], 
-    description: pageDescription,
-    title: "BIZAITO 스토어 · 무료는 체험, 유료는 바로",
+  openGraph: {
+    description: "상품을 골라 내 링크로 소개하면 판매의 20~50%. 수수료율·건당 수익·홍보 링크까지 한 화면에서.",
+    images: [{ alt: "비자이토 마켓플레이스 · 수수료 20~50%", height: 630, url: "/brand/og-store.png", width: 1200 }],
+    locale: "ko_KR",
+    siteName: "BIZAITO",
+    title: "팔리는 상품에, 가장 높은 수수료를",
     type: "website",
+    url: "/store",
+  },
+  twitter: {
+    card: "summary_large_image",
+    description: "수수료율·건당 수익으로 비교하고, 내 링크로 바로 홍보",
+    images: ["/brand/og-store.png"],
+    title: "팔리는 상품에, 가장 높은 수수료를",
   },
 };
-
-const trustPoints = [
-  { title: "무료는 즉시 체험", line: "0원 상품은 가입 없이 바로" },
-  { title: "유료는 결제 후 바로", line: "전자책은 결제 확인 즉시 다운로드" },
-  { title: "24시간 · 3회 링크", line: "서명된 다운로드 링크, 재발급 가능" },
-  { title: "다운로드 전 전액 환불", line: "청약철회 고지·동의 후 결제" },
-];
-
-const faqs = [
-  {
-    question: "무료 상품과 유료 상품이 같이 있나요?",
-    answer:
-      "네. 무료(0원) 상품은 바로 체험·다운로드하고, 유료 상품은 9,900원부터 시작합니다. 스토어 위쪽의 전체·무료·유료 탭으로 나눠 볼 수 있습니다.",
-  },
-  {
-    question: "회원가입 없이 살 수 있나요?",
-    answer:
-      "네. 전자책·세팅 상품은 이름과 결제 이메일만으로 주문할 수 있습니다. 주문조회는 주문번호와 결제 이메일로 본인 확인 후 이용합니다.",
-  },
-  {
-    question: "전자책은 언제 받나요?",
-    answer:
-      "결제가 확인되는 즉시 완료 화면에 다운로드 버튼이 열립니다. 링크는 24시간 동안 3회까지 사용할 수 있고, 만료되면 주문조회에서 다시 발급할 수 있습니다.",
-  },
-  {
-    question: "SaaS·앱은 스토어에서 결제하나요?",
-    answer:
-      "BIZAITO가 직접 판매하는 전자책·세팅·강의는 스토어에서 결제합니다. 외부에서 운영 중인 SaaS와 무료 앱은 카드에서 공식 사이트로 이동하며, 가격·약관은 그 사이트의 안내를 따릅니다.",
-  },
-];
 
 type StorePageProps = {
   searchParams: Promise<{
@@ -87,6 +70,12 @@ function firstValue(value: string | string[] | undefined) {
 
 export default async function StorePage({ searchParams }: StorePageProps) {
   const params = await searchParams;
+  // 언어는 주소 접두사에서 읽는다(`/en/store`가 열리면 자동으로 영어 문구가 나온다).
+  // 지금은 한국어 화면만 있으므로 `ko`가 기본이고, 문구 사전만 30개 언어로 늘리면 된다.
+  const headerList = await headers();
+  const locale = localeFromPath((headerList.get("x-bizaito-path") ?? "/store").split(/[?#]/)[0] || "/store");
+  const copy = marketCopy(locale);
+
   const query = firstValue(params.q).slice(0, 60);
   const priceValue = firstValue(params.price);
   const sortValue = firstValue(params.sort);
@@ -108,23 +97,39 @@ export default async function StorePage({ searchParams }: StorePageProps) {
   const allListings = [...sellerListings, ...storeListings];
 
   const counts = countStoreListings(allListings);
-  const filtered = filterStoreListings(allListings, { ...filters, reviewStats });
+  const filtered = filterMarketListings(allListings, { ...filters, reviewStats });
   const isSearching = query.length > 0;
-  const sections = groupStoreListingsByCategory(
-    filterStoreListings(allListings, { price, sort, reviewStats }),
-  );
-  // 카테고리 칩의 개수는 지금 고른 가격 탭 기준으로 센다(전체 17 · 무료 10 · 유료 4와 어긋나지 않게).
+  // 카테고리 칩의 개수는 지금 고른 가격 탭 기준으로 센다(전체 17 · 무료 5 · 유료 9와 어긋나지 않게).
   const categoryCounts = new Map<StoreCategoryId, number>(
-    groupStoreListingsByCategory(filterStoreListings(allListings, { price })).map((section) => [
+    groupStoreListingsByCategory(filterMarketListings(allListings, { price })).map((section) => [
       section.category.id,
       section.listings.length,
     ]),
   );
 
+  // 머리말 지표 — 전부 설정값·계산값이다(지어낸 수치 없음).
+  const marketStats = (() => {
+    const partnerReady = allListings.filter((listing) => marketMetrics(listing, copy).partnerable);
+    const rates = partnerReady.map((listing) => marketMetrics(listing, copy).rate ?? 0);
+    const bestRate = rates.length > 0 ? Math.max(...rates) : null;
+    const rewards = partnerReady.map((listing) => marketMetrics(listing, copy).rewardKrw ?? 0);
+    const bestReward = rewards.length > 0 ? Math.max(...rewards) : null;
+    return [
+      { label: copy.stats.products, value: `${counts.total}`, suffix: locale === "ko" ? "개" : "" },
+      { label: copy.stats.topRate, value: bestRate === null ? "—" : `${Math.round(bestRate * 100)}%`, suffix: "" },
+      {
+        label: copy.stats.topReward,
+        value: bestReward === null ? "—" : bestReward.toLocaleString("ko-KR"),
+        suffix: locale === "ko" ? "원" : " KRW",
+      },
+      { label: copy.stats.partnerReady, value: `${partnerReady.length}`, suffix: locale === "ko" ? "개" : "" },
+    ];
+  })();
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "BIZAITO 스토어",
+    name: "BIZAITO 마켓플레이스",
     numberOfItems: allListings.length,
     itemListElement: allListings.map((listing, index) => ({
       "@type": "ListItem",
@@ -139,10 +144,7 @@ export default async function StorePage({ searchParams }: StorePageProps) {
           "@type": "Offer",
           price: listing.price.kind === "paid" ? listing.price.priceKrw : 0,
           priceCurrency: "KRW",
-          availability:
-            listing.status === "live"
-              ? "https://schema.org/InStock"
-              : "https://schema.org/PreOrder",
+          availability: listing.status === "live" ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
           url:
             listing.linkKind === "external" && listing.href
               ? listing.href
@@ -152,58 +154,82 @@ export default async function StorePage({ searchParams }: StorePageProps) {
     })),
   };
 
+  const listTitle = isSearching
+    ? copy.list.titleSearch(query)
+    : category
+      ? copy.list.titleCategory(copy.categories[category])
+      : copy.list.title;
+
   return (
-    <div className="min-w-0 bg-[linear-gradient(180deg,#fff7ef_0%,#ffffff_34%)] pb-16 sm:pb-20">
+    <div className="store-market min-w-0 bg-white pb-16 sm:pb-20">
       <script
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll("<", "\\u003c") }}
         type="application/ld+json"
       />
 
-      <section className="pt-8 sm:pt-12">
+      {/* ── 마켓 헤더 ─────────────────────────────────────────────── */}
+      <section className="store-market-hero border-b border-[#e8edf5] bg-[linear-gradient(180deg,#f7f9fd_0%,#ffffff_78%)] pt-7 sm:pt-10">
         <Container>
-          <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
-              <p className="text-xs font-bold tracking-[0.18em] text-[#c2410c]">BIZAITO STORE</p>
-              <h1 className="mt-2 text-[1.7rem] font-black leading-[1.2] tracking-tight text-[#18243a] sm:text-4xl">
-                필요한 디지털 상품과 앱을,
-                <br className="sm:hidden" /> <span className="text-[#FF6F0F]">한곳에서</span>
+              <p className="text-[11px] font-black tracking-[0.18em] text-[#2b4bd0]">{copy.eyebrow}</p>
+              <h1 className="mt-2 break-keep text-[1.65rem] font-black leading-[1.22] tracking-[-0.02em] text-[#0F172A] sm:text-[2.15rem]">
+                {copy.titleLead}
+                BIZ<span className="text-[#123a8c]">AI</span>TO
+                {copy.titleTrail}
               </h1>
-              <p className="mt-3 max-w-2xl text-[14px] leading-7 text-[#697386] sm:text-[15px]">
-                전자책·AI 에이전트·SaaS·PWA·강의까지. 무료는 바로 써 보고, 유료는 결제 확인 후 바로
-                받습니다. 카테고리별로 자동 진열되고, 검색과 필터로 원하는 것만 골라 보세요.
+              <p className="mt-2.5 max-w-[44rem] break-keep text-[14px] leading-7 text-[#5b6779] sm:text-[15px]">
+                {copy.hero(marketRateRange.label)}
               </p>
             </div>
-            <StoreCartLink className="mt-1" />
+            <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+              <StoreCartLink />
+              <Link
+                className="interactive-button inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-[#0F172A] px-4 text-[13.5px] font-black text-white hover:bg-[#1b2740] sm:flex-none"
+                href="/seller"
+              >
+                {copy.ctas.sellerRegister}
+              </Link>
+              <Link
+                className="interactive-button inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-[#cbd5e1] bg-white px-4 text-[13.5px] font-black text-[#0F172A] hover:border-[#2b4bd0] hover:text-[#1d4ed8] sm:flex-none"
+                href="/store/partner"
+              >
+                {copy.ctas.partnerManage}
+              </Link>
+            </div>
           </div>
 
-          <div className="mt-5 max-w-[680px]">
-            <StoreSearchBar filters={filters} />
-          </div>
-
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            {trustPoints.map((point) => (
-              <li className="rounded-xl border border-[#f0e2d6] bg-white/80 px-4 py-2.5" key={point.title}>
-                <p className="text-[12.5px] font-bold text-[#18243a]">{point.title}</p>
-                <p className="mt-0.5 text-[11.5px] leading-5 text-[#8290a8]">{point.line}</p>
-              </li>
+          <dl className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {marketStats.map((stat) => (
+              <div className="rounded-2xl border border-[#e3e9f2] bg-white px-3.5 py-2.5" key={stat.label}>
+                <dt className="text-[11px] font-bold tracking-[0.04em] text-[#8b98ab]">{stat.label}</dt>
+                <dd className="mt-0.5 text-[17px] font-black tracking-tight text-[#0F172A]">
+                  {stat.value}
+                  {stat.suffix ? <span className="text-[12px] font-black text-[#8b98ab]">{stat.suffix}</span> : null}
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
+        </Container>
+      </section>
 
-          {/* 2026-12-10 대표님 지시 — 스토어 첫 자리는 온라인 세일즈맨 365(주력). */}
-          <div className="mt-4 overflow-hidden rounded-[22px] bg-[linear-gradient(120deg,#0c1530_0%,#1b2a6b_50%,#4c1d95_100%)] p-5 text-white sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+      {/* ── 주력 배너(대표님 지시 2026-12-10: 스토어 첫 자리는 온라인 세일즈맨 365) ── */}
+      <section className="pt-5">
+        <Container>
+          <div className="overflow-hidden rounded-[20px] bg-[linear-gradient(120deg,#0c1530_0%,#1b2a6b_50%,#4c1d95_100%)] p-4 text-white sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-[11px] font-black tracking-[0.18em] text-[#9ec1ff]">FLAGSHIP · BIZAITO</p>
-                <p className="mt-1.5 text-[1.15rem] font-black leading-6 sm:text-[1.3rem]">
+                <p className="mt-1.5 break-keep text-[1.05rem] font-black leading-6 sm:text-[1.2rem]">
                   온라인 세일즈맨 365 — Gmail 하나로 30개 언어 자동 영업
                 </p>
-                <p className="mt-1.5 max-w-[42rem] text-[12.5px] leading-6 text-white/75">
-                  아무것도 안 하셔도 됩니다. 구축 550,000원부터, 하루 1~10편 자동 발행·20종 라인업까지
-                  한 번에 세팅합니다.
+                <p className="mt-1.5 max-w-[42rem] break-keep text-[12.5px] leading-6 text-white/75">
+                  아무것도 안 하셔도 됩니다. 구축 550,000원부터, 하루 1~10편 자동 발행·20종 라인업까지 한 번에
+                  세팅합니다.
                 </p>
               </div>
               <Link
-                className="interactive-button inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-white px-5 py-3 text-[14px] font-black text-[#123a8c] hover:bg-[#eef3ff]"
+                className="interactive-button inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-[13.5px] font-black text-[#123a8c] hover:bg-[#eef3ff]"
                 href="/salesman365"
               >
                 30초 견적 계산하기
@@ -214,104 +240,48 @@ export default async function StorePage({ searchParams }: StorePageProps) {
         </Container>
       </section>
 
-      {sellerListings.length > 0 ? (
-        <section aria-labelledby="new-sellers-title" className="mt-8 sm:mt-10">
-          <Container>
-            <div className="flex flex-wrap items-end justify-between gap-2">
-              <div className="min-w-0">
-                <h2 className="text-xl font-black tracking-tight text-[#18243a]" id="new-sellers-title">
-                  셀러가 직접 올린 새 상품
-                </h2>
-                <p className="mt-1 text-[13px] text-[#697386]">
-                  승인 대기 없이 셀프로 등록된 상품입니다. 무료는 로그인 후 바로 받고, 유료는 판매자에게 문의합니다.
-                </p>
-              </div>
-              <Link className="text-[12.5px] font-bold text-[#c2410c] hover:underline" href="/seller#register">
-                내 상품도 등록하기 →
-              </Link>
-            </div>
-            <div className="mt-4">
-              <StoreListingGrid listings={sellerListings.slice(0, 6)} />
-            </div>
-          </Container>
-        </section>
-      ) : null}
-
-      {partnerCode || requestedProduct ? (
-        <section aria-label="제휴 링크 안내" className="mt-6">
-          <Container>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-[#dbe4f0] bg-[#f4f8ff] px-4 py-3 text-[13px]">
-              <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-[#1d4ed8]">
-                제휴 링크로 접속
-              </span>
-              {requestedProduct ? (
-                <span className="font-bold text-[#18243a]">{requestedProduct.name}</span>
-              ) : null}
-              {partnerCode ? <span className="text-[#697386]">파트너 코드 {partnerCode}</span> : null}
-              <span className="text-[11.5px] text-[#8290a8]">
-                이 링크로 구매가 일어나면 제휴 파트너에게 수수료가 정산됩니다.
-              </span>
-            </div>
-          </Container>
-        </section>
-      ) : null}
-
-      <section aria-label="스토어 필터" className="mt-8 sm:mt-10">
+      {/* ── 검색 · 정렬 · 카테고리 ─────────────────────────────────── */}
+      <section aria-label={copy.search.label} className="mt-6">
         <Container>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="가격 필터">
-              {storePriceFilters.map((option) => {
-                const isActive = price === option.id;
-                return (
-                  <Link
-                    aria-current={isActive ? "true" : undefined}
-                    className={`interactive-button inline-flex min-h-9 items-center rounded-full border px-3.5 text-[13px] font-bold ${
-                      isActive
-                        ? "border-[#18243a] bg-[#18243a] text-white"
-                        : "border-[#dde3ec] bg-white text-[#5b6779] hover:border-[#FF6F0F] hover:text-[#c2410c]"
-                    }`}
-                    href={storeListHref({ ...filters, price: option.id })}
-                    key={option.id}
-                  >
-                    {option.id === "all" ? `전체 ${counts.total}` : option.label}
-                    {option.id === "free" ? ` ${counts.free}` : null}
-                    {option.id === "paid" ? ` ${counts.paid}` : null}
-                  </Link>
-                );
-              })}
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <div className="min-w-0 flex-1">
+              <StoreSearchBar filters={filters} strings={copy.search} />
             </div>
-
-            <div className="flex items-center gap-1 text-[12px]" role="group" aria-label="정렬">
-              <span className="mr-1 text-[#8290a8]">정렬</span>
+            <div
+              aria-label={copy.sort.label}
+              className="no-scrollbar -mx-1 flex min-w-0 items-center gap-1 overflow-x-auto px-1 pb-1 sm:pb-0"
+              role="group"
+            >
+              <span className="shrink-0 pl-1 pr-0.5 text-[11.5px] font-bold text-[#8b98ab]">{copy.sort.label}</span>
               {storeSortOptions.map((option) => {
                 const isActive = sort === option.id;
                 return (
                   <Link
                     aria-current={isActive ? "true" : undefined}
-                    className={`rounded-full px-2.5 py-1.5 font-bold ${
-                      isActive ? "bg-[#fff2e8] text-[#c2410c]" : "text-[#8290a8] hover:text-[#18243a]"
+                    className={`shrink-0 rounded-full px-2.5 py-1.5 text-[12.5px] font-bold ${
+                      isActive ? "bg-[#0F172A] text-white" : "text-[#7b8798] hover:bg-[#f1f5f9] hover:text-[#0F172A]"
                     }`}
                     href={storeListHref({ ...filters, sort: option.id })}
                     key={option.id}
                   >
-                    {option.label}
+                    {copy.sort.options[option.id]}
                   </Link>
                 );
               })}
             </div>
           </div>
 
-          <nav aria-label="스토어 카테고리" className="mt-3 flex gap-1.5 overflow-x-auto pb-1">
+          <nav aria-label={copy.filters.allCategories} className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto pb-1">
             <Link
               aria-current={category ? undefined : "true"}
               className={`interactive-button inline-flex min-h-9 shrink-0 items-center rounded-full border px-3.5 text-[13px] font-bold ${
                 category
-                  ? "border-[#dde3ec] bg-white text-[#5b6779] hover:border-[#FF6F0F] hover:text-[#c2410c]"
-                  : "border-[#ffd9bd] bg-[#fff2e8] text-[#c2410c]"
+                  ? "border-[#dde3ec] bg-white text-[#5b6779] hover:border-[#0F172A] hover:text-[#0F172A]"
+                  : "border-[#0F172A] bg-[#0F172A] text-white"
               }`}
               href={storeListHref({ ...filters, category: undefined })}
             >
-              전체 카테고리
+              {copy.filters.allCategories}
             </Link>
             {storeCategories.map((item) => {
               const isActive = category === item.id;
@@ -320,165 +290,190 @@ export default async function StorePage({ searchParams }: StorePageProps) {
               return (
                 <Link
                   aria-current={isActive ? "true" : undefined}
-                  className={`interactive-button inline-flex min-h-9 shrink-0 items-center rounded-full border px-3.5 text-[13px] font-bold ${
+                  className={`interactive-button inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-bold ${
                     isActive
-                      ? "border-[#ffd9bd] bg-[#fff2e8] text-[#c2410c]"
-                      : "border-[#dde3ec] bg-white text-[#5b6779] hover:border-[#FF6F0F] hover:text-[#c2410c]"
+                      ? "border-[#2b4bd0] bg-[#eef3ff] text-[#1d4ed8]"
+                      : "border-[#dde3ec] bg-white text-[#5b6779] hover:border-[#0F172A] hover:text-[#0F172A]"
                   }`}
                   href={storeListHref({ ...filters, category: item.id })}
                   key={item.id}
-                  title={item.description}
+                  title={locale === "ko" ? item.description : undefined}
                 >
-                  {item.label} {categoryCounts.get(item.id) ?? 0}
+                  {copy.categories[item.id]}
+                  <span className={`text-[11px] font-black ${isActive ? "text-[#1d4ed8]" : "text-[#a3aebf]"}`}>
+                    {categoryCounts.get(item.id) ?? 0}
+                  </span>
                 </Link>
               );
             })}
           </nav>
+
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label={copy.filters.priceLabel}>
+              {storePriceFilters.map((option) => {
+                const isActive = price === option.id;
+                const label =
+                  option.id === "all"
+                    ? `${copy.filters.allPrice} ${counts.total}`
+                    : option.id === "free"
+                      ? `${copy.filters.freePrice} ${counts.free}`
+                      : `${copy.filters.paidPrice} ${counts.paid}`;
+                return (
+                  <Link
+                    aria-current={isActive ? "true" : undefined}
+                    className={`interactive-button inline-flex min-h-8 items-center rounded-lg border px-2.5 text-[12px] font-bold ${
+                      isActive
+                        ? "border-[#ffd3ae] bg-[#fff2e6] text-[#b64b00]"
+                        : "border-[#e3e9f2] bg-white text-[#7b8798] hover:border-[#c7d3e6] hover:text-[#0F172A]"
+                    }`}
+                    href={storeListHref({ ...filters, price: option.id })}
+                    key={option.id}
+                  >
+                    {label}
+                  </Link>
+                );
+              })}
+            </div>
+            <p className="text-[12px] font-bold text-[#8b98ab]">
+              {copy.filters.count(filtered.length)}
+              {isSearching ? ` · ${copy.filters.searching(query)}` : ""}
+              {category ? ` · ${copy.categories[category]}` : ""}
+            </p>
+          </div>
         </Container>
       </section>
 
-      {isSearching || category || sort === "reviews" ? (
-        <section aria-labelledby="store-results-title" className="mt-8">
+      {partnerCode || requestedProduct ? (
+        <section aria-label="제휴 링크 안내" className="mt-5">
           <Container>
-            <div className="flex flex-wrap items-end justify-between gap-2">
-              <div className="min-w-0">
-                <h2 className="text-xl font-black tracking-tight text-[#18243a]" id="store-results-title">
-                  {isSearching
-                    ? `‘${query}’ 검색 결과`
-                    : category
-                      ? storeCategories.find((item) => item.id === category)?.label
-                      : "후기 많은 순"}
-                </h2>
-                <p className="mt-1 text-[13px] text-[#697386]">
-                  {filtered.length}개 상품
-                  {price !== "all" ? ` · ${storePriceFilters.find((option) => option.id === price)?.label}` : ""}
-                </p>
-              </div>
-              <Link
-                className="text-[12.5px] font-bold text-[#c2410c] underline underline-offset-2"
-                href={storeListHref({ price, sort })}
-              >
-                전체 상품 보기
-              </Link>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-[#dbe4f0] bg-[#f4f8ff] px-4 py-3 text-[13px]">
+              <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-[#1d4ed8]">
+                {locale === "ko" ? "파트너 추천 링크로 접속" : "Referred by a partner"}
+              </span>
+              {requestedProduct ? <span className="font-bold text-[#0F172A]">{requestedProduct.name}</span> : null}
+              {partnerCode ? (
+                <span className="text-[#5b6779]">
+                  {locale === "ko" ? "파트너 코드" : "Code"} {partnerCode}
+                </span>
+              ) : null}
+              <span className="text-[11.5px] text-[#8290a8]">
+                {locale === "ko"
+                  ? "이 링크로 구매하시면 소개한 파트너에게 보상이 지급됩니다. 결제 금액은 같습니다."
+                  : "Purchases through this link are credited to the referring partner. The price is the same."}
+              </span>
             </div>
-
-            {filtered.length > 0 ? (
-              <div className="mt-5">
-                <StoreListingGrid listings={filtered} />
-              </div>
-            ) : (
-              <div className="mt-5 rounded-2xl border border-[#e6eaf0] bg-white p-8 text-center">
-                <p className="text-[15px] font-bold text-[#18243a]">조건에 맞는 상품이 없습니다.</p>
-                <p className="mt-1.5 text-[13px] text-[#697386]">
-                  검색어를 줄이거나 가격 필터를 바꿔 보세요. 없는 상품은 셀러가 직접 등록할 수 있습니다.
-                </p>
-                <div className="mt-5 flex flex-wrap justify-center gap-2">
-                  <Link
-                    className="interactive-button inline-flex min-h-10 items-center rounded-xl border border-[#d5dce7] bg-white px-4 text-[13px] font-bold text-[#18243a] hover:bg-[#f7f9fc]"
-                    href="/store"
-                  >
-                    전체 상품 보기
-                  </Link>
-                  <Link
-                    className="interactive-button inline-flex min-h-10 items-center rounded-xl bg-[#FF6F0F] px-4 text-[13px] font-black text-white hover:brightness-95"
-                    href="/seller"
-                  >
-                    셀프 입점하기
-                  </Link>
-                </div>
-              </div>
-            )}
           </Container>
         </section>
-      ) : (
-        <div className="mt-2">
-          {sections.length === 0 ? (
-            <section className="mt-6">
-              <Container>
-                <div className="rounded-2xl border border-[#e6eaf0] bg-white p-8 text-center">
-                  <p className="text-[15px] font-bold text-[#18243a]">이 가격대의 상품이 아직 없습니다.</p>
-                  <Link
-                    className="mt-4 inline-flex text-[13px] font-bold text-[#c2410c] underline underline-offset-2"
-                    href={storeListHref({ sort })}
-                  >
-                    전체 상품 보기
-                  </Link>
-                </div>
-              </Container>
-            </section>
+      ) : null}
+
+      {/* ── 구매 안심 4가지 ───────────────────────────────────────── */}
+      <section aria-label="구매 안심 안내" className="mt-4">
+        <Container>
+          <ul className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+            {[
+              { title: "무료는 즉시 체험", line: "0원 상품은 가입 없이 바로" },
+              { title: "유료는 결제 후 바로", line: "전자책은 결제 확인 즉시 다운로드" },
+              { title: "24시간 · 3회 링크", line: "서명된 다운로드 링크, 재발급 가능" },
+              { title: "다운로드 전 전액 환불", line: "청약철회 고지·동의 후 결제" },
+            ].map((point) => (
+              <li className="rounded-xl border border-[#eef1f7] bg-[#fbfcfe] px-3 py-2" key={point.title}>
+                <p className="text-[12px] font-bold text-[#0F172A]">{point.title}</p>
+                <p className="mt-0.5 text-[11px] leading-4 text-[#8b98ab]">{point.line}</p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* ── 상품 목록 ─────────────────────────────────────────────── */}
+      <section aria-labelledby="market-list-title" className="mt-6">
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div className="min-w-0">
+              <h2 className="text-[19px] font-black tracking-tight text-[#0F172A]" id="market-list-title">
+                {listTitle}
+              </h2>
+              <p className="mt-0.5 break-keep text-[12.5px] text-[#7b8798]">
+                {copy.list.sub(copy.sort.options[sort])}
+              </p>
+            </div>
+            {isSearching || category || sort !== "recommended" ? (
+              <Link className="text-[12.5px] font-bold text-[#1d4ed8] underline underline-offset-2" href="/store">
+                {copy.filters.seeAll}
+              </Link>
+            ) : null}
+          </div>
+
+          {filtered.length > 0 ? (
+            <div className="mt-4">
+              <MarketGrid copy={copy} listings={filtered} />
+            </div>
           ) : (
-            sections.map((section) => (
-              <section
-                aria-labelledby={`store-section-${section.category.id}`}
-                className="mt-10 sm:mt-12"
-                key={section.category.id}
-              >
-                <Container>
-                  <div className="flex flex-wrap items-end justify-between gap-2">
-                    <div className="min-w-0">
-                      <h2
-                        className="flex items-center gap-2 text-xl font-black tracking-tight text-[#18243a] sm:text-[22px]"
-                        id={`store-section-${section.category.id}`}
-                      >
-                        {section.category.label}
-                        <span className="rounded-full bg-[#f1f5f9] px-2 py-0.5 text-[11px] font-bold text-[#64748b]">
-                          {section.listings.length}
-                        </span>
-                      </h2>
-                      <p className="mt-1 text-[13px] text-[#697386]">{section.category.description}</p>
-                    </div>
-                    <Link
-                      className="text-[12.5px] font-bold text-[#c2410c] hover:underline"
-                      href={storeListHref({ price, sort, category: section.category.id })}
-                    >
-                      모아 보기 →
-                    </Link>
-                  </div>
-                  <div className="mt-4">
-                    <StoreListingGrid listings={section.listings} />
-                  </div>
-                </Container>
-              </section>
-            ))
+            <div className="mt-4 rounded-2xl border border-[#e6eaf0] bg-white p-8 text-center">
+              <p className="text-[15px] font-bold text-[#0F172A]">{copy.filters.emptyTitle}</p>
+              <p className="mt-1.5 break-keep text-[13px] text-[#5b6779]">{copy.filters.emptyBody}</p>
+              <div className="mt-5 flex flex-wrap justify-center gap-2">
+                <Link
+                  className="interactive-button inline-flex min-h-10 items-center rounded-xl border border-[#d5dce7] bg-white px-4 text-[13px] font-bold text-[#0F172A] hover:bg-[#f7f9fc]"
+                  href="/store"
+                >
+                  {copy.filters.seeAll}
+                </Link>
+                <Link
+                  className="interactive-button inline-flex min-h-10 items-center rounded-xl bg-[#FF6F0F] px-4 text-[13px] font-black text-white hover:brightness-95"
+                  href="/seller"
+                >
+                  {copy.filters.registerCta}
+                </Link>
+              </div>
+            </div>
           )}
-        </div>
-      )}
+        </Container>
+      </section>
 
       <section className="mt-12 sm:mt-16">
         <Container>
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#ffd9bd] bg-[#fff7ef] px-5 py-4">
             <div className="min-w-0">
-              <p className="text-[14px] font-black text-[#18243a]">내 상품도 스토어에 올릴 수 있습니다</p>
-              <p className="mt-0.5 text-[12.5px] leading-5 text-[#8a5a2b]">
-                무료(0원) 또는 9,900원 이상 유료 상품. 판매 수수료는 정률 10%(PG 포함)입니다.
+              <p className="text-[14px] font-black text-[#0F172A]">내 상품도 마켓에 올릴 수 있습니다</p>
+              <p className="mt-0.5 break-keep text-[12.5px] leading-5 text-[#8a5a2b]">
+                무료(0원) 또는 9,900원 이상 유료 상품. 제휴 요율은 20~50% 안에서 판매자가 정합니다.
               </p>
             </div>
-            <Link
-              className="interactive-button inline-flex min-h-10 shrink-0 items-center rounded-xl bg-[#18243a] px-4 text-[13px] font-bold text-white hover:bg-[#0f172a]"
-              href="/seller"
-            >
-              입점 안내 보기
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                className="interactive-button inline-flex min-h-10 items-center rounded-xl bg-[#0F172A] px-4 text-[13px] font-bold text-white hover:bg-[#1b2740]"
+                href="/seller"
+              >
+                입점 안내 보기
+              </Link>
+              <Link
+                className="interactive-button inline-flex min-h-10 items-center rounded-xl border border-[#d5dce7] bg-white px-4 text-[13px] font-bold text-[#0F172A] hover:bg-[#f7f9fc]"
+                href="/store/partner"
+              >
+                {copy.ctas.partnerManage}
+              </Link>
+            </div>
           </div>
 
           <div className="mt-6 grid gap-4 lg:grid-cols-2">
             <div className="rounded-[20px] border border-[#e6eaf0] bg-white p-6">
-              <h2 className="text-lg font-black text-[#18243a]">구매 전에 확인하세요</h2>
-              <ul className="mt-4 grid gap-3 text-[13px] leading-6 text-[#697386]">
+              <h2 className="text-lg font-black text-[#0F172A]">구매 전에 확인하세요</h2>
+              <ul className="mt-4 grid gap-3 text-[13px] leading-6 text-[#5b6779]">
                 <li>
-                  <strong className="text-[#18243a]">디지털 상품·용역</strong> — 전자책은 파일 다운로드,
+                  <strong className="text-[#0F172A]">디지털 상품·용역</strong> — 전자책은 파일 다운로드,
                   진단·세팅·창업반은 일정 안내 후 진행합니다.
                 </li>
                 <li>
-                  <strong className="text-[#18243a]">청약철회</strong> — 파일을 내려받은 뒤에는 청약철회가
+                  <strong className="text-[#0F172A]">청약철회</strong> — 파일을 내려받은 뒤에는 청약철회가
                   제한됩니다. 결제 화면에서 고지에 동의해야 결제됩니다.
                 </li>
                 <li>
-                  <strong className="text-[#18243a]">외부 서비스</strong> — 카드에 ‘사이트에서 열기’로 표시된
+                  <strong className="text-[#0F172A]">외부 서비스</strong> — 카드에 ‘사이트에서 열기’로 표시된
                   상품은 외부 사이트에서 가입·결제하며, 이용 조건은 그 사이트의 안내를 따릅니다.
                 </li>
                 <li>
-                  <strong className="text-[#18243a]">문의</strong> — 주문·환불은{" "}
+                  <strong className="text-[#0F172A]">문의</strong> — 주문·환불은{" "}
                   <a className="font-semibold text-[#FF6F0F]" href={`mailto:${storeMeta.supportEmail}`}>
                     {storeMeta.supportEmail}
                   </a>
@@ -488,12 +483,33 @@ export default async function StorePage({ searchParams }: StorePageProps) {
             </div>
 
             <div className="rounded-[20px] border border-[#e6eaf0] bg-white p-6">
-              <h2 className="text-lg font-black text-[#18243a]">자주 묻는 질문</h2>
+              <h2 className="text-lg font-black text-[#0F172A]">자주 묻는 질문</h2>
               <dl className="mt-4 grid gap-4">
-                {faqs.map((faq) => (
+                {[
+                  {
+                    question: "수수료율은 어떻게 정해지나요?",
+                    answer:
+                      "상품마다 판매자가 정한 제휴 요율을 20~50% 안에서 표시합니다. 1건 판매에 한 번만 보상하고, 내가 소개한 파트너의 실적을 다시 나누는 2단계 보상은 하지 않습니다.",
+                  },
+                  {
+                    question: "홍보 링크는 어떻게 쓰나요?",
+                    answer:
+                      "상품 카드의 홍보 링크 받기에서 내 파트너 코드를 넣으면 그 코드가 박힌 주소와 QR, 카톡·블로그에 붙일 문구가 한 번에 복사됩니다. 그 링크로 구매가 일어나면 내 실적으로 잡힙니다.",
+                  },
+                  {
+                    question: "무료 상품과 유료 상품이 같이 있나요?",
+                    answer:
+                      "네. 무료 상품은 바로 체험·다운로드하고, 유료 상품은 9,900원부터 시작합니다. 위쪽의 전체·무료·유료 탭으로 나눠 볼 수 있습니다.",
+                  },
+                  {
+                    question: "전자책은 언제 받나요?",
+                    answer:
+                      "결제가 확인되는 즉시 완료 화면에 다운로드 버튼이 열립니다. 링크는 24시간 동안 3회까지 사용할 수 있고, 만료되면 주문조회에서 다시 발급할 수 있습니다.",
+                  },
+                ].map((faq) => (
                   <div key={faq.question}>
-                    <dt className="text-[13px] font-bold text-[#18243a]">Q. {faq.question}</dt>
-                    <dd className="mt-1 text-[13px] leading-6 text-[#697386]">{faq.answer}</dd>
+                    <dt className="text-[13px] font-bold text-[#0F172A]">Q. {faq.question}</dt>
+                    <dd className="mt-1 break-keep text-[13px] leading-6 text-[#5b6779]">{faq.answer}</dd>
                   </div>
                 ))}
               </dl>

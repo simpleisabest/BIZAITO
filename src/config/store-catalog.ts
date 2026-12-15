@@ -83,12 +83,14 @@ export type StoreListing = {
 };
 
 export type StorePriceFilter = "all" | "free" | "paid";
-export type StoreSort = "recommended" | "latest" | "popular" | "reviews";
+export type StoreSort = "recommended" | "latest" | "popular" | "reviews" | "fee" | "profit";
 
 export const storeSortOptions: readonly { id: StoreSort; label: string }[] = [
   { id: "recommended", label: "추천순" },
+  { id: "popular", label: "인기도순" },
+  { id: "fee", label: "수수료율순" },
+  { id: "profit", label: "전환수익순" },
   { id: "latest", label: "최신순" },
-  { id: "popular", label: "인기순" },
   { id: "reviews", label: "후기순" },
 ] as const;
 
@@ -180,15 +182,15 @@ const storeProductListingMeta: Record<
     featured: true,
   },
   "prime-coding-lab-ai": {
-    formLabel: "플랫폼 제작 · AI·결제·70개국어",
+    formLabel: "플랫폼 제작 · AI·결제·30개국어",
     monogram: "PA",
     nameEn: "PRIME AI",
     accent: "from-[#c084fc] to-[#6d28d9]",
   },
   "franchise-network-mall": {
-    formLabel: "그룹 플랫폼 · 100명 이상",
+    formLabel: "네트워크 홈페이지 1개 · 수익형 사이트 4개",
     monogram: "FG",
-    nameEn: "FRANCHISE GROUP",
+    nameEn: "NETWORK REVENUE BLOG",
     accent: "from-[#f59e0b] to-[#b45309]",
     featured: true,
   },
@@ -462,8 +464,12 @@ const flagshipServiceListings: readonly StoreListing[] = [
 export const storeListings: readonly StoreListing[] = [
   ...flagshipServiceListings,
   ...storeProducts.filter((product) => !product.hidden).map(storeProductToListing),
-  ...marketplaceProducts.map(marketplaceProductToListing),
-  ...freeAppListings,
+  // 2026-12-11 대표님 지시 — 도메인 연결·활성화 전(`preparing`) 상품은 스토어에 걸지 않는다.
+  // "도메인 연결 후 열립니다" 카드가 진열되면 방문자는 빈 매장을 본다. 활성화 후 넣는다.
+  ...marketplaceProducts
+    .filter((product) => !product.hidden && product.status === "live")
+    .map(marketplaceProductToListing),
+  ...freeAppListings.filter((product) => product.status === "live"),
 ];
 
 export function isStoreSort(value: string | undefined): value is StoreSort {

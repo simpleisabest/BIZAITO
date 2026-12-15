@@ -1,5 +1,5 @@
 /*
-  /autorevenue — 24시간 365일 100% 완전 자동 수익 플랫폼(온라인 부동산) 랜딩.
+  /autorevenue — 24시간 365일 100% 완전 자동 수익 플랫폼(수익형 블로그) 랜딩.
 
   색은 이 화면 안에서만 쓰는 변수로 잡는다.
   - 라이트 모드가 기본이고, 머리말의 토글이 <html data-theme="dark"> 로 바꾸면
@@ -473,12 +473,12 @@
 .ar-dial {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  margin-top: 0.55rem;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
   overflow: hidden;
-  border-radius: 0.9rem;
+  border-radius: 0.95rem;
   background: var(--ar-wash);
-  padding: 0.55rem 0.6rem;
+  padding: 0.78rem 0.85rem;
 }
 
 .ar-dial-track {
@@ -512,7 +512,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.9rem;
+  font-size: 1.15rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--ar-ink);
@@ -524,7 +524,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.75rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--ar-muted);
 }
@@ -532,8 +532,8 @@
 .ar-dial-badge {
   flex: 0 0 auto;
   border-radius: 999px;
-  padding: 0.16rem 0.5rem;
-  font-size: 0.7rem;
+  padding: 0.22rem 0.65rem;
+  font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
@@ -598,376 +598,32 @@
   text-underline-offset: 2px;
 }
 
-/* 바닥글은 1줄로 접혀 있고, 누르면 사업자 정보가 펼쳐진다. */
-.ar-foot-details {
-  display: block;
-}
-
-.ar-foot-summary {
-  padding: 0.1rem 0;
-  color: var(--ar-sub);
-  font-size: 0.76rem;
-  line-height: 1.45;
-  letter-spacing: -0.01em;
-}
-
-.ar-foot-summary::-webkit-details-marker {
-  display: none;
-}
-
-.ar-foot-toggle {
-  color: var(--ar-ink);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.ar-foot-caret {
-  display: inline-block;
-  color: var(--ar-sub);
-  transition: transform 0.18s ease;
-}
-
-.ar-foot-details[open] .ar-foot-caret {
-  transform: rotate(180deg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ar-foot-caret {
-    transition: none;
-  }
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   2026-12-14 대표님 지시 — 가독성·리듬 업그레이드
-   · 모든 섹션을 뚜렷한 박스로 감싸고 흰색 ↔ 파스텔 ↔ 다크를 교차
-   · 본문은 17~20px, 핵심 문장은 20~24px, 줄 간격 1.9~2.0
-   · 한 문장이 끝나면 반드시 줄을 바꾼다(.ar-copy 안의 block span)
-   ═══════════════════════════════════════════════════════════════ */
-
-.ar-sec {
-  padding: 3.6rem 1rem;
-}
-
-@media (min-width: 640px) {
-  .ar-sec {
-    padding: 4.8rem 1.5rem;
-  }
-}
-
-.ar-wrap {
-  margin: 0 auto;
-  width: 100%;
-  max-width: 46rem;
-  text-align: center;
-}
-
-/* 섹션 배경 — 흰색 / 연한 파랑 / 연한 민트 / 연한 앰버 / 진한 남색 */
-.ar-sec-white {
-  background: var(--ar-bg);
-}
-
-.ar-sec-blue {
-  background: #f0f7ff;
-}
-
-.ar-sec-mint {
-  background: #ecfdf5;
-}
-
-.ar-sec-amber {
-  background: #fffbeb;
-}
-
-.ar-sec-dark,
-.ar-sec-hero {
-  padding: 1.25rem 1rem 3.5rem;
-  background: #161d2f;
-  color: #ffffff;
-  --ar-ink: #ffffff;
-  --ar-sub: #c8d4ea;
-  --ar-muted: #9aa8c4;
-  --ar-line: rgba(255, 255, 255, 0.16);
-  --ar-card: rgba(255, 255, 255, 0.06);
-  --ar-wash: rgba(255, 255, 255, 0.05);
-  --ar-brand: #9dbcff;
-  --ar-brand-ink: #ffffff;
-  --ar-brand-soft: rgba(157, 188, 255, 0.18);
-  --ar-good: #86efac;
-  --ar-good-soft: rgba(52, 211, 153, 0.16);
-  --ar-good-line: rgba(110, 231, 183, 0.42);
-  --ar-bad: #fca5a5;
-  --ar-bad-soft: rgba(248, 113, 113, 0.16);
-  --ar-bad-line: rgba(252, 165, 165, 0.4);
-  --ar-gold: #fbbf24;
-  --ar-bar: #35425f;
-  --ar-bar-top: #7b96d0;
-  --ar-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
-}
-
-.ar-sec-hero {
-  padding: 1.25rem 1rem 3.5rem;
-  background:
-    radial-gradient(110% 80% at 50% 0%, rgba(64, 118, 255, 0.42) 0%, rgba(22, 29, 47, 0) 62%),
-    linear-gradient(168deg, #0b1226 0%, #101a33 0%, #16224a 54%, #1b2c60 100%);
-}
-
-:root[data-theme="dark"] .ar-sec-white {
-  background: #1e2433;
-}
-
-:root[data-theme="dark"] .ar-sec-blue {
-  background: #1b2437;
-}
-
-:root[data-theme="dark"] .ar-sec-mint {
-  background: #172b26;
-}
-
-:root[data-theme="dark"] .ar-sec-amber {
-  background: #2a2418;
-}
-
-:root[data-theme="dark"] .ar-sec-dark,
-:root[data-theme="dark"] .ar-sec-hero {
-  padding: 1.25rem 1rem 3.5rem;
-  background: #10162a;
-}
-
-@media (min-width: 640px) {
-  .ar-sec-hero {
-    padding: 1.6rem 1.5rem 4rem;
-  }
-}
-
-/* 본문 타이포 — 17~20px, 줄 간격 1.9~2.0 */
-.ar-copy {
-  color: var(--ar-sub);
-  font-size: 1.07rem;
-  font-weight: 600;
-  line-height: 1.95;
-  letter-spacing: -0.012em;
-  word-break: keep-all;
-}
-
-@media (min-width: 640px) {
-  .ar-copy {
-    font-size: 1.18rem;
-    line-height: 2;
-  }
-}
-
-.ar-copy > .block + .block {
-  margin-top: 0.35rem;
-}
-
-.ar-copy strong {
-  color: var(--ar-ink);
-  font-weight: 800;
-}
-
-/* 핵심 문장 — 20~24px 굵게 */
-.ar-key {
-  color: var(--ar-ink);
-  font-size: 1.24rem;
-  font-weight: 800;
-  line-height: 1.85;
-  letter-spacing: -0.025em;
-  word-break: keep-all;
-}
-
-@media (min-width: 640px) {
-  .ar-key {
-    font-size: 1.44rem;
-  }
-}
-
-.ar-key > .block + .block {
-  margin-top: 0.35rem;
-}
-
-.ar-key strong {
+/* ── 운영 구조 섹션 (2026-12-15 보강) ───────────────────────── */
+.ar-track-no {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 0.7rem;
+  background: color-mix(in srgb, var(--ar-brand) 14%, transparent);
   color: var(--ar-brand);
-  font-weight: 900;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
 }
 
-/* 섹션 라벨·배지 — 파랑·초록·주황·보라 포인트 */
-.ar-eyebrow {
-  font-size: 0.84rem;
-  padding: 0.38rem 0.85rem;
-}
-
-.ar-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
+.ar-step-dot {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 3.5rem;
+  height: 2rem;
+  padding: 0 0.65rem;
   border-radius: 999px;
-  border: 1.5px solid transparent;
-  padding: 0.42rem 0.9rem;
-  font-size: 0.87rem;
+  background: color-mix(in srgb, var(--ar-gold) 20%, transparent);
+  color: #7a5200;
+  font-size: 0.76rem;
   font-weight: 800;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
   white-space: nowrap;
-}
-
-.ar-badge-blue {
-  border-color: #c7dcff;
-  background: #e9f1ff;
-  color: #1d4ed8;
-}
-
-.ar-badge-mint {
-  border-color: #b7f0d3;
-  background: #eafdf3;
-  color: #067a55;
-}
-
-.ar-badge-amber {
-  border-color: #fde3a7;
-  background: #fff8e6;
-  color: #b45309;
-}
-
-.ar-badge-purple {
-  border-color: #ddd6fe;
-  background: #f4f1ff;
-  color: #6d28d9;
-}
-
-.ar-badge-hero {
-  border-color: rgba(157, 188, 255, 0.4);
-  background: rgba(157, 188, 255, 0.14);
-  color: #dbe6ff;
-}
-
-/* 컬러 카드 — 파랑 / 민트 / 앰버 / 보라 */
-.ar-tile {
-  border: 1.5px solid var(--ar-line);
-  border-radius: 1.4rem;
-  background: var(--ar-card);
-  padding: 1.6rem 1.15rem;
-  text-align: center;
-  word-break: keep-all;
-}
-
-@media (min-width: 640px) {
-  .ar-tile {
-    padding: 1.9rem 1.35rem;
-  }
-}
-
-.ar-tile-blue {
-  border-color: #c7dcff;
-  background: #f2f7ff;
-}
-
-.ar-tile-mint {
-  border-color: #b7f0d3;
-  background: #f0fdf7;
-}
-
-.ar-tile-amber {
-  border-color: #fde3a7;
-  background: #fffaee;
-}
-
-.ar-tile-purple {
-  border-color: #ddd6fe;
-  background: #f7f5ff;
-}
-
-:root[data-theme="dark"] .ar-tile-blue {
-  border-color: #2f4a76;
-  background: #1d2942;
-}
-
-:root[data-theme="dark"] .ar-tile-mint {
-  border-color: #24604b;
-  background: #172b26;
-}
-
-:root[data-theme="dark"] .ar-tile-amber {
-  border-color: #6b5320;
-  background: #2a2418;
-}
-
-:root[data-theme="dark"] .ar-tile-purple {
-  border-color: #4a3f7a;
-  background: #241f3a;
-}
-
-.ar-tile-title {
-  color: var(--ar-ink);
-  font-size: 1.16rem;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-}
-
-@media (min-width: 640px) {
-  .ar-tile-title {
-    font-size: 1.26rem;
-  }
-}
-
-.ar-tile-body {
-  margin-top: 0.7rem;
-  color: var(--ar-sub);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.9;
-}
-
-/* 첫 화면 — 남색 위 흰 글씨 */
-.ar-h1-hero {
-  color: #ffffff;
-}
-
-.ar-h1-hero-accent {
-  color: #9dbcff;
-}
-
-.ar-hero-img {
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 1.4rem;
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
-}
-
-/* 비교표 — 진한 남색 위에서도 읽히게 */
-.ar-cmp-title {
-  padding: 1rem 0.7rem;
-  font-size: 1.02rem;
-  line-height: 1.5;
-}
-
-.ar-cmp-cell {
-  padding: 0.9rem 0.8rem;
-  font-size: 0.98rem;
-  line-height: 1.85;
-}
-
-.ar-cmp-label {
-  font-size: 0.92rem;
-  letter-spacing: 0.04em;
-}
-
-/* FAQ — 질문은 크게, 답은 한 문장씩 */
-.ar-faq-q {
-  font-size: 1.12rem;
-  line-height: 1.6;
-  letter-spacing: -0.02em;
-}
-
-@media (min-width: 640px) {
-  .ar-faq-q {
-    font-size: 1.2rem;
-  }
-}
-
-/* 마지막 신청 — 이 화면에서 유일한 클릭 지점 */
-.ar-apply-note {
-  color: var(--ar-sub);
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.9;
-  word-break: keep-all;
 }

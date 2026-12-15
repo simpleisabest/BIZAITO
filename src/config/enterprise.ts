@@ -284,8 +284,8 @@ export const enterpriseWon = (value: number) => `${new Intl.NumberFormat("ko-KR"
 
 export const enterpriseContact = {
   phone: "010-8040-7997",
-  emailKo: "asizio@naver.com",
-  emailEn: "simpleisabest@gmail.com",
+  emailKo: "support@bizaito.com",
+  emailEn: "support@bizaito.com",
   kakao: "https://pf.kakao.com/_TxhpeX",
   kakaoLabel: "카카오톡 채널 ‘비자이토’",
 } as const;

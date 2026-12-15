@@ -2,7 +2,13 @@ import Link from "next/link";
 
 import { businessInfoRows, company } from "@/config/company";
 
-/** 스토어 하단 사업자 정본 + 법적 문서 링크(PG 심사 요건). */
+/**
+ * 스토어 하단 사업자 정본 + 법적 문서 링크.
+ *
+ * 2026-12-12 대표님 지시
+ * - 고객 화면에는 결제대행사 이름·내부 수수료 같은 개발·운영 용어를 쓰지 않는다.
+ * - 입점 판매자 상품과 비자이토 직접 판매 상품의 책임 한도를 분명히 적는다.
+ */
 export function StoreBusinessInfo({ compact = false }: { compact?: boolean }) {
   return (
     <section
@@ -43,11 +49,20 @@ export function StoreBusinessInfo({ compact = false }: { compact?: boolean }) {
         ))}
       </dl>
 
-      <p className="mt-3 border-t border-[#eef1f5] pt-3 text-[11px] leading-5 text-[#8290a8]">
-        {company.legalName}는 통신판매중개자가 아닌 통신판매업자로, 셀러가 직접 등록한 상품을 제외한 스토어 상품을 직접
-        판매합니다. 결제는 포트원 V2를 통해 처리되며, 문의는 이메일 · 카카오톡 채널 ‘비자이토’ · 상품의 1:1 채팅으로만
-        받습니다(전화 상담 미운영).
-      </p>
+      <div className="mt-3 grid gap-1.5 border-t border-[#eef1f5] pt-3 text-[11px] leading-5 text-[#8290a8]">
+        <p>
+          {company.legalName}가 직접 판매하는 상품은 비자이토가 판매자로서 상품 정보·결제·환불을 책임집니다.
+          ‘셀러 셀프 입점’으로 표시된 상품은 판매자가 직접 등록·관리하며, 거래 당사자는 판매자와 구매자입니다.
+          비자이토는 그 거래의 결제·정산을 중개하고, 분쟁이 접수되면 중재에 참여합니다.
+        </p>
+        <p>
+          입점 판매자가 올린 상품의 내용·가격·광고·환불 이행 책임은 판매자에게 있습니다. 비자이토는 판매자의
+          법령 위반이나 소비자 피해가 확인되면 상품 노출 중지·판매 중지 조치를 합니다.
+        </p>
+        <p>
+          문의는 이메일 · 카카오톡 채널 ‘비자이토’ · 상품의 1:1 채팅으로 받습니다(전화 상담 미운영).
+        </p>
+      </div>
     </section>
   );
 }
