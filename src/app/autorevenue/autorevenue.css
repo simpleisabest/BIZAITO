@@ -359,12 +359,15 @@
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
-  border: 1px solid var(--ar-line);
-  background: var(--ar-card);
-  padding: 0.35rem 0.7rem;
-  font-size: 0.8rem;
+  /* 어르신·모바일에서도 한눈에 읽히게: 14.4px · 굵게 · 브랜드 대비색 */
+  border: 1px solid var(--ar-good-line);
+  background: var(--ar-good-soft);
+  padding: 0.42rem 0.78rem;
+  font-size: 0.9rem;
   font-weight: 800;
-  color: var(--ar-sub);
+  line-height: 1.35;
+  word-break: keep-all;
+  color: var(--ar-good);
 }
 
 /* ── 배너 그림 ──────────────────────────────────────────── */
