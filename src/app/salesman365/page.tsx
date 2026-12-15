@@ -7,6 +7,12 @@ import { Salesman365LeadForm } from "@/components/salesman365/lead-form";
 import { Container } from "@/components/ui";
 import { company } from "@/config/company";
 import { salesman365LiveSites, salesman365Meta } from "@/config/salesman365";
+import {
+  agencyComparisonCore,
+  agencyComparisonNote,
+  prohibitedIndustries,
+  prohibitedIndustryNotice,
+} from "@/config/sales-policy";
 
 /**
  * 온라인 세일즈맨 365 — 대표님 확정 퍼널(2026-12-12, 1·2차 시범 통화).
@@ -96,6 +102,7 @@ const disclaimers = [
   "매출과 검색 순위는 시장 상황에 따라 달라지며, 특정 수익을 약속하지 않습니다.",
   "자동으로 올라가는 글은 올리기 전 점검을 거치지만, 중요한 내용은 한 번 더 확인해 주세요.",
   "계약은 휴대폰 본인 확인을 거친 전자서명으로만 진행됩니다. 본인 확인이 안 되면 서명이 끝나지 않습니다.",
+  prohibitedIndustryNotice,
 ] as const;
 
 const primaryButton =
@@ -229,6 +236,55 @@ export default function Salesman365Page() {
               <a className={primaryButton} href="#apply">
                 도입 상담 신청
               </a>
+            </div>
+          </Container>
+        </section>
+
+        {/* ── 일반 대행과 다릅니다 ───────────────────────────────── */}
+        <section className="py-14 sm:py-20" id="compare">
+          <Container>
+            <div className="mx-auto max-w-[46rem]">
+              <p className="text-[15px] font-semibold text-[#3182F6]">일반 블로그 대행과 다릅니다</p>
+              <h2 className="mt-3 text-[1.9rem] font-bold leading-[1.3] tracking-[-0.03em] text-[#191F28] sm:text-[2.5rem]">
+                같은 값을 내도
+                <br />
+                쌓이는 것이 다릅니다
+              </h2>
+              <p className="mt-5 text-[17.5px] font-medium leading-[1.75] text-[#4E5968] sm:text-[18.5px]">
+                맡기면 끝나는 글 대신, 매일 새로 쌓여 검색에 남는 글을 만듭니다. 아래는 업종에서 흔한 대행 조건과 저희가 실제로 하는 일입니다.
+              </p>
+
+              <div className="mt-8 grid grid-cols-2 gap-2">
+                <p className="rounded-2xl bg-white px-3 py-2.5 text-center text-[14px] font-bold text-[#6B7684] ring-1 ring-[#E5E8EB]">
+                  일반 블로그 대행
+                </p>
+                <p className="rounded-2xl bg-[#E8F3FF] px-3 py-2.5 text-center text-[14px] font-bold text-[#1B64DA] ring-1 ring-[#BBD8FF]">
+                  비자이토
+                </p>
+              </div>
+
+              <ul className="mt-3 grid gap-3">
+                {agencyComparisonCore.map((row) => (
+                  <li key={row.id}>
+                    <p className="text-[13px] font-bold tracking-[-0.01em] text-[#8B95A1]">{row.label}</p>
+                    <div className="mt-1.5 grid grid-cols-2 gap-2">
+                      <p className="rounded-2xl bg-white px-3.5 py-3 text-[14.5px] font-semibold leading-[1.6] text-[#6B7684] ring-1 ring-[#E5E8EB]">
+                        {row.bad}
+                      </p>
+                      <p className="rounded-2xl bg-[#F2F8FF] px-3.5 py-3 text-[14.5px] font-bold leading-[1.6] text-[#1B64DA] ring-1 ring-[#BBD8FF]">
+                        {row.good}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-4 text-[13.5px] leading-[1.7] text-[#8B95A1]">{agencyComparisonNote}</p>
+
+              <div className="mt-4 rounded-2xl bg-[#F2F4F6] px-5 py-4">
+                <p className="text-[15.5px] font-bold leading-[1.6] text-[#191F28]">{prohibitedIndustryNotice}</p>
+                <p className="mt-1 text-[13.5px] leading-[1.7] text-[#6B7684]">{prohibitedIndustries.join(" · ")}</p>
+              </div>
             </div>
           </Container>
         </section>

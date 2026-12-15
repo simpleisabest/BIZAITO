@@ -18,6 +18,8 @@ import {
 import type { PartnerMonthSummary } from "@/lib/partner/domain";
 import { savePartnerRef } from "@/lib/store/partner-ref";
 
+import { ReferralQr } from "./referral-qr";
+
 type ConsoleProduct = {
   slug: string;
   name: string;
@@ -374,6 +376,11 @@ export function PartnerConsole({ products, supportEmail }: { products: readonly 
                     </p>
                   )}
                 </div>
+
+                {/* 내 추천 링크 QR — 대표님 지시(#90412): 보기 + PNG 다운로드 */}
+                {partnerLink && codeOk ? (
+                  <ReferralQr fileName={`${normalizedCode}-referral-qr.png`} link={partnerLink} />
+                ) : null}
 
                 {linkSettlement && selectedLinkProduct ? (
                   <dl className="grid gap-1.5 rounded-2xl bg-[#f8fafc] px-4 py-3.5 text-[12.5px]">

@@ -345,6 +345,16 @@
   color: var(--ar-brand);
 }
 
+/* 가격 자리에 숫자 대신 `별도 상담 문의`를 올릴 때(2026-12-15 공개 화면 가격 비노출) */
+.ar-price-quote {
+  font-size: clamp(1.7rem, 7vw, 2.4rem);
+  font-weight: 800;
+  word-break: keep-all;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--ar-ink);
+}
+
 .ar-chip {
   display: inline-flex;
   align-items: center;
@@ -626,4 +636,39 @@
   font-size: 0.76rem;
   font-weight: 800;
   white-space: nowrap;
+}
+
+/* ── 핵심 수치 밴드: 1년 평균 7,000편 이상 자동 발행 (2026-12-15 지시 #91038) ── */
+.ar-stat-band {
+  border: 1px solid var(--ar-good-line);
+  border-radius: 1.4rem;
+  background: var(--ar-good-soft);
+  padding: 1.35rem 1.1rem;
+  text-align: center;
+  box-shadow: var(--ar-shadow);
+}
+
+.ar-stat-num {
+  font-size: clamp(2.6rem, 13vw, 3.9rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: var(--ar-good);
+}
+
+.ar-stat-label {
+  margin-top: 0.55rem;
+  font-size: clamp(0.98rem, 4.2vw, 1.15rem);
+  font-weight: 800;
+  word-break: keep-all;
+  color: var(--ar-ink);
+}
+
+.ar-stat-sub {
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.75;
+  word-break: keep-all;
+  color: var(--ar-sub);
 }
