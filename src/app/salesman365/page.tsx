@@ -32,12 +32,12 @@ export const metadata: Metadata = {
   alternates: { canonical: salesman365Meta.path },
   title: `${salesman365Meta.title} | 24시간 365일 무인 100% 자동화`,
   description:
-    "24시간 365일 고객 유입부터 웹 상담·예약·전자계약까지 100% 무인 자동화. 도입 상담은 전화 없이 신청서로 받습니다.",
+    "24시간 365일 고객 유입부터 웹 상담·예약·전자계약까지 100% 무인 자동화. 번거로운 전화 대기 없이, 1분 웹 신청서로 바로 도입 접수됩니다.",
   openGraph: {
     images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: "BIZAITO" }],
     title: "24시간 365일 무인 100% 자동화 | 온라인 세일즈맨 삼육오",
     description:
-      "고객 유입부터 웹 상담·예약·전자계약까지 100% 무인 자동화. 도입 상담은 전화 없이 신청서로 받습니다.",
+      "고객 유입부터 웹 상담·예약·전자계약까지 100% 무인 자동화. 번거로운 전화 대기 없이, 1분 웹 신청서로 바로 도입 접수됩니다.",
     type: "website",
     url: `https://www.bizaito.com${salesman365Meta.path}`,
   },
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "24시간 365일 무인 100% 자동화 | 온라인 세일즈맨 삼육오",
     description:
-      "고객 유입부터 웹 상담·예약·전자계약까지 100% 무인 자동화. 도입 상담은 전화 없이 신청서로 받습니다.",
+      "고객 유입부터 웹 상담·예약·전자계약까지 100% 무인 자동화. 번거로운 전화 대기 없이, 1분 웹 신청서로 바로 도입 접수됩니다.",
     images: ["/brand/og-bizaito.png"],
   },
 };
@@ -117,7 +117,7 @@ export default function Salesman365Page() {
     name: salesman365Meta.title,
     serviceType: "매일 글 올리기·손님 응대·계약서까지 대신하는 무인 운영",
     description:
-      "24시간 365일 고객 유입부터 웹 상담·예약·전자계약까지 100% 무인 자동화. 도입 상담은 신청서로 접수됩니다.",
+      "24시간 365일 고객 유입부터 웹 상담·예약·전자계약까지 100% 무인 자동화. 번거로운 전화 대기 없이, 1분 웹 신청서로 바로 도입 접수됩니다.",
     provider: {
       "@type": "Organization",
       name: company.legalName,
