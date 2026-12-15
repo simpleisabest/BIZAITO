@@ -4,6 +4,7 @@ import Link from "next/link";
 import { EnterpriseLeadForm } from "@/components/enterprise/lead-form";
 import { Container } from "@/components/ui";
 import { company } from "@/config/company";
+import { PUBLIC_BUILD_PRICE_LABEL, prohibitedIndustryNotice, publicPriceGateNote } from "@/config/sales-policy";
 import { perfectProofSites } from "@/config/seo-proof-sites";
 import {
   enterpriseContact,
@@ -312,6 +313,9 @@ export default function EnterprisePage() {
                 <p className="mt-4 rounded-xl bg-[#eef3ff] px-3 py-2 text-[13px] font-black text-[#123a8c]">
                   구축 1회 + 월 운영 · {plan.branches}
                 </p>
+                <p className="mt-1.5 text-[12px] font-bold text-[#6b7891]">
+                  구축비·월 운영비 · {PUBLIC_BUILD_PRICE_LABEL}
+                </p>
 
                 <ul className="mt-3 grid flex-1 gap-1.5">
                   {plan.points.map((point) => (
@@ -342,6 +346,8 @@ export default function EnterprisePage() {
             지점이 100곳을 넘거나 업종이 여러 개면 구성을 따로 잡습니다. 기존 홈페이지와 상담 시스템을
             그대로 살리는 방식도 함께 검토합니다.
           </p>
+
+          <p className="mt-3 text-[12.5px] leading-6 text-[#4b5563]">{publicPriceGateNote}</p>
         </Container>
       </section>
 
@@ -601,6 +607,7 @@ export default function EnterprisePage() {
             않습니다. 광고성 정보는 동의한 분에게만 보냅니다. 비용은 상담에서 범위와 함께 확정되며
             VAT 포함으로 안내합니다.
           </p>
+          <p className="mt-2 text-[11.5px] font-bold leading-5 text-[#6b7891]">{prohibitedIndustryNotice}</p>
         </Container>
       </section>
 

@@ -5,6 +5,17 @@ import { Logo } from "@/components/layout/logo";
 import { ShareButton } from "@/components/layout/share-button";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { company } from "@/config/company";
+import {
+  PUBLIC_BUILD_PRICE_LABEL,
+  agencyComparisonNote,
+  agencyComparisonRows,
+  prohibitedIndustries,
+  prohibitedIndustryNotice,
+  publicPriceGateNote,
+  revenueBlogVolumeHeadline,
+  revenueBlogVolumeNote,
+  revenueBlogVolumeRow,
+} from "@/config/sales-policy";
 
 import { LiveBoard } from "./live-board";
 import "./autorevenue.css";
@@ -110,37 +121,22 @@ const cumulativePosts = [30, 60, 91, 121, 152, 182, 213, 243, 274, 304, 335, 365
 /** 글 위에 겹겹이 얹히는 손님 수(같은 달, 눈덩이처럼 늘어나는 모양을 보여 주는 예시 값). */
 const visitors = [6, 16, 30, 50, 78, 112, 155, 205, 265, 335, 415, 505] as const;
 
+/**
+ * 비교표 — 대표님 지시(#90376·#90377)로 발행량·글 퀄리티·비주얼·검색엔진 포맷을 앞세운다.
+ * 문안은 `src/config/sales-policy.ts` 한 곳에서 /salesman365와 함께 쓴다.
+ */
 const comparisons = [
   {
     label: "비용",
     bad: "매달 수십만~수백만 원, 계속 나갑니다",
-    good: "시중 일반 대행사의 1/10 수준, ??? 원",
+    good: `시중 일반 대행사의 1/10 수준 · ${PUBLIC_BUILD_PRICE_LABEL}`,
   },
-  {
-    label: "글 올리는 양",
-    bad: "월 20~30편에서 멈춥니다",
-    good: "24시간 365일, 멈추지 않고 쌓입니다",
-  },
-  {
-    label: "언어",
-    bad: "한국어 한 가지",
-    good: "30개국어로 전 세계 손님에게 보입니다",
-  },
-  {
-    label: "일하는 시간",
-    bad: "사람 근무 시간에만",
-    good: "밤 11시, 명절에도 무인 가동",
-  },
-  {
-    label: "업종",
-    bad: "일부 업종만 받습니다",
-    good: "모든 업종·모든 사업에 100% 적용",
-  },
-  {
-    label: "계약이 끝나면",
-    bad: "남는 자산이 없습니다",
-    good: "내 도메인·내 자산으로 평생 남습니다",
-  },
+  // 발행량은 수익형 블로그 전용 수치(연 평균 7,000편 이상)로 앞세운다 — 대표님 지시(#91038).
+  ...agencyComparisonRows.map((row) =>
+    row.id === "volume"
+      ? { label: revenueBlogVolumeRow.label, bad: revenueBlogVolumeRow.bad, good: revenueBlogVolumeRow.good }
+      : { label: row.label, bad: row.bad, good: row.good },
+  ),
 ] as const;
 
 const storyPoints = [
@@ -249,7 +245,9 @@ const disclaimers = [
   "이 페이지의 그래프와 그림은 이해를 돕기 위한 예시이며, 실제 결과와 다를 수 있습니다.",
   "수익과 검색 노출은 업종·상품·시장 상황에 따라 달라지며, 특정 수익이나 순위를 보장하지 않습니다.",
   "표시된 비용은 업종·규모·조건에 따라 달라집니다.",
+  "발행 편수는 선택한 구성(사이트 수·하루 발행량)에 따라 달라집니다.",
   "비교는 일반적인 블로그 대행사 견적을 기준으로 한 것이며, 업체와 작업 범위에 따라 다를 수 있습니다.",
+  prohibitedIndustryNotice,
 ] as const;
 
 /** 12개월 눈덩이 곡선 — 점들을 부드럽게 잇는 선으로 그린다. */
@@ -382,6 +380,17 @@ export default async function AutorevenuePage({
                 신청서는 1분이면 끝납니다
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 핵심 수치: 연 7,000편 이상 자동 발행 ───────────────────── */}
+      <section className="px-4 pb-6 pt-2 sm:pb-8">
+        <div className="mx-auto w-full max-w-[46rem]">
+          <div className="ar-stat-band">
+            <p className="ar-stat-num">7,000편+</p>
+            <p className="ar-stat-label">{revenueBlogVolumeHeadline} 자동 발행</p>
+            <p className="ar-stat-sub">{revenueBlogVolumeNote}</p>
           </div>
         </div>
       </section>
@@ -654,6 +663,19 @@ export default async function AutorevenuePage({
               </div>
             ))}
           </div>
+
+          <p className="mt-4 text-[0.78rem] font-semibold leading-[1.8] text-[var(--ar-muted)]">
+            {agencyComparisonNote}
+          </p>
+
+          <div className="mt-3 rounded-2xl border border-[var(--ar-line)] bg-white px-4 py-3.5">
+            <p className="text-[0.86rem] font-extrabold leading-[1.7] text-[var(--ar-ink)]">
+              {prohibitedIndustryNotice}
+            </p>
+            <p className="mt-1 text-[0.76rem] font-semibold leading-[1.7] text-[var(--ar-muted)]">
+              {prohibitedIndustries.join(" · ")}
+            </p>
+          </div>
         </div>
       </section>
 
@@ -668,10 +690,10 @@ export default async function AutorevenuePage({
           </h2>
 
           <div className="ar-card mx-auto mt-6 max-w-[32rem] px-5 py-8">
-            <p className="ar-price">??? 원</p>
+            <p className="ar-price-quote">{PUBLIC_BUILD_PRICE_LABEL}</p>
             <p className="ar-price-note mt-3">시중 일반 대행사의 1/10 비용</p>
             <p className="ar-lead mx-auto mt-4 max-w-[24rem] text-[0.92rem] font-medium leading-[1.9]">
-              업종과 규모에 따라 달라서, 금액을 먼저 정해 두지 않았습니다.
+              {publicPriceGateNote}
             </p>
 
             <div className="mt-5 flex flex-wrap justify-center gap-1.5">
