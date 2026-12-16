@@ -1323,3 +1323,163 @@ button.store-sheet-backdrop {
 [data-theme="dark"] .share-sheet [class*="text-[#123a8c]"] { color: #cbdbff; }
 [data-theme="dark"] .share-sheet [class*="text-[#697386]"] { color: #b9c3d6; }
 [data-theme="dark"] .share-sheet [class*="text-[#8290a8]"] { color: #93a0b8; }
+
+/* ── 매거진 글별 전환 카드 (2026-12-16 · 3단계 CTA) ──────────────────────────
+   · 라이트가 기본. 다크 토글에서도 글자 대비가 AA(4.5:1) 이상이 되도록 색을 따로 잡는다.
+   · 390px에서 가로 넘침이 없도록 모든 칸은 min-width:0 + 줄바꿈을 허용한다. */
+.article-cta {
+  --cta-bg: #ffffff;
+  --cta-bg-soft: #fff7ed;
+  --cta-line: #e6e2d8;
+  --cta-ink: #0f172a;
+  --cta-muted: #475569;
+  --cta-accent: #c2410c;
+  --cta-btn-bg: #0f172a;
+  --cta-btn-ink: #ffffff;
+  --cta-chip-bg: #f7f4ec;
+  --cta-chip-line: #ddd7c9;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.65rem;
+  border: 1px solid var(--cta-line);
+  border-radius: 1.5rem;
+  background: var(--cta-bg);
+  padding: 1.35rem 1.25rem;
+  overflow-wrap: anywhere;
+}
+.article-cta.is-mid {
+  background: linear-gradient(180deg, var(--cta-bg) 0%, var(--cta-bg-soft) 100%);
+  border-color: #f3d6b9;
+}
+.article-cta.is-end {
+  border-width: 2px;
+  border-color: var(--cta-ink);
+}
+.article-cta-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--cta-accent);
+}
+.article-cta-kicker-note {
+  border-radius: 999px;
+  background: var(--cta-chip-bg);
+  border: 1px solid var(--cta-chip-line);
+  padding: 0.1rem 0.5rem;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: var(--cta-muted);
+}
+.article-cta-hook {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 900;
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+  color: var(--cta-ink);
+}
+.article-cta-body {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--cta-muted);
+}
+.article-cta-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: var(--cta-btn-bg);
+  padding: 0.7rem 1.15rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--cta-btn-ink);
+  text-decoration: none;
+}
+.article-cta-button:hover { background: #b3360a; color: #fff; }
+.article-cta-note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--cta-muted);
+}
+.article-cta-actions {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.45rem;
+  border-top: 1px dashed var(--cta-chip-line);
+  padding-top: 0.75rem;
+}
+.article-cta-actions-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--cta-ink);
+}
+.article-cta-actions-label span { font-weight: 600; color: var(--cta-muted); }
+.article-cta-actions-input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--cta-chip-line);
+  border-radius: 0.75rem;
+  background: var(--cta-bg);
+  padding: 0.6rem 0.7rem;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--cta-ink);
+}
+.article-cta-actions-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.article-cta-actions-btn {
+  flex: 1 1 0;
+  min-width: 4.9rem;
+  min-height: 44px;
+  white-space: nowrap;
+  border-radius: 0.75rem;
+  border: 1px solid var(--cta-chip-line);
+  background: var(--cta-chip-bg);
+  padding: 0.45rem 0.35rem;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--cta-ink);
+  cursor: pointer;
+}
+.article-cta-actions-btn.is-primary {
+  border-color: transparent;
+  background: var(--cta-btn-bg);
+  color: var(--cta-btn-ink);
+}
+.article-cta-actions-btn:active { transform: translateY(1px); }
+.article-cta-actions-status {
+  margin: 0;
+  min-height: 1.1em;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #15803d;
+}
+[data-theme="dark"] .article-cta {
+  --cta-bg: #262e42;
+  --cta-bg-soft: #2b3550;
+  --cta-line: #3a4560;
+  --cta-ink: #edf1f9;
+  --cta-muted: #c4cddd;
+  --cta-accent: #fdba74;
+  --cta-btn-bg: #9db8ff;
+  --cta-btn-ink: #111827;
+  --cta-chip-bg: #202839;
+  --cta-chip-line: #46536f;
+}
+[data-theme="dark"] .article-cta.is-mid { border-color: #5b4a35; }
+[data-theme="dark"] .article-cta-button:hover { background: #c2d3ff; color: #111827; }
+[data-theme="dark"] .article-cta-actions-status { color: #86efac; }
