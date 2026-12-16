@@ -11,9 +11,11 @@ type MagazineCtaBlockProps = {
   heading: string;
   /** 좁은 사이드바용이면 true */
   compact?: boolean;
+  /** 클릭 추적 키(stats.bizaito.com). 예: `bizaito:side:{slug}:{ctaId}` */
+  dataCta?: string;
 };
 
-export function MagazineCtaBlock({ ctaId, heading, compact = false }: MagazineCtaBlockProps) {
+export function MagazineCtaBlock({ ctaId, heading, compact = false, dataCta }: MagazineCtaBlockProps) {
   const cta = magazineCtas[ctaId];
   return (
     <aside
@@ -32,6 +34,7 @@ export function MagazineCtaBlock({ ctaId, heading, compact = false }: MagazineCt
       {cta.external ? (
         <a
           className="interactive-button mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-slate-950 px-5 py-2.5 text-center text-sm font-bold text-white hover:bg-[var(--brand-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+          data-cta={dataCta}
           href={cta.href}
           rel="noopener noreferrer"
           target="_blank"
@@ -44,6 +47,7 @@ export function MagazineCtaBlock({ ctaId, heading, compact = false }: MagazineCt
       ) : (
         <Link
           className="interactive-button mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-slate-950 px-5 py-2.5 text-center text-sm font-bold text-white hover:bg-[var(--brand-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+          data-cta={dataCta}
           href={cta.href}
         >
           {cta.label}

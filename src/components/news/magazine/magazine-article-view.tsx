@@ -13,8 +13,11 @@ import {
 } from "@/lib/news/magazine";
 
 import { MagazineBlocks } from "./magazine-blocks";
+import { ArticleCtaCard } from "./article-cta-card";
 import { MagazineCtaBlock } from "./magazine-cta";
+import { PostFeedback } from "./post-feedback";
 import { SiteNetworkList } from "./site-network";
+import { articleMidSectionIndex } from "@/lib/news/article-cta";
 
 function TableOfContents({
   article,
@@ -43,7 +46,8 @@ function TableOfContents({
 export function MagazineArticleView({ article }: { article: MagazineArticle }) {
   const category = findMagazineCategory(article.category);
   const related = relatedMagazineArticles(article, 3);
-  const inlineCta = article.inlineCta;
+  // 중간 CTA는 본문 분량의 45% 지점(섹션 수가 아니라 읽은 양 기준).
+  const midIndex = articleMidSectionIndex(article);
 
   return (
     <main className="bg-[#fbf9f5] text-slate-900">
@@ -154,9 +158,9 @@ export function MagazineArticleView({ article }: { article: MagazineArticle }) {
                     <div className="mt-1">
                       <MagazineBlocks blocks={section.body} />
                     </div>
-                    {inlineCta && inlineCta.afterSectionIndex === index && (
+                    {midIndex === index && (
                       <div className="mt-8">
-                        <MagazineCtaBlock ctaId={inlineCta.cta} heading="이 순서를 혼자 하기 어렵다면" />
+                        <ArticleCtaCard article={article} variant="mid" />
                       </div>
                     )}
                   </section>
@@ -198,13 +202,16 @@ export function MagazineArticleView({ article }: { article: MagazineArticle }) {
               </section>
 
               <div className="mt-10">
-                <MagazineCtaBlock ctaId={article.primaryCta} heading="이 글의 순서를 오늘 시작하려면" />
+                <ArticleCtaCard article={article} variant="end" />
               </div>
               {article.secondaryCta && (
                 <div className="mt-3">
                   <MagazineCtaBlock compact ctaId={article.secondaryCta} heading="다른 방식으로 시작하기" />
                 </div>
               )}
+
+              {/* 글 끝 반응 — 원탭 공감 + 비로그인 한 줄 후기 (CTA 카드 바로 아래, 2026-12-16) */}
+              <PostFeedback slug={article.slug} />
 
               <SiteNetworkList relatedIds={article.familySiteIds ?? []} />
 
@@ -264,7 +271,7 @@ export function MagazineArticleView({ article }: { article: MagazineArticle }) {
                     {formatMagazineDate(article.publishedAt)} 발행 · {article.readingMinutes}분 분량
                   </p>
                 </div>
-                <MagazineCtaBlock compact ctaId={article.primaryCta} heading="바로 적용해 보기" />
+                <MagazineCtaBlock compact ctaId={article.primaryCta} dataCta={`bizaito:side:${article.slug}:${article.primaryCta}`} heading="바로 적용해 보기" />
                 <div className="rounded-2xl border border-slate-200 bg-white p-5">
                   <p className="text-[10px] font-black tracking-[0.2em] text-slate-500">키워드</p>
                   <div className="mt-3 flex flex-wrap gap-1.5">

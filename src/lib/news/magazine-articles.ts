@@ -1444,6 +1444,6 @@ export const magazineArticles: readonly MagazineArticle[] = [
   ...magazineArticles2026I,
   ...magazineArticles2026J,
   ...magazineArticles2026K,
-  ...magazineArticles2026L,
   ...magazineArticles2026M,
+  ...magazineArticles2026L,
 ];
