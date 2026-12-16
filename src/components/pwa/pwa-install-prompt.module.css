@@ -1,0 +1,35 @@
+.card {
+  animation: bizaitoPwaRise 460ms cubic-bezier(0.2, 1.05, 0.3, 1) both;
+}
+
+.icon {
+  animation: bizaitoPwaBob 2.6s ease-in-out infinite;
+}
+
+@keyframes bizaitoPwaRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bizaitoPwaBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .icon {
+    animation: none;
+  }
+}
