@@ -165,15 +165,8 @@ export default function Salesman365Page() {
                 <br className="hidden sm:block" /> 다음 날 아침 계약서까지 와 있습니다.
               </p>
 
-              <p className="mt-4 text-[16.5px] font-semibold text-[#1B64DA]">
-                도입 상담 · 구축 견적은 상담에서
-              </p>
-
               <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
-                <a className={primaryButton} href="#apply">
-                  도입 상담 신청
-                </a>
-                <a className={secondaryButton} href="#demo">
+                <a className={primaryButton} href="#demo">
                   먼저 시연해 보기
                 </a>
               </div>
@@ -230,12 +223,6 @@ export default function Salesman365Page() {
 
             <div className="mt-10">
               <Salesman365DemoStage />
-            </div>
-
-            <div className="mt-12 text-center">
-              <a className={primaryButton} href="#apply">
-                도입 상담 신청
-              </a>
             </div>
           </Container>
         </section>
@@ -367,25 +354,6 @@ export default function Salesman365Page() {
           </Container>
         </section>
 
-        {/* ── 신청서 ───────────────────────────────────────────── */}
-        <section className="bg-[#F2F4F6] py-14 sm:py-20" id="apply">
-          <Container>
-            <div className="mx-auto max-w-[46rem]">
-              <h2 className="text-[1.9rem] font-bold leading-[1.3] tracking-[-0.03em] text-[#191F28] sm:text-[2.5rem]">
-                도입 상담 신청서를 보내 주세요
-              </h2>
-              <p className="mt-4 text-[17.5px] font-medium leading-[1.75] text-[#4E5968] sm:text-[18.5px]">
-                성명·전화번호·이메일, 세 가지만 적어 주세요. 접수된 내용은 담당자 지니가 웹 상담과
-                문자·알림톡으로 안내합니다. 상담과 견적 안내까지는 비용이 없습니다.
-              </p>
-
-              <div className="mt-8">
-                <Salesman365LeadForm />
-              </div>
-            </div>
-          </Container>
-        </section>
-
         {/* ── 자주 묻는 질문 ───────────────────────────────────── */}
         <section className="py-14 sm:py-20">
           <Container>
@@ -413,10 +381,27 @@ export default function Salesman365Page() {
                 ))}
               </div>
 
-              <div className="mt-8 flex flex-col gap-2.5 sm:flex-row">
-                <a className={primaryButton} href="#apply">
-                  도입 상담 신청
-                </a>
+            </div>
+          </Container>
+        </section>
+
+        {/* ── 신청서 (맨 아래 · 시연과 성과를 본 뒤 마지막에 상담) ── */}
+        <section className="bg-[#F2F4F6] py-14 sm:py-20" id="apply">
+          <Container>
+            <div className="mx-auto max-w-[46rem]">
+              <h2 className="text-[1.9rem] font-bold leading-[1.3] tracking-[-0.03em] text-[#191F28] sm:text-[2.5rem]">
+                도입 상담 신청서를 보내 주세요
+              </h2>
+              <p className="mt-4 text-[17.5px] font-medium leading-[1.75] text-[#4E5968] sm:text-[18.5px]">
+                성명·전화번호·이메일, 세 가지만 적어 주세요. 접수된 내용은 담당자 지니가 웹 상담과
+                문자·알림톡으로 안내합니다. 상담과 견적 안내까지는 비용이 없습니다.
+              </p>
+
+              <div className="mt-8">
+                <Salesman365LeadForm />
+              </div>
+
+              <div className="mt-6 flex justify-center">
                 <Link className={secondaryButton} href="/enterprise">
                   지점이 여러 곳이면
                 </Link>
