@@ -12,6 +12,7 @@ import { TrafficBeacon } from "@/components/traffic/traffic-beacon";
 import { AutoLanguageRedirect } from "@/components/layout/auto-language-redirect";
 import { DynamicFavicon } from "@/components/layout/dynamic-favicon";
 import { ServiceWorkerRegistrar } from "@/components/pwa/service-sw-registrar";
+import { PwaInstallPrompt } from "@/components/pwa/pwa-install-prompt";
 import { AdSenseScript } from "@/components/adsense/adsense-script";
 import { getCurrentMemberAccess } from "@/lib/auth/member-access";
 import { company } from "@/config/company";
@@ -199,6 +200,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         >
           {children}
         </RouteAwareShell>
+        {/* 첫 진입 홈 화면 앱 설치 안내 — 앙증맞은 하단 미니 카드 */}
+        <PwaInstallPrompt />
       </body>
     </html>
   );
