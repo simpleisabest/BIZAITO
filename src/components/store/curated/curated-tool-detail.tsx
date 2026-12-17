@@ -61,7 +61,7 @@ export function CuratedToolDetail({ tool }: { tool: CuratedTool }) {
           <div className="mt-4 flex flex-wrap items-center gap-1.5">
             <span className="rounded-full bg-[#eef3ff] px-3 py-1 text-[11px] font-black text-[#1d4ed8]">{tool.tag}</span>
             <span className="rounded-full bg-white px-3 py-1 text-[11px] font-bold text-[#4b5a72] ring-1 ring-inset ring-[#e3e9f2]">
-              {tool.country} · 영어 기반
+              {tool.officialHost} · 영어 기반
             </span>
             <span className="rounded-full bg-[#fff7ef] px-3 py-1 text-[11px] font-black text-[#b45309] ring-1 ring-inset ring-[#ffd9bd]">
               제휴 링크 포함

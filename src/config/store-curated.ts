@@ -32,8 +32,6 @@ export type CuratedTool = {
   monogram: string;
   /** 한 줄 분류 */
   tag: string;
-  /** 만든 나라(표기용) */
-  country: string;
   /** 상세 첫 문장(후킹) */
   hook: string;
   /** 후킹을 받쳐 주는 두 문장 이내 설명 */
@@ -77,7 +75,6 @@ export const curatedTools: readonly CuratedTool[] = [
     nameEn: "SYSTEME.IO",
     monogram: "SY",
     tag: "올인원 업무 자동화",
-    country: "프랑스",
     hook: "랜딩·이메일·강의·결제를, 한 계정에 담았습니다.",
     hookSub:
       "따로 가입하던 다섯 개 도구를 하나로 줄인 올인원 퍼널입니다. 무료 플랜은 카드 등록 없이 계속 쓸 수 있고, 이메일 발송은 모든 플랜에서 무제한입니다.",
@@ -191,7 +188,6 @@ export const curatedTools: readonly CuratedTool[] = [
     nameEn: "GUMROAD",
     monogram: "GR",
     tag: "디지털 상품 판매",
-    country: "미국",
     hook: "전자책 하나 올리면, 결제·다운로드·세금까지 알아서.",
     hookSub:
       "내 파일을 올리면 판매 페이지가 열리고, 해외 카드 결제와 판매세를 검로드가 판매자 대신 처리합니다. 월 이용료는 없고, 팔렸을 때만 수수료를 냅니다.",
@@ -303,7 +299,6 @@ export const curatedTools: readonly CuratedTool[] = [
     nameEn: "UNTOOLS VAULT",
     monogram: "UT",
     tag: "사고·기획 템플릿",
-    country: "네덜란드",
     hook: "회의가 길어질 때, 꺼내 쓰는 사고 도구.",
     hookSub:
       "문제를 정의하고, 선택지를 비교하고, 결정을 굳히는 프레임을 PDF·Notion·Miro 템플릿으로 모았습니다. 1회 결제로 평생 쓰고, 매달 새 자료가 더해집니다.",
@@ -404,7 +399,6 @@ export const curatedTools: readonly CuratedTool[] = [
     nameEn: "SOLOPRENEUR OS",
     monogram: "SOS",
     tag: "1인 사업 운영 시스템",
-    country: "미국",
     hook: "프로젝트가 셋으로 늘어도, 흔들리지 않는 운영판.",
     hookSub:
       "상담·견적·계약·납품·정산을 Notion 한 화면에 모은 시스템입니다. 웹디자인 프리랜서가 자기 사업을 굴리려고 만든 틀을 그대로 받습니다.",
