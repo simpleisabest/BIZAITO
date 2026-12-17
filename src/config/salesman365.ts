@@ -25,7 +25,11 @@ export type Salesman365MonthlyPlan = {
   postsPerDay: number;
   postsPerMonth: number;
   label: string;
-  priceKrw: number;
+  /**
+   * 내부 참고용 값. 공개 화면에는 절대 쓰지 않는다(2026-12-17 대표님 지시 — 앞단 가격 비노출).
+   * 가격이 아직 정해지지 않은 구간(하루 20편)은 비워 둔다.
+   */
+  priceKrw?: number;
   note: string;
   highlight?: boolean;
 };
@@ -85,7 +89,13 @@ export const salesman365BuildPlans: readonly Salesman365BuildPlan[] = [
   },
 ] as const;
 
-/** 월 자동 블로그 발행 4단계 — 월 구독, VAT 포함. */
+/**
+ * 하루 포스팅 수 5단계 — 2026-12-17 대표님 지시로 AUTOACTION(오토액션) 기준과 통일.
+ *
+ * 하루 1 → 3 → 5 → 10 → 20편(월 30 → 90 → 150 → 300 → 600편).
+ * 신청서의 ‘하루 포스팅 수(오토액션 기준)’ 선택지가 이 목록을 그대로 쓴다.
+ * 공개 화면에는 금액을 쓰지 않는다(상담에서 안내).
+ */
 export const salesman365BlogPlans: readonly Salesman365MonthlyPlan[] = [
   {
     id: "blog-30",
@@ -119,6 +129,13 @@ export const salesman365BlogPlans: readonly Salesman365MonthlyPlan[] = [
     label: "하루 10편",
     priceKrw: 176_000,
     note: "월 300편 · 풀가동",
+  },
+  {
+    id: "blog-600",
+    postsPerDay: 20,
+    postsPerMonth: 600,
+    label: "하루 20편",
+    note: "월 600편 · 최대",
   },
 ] as const;
 
@@ -567,7 +584,7 @@ export const salesman365Steps = [
   {
     no: "04",
     title: "매일 자동 발행 시작",
-    body: "정해진 시간에 하루 1~10편이 자동으로 올라갑니다. 검색·AI 유입은 쌓이면 따라옵니다.",
+    body: "정해진 시간에 하루 1~20편이 자동으로 올라갑니다. 검색·AI 유입은 쌓이면 따라옵니다.",
   },
 ] as const;
 
@@ -585,7 +602,7 @@ export const salesman365Faq = [
   },
   {
     q: "글은 진짜 매일 올라가나요?",
-    a: "네. 선택하신 단계에 따라 하루 1편에서 10편까지 정해진 시간에 자동 발행됩니다. 같은 글을 복사하지 않고, 검색과 AI가 좋아하는 구조로 매번 새로 씁니다.",
+    a: "네. 선택하신 단계에 따라 하루 1편에서 20편까지 정해진 시간에 자동 발행됩니다. 같은 글을 복사하지 않고, 검색과 AI가 좋아하는 구조로 매번 새로 씁니다.",
   },
   {
     q: "검색에 언제 나오나요?",

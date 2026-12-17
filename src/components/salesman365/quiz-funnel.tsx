@@ -82,6 +82,7 @@ const steps: readonly Step[] = [
       { id: "d3", label: "하루 3편", hint: "월 90편 · 가장 많이 선택", icon: "3" },
       { id: "d5", label: "하루 5편", hint: "월 150편 · 여러 업종 동시", icon: "5" },
       { id: "d10", label: "하루 10편", hint: "월 300편 · 풀가동", icon: "10" },
+      { id: "d20", label: "하루 20편", hint: "월 600편 · 최대", icon: "20" },
     ],
   },
 ];
@@ -91,6 +92,7 @@ const blogByAnswer: Record<string, string> = {
   d3: "blog-90",
   d5: "blog-150",
   d10: "blog-300",
+  d20: "blog-600",
 };
 
 /** 구축 단계 순위 — 목표·업종 중 더 큰 쪽을 쓴다. */

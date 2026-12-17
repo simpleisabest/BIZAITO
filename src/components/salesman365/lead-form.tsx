@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 
 import {
   salesman365BlogPlans,
-  salesman365BuildPlans,
   salesman365Industries,
   salesman365Payment,
   salesman365ShortsPlans,
@@ -19,7 +18,9 @@ import { useSalesman365Funnel } from "./funnel-state";
  *
  * 《마케팅 설계자》 어플리케이션 퍼널의 마지막 단계.
  * - 고객이 직접 입력하는 칸은 성명·전화번호·이메일 세 가지(+ 개인정보 동의)가 기본이다.
- * - 공개 화면에는 구축비 가격표를 두지 않고, 접수 뒤 업종·규모를 보고 개별 안내한다.
+ * - 하루 포스팅 수는 오토액션(AUTOACTION)과 같은 계단(하루 1·3·5·10·20편)으로만 묻는다
+ *   (2026-12-17 대표님 지시 — 예전 ‘사이트 수’ 선택지를 포스팅 기준으로 바꿈).
+ * - 공개 화면에는 구축비·월 이용료 같은 금액을 두지 않고, 접수 뒤 업종·규모를 보고 개별 안내한다.
  * - 접수는 다른 B2B 화면과 같은 `/api/leads`(D1 `salesman365_leads`, `source = salesman365`)로 보낸다.
  * - 개인정보 동의는 필수, 광고성 정보 수신 동의는 선택이다. IP는 저장하지 않는다.
  * - 저장에 실패하면 성공한 척하지 않는다(신청이 사라지는 것이 가장 나쁘다).
@@ -53,8 +54,7 @@ const inputClass =
 const labelClass = "text-[15px] font-semibold text-[#4E5968]";
 
 export function Salesman365LeadForm() {
-  const { buildId, blogId, setBuildId, setBlogId, setShortsId, build, blog, shorts, summaryText } =
-    useSalesman365Funnel();
+  const { blogId, setBlogId, setShortsId, blog, shorts, summaryText } = useSalesman365Funnel();
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -119,9 +119,8 @@ export function Salesman365LeadForm() {
           privacyConsent: privacy,
           referrer: document.referrer || undefined,
           details: {
-            희망모델: build.label,
-            발행량: `${blog.label} · 월 ${blog.postsPerMonth}편`,
-            숏폼: shorts.priceKrw === 0 ? "숏폼 없음" : `${shorts.label} · 월 ${shorts.clipsPerMonth}편`,
+            하루포스팅수: `${blog.label} · 월 ${blog.postsPerMonth}편`,
+            숏폼: shorts.clipsPerMonth === 0 ? "숏폼 없음" : `${shorts.label} · 월 ${shorts.clipsPerMonth}편`,
             구성: summaryText,
             통화가능시간: callWindows.find((item) => item.id === callWindow)?.label ?? "오전",
             대표님통화희망: wantsDirectCall ? "희망함" : "희망하지 않음",
@@ -365,60 +364,62 @@ export function Salesman365LeadForm() {
         </fieldset>
 
         <fieldset className="grid gap-2.5">
-          <legend className={`mb-1 ${labelClass}`}>희망 구성 (사이트 수)</legend>
+          <legend className={`mb-1 ${labelClass}`}>하루 포스팅 수(오토액션 기준)</legend>
           <div className="grid grid-cols-2 gap-2">
-            {salesman365BuildPlans.map((plan) => {
-              const selected = buildId === plan.id;
+            {salesman365BlogPlans.map((plan, index) => {
+              const selected = blogId === plan.id;
+              const isLast = index === salesman365BlogPlans.length - 1;
               return (
                 <label
-                  className={`flex cursor-pointer items-center gap-2.5 rounded-2xl border px-4 py-3.5 text-[15.5px] font-semibold transition ${
+                  className={`flex cursor-pointer flex-col gap-0.5 rounded-2xl border px-4 py-3.5 transition ${
+                    isLast ? "col-span-2" : ""
+                  } ${
                     selected
-                      ? "border-[#3182F6] bg-[#F7FBFF] text-[#1B64DA]"
-                      : "border-[#E5E8EB] bg-white text-[#4E5968]"
+                      ? "border-[#3182F6] bg-[#F7FBFF]"
+                      : "border-[#E5E8EB] bg-white"
                   }`}
                   key={plan.id}
                 >
-                  <input
-                    checked={selected}
-                    className="size-4 shrink-0 accent-[#3182F6]"
-                    name="salesman365-form-build"
-                    onChange={() => setBuildId(plan.id)}
-                    type="radio"
-                    value={plan.id}
-                  />
-                  <span className="min-w-0">{plan.label}</span>
+                  <span className="flex items-center gap-2.5">
+                    <input
+                      checked={selected}
+                      className="size-4 shrink-0 accent-[#3182F6]"
+                      name="salesman365-form-blog"
+                      onChange={() => setBlogId(plan.id)}
+                      type="radio"
+                      value={plan.id}
+                    />
+                    <span
+                      className={`text-[16.5px] font-bold ${
+                        selected ? "text-[#1B64DA]" : "text-[#191F28]"
+                      }`}
+                    >
+                      {plan.label}
+                    </span>
+                  </span>
+                  <span className="pl-6.5 text-[13.5px] font-semibold text-[#8B95A1]">
+                    월 {plan.postsPerMonth}편
+                  </span>
                 </label>
               );
             })}
           </div>
           <p className="text-[13.5px] leading-[1.6] text-[#8B95A1]">
-            아직 모르시면 그대로 두셔도 됩니다. 상담에서 맞춰 드립니다. 금액은 업종·규모를 본 뒤 한 번에
-            안내드립니다.
+            오토액션과 같은 기준입니다. 하루 20편(월 600편)이 최대이고, 아직 모르시면 그대로 두셔도
+            됩니다. 상담에서 맞춰 드립니다.
           </p>
         </fieldset>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label className="grid gap-2">
-            <span className={labelClass}>희망 발행량</span>
-            <select className={inputClass} onChange={(event) => setBlogId(event.target.value)} value={blogId}>
-              {salesman365BlogPlans.map((plan) => (
-                <option key={plan.id} value={plan.id}>
-                  {plan.label} · 월 {plan.postsPerMonth}편
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="grid gap-2">
-            <span className={labelClass}>숏폼 (선택)</span>
-            <select className={inputClass} onChange={(event) => setShortsId(event.target.value)} value={shorts.id}>
-              {salesman365ShortsPlans.map((plan) => (
-                <option key={plan.id} value={plan.id}>
-                  {plan.clipsPerMonth === 0 ? "숏폼 없음" : `${plan.label} 영상`}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
+        <label className="grid gap-2">
+          <span className={labelClass}>숏폼 (선택)</span>
+          <select className={inputClass} onChange={(event) => setShortsId(event.target.value)} value={shorts.id}>
+            {salesman365ShortsPlans.map((plan) => (
+              <option key={plan.id} value={plan.id}>
+                {plan.clipsPerMonth === 0 ? "숏폼 없음" : `${plan.label} 영상`}
+              </option>
+            ))}
+          </select>
+        </label>
 
         <label className="grid gap-2">
           <span className={labelClass}>하고 싶은 말 (선택)</span>
@@ -443,7 +444,7 @@ export function Salesman365LeadForm() {
             />
             <span>
               <strong className="font-bold text-[#191F28]">[필수]</strong> 개인정보 수집·이용에 동의합니다.
-              (항목: 성명·전화번호·이메일·업종·희망 구성 / 목적: 구성 안내와 상담 / 보유: 목적 달성 후 3년)
+              (항목: 성명·전화번호·이메일·업종·하루 포스팅 수 / 목적: 구성 안내와 상담 / 보유: 목적 달성 후 3년)
             </span>
           </label>
           <label className="flex items-start gap-2.5 text-[14.5px] leading-[1.6] text-[#4E5968]">
@@ -487,11 +488,7 @@ export function Salesman365LeadForm() {
           <p className="mt-2 text-[17px] font-bold leading-[1.5] text-[#191F28]">{summaryText}</p>
           <dl className="mt-4 grid gap-2 text-[15px] text-[#4E5968]">
             <div className="flex justify-between gap-3">
-              <dt>사이트</dt>
-              <dd className="font-semibold text-[#191F28]">{build.label}</dd>
-            </div>
-            <div className="flex justify-between gap-3">
-              <dt>자동 블로그</dt>
+              <dt>하루 포스팅</dt>
               <dd className="font-semibold text-[#191F28]">
                 {blog.label} · 월 {blog.postsPerMonth}편
               </dd>
@@ -499,7 +496,7 @@ export function Salesman365LeadForm() {
             <div className="flex justify-between gap-3">
               <dt>숏폼</dt>
               <dd className="font-semibold text-[#191F28]">
-                {shorts.priceKrw === 0 ? "없음" : shorts.label}
+                {shorts.clipsPerMonth === 0 ? "없음" : shorts.label}
               </dd>
             </div>
           </dl>
