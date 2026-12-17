@@ -186,7 +186,7 @@ export const magazineArticles2026M: readonly MagazineArticle[] = [
         answer: "무신고 가산세 등 불이익이 생길 수 있습니다. 기한과 가산세 기준은 국세청 안내를 확인하고, 신고가 어렵다면 홈택스의 안내나 세무 담당자의 도움을 받는 편이 안전합니다.",
       },
     ],
-    primaryCta: "site-neostools",
+    primaryCta: "store-ebook",
     secondaryCta: "site-fund365",
     relatedSlugs: ["ai-agent-what-not-to-delegate", "salesman365-tax-office-branch"],
   },

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="예시 문구 — 새해에는 온고지신의 마음으로 지난 기록을 먼저 읽고 한 걸음씩 나아가겠습니다">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101820"/><stop offset="1" stop-color="#05080d"/></linearGradient></defs>
+  <rect width="1200" height="675" fill="url(#g)"/>
+  <rect x="60" y="60" width="1080" height="555" fill="none" stroke="#ffc46b" stroke-opacity="0.45" stroke-width="3"/>
+  <text x="600" y="250" text-anchor="middle" font-family="'Noto Serif CJK KR','Nanum Myeongjo','Apple SD Gothic Neo',serif" font-size="86" font-weight="700" fill="#ffc46b" letter-spacing="6">新年 인사</text>
+  <text x="600" y="360" text-anchor="middle" font-family="'Pretendard','Apple SD Gothic Neo',sans-serif" font-size="72" font-weight="800" fill="#ffffff">예시 문구</text>
+  <text x="600" y="430" text-anchor="middle" font-family="'Pretendard','Apple SD Gothic Neo',sans-serif" font-size="34" font-weight="600" fill="#cfd8e6">새해에는 온고지신의 마음으로</text>
+  <text x="600" y="482" text-anchor="middle" font-family="'Pretendard','Apple SD Gothic Neo',sans-serif" font-size="34" font-weight="600" fill="#cfd8e6">지난 기록을 먼저 읽고</text>
+  <text x="600" y="534" text-anchor="middle" font-family="'Pretendard','Apple SD Gothic Neo',sans-serif" font-size="34" font-weight="600" fill="#cfd8e6">한 걸음씩 나아가겠습니다</text>
+  <text x="600" y="575" text-anchor="middle" font-family="'Pretendard','Apple SD Gothic Neo',sans-serif" font-size="26" fill="#ffc46b" letter-spacing="4">비자이토 뉴스 · 새해 사자성어</text>
+</svg>
