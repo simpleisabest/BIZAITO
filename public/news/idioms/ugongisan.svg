@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="우공이산 — 꾸준히 하면 결국 이룬다">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b201c"/><stop offset="1" stop-color="#05080d"/></linearGradient></defs>
+  <rect width="1200" height="675" fill="url(#g)"/>
+  <rect x="60" y="60" width="1080" height="555" fill="none" stroke="#f09a58" stroke-opacity="0.45" stroke-width="3"/>
+  <text x="600" y="250" text-anchor="middle" font-family="'Noto Serif CJK KR','Nanum Myeongjo','Apple SD Gothic Neo',serif" font-size="86" font-weight="700" fill="#f09a58" letter-spacing="6">愚公移山</text>
+  <text x="600" y="360" text-anchor="middle" font-family="'Pretendard','Apple SD Gothic Neo',sans-serif" font-size="72" font-weight="800" fill="#ffffff">우공이산</text>
+  <text x="600" y="455" text-anchor="middle" font-family="'Pretendard','Apple SD Gothic Neo',sans-serif" font-size="40" font-weight="600" fill="#cfd8e6">꾸준히 하면 결국 이룬다</text>
+  <text x="600" y="575" text-anchor="middle" font-family="'Pretendard','Apple SD Gothic Neo',sans-serif" font-size="26" fill="#f09a58" letter-spacing="4">비자이토 뉴스 · 새해 사자성어</text>
+</svg>

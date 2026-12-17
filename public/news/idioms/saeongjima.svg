@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="새옹지마 — 화복은 미리 알 수 없다">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2433"/><stop offset="1" stop-color="#05080d"/></linearGradient></defs>
+  <rect width="1200" height="675" fill="url(#g)"/>
+  <rect x="60" y="60" width="1080" height="555" fill="none" stroke="#9cc0ff" stroke-opacity="0.45" stroke-width="3"/>
+  <text x="600" y="250" text-anchor="middle" font-family="'Noto Serif CJK KR','Nanum Myeongjo','Apple SD Gothic Neo',serif" font-size="86" font-weight="700" fill="#9cc0ff" letter-spacing="6">塞翁之馬</text>
+  <text x="600" y="360" text-anchor="middle" font-family="'Pretendard','Apple SD Gothic Neo',sans-serif" font-size="72" font-weight="800" fill="#ffffff">새옹지마</text>
+  <text x="600" y="455" text-anchor="middle" font-family="'Pretendard','Apple SD Gothic Neo',sans-serif" font-size="40" font-weight="600" fill="#cfd8e6">화복은 미리 알 수 없다</text>
+  <text x="600" y="575" text-anchor="middle" font-family="'Pretendard','Apple SD Gothic Neo',sans-serif" font-size="26" fill="#9cc0ff" letter-spacing="4">비자이토 뉴스 · 새해 사자성어</text>
+</svg>

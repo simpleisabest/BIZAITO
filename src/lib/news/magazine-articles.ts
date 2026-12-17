@@ -11,6 +11,9 @@ import { magazineArticles2026I } from "./magazine-articles-2026i";
 import { magazineArticles2026J } from "./magazine-articles-2026j";
 import { magazineArticles2026K } from "./magazine-articles-2026k";
 import { magazineArticles2026L } from "./magazine-articles-2026l";
+import { magazineArticles2026N } from "./magazine-articles-2026n";
+import { magazineArticles2026O } from "./magazine-articles-2026o";
+import { magazineArticles2026P } from "./magazine-articles-2026p";
 import { magazineArticles2026M } from "./magazine-articles-2026m";
 
 /**
@@ -1446,4 +1449,7 @@ export const magazineArticles: readonly MagazineArticle[] = [
   ...magazineArticles2026K,
   ...magazineArticles2026M,
   ...magazineArticles2026L,
+  ...magazineArticles2026N,
+  ...magazineArticles2026O,
+  ...magazineArticles2026P,
 ];
