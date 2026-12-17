@@ -25,6 +25,8 @@ export type CuratedTool = {
   /** `/store/[slug]` 주소. 스토어 다른 상품 slug와 겹치면 안 된다. */
   slug: string;
   name: string;
+  /** 카드에서만 짧게 쓸 이름(없으면 name). 상세 페이지 제목은 name을 쓴다. */
+  cardName?: string;
   nameEn: string;
   /** 카드 모노그램(2~3자) */
   monogram: string;
@@ -398,6 +400,7 @@ export const curatedTools: readonly CuratedTool[] = [
   {
     slug: "solopreneur-operating-system",
     name: "솔로프러너 오퍼레이팅 시스템",
+    cardName: "솔로프러너 OS",
     nameEn: "SOLOPRENEUR OS",
     monogram: "SOS",
     tag: "1인 사업 운영 시스템",

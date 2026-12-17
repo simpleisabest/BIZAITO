@@ -23,8 +23,8 @@ export function CuratedToolCard({ tool }: { tool: CuratedTool }) {
         </span>
         <div className="min-w-0">
           <p className="truncate text-[10.5px] font-black tracking-[0.04em] text-[#2b4bd0]">{tool.tag}</p>
-          <h3 className="mt-0.5 line-clamp-1 break-keep text-[15.5px] font-black leading-[1.3] tracking-tight text-[#0F172A]">
-            {tool.name}
+          <h3 className="mt-0.5 line-clamp-2 break-keep text-[15.5px] font-black leading-[1.3] tracking-tight text-[#0F172A]">
+            {tool.cardName ?? tool.name}
           </h3>
         </div>
         <span className="ml-auto shrink-0 rounded-md bg-[#eef2f8] px-1.5 py-0.5 text-[10px] font-black text-[#4b5a72]">
