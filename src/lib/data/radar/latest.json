@@ -1,6 +1,6 @@
 {
   "counts": {
-    "entries": 100,
+    "entries": 99,
     "failures": 0,
     "sources": 3
   },
@@ -21,7 +21,7 @@
       "summary": "",
       "tags": [],
       "title": "[경남] 통영시 2027년 보스턴 국제수산박람회 참가업체 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128430"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128430"
     },
     {
       "agency": "경기도",
@@ -39,7 +39,7 @@
       "summary": "",
       "tags": [],
       "title": "[경기] 2027년 서울리빙디자인페어 참가업체 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128413"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128413"
     },
     {
       "agency": "경상북도",
@@ -59,25 +59,7 @@
         "창업·사업화"
       ],
       "title": "[경북] 포항시 2026년 2차 창업보육센터 졸업기업 육성 지원사업(전문가 자문 프로그램) 참여기업 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128391"
-    },
-    {
-      "agency": "전남광주통합특별시",
-      "category": "tech",
-      "endDate": "2026-12-18",
-      "id": "bizinfo-grant:PBLN_000000000128386",
-      "kind": "grant",
-      "operator": "광주테크노파크",
-      "periodText": "2026-12-14 ~ 2026-12-18",
-      "publishedAt": "2026-12-15T00:00:00+09:00",
-      "region": "전남광주",
-      "sourceId": "bizinfo-grant",
-      "sourceName": "기업마당 지원사업 공고",
-      "startDate": "2026-12-14",
-      "summary": "",
-      "tags": [],
-      "title": "[전남광주] 광주여자대학교 RISE사업단 코스메디케어 제품 실증 및 상용화 지원 용역 실증 및 상용화 공동연구 수혜기업 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128386"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128391"
     },
     {
       "agency": "전남광주통합특별시",
@@ -95,7 +77,7 @@
       "summary": "",
       "tags": [],
       "title": "[전남광주] 진도군 2027년 청정 농수산물 TV홈쇼핑 방송 판매 지원사업 신청 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128429"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128429"
     },
     {
       "agency": "충청남도",
@@ -113,27 +95,46 @@
       "summary": "",
       "tags": [],
       "title": "[충남] 태안군 농촌 신활력플러스사업 태안군 청년농업인 공동영농서비스 기반 구축 지원사업 참여 농업법인 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128408"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128408"
     },
     {
-      "agency": "강원특별자치도",
-      "category": "startup",
-      "endDate": "2026-12-21",
-      "id": "bizinfo-grant:PBLN_000000000128381",
+      "agency": "전북특별자치도",
+      "category": "management",
+      "endDate": "2026-12-22",
+      "id": "bizinfo-grant:PBLN_000000000128449",
       "kind": "grant",
       "operator": "기초자치단체",
-      "periodText": "2026-12-12 ~ 2026-12-21",
-      "publishedAt": "2026-12-14T00:00:00+09:00",
-      "region": "강원",
+      "periodText": "2026-12-17 ~ 2026-12-22",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "region": "전북",
       "sourceId": "bizinfo-grant",
       "sourceName": "기업마당 지원사업 공고",
-      "startDate": "2026-12-12",
+      "startDate": "2026-12-17",
+      "summary": "",
+      "tags": [],
+      "title": "[전북] 부안군 2027년 국산 콩 가공산업화 지원사업 신청 공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128449"
+    },
+    {
+      "agency": "경상남도",
+      "category": "export",
+      "endDate": "2026-12-22",
+      "id": "bizinfo-grant:PBLN_000000000128444",
+      "kind": "grant",
+      "operator": "김해의생명산업진흥원",
+      "periodText": "2026-12-16 ~ 2026-12-22",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "region": "경남",
+      "sourceId": "bizinfo-grant",
+      "sourceName": "기업마당 지원사업 공고",
+      "startDate": "2026-12-16",
       "summary": "",
       "tags": [
-        "창업·사업화"
+        "판로·마케팅",
+        "시설·장비"
       ],
-      "title": "[강원] 삼척시 2027년 삼척형 청년 스타트업 창업 지원사업 참여자 추가 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128381"
+      "title": "[경남] 김해시 제42회 국제의료기기ㆍ병원설비 전시회(KIMES 2027) 참가 기업 모집 연장 공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128444"
     },
     {
       "agency": "과학기술정보통신부",
@@ -153,7 +154,29 @@
         "수출·해외"
       ],
       "title": "독일 아헨대학 연계 글로벌 기술협력 및 공동 R&D 기획 지원 참여기업ㆍ연구기관 모집 공고 (4극3특 전북특별자치도지역자율R&D사업 오픈이노베이션 랩)",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128415"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128415"
+    },
+    {
+      "agency": "강원특별자치도",
+      "category": "export",
+      "endDate": "2026-12-23",
+      "id": "bizinfo-grant:PBLN_000000000128439",
+      "kind": "grant",
+      "operator": "강원특별자치도경제진흥원",
+      "periodText": "2026-12-16 ~ 2026-12-23",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "region": "강원",
+      "sourceId": "bizinfo-grant",
+      "sourceName": "기업마당 지원사업 공고",
+      "startDate": "2026-12-16",
+      "summary": "",
+      "tags": [
+        "디지털·온라인",
+        "판로·마케팅",
+        "수출·해외"
+      ],
+      "title": "[강원] 2026년 2차 해외 온라인 마케팅 지원 참가기업 모집 공고(베트남권)",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128439"
     },
     {
       "agency": "충청남도",
@@ -174,7 +197,7 @@
         "수출·해외"
       ],
       "title": "[충남] 천안시 2027년 바로셀로나 MWC 참여기업 모집 공고(글로벌 액셀러레이팅 지원사업)",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128431"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128431"
     },
     {
       "agency": "대구광역시",
@@ -192,7 +215,7 @@
       "summary": "",
       "tags": [],
       "title": "[대구] 달서구 2026년 안심식당 신규업소 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128417"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128417"
     },
     {
       "agency": "경기도",
@@ -210,7 +233,7 @@
       "summary": "",
       "tags": [],
       "title": "[경기] 부천시 2027년 SXSW Expo(South by Southwest Expo 2027) 참가기업 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128412"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128412"
     },
     {
       "agency": "충청남도",
@@ -231,7 +254,7 @@
         "시설·장비"
       ],
       "title": "[충남] 청양군 청년창업공간 누구나가게 본점ㆍ정산점 A구역 창업도전자 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128405"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128405"
     },
     {
       "agency": "경기도",
@@ -249,64 +272,10 @@
       "summary": "",
       "tags": [],
       "title": "[경기] 포천시 2026년 하반기 2차 식품제조가공업소 HACCP 인증 수수료 지원사업 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128403"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128403"
     },
     {
-      "agency": "충청북도",
-      "category": "management",
-      "endDate": "2026-12-24",
-      "id": "bizinfo-grant:PBLN_000000000128384",
-      "kind": "grant",
-      "operator": "기초자치단체",
-      "periodText": "2026-12-03 ~ 2026-12-24",
-      "publishedAt": "2026-12-15T00:00:00+09:00",
-      "region": "충북",
-      "sourceId": "bizinfo-grant",
-      "sourceName": "기업마당 지원사업 공고",
-      "startDate": "2026-12-03",
-      "summary": "",
-      "tags": [],
-      "title": "[충북] 청주시 2027년 가족친화음식점 참여업소 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128384"
-    },
-    {
-      "agency": "충청북도",
-      "category": "hiring",
-      "endDate": "2026-12-24",
-      "id": "bizinfo-grant:PBLN_000000000128382",
-      "kind": "grant",
-      "operator": "기초자치단체",
-      "periodText": "2026-12-14 ~ 2026-12-24",
-      "publishedAt": "2026-12-15T00:00:00+09:00",
-      "region": "충북",
-      "sourceId": "bizinfo-grant",
-      "sourceName": "기업마당 지원사업 공고",
-      "startDate": "2026-12-14",
-      "summary": "",
-      "tags": [],
-      "title": "[충북] 단양군 2026년 기업 정주여건 개선사업 추가모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128382"
-    },
-    {
-      "agency": "강원특별자치도",
-      "category": "hiring",
-      "endDate": "2026-12-24",
-      "id": "bizinfo-grant:PBLN_000000000128380",
-      "kind": "grant",
-      "operator": "기초자치단체",
-      "periodText": "2026-12-14 ~ 2026-12-24",
-      "publishedAt": "2026-12-14T00:00:00+09:00",
-      "region": "강원",
-      "sourceId": "bizinfo-grant",
-      "sourceName": "기업마당 지원사업 공고",
-      "startDate": "2026-12-14",
-      "summary": "",
-      "tags": [],
-      "title": "[강원] 태백시 2027년 태백주도형 청년일자리사업 참여자 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128380"
-    },
-    {
-      "agency": "경상남도",
+      "agency": "중소벤처기업부",
       "category": "export",
       "endDate": "2026-12-27",
       "id": "bizinfo-grant:PBLN_000000000128424",
@@ -314,7 +283,7 @@
       "operator": "진주바이오산업진흥원",
       "periodText": "2026-12-15 ~ 2026-12-27",
       "publishedAt": "2026-12-16T00:00:00+09:00",
-      "region": "경남",
+      "region": "전국",
       "sourceId": "bizinfo-grant",
       "sourceName": "기업마당 지원사업 공고",
       "startDate": "2026-12-15",
@@ -323,8 +292,8 @@
         "판로·마케팅",
         "수출·해외"
       ],
-      "title": "2027년 일본 도쿄 K-F&B 판로 정착 및 수출 확대 수출컨소시엄 참여기업 모집 수정 공고(FOODEX JAPAN 2027 & 팝업스토어)",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128424"
+      "title": "2027년 일본 도쿄 K-F&B 판로 정착 및 수출 확대 수출컨소시엄 참여기업 모집 변경 공고(FOODEX JAPAN 2027 & 팝업스토어)",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128424"
     },
     {
       "agency": "중소벤처기업부",
@@ -345,7 +314,25 @@
         "수출·해외"
       ],
       "title": "2027년 중국 상하이 화동권 프리미엄 소비재 글로벌 판로개척 수출컨소시엄 참여기업 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128396"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128396"
+    },
+    {
+      "agency": "산업통상부",
+      "category": "export",
+      "endDate": "2026-12-28",
+      "id": "bizinfo-grant:PBLN_000000000128435",
+      "kind": "grant",
+      "operator": "범부처통합헬스케어협회",
+      "periodText": "2026-12-14 ~ 2026-12-28",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "region": "전국",
+      "sourceId": "bizinfo-grant",
+      "sourceName": "기업마당 지원사업 공고",
+      "startDate": "2026-12-14",
+      "summary": "",
+      "tags": [],
+      "title": "2027년 WHX(World Health Expo) Dubai 부스 참여 기업 모집 공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128435"
     },
     {
       "agency": "세종특별자치시",
@@ -363,7 +350,7 @@
       "summary": "",
       "tags": [],
       "title": "[세종] 2027년 (예비)마을기업 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128427"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128427"
     },
     {
       "agency": "중소벤처기업부",
@@ -384,7 +371,7 @@
         "판로·마케팅"
       ],
       "title": "2027년 태국 방콕 호레카 전시회 (THAIFEX-HOREC Asia) 한국관 참가 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128407"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128407"
     },
     {
       "agency": "산업통상부",
@@ -402,7 +389,7 @@
       "summary": "",
       "tags": [],
       "title": "2027년 양자산업협력사업 시행계획 수시 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128397"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128397"
     },
     {
       "agency": "중소벤처기업부",
@@ -422,45 +409,7 @@
         "수출·해외"
       ],
       "title": "2027년 일본 치바 건설기계 및 건설기술 시장진출 수출컨소시엄 (CSPI 2027) 한국관 참가기업 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128394"
-    },
-    {
-      "agency": "충청남도",
-      "category": "management",
-      "endDate": "2026-12-28",
-      "id": "bizinfo-grant:PBLN_000000000128378",
-      "kind": "grant",
-      "operator": "직접수행",
-      "periodText": "2026-12-14 ~ 2026-12-28",
-      "publishedAt": "2026-12-14T00:00:00+09:00",
-      "region": "충남",
-      "sourceId": "bizinfo-grant",
-      "sourceName": "기업마당 지원사업 공고",
-      "startDate": "2026-12-14",
-      "summary": "",
-      "tags": [],
-      "title": "[충남] 2027년 (예비)마을기업 지정계획 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128378"
-    },
-    {
-      "agency": "해양수산부",
-      "category": "management",
-      "endDate": "2026-12-28",
-      "id": "bizinfo-grant:PBLN_000000000128372",
-      "kind": "grant",
-      "operator": "한국수산회",
-      "periodText": "2026-12-11 ~ 2026-12-28",
-      "publishedAt": "2026-12-14T00:00:00+09:00",
-      "region": "전국",
-      "sourceId": "bizinfo-grant",
-      "sourceName": "기업마당 지원사업 공고",
-      "startDate": "2026-12-11",
-      "summary": "",
-      "tags": [
-        "판로·마케팅"
-      ],
-      "title": "2027년 대한민국 수산대전 참여 유통업체 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128372"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128394"
     },
     {
       "agency": "전남광주통합특별시",
@@ -480,25 +429,7 @@
         "창업·사업화"
       ],
       "title": "[전남광주] 2027년 친환경 HDPE 소형어선 규제자유특구 특구사업자 기술사업화를 위한 기업지원 프로그램 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128402"
-    },
-    {
-      "agency": "대전광역시",
-      "category": "management",
-      "endDate": "2026-12-29",
-      "id": "bizinfo-grant:PBLN_000000000128379",
-      "kind": "grant",
-      "operator": "직접수행",
-      "periodText": "2026-12-22 ~ 2026-12-29",
-      "publishedAt": "2026-12-14T00:00:00+09:00",
-      "region": "대전",
-      "sourceId": "bizinfo-grant",
-      "sourceName": "기업마당 지원사업 공고",
-      "startDate": "2026-12-22",
-      "summary": "",
-      "tags": [],
-      "title": "[대전] 2027년 마을기업 지정 신청기업 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128379"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128402"
     },
     {
       "agency": "농림축산식품부",
@@ -518,63 +449,65 @@
         "판로·마케팅"
       ],
       "title": "2027년 H-E-B Central Market 유통망 입점 지원 사업 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128422"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128422"
     },
     {
-      "agency": "경상남도",
+      "agency": "충청북도",
       "category": "management",
-      "endDate": "2026-12-30",
-      "id": "bizinfo-grant:PBLN_000000000128376",
+      "endDate": "2026-12-31",
+      "id": "bizinfo-grant:PBLN_000000000128447",
       "kind": "grant",
       "operator": "직접수행",
-      "periodText": "2026-12-16 ~ 2026-12-30",
-      "publishedAt": "2026-12-14T00:00:00+09:00",
-      "region": "경남",
+      "periodText": "2026-12-21 ~ 2026-12-31",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "region": "충북",
+      "sourceId": "bizinfo-grant",
+      "sourceName": "기업마당 지원사업 공고",
+      "startDate": "2026-12-21",
+      "summary": "",
+      "tags": [],
+      "title": "[충북] 2027년 마을기업 육성사업 모집 공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128447"
+    },
+    {
+      "agency": "인천광역시",
+      "category": "tech",
+      "endDate": "2026-12-31",
+      "id": "bizinfo-grant:PBLN_000000000128438",
+      "kind": "grant",
+      "operator": "인천테크노파크",
+      "periodText": "2026-12-16 ~ 2026-12-31",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "region": "인천",
       "sourceId": "bizinfo-grant",
       "sourceName": "기업마당 지원사업 공고",
       "startDate": "2026-12-16",
       "summary": "",
-      "tags": [],
-      "title": "[경남] 2027년 마을기업 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128376"
+      "tags": [
+        "디지털·온라인"
+      ],
+      "title": "[인천] 2026년 피지컬 AI 모사ㆍ가상환경 실증 지원사업 참여기업 모집 공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128438"
     },
     {
-      "agency": "강원특별자치도",
-      "category": "management",
-      "endDate": "2026-12-30",
-      "id": "bizinfo-grant:PBLN_000000000128374",
+      "agency": "경상북도",
+      "category": "startup",
+      "endDate": "2026-12-31",
+      "id": "bizinfo-grant:PBLN_000000000128437",
       "kind": "grant",
-      "operator": "직접수행",
-      "periodText": "2026-12-14 ~ 2026-12-30",
-      "publishedAt": "2026-12-14T00:00:00+09:00",
-      "region": "강원",
-      "sourceId": "bizinfo-grant",
-      "sourceName": "기업마당 지원사업 공고",
-      "startDate": "2026-12-14",
-      "summary": "",
-      "tags": [],
-      "title": "[강원] 2027년 마을기업 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128374"
-    },
-    {
-      "agency": "제주특별자치도",
-      "category": "tech",
-      "endDate": "2026-12-30",
-      "id": "bizinfo-grant:PBLN_000000000128373",
-      "kind": "grant",
-      "operator": "직접수행",
-      "periodText": "2026-12-11 ~ 2026-12-30",
-      "publishedAt": "2026-12-14T00:00:00+09:00",
-      "region": "제주",
+      "operator": "기초자치단체",
+      "periodText": "2026-12-11 ~ 2026-12-31",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "region": "경북",
       "sourceId": "bizinfo-grant",
       "sourceName": "기업마당 지원사업 공고",
       "startDate": "2026-12-11",
       "summary": "",
       "tags": [
-        "시설·장비"
+        "창업·사업화"
       ],
-      "title": "[제주] 2027년 어업기반정비사업(양식어장자동화시설장비지원) 대상자 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128373"
+      "title": "[경북] 경주시 2026년 2차 청년 新골든 창업특구 조성사업 6차년도 청년참여자(팀) 추가모집 공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128437"
     },
     {
       "agency": "중소벤처기업부",
@@ -592,7 +525,7 @@
       "summary": "",
       "tags": [],
       "title": "2026년 스타트업 법률 및 규제애로 해소 유공 포상 후보자 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128420"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128420"
     },
     {
       "agency": "산업통상부",
@@ -612,7 +545,7 @@
         "판로·마케팅"
       ],
       "title": "2027년 일본 도쿄 반려동물용품 전시회 (INTERPETS) 한국관 참가기업 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128416"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128416"
     },
     {
       "agency": "중소벤처기업부",
@@ -630,7 +563,7 @@
       "summary": "",
       "tags": [],
       "title": "2027년 홍콩 춘계 보석박람회 한국관 참가업체 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128393"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128393"
     },
     {
       "agency": "중소벤처기업부",
@@ -648,49 +581,7 @@
       "summary": "",
       "tags": [],
       "title": "2027년 대한민국 중소기업인대회 유공자 포상 연장 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128392"
-    },
-    {
-      "agency": "전북특별자치도",
-      "category": "tech",
-      "endDate": "2026-12-31",
-      "id": "bizinfo-grant:PBLN_000000000128388",
-      "kind": "grant",
-      "operator": "전북테크노파크",
-      "periodText": "2026-12-10 ~ 2026-12-31",
-      "publishedAt": "2026-12-15T00:00:00+09:00",
-      "region": "전북",
-      "sourceId": "bizinfo-grant",
-      "sourceName": "기업마당 지원사업 공고",
-      "startDate": "2026-12-10",
-      "summary": "",
-      "tags": [
-        "디지털·온라인",
-        "자금·보증"
-      ],
-      "title": "[전북] 2027년 전략기술지역혁신엔진 첨단바이오 부스트업 플랫폼 구축 기업지원 바우처 서비스 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128388"
-    },
-    {
-      "agency": "부산광역시",
-      "category": "management",
-      "endDate": "2026-12-31",
-      "id": "bizinfo-grant:PBLN_000000000128377",
-      "kind": "grant",
-      "operator": "직접수행",
-      "periodText": "2026-09-28 ~ 2026-12-31",
-      "publishedAt": "2026-12-14T00:00:00+09:00",
-      "region": "부산",
-      "sourceId": "bizinfo-grant",
-      "sourceName": "기업마당 지원사업 공고",
-      "startDate": "2026-09-28",
-      "summary": "",
-      "tags": [
-        "소상공인·1인",
-        "자금·보증"
-      ],
-      "title": "[부산] 소상공인 에너지바우처 지급 신청기간 연장 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128377"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128392"
     },
     {
       "agency": "과학기술정보통신부",
@@ -708,7 +599,7 @@
       "summary": "",
       "tags": [],
       "title": "대ㆍ중견기업 오픈이노베이션 기술협업이음 프로그램 포스코 연계 비즈니스 밋업 참가기업ㆍ연구기관 모집 공고(4극3특 전북특별자치도지역자율R&D사업 오픈이노베이션 랩)",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128414"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128414"
     },
     {
       "agency": "충청남도",
@@ -726,7 +617,7 @@
       "summary": "",
       "tags": [],
       "title": "[충남] 태안군 2027년 청년어촌정착 지원사업 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128406"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128406"
     },
     {
       "agency": "전북특별자치도",
@@ -744,7 +635,43 @@
       "summary": "",
       "tags": [],
       "title": "[전북] 2027년 마을기업 지정 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128426"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128426"
+    },
+    {
+      "agency": "충청북도",
+      "category": "domestic",
+      "endDate": "2027-01-06",
+      "id": "bizinfo-grant:PBLN_000000000128432",
+      "kind": "grant",
+      "operator": "충북테크노파크",
+      "periodText": "2026-12-21 ~ 2027-01-06",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "region": "충북",
+      "sourceId": "bizinfo-grant",
+      "sourceName": "기업마당 지원사업 공고",
+      "startDate": "2026-12-21",
+      "summary": "",
+      "tags": [],
+      "title": "[충북] 2027년 이차전지 기술시장 경쟁력강화 지원 사업 Inter Battery 참가기업 모집 공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128432"
+    },
+    {
+      "agency": "경상북도",
+      "category": "finance",
+      "endDate": "2027-01-08",
+      "id": "bizinfo-grant:PBLN_000000000128448",
+      "kind": "grant",
+      "operator": "기초자치단체",
+      "periodText": "2026-12-11 ~ 2027-01-08",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "region": "경북",
+      "sourceId": "bizinfo-grant",
+      "sourceName": "기업마당 지원사업 공고",
+      "startDate": "2026-12-11",
+      "summary": "",
+      "tags": [],
+      "title": "[경북] 문경시 2027년 농업현대화사업 추진계획 공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128448"
     },
     {
       "agency": "전남광주통합특별시",
@@ -762,7 +689,7 @@
       "summary": "",
       "tags": [],
       "title": "[전남광주] 곡성군 2027년 공동영농 확산지원 사업자 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128428"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128428"
     },
     {
       "agency": "경상남도",
@@ -780,63 +707,85 @@
       "summary": "",
       "tags": [],
       "title": "[경남] 2027년 키르키즈스탄 메디엑스포 참가 업체 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128400"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128400"
     },
     {
-      "agency": "농림축산식품부",
+      "agency": "기후에너지환경부",
       "category": "tech",
-      "endDate": "2027-01-08",
-      "id": "bizinfo-grant:PBLN_000000000128387",
+      "endDate": "2027-01-10",
+      "id": "bizinfo-grant:PBLN_000000000128433",
       "kind": "grant",
-      "operator": "한국식품산업클러스터진흥원",
-      "periodText": "2026-12-14 ~ 2027-01-08",
-      "publishedAt": "2026-12-15T00:00:00+09:00",
+      "operator": "경남테크노파크",
+      "periodText": "2026-12-16 ~ 2027-01-10",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
       "region": "전국",
       "sourceId": "bizinfo-grant",
       "sourceName": "기업마당 지원사업 공고",
-      "startDate": "2026-12-14",
+      "startDate": "2026-12-16",
+      "summary": "",
+      "tags": [
+        "시설·장비"
+      ],
+      "title": "2026년 CCUS 설비ㆍ기자재 상용화 지원 수혜기업 1차년도 모집 공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128433"
+    },
+    {
+      "agency": "국토교통부",
+      "category": "tech",
+      "endDate": "2027-01-12",
+      "id": "bizinfo-grant:PBLN_000000000128436",
+      "kind": "grant",
+      "operator": "대구테크노파크",
+      "periodText": "2026-12-16 ~ 2027-01-12",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "region": "전국",
+      "sourceId": "bizinfo-grant",
+      "sourceName": "기업마당 지원사업 공고",
+      "startDate": "2026-12-16",
       "summary": "",
       "tags": [],
-      "title": "2027년 한국식품산업클러스터진흥원 기능성표시식품 개발 기술지원사업 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128387"
+      "title": "2027년 1차 수성 알파시티 기업 전용 저궤도 위성 통신망 서비스 지원 대상 기업 모집 공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128436"
     },
     {
-      "agency": "농림축산식품부",
+      "agency": "대전광역시",
       "category": "tech",
-      "endDate": "2027-01-08",
-      "id": "bizinfo-grant:PBLN_000000000128385",
+      "endDate": "2027-01-13",
+      "id": "bizinfo-grant:PBLN_000000000128445",
       "kind": "grant",
-      "operator": "한국식품산업클러스터진흥원",
-      "periodText": "2026-12-14 ~ 2027-01-08",
-      "publishedAt": "2026-12-15T00:00:00+09:00",
-      "region": "전국",
+      "operator": "대전창조경제혁신센터",
+      "periodText": "2026-12-16 ~ 2027-01-13",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "region": "대전",
       "sourceId": "bizinfo-grant",
       "sourceName": "기업마당 지원사업 공고",
-      "startDate": "2026-12-14",
-      "summary": "",
-      "tags": [],
-      "title": "2027년 한국식품산업클러스터진흥원 공동기술개발사업(지역특화 상품개발) 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128385"
-    },
-    {
-      "agency": "농림축산식품부",
-      "category": "tech",
-      "endDate": "2027-01-08",
-      "id": "bizinfo-grant:PBLN_000000000128383",
-      "kind": "grant",
-      "operator": "한국식품산업클러스터진흥원",
-      "periodText": "2026-12-14 ~ 2027-01-08",
-      "publishedAt": "2026-12-15T00:00:00+09:00",
-      "region": "전국",
-      "sourceId": "bizinfo-grant",
-      "sourceName": "기업마당 지원사업 공고",
-      "startDate": "2026-12-14",
+      "startDate": "2026-12-16",
       "summary": "",
       "tags": [
         "창업·사업화"
       ],
-      "title": "2027년 한국식품산업클러스터진흥원 공동기술개발(기술사업화지원) 사업 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128383"
+      "title": "[대전] 2026년 창업도시 프로젝트 딥테크 융합기술사업화 로드맵 프로그램 참여기업 모집 공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128445"
+    },
+    {
+      "agency": "중소벤처기업부",
+      "category": "management",
+      "endDate": "2027-01-14",
+      "id": "bizinfo-grant:PBLN_000000000128450",
+      "kind": "grant",
+      "operator": "직접수행",
+      "periodText": "2026-12-17 ~ 2027-01-14",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "region": "전국",
+      "sourceId": "bizinfo-grant",
+      "sourceName": "기업마당 지원사업 공고",
+      "startDate": "2026-12-17",
+      "summary": "",
+      "tags": [
+        "창업·사업화"
+      ],
+      "title": "2027년 모두의 창업 프로젝트 멘토기관 모집 공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128450"
     },
     {
       "agency": "산업통상부",
@@ -854,7 +803,7 @@
       "summary": "",
       "tags": [],
       "title": "2027년 1분기(56차) 사업재편지원사업 참여기업 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128411"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128411"
     },
     {
       "agency": "보건복지부",
@@ -872,25 +821,83 @@
       "summary": "",
       "tags": [],
       "title": "2027년 1차 국가신약개발사업 신규지원 대상과제 통합 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128404"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128404"
     },
     {
-      "agency": "농림축산식품부",
+      "agency": "경상남도",
       "category": "management",
-      "endDate": "2027-01-14",
-      "id": "bizinfo-grant:PBLN_000000000128370",
+      "endDate": "2027-01-15",
+      "id": "bizinfo-grant:PBLN_000000000128442",
       "kind": "grant",
-      "operator": "직접수행",
-      "periodText": "2026-12-31 ~ 2027-01-14",
-      "publishedAt": "2026-12-14T00:00:00+09:00",
-      "region": "전국",
+      "operator": "기초자치단체",
+      "periodText": "2026-12-28 ~ 2027-01-15",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "region": "경남",
       "sourceId": "bizinfo-grant",
       "sourceName": "기업마당 지원사업 공고",
-      "startDate": "2026-12-31",
+      "startDate": "2026-12-28",
       "summary": "",
       "tags": [],
-      "title": "2027년 공동영농 확산지원 사업자 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128370"
+      "title": "[경남] 진주시 2027년 K-농산물 생산농가(농단) 지원사업 추진계획 공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128442"
+    },
+    {
+      "agency": "경상남도",
+      "category": "management",
+      "endDate": "2027-01-15",
+      "id": "bizinfo-grant:PBLN_000000000128441",
+      "kind": "grant",
+      "operator": "기초자치단체",
+      "periodText": "2026-12-28 ~ 2027-01-15",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "region": "경남",
+      "sourceId": "bizinfo-grant",
+      "sourceName": "기업마당 지원사업 공고",
+      "startDate": "2026-12-28",
+      "summary": "",
+      "tags": [
+        "판로·마케팅"
+      ],
+      "title": "[경남] 진주시 2027년 농산물 유통분야 지원사업 추진계획 공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128441"
+    },
+    {
+      "agency": "전북특별자치도",
+      "category": "management",
+      "endDate": "2027-01-15",
+      "id": "bizinfo-grant:PBLN_000000000128434",
+      "kind": "grant",
+      "operator": "농업기술센터",
+      "periodText": "2026-12-16 ~ 2027-01-15",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "region": "전북",
+      "sourceId": "bizinfo-grant",
+      "sourceName": "기업마당 지원사업 공고",
+      "startDate": "2026-12-16",
+      "summary": "",
+      "tags": [],
+      "title": "[전북] 장수군 2027년 농가 맞춤형 농기계 지원사업 공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128434"
+    },
+    {
+      "agency": "중소벤처기업부",
+      "category": "tech",
+      "endDate": "2027-01-18",
+      "id": "bizinfo-grant:PBLN_000000000128440",
+      "kind": "grant",
+      "operator": "포항테크노파크",
+      "periodText": "2026-12-16 ~ 2027-01-18",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "region": "경북",
+      "sourceId": "bizinfo-grant",
+      "sourceName": "기업마당 지원사업 공고",
+      "startDate": "2026-12-16",
+      "summary": "",
+      "tags": [
+        "디지털·온라인"
+      ],
+      "title": "[경북] 2028년 지역디지털기초체력지원사업 지역디지털기업성장지원 신규지원과제 모집 공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128440"
     },
     {
       "agency": "전남광주통합특별시",
@@ -908,7 +915,7 @@
       "summary": "",
       "tags": [],
       "title": "[전남광주] 여수시 2027년 농업기술보급 시범사업 신청 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128399"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128399"
     },
     {
       "agency": "강원특별자치도",
@@ -926,25 +933,27 @@
       "summary": "",
       "tags": [],
       "title": "[강원] 2027년 국방기술진흥연구소 강원국방벤처센터 협약기업 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128401"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128401"
     },
     {
-      "agency": "보건복지부",
-      "category": "tech",
-      "endDate": "2027-01-27",
-      "id": "bizinfo-grant:PBLN_000000000128375",
+      "agency": "강원특별자치도",
+      "category": "management",
+      "endDate": "2027-01-28",
+      "id": "bizinfo-grant:PBLN_000000000128446",
       "kind": "grant",
-      "operator": "한국보건산업진흥원",
-      "periodText": "2026-12-09 ~ 2027-01-27",
-      "publishedAt": "2026-12-14T00:00:00+09:00",
-      "region": "전국",
+      "operator": "강원디자인진흥원",
+      "periodText": "2026-12-14 ~ 2027-01-28",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "region": "강원",
       "sourceId": "bizinfo-grant",
       "sourceName": "기업마당 지원사업 공고",
-      "startDate": "2026-12-09",
+      "startDate": "2026-12-14",
       "summary": "",
-      "tags": [],
-      "title": "2027년 국산의료기기 사용자(의료기관) 임상평가 지원 사업 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128375"
+      "tags": [
+        "수출·해외"
+      ],
+      "title": "[강원] 2026년 2차 디자인어워드(해외) 출품지원 참여기업 모집 재공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128446"
     },
     {
       "agency": "농림축산식품부",
@@ -965,7 +974,7 @@
         "수출·해외"
       ],
       "title": "2027년 스마트팜 컨소시엄 해외 수주지원사업 참가기업 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128419"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128419"
     },
     {
       "agency": "조달청",
@@ -983,7 +992,65 @@
       "summary": "",
       "tags": [],
       "title": "2027년 우수조달공동상표 물품 지정계획 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128425"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128425"
+    },
+    {
+      "agency": "중소벤처기업부",
+      "category": "startup",
+      "endDate": null,
+      "id": "mss-biz:310",
+      "kind": "grant",
+      "operator": "",
+      "periodText": "",
+      "publishedAt": "2026-12-17T16:30:42+09:00",
+      "region": "전국",
+      "sourceId": "mss-biz",
+      "sourceName": "중소벤처기업부 사업공고",
+      "startDate": null,
+      "summary": "",
+      "tags": [
+        "창업·사업화"
+      ],
+      "title": "2026년 하반기 창업보육센터 신규 사업자 모집 공고",
+      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073403"
+    },
+    {
+      "agency": "강원특별자치도",
+      "category": "domestic",
+      "endDate": null,
+      "id": "bizinfo-grant:PBLN_000000000128451",
+      "kind": "grant",
+      "operator": "강원특별자치도경제진흥원",
+      "periodText": "예산 소진시까지",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "region": "강원",
+      "sourceId": "bizinfo-grant",
+      "sourceName": "기업마당 지원사업 공고",
+      "startDate": null,
+      "summary": "",
+      "tags": [
+        "판로·마케팅"
+      ],
+      "title": "[강원] 2026년ㆍ2027년 동계관광 홍보마케팅 지원사업 모집 공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128451"
+    },
+    {
+      "agency": "국토교통부",
+      "category": "tech",
+      "endDate": null,
+      "id": "bizinfo-grant:PBLN_000000000128443",
+      "kind": "grant",
+      "operator": "한국교통안전공단",
+      "periodText": "상시 접수",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "region": "전국",
+      "sourceId": "bizinfo-grant",
+      "sourceName": "기업마당 지원사업 공고",
+      "startDate": null,
+      "summary": "",
+      "tags": [],
+      "title": "2026년 민간-한국교통안전공단 협력 미활용특허 무료나눔 공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128443"
     },
     {
       "agency": "고용노동부",
@@ -1001,7 +1068,7 @@
       "summary": "",
       "tags": [],
       "title": "2027년 기업훈련 탄력운영제 참여기업 모집 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128423"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128423"
     },
     {
       "agency": "보건복지부",
@@ -1021,7 +1088,7 @@
         "수출·해외"
       ],
       "title": "2026년 바이오헬스 글로벌 수출부대비용 지원 신청 공고(지원 확대)",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128418"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128418"
     },
     {
       "agency": "전북특별자치도",
@@ -1039,7 +1106,7 @@
       "summary": "",
       "tags": [],
       "title": "[전북] 정읍시 2026년 중소기업육성기금 지원계획 변경 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128410"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128410"
     },
     {
       "agency": "중소벤처기업부",
@@ -1137,7 +1204,7 @@
         "자금·보증"
       ],
       "title": "소상공인 경영안정 바우처 지원사업 시행 수정 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128398"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128398"
     },
     {
       "agency": "경기도",
@@ -1157,7 +1224,7 @@
         "소상공인·1인"
       ],
       "title": "[경기] 광명시 2026년 상권친화형 도시조성 지원사업 사업 소상공인 분야 변경 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128395"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128395"
     },
     {
       "agency": "농림축산식품부",
@@ -1177,25 +1244,7 @@
         "시설·장비"
       ],
       "title": "2027년 한국식품산업클러스터진흥원 기업지원시설ㆍ장비 활용 지원사업 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128390"
-    },
-    {
-      "agency": "농림축산식품부",
-      "category": "tech",
-      "endDate": null,
-      "id": "bizinfo-grant:PBLN_000000000128389",
-      "kind": "grant",
-      "operator": "한국식품산업클러스터진흥원",
-      "periodText": "예산 소진시까지",
-      "publishedAt": "2026-12-15T00:00:00+09:00",
-      "region": "전국",
-      "sourceId": "bizinfo-grant",
-      "sourceName": "기업마당 지원사업 공고",
-      "startDate": null,
-      "summary": "",
-      "tags": [],
-      "title": "2027년 한국식품산업클러스터진흥원 대체포장재 시험ㆍ실증검증 지원사업 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128389"
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128390"
     },
     {
       "agency": "중소벤처기업부",
@@ -1235,24 +1284,6 @@
       "tags": [],
       "title": "2027년 제조기반기업 공정자동화 구축 지원사업 수정 공고",
       "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073326"
-    },
-    {
-      "agency": "해양수산부",
-      "category": "tech",
-      "endDate": null,
-      "id": "bizinfo-grant:PBLN_000000000128371",
-      "kind": "grant",
-      "operator": "해양수산과학기술진흥원",
-      "periodText": "세부사업별 상이",
-      "publishedAt": "2026-12-14T00:00:00+09:00",
-      "region": "전국",
-      "sourceId": "bizinfo-grant",
-      "sourceName": "기업마당 지원사업 공고",
-      "startDate": null,
-      "summary": "",
-      "tags": [],
-      "title": "2027년 해양수산연구개발사업 신규과제 통합 공고",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=4&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128371"
     },
     {
       "agency": "중소벤처기업부",
@@ -1878,54 +1909,16 @@
       ],
       "title": "2027년도 전통시장 및 상점가 활성화 지원사업 수정공고",
       "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1071932"
-    },
-    {
-      "agency": "중소벤처기업부",
-      "category": "tech",
-      "endDate": null,
-      "id": "mss-biz:310",
-      "kind": "grant",
-      "operator": "",
-      "periodText": "",
-      "publishedAt": "2026-10-21T13:14:34+09:00",
-      "region": "전국",
-      "sourceId": "mss-biz",
-      "sourceName": "중소벤처기업부 사업공고",
-      "startDate": null,
-      "summary": "",
-      "tags": [],
-      "title": "2026년 제4차 기술개발제품 시범구매 지원계획 공고",
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1071892"
-    },
-    {
-      "agency": "중소벤처기업부",
-      "category": "other",
-      "endDate": null,
-      "id": "mss-biz:310",
-      "kind": "grant",
-      "operator": "",
-      "periodText": "",
-      "publishedAt": "2026-10-20T18:20:41+09:00",
-      "region": "전국",
-      "sourceId": "mss-biz",
-      "sourceName": "중소벤처기업부 사업공고",
-      "startDate": null,
-      "summary": "",
-      "tags": [
-        "소상공인·1인"
-      ],
-      "title": "2026년 소공인 클린제조환경조성사업 3차 모집 공고(연장)",
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1071870"
     }
   ],
   "failures": [],
-  "generatedAt": "2026-12-16T20:54:40.687Z",
+  "generatedAt": "2026-12-17T20:24:27.889Z",
   "schema": "bizaito-data-radar/1",
   "sources": [
     {
       "entries": 60,
       "feedUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do?cpage={page}",
-      "fetchedAt": "2026-12-16T20:54:40.687Z",
+      "fetchedAt": "2026-12-17T20:24:27.889Z",
       "id": "bizinfo-grant",
       "licence": "정부·지자체 공개 공고(사실 정보). 본문·첨부는 복제하지 않음",
       "name": "기업마당 지원사업 공고",
@@ -1938,7 +1931,7 @@
     {
       "entries": 20,
       "feedUrl": "https://mss.go.kr/rss/smba/board/310.do",
-      "fetchedAt": "2026-12-16T20:54:48.877Z",
+      "fetchedAt": "2026-12-17T20:24:36.433Z",
       "id": "mss-biz",
       "licence": "중소벤처기업부 공개 RSS. 제목·링크·발행일만 사용",
       "name": "중소벤처기업부 사업공고",
@@ -1951,7 +1944,7 @@
     {
       "entries": 20,
       "feedUrl": "https://mss.go.kr/rss/smba/board/86.do",
-      "fetchedAt": "2026-12-16T20:54:49.646Z",
+      "fetchedAt": "2026-12-17T20:24:37.083Z",
       "id": "mss-press",
       "licence": "중소벤처기업부 공개 RSS. 제목·링크·발행일만 사용",
       "name": "중소벤처기업부 보도자료",
