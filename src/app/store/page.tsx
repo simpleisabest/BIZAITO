@@ -4,11 +4,13 @@ import { headers } from "next/headers";
 
 import { StoreCartLink } from "@/components/store/purchase-provider";
 import { MarketGrid } from "@/components/store/market/market-card";
+import { CuratedToolGrid } from "@/components/store/curated/curated-tool-card";
 import { StoreSearchBar } from "@/components/store/store-search-bar";
 import { StoreBusinessInfo } from "@/components/store/store-business-info";
 import { Container } from "@/components/ui";
 import { marketCopy } from "@/config/market-copy";
 import { storeMeta } from "@/config/store";
+import { curatedSectionCopy, curatedTools } from "@/config/store-curated";
 import {
   countStoreListings,
   findStoreListing,
@@ -237,6 +239,30 @@ export default async function StorePage({ searchParams }: StorePageProps) {
               </Link>
             </div>
           </div>
+        </Container>
+      </section>
+
+      {/* ── 해외 AI·업무툴 한국어 큐레이션 (2026-12-17 대표님 지시) ─────────
+          기존 마켓 그리드·필터를 건드리지 않고, 주력 배너 아래에 한 줄 섹션으로 끼워 넣는다.
+          카드는 외부로 바로 보내지 않고 한국어 상세(/store/[slug])로 보낸다. ── */}
+      <section aria-labelledby="curated-title" className="mt-6">
+        <Container>
+          <div className="min-w-0">
+            <p className="text-[11px] font-black tracking-[0.18em] text-[#2b4bd0]">{curatedSectionCopy.eyebrow}</p>
+            <h2
+              className="mt-1.5 break-keep text-[19px] font-black leading-[1.35] tracking-tight text-[#0F172A] sm:text-[22px]"
+              id="curated-title"
+            >
+              {curatedSectionCopy.title}
+            </h2>
+          </div>
+          <p className="mt-1.5 max-w-[48rem] break-keep text-[13px] leading-6 text-[#5b6779]">
+            {curatedSectionCopy.description}
+          </p>
+          <div className="mt-4">
+            <CuratedToolGrid tools={curatedTools} />
+          </div>
+          <p className="mt-2.5 break-keep text-[11.5px] leading-5 text-[#8b98ab]">{curatedSectionCopy.note}</p>
         </Container>
       </section>
 

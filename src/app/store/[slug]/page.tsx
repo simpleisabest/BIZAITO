@@ -11,8 +11,10 @@ import { StoreCopyPayLink, StorePayLink } from "@/components/store/pay-link";
 import { SellerInquiryChat } from "@/components/store/seller-inquiry-chat";
 import { SellerProductDetail } from "@/components/store/seller-product-detail";
 import { StoreBusinessInfo } from "@/components/store/store-business-info";
+import { CuratedToolDetail } from "@/components/store/curated/curated-tool-detail";
 import { Container } from "@/components/ui";
 import { company } from "@/config/company";
+import { findCuratedTool, curatedToolSlugs } from "@/config/store-curated";
 import { findStoreDetail } from "@/config/store-detail";
 import { storeEvidence, storeHeroStats, storeOgImage } from "@/config/store-wadiz";
 import {
@@ -27,11 +29,36 @@ import { findSellerProductSafe, listSellerReviewsSafe } from "@/lib/seller/servi
 type PageProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return storeProductSlugs.map((slug) => ({ slug }));
+  // 자체 판매 상품 + 해외 도구 한국어 상세(2026-12-17)를 함께 미리 만든다.
+  return [...storeProductSlugs, ...curatedToolSlugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  const curated = findCuratedTool(slug);
+  if (curated) {
+    const description = `${curated.hook} ${curated.cardSummary} 공식 가격 ${curated.verifiedAt} 확인.`;
+    return {
+      alternates: { canonical: `/store/${curated.slug}` },
+      title: `${curated.name} 한국어 안내 — ${curated.tag}`,
+      description,
+      openGraph: {
+        description,
+        images: [{ alt: `${curated.hook} · BIZAITO`, height: 630, url: "/brand/og-store.png", width: 1200 }],
+        locale: "ko_KR",
+        siteName: "BIZAITO",
+        title: curated.hook,
+        type: "website",
+        url: `/store/${curated.slug}`,
+      },
+      twitter: {
+        card: "summary_large_image",
+        description,
+        images: ["/brand/og-store.png"],
+        title: curated.hook,
+      },
+    };
+  }
   const product = findStoreProduct(slug);
   if (!product) {
     const sellerProduct = await findSellerProductSafe(slug);
@@ -103,6 +130,9 @@ function buildFaqs(product: NonNullable<ReturnType<typeof findStoreProduct>>) {
 
 export default async function StoreProductPage({ params }: PageProps) {
   const { slug } = await params;
+  // 해외 AI·업무툴 큐레이션 — 자체 결제 없이 한국어 상세 + 공식 제휴 링크로 보낸다.
+  const curated = findCuratedTool(slug);
+  if (curated) return <CuratedToolDetail tool={curated} />;
   const product = findStoreProduct(slug);
   if (!product) {
     const sellerProduct = await findSellerProductSafe(slug);
