@@ -19,7 +19,7 @@
     "test:admin-preview": "node --experimental-strip-types --test scripts/test-admin-preview.mjs",
     "test:center-tenant": "node --experimental-strip-types --test scripts/test-center-tenant.mjs",
     "test:content-engine": "node --experimental-strip-types --test scripts/test-content-engine.mjs",
-    "test:store": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-store.mjs scripts/test-store-catalog.mjs",
+    "test:store": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-store.mjs scripts/test-store-catalog.mjs scripts/test-store-curated.mjs",
     "test:partner": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-partner.mjs",
     "test:news-magazine": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-news-magazine.mjs",
     "test:pixel-tracking": "node --experimental-strip-types --import ./scripts/test-loader.mjs --test scripts/test-pixel-tracking.mjs",

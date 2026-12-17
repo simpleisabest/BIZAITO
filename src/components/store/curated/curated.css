@@ -1,0 +1,50 @@
+/**
+ * 해외 도구 큐레이션 화면 전용 스킨 (2026-12-17).
+ *
+ * 라이트가 기본이고, 상단 토글의 다크에서도 글자가 배경에 묻히지 않게 한다.
+ * 공통 토큰(globals.css)이 이미 바꿔 주는 색은 건드리지 않고,
+ * 큐레이션 화면에만 있는 흰 카드·히어로·추천/비추천 상자만 다크 값을 준다.
+ */
+
+[data-theme="dark"] .curated-card {
+  border-color: #333d55;
+  background-color: #262e42;
+}
+
+[data-theme="dark"] .curated-hero {
+  border-color: #333d55;
+  background-image: none;
+  background-color: #1e2433;
+}
+
+[data-theme="dark"] .curated-detail [class*="bg-white"] {
+  background-color: #262e42;
+}
+
+[data-theme="dark"] .curated-detail [class*="border-[#e3e9f2]"],
+[data-theme="dark"] .curated-detail [class*="border-[#eef1f7]"] {
+  border-color: #333d55;
+}
+
+[data-theme="dark"] .curated-good {
+  border-color: #2e5c42;
+  background-color: #173226;
+}
+[data-theme="dark"] .curated-good [class*="text-[#14532d]"],
+[data-theme="dark"] .curated-good [class*="text-[#15803d]"] {
+  color: #9be7b8;
+}
+
+[data-theme="dark"] .curated-warn {
+  border-color: #5c3d1a;
+  background-color: #33240f;
+}
+[data-theme="dark"] .curated-warn [class*="text-[#7c3f0f]"],
+[data-theme="dark"] .curated-warn [class*="text-[#b45309]"] {
+  color: #ffc58a;
+}
+
+[data-theme="dark"] .curated-bottom-bar {
+  border-color: #333d55;
+  background-color: rgba(30, 36, 51, 0.96);
+}

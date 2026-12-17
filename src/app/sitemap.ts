@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { magazineDirectorySitemapEntries, magazineSitemapEntries } from "../lib/news/magazine-seo";
+import { curatedTools } from "../config/store-curated";
 
 const publicPaths = [
   "/",
@@ -67,6 +68,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...pages,
     ...magazineDirectorySitemapEntries(siteUrl),
     ...magazineSitemapEntries(siteUrl),
+    // 해외 AI·업무툴 한국어 큐레이션 상세(2026-12-17)
+    ...curatedTools.map((tool) => ({
+      url: `${siteUrl}/store/${tool.slug}`,
+      lastModified: tool.verifiedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     ...(await sellerSitemapEntries(siteUrl)),
   ];
 }
