@@ -22,19 +22,16 @@ type FunnelContextValue = FunnelSelection & {
   build: ReturnType<typeof findSalesman365BuildPlan>;
   blog: ReturnType<typeof findSalesman365BlogPlan>;
   shorts: ReturnType<typeof findSalesman365ShortsPlan>;
-  buildPriceKrw: number;
-  monthlyPriceKrw: number;
-  firstPaymentKrw: number;
   summaryText: string;
 };
 
 const FunnelContext = createContext<FunnelContextValue | null>(null);
 
 /**
- * 견적 계산기와 신청서가 같은 선택을 본다.
+ * 신청서·계산기가 같은 선택을 본다.
  *
- * 계산기에서 고른 구성이 아래 신청서에 그대로 붙고, 신청서에는 그 금액이 함께 저장된다.
- * 서버 컴포넌트 사이를 child로 넘겨도 되도록 감싸는 provider만 클라이언트로 둔다.
+ * 계산기에서 고른 구성이 아래 신청서에 그대로 붙는다.
+ * 금액은 여기서 계산하지 않는다 — 공개 화면에 가격을 두지 않고 상담에서 안내한다(2026-12-17 대표님 지시).
  */
 export function Salesman365Provider({ children }: { children: ReactNode }) {
   const [selection, setSelection] = useState<FunnelSelection>({
@@ -47,7 +44,6 @@ export function Salesman365Provider({ children }: { children: ReactNode }) {
     const build = findSalesman365BuildPlan(selection.buildId);
     const blog = findSalesman365BlogPlan(selection.blogId);
     const shorts = findSalesman365ShortsPlan(selection.shortsId);
-    const monthlyPriceKrw = blog.priceKrw + shorts.priceKrw;
     return {
       ...selection,
       setBuildId: (id) => setSelection((current) => ({ ...current, buildId: id })),
@@ -56,11 +52,8 @@ export function Salesman365Provider({ children }: { children: ReactNode }) {
       build,
       blog,
       shorts,
-      buildPriceKrw: build.priceKrw,
-      monthlyPriceKrw,
-      firstPaymentKrw: build.priceKrw + monthlyPriceKrw,
-      summaryText: `${build.label} + ${blog.label}(${blog.postsPerMonth}편) + ${
-        shorts.priceKrw > 0 ? `숏폼 ${shorts.label}` : "숏폼 없음"
+      summaryText: `${blog.label} · 월 ${blog.postsPerMonth}편${
+        shorts.clipsPerMonth > 0 ? ` + 숏폼 ${shorts.label}` : ""
       }`,
     };
   }, [selection]);
