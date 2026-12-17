@@ -202,7 +202,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         </RouteAwareShell>
         {/* 첫 진입 홈 화면 앱 설치 안내 — 앙증맞은 하단 미니 카드 */}
         <PwaInstallPrompt />
-      </body>
+      <script src="https://autoaction.site/dolphiny.js" data-site="bizaito.com" data-theme="auto" defer /></body>
     </html>
   );
 }
