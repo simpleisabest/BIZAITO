@@ -2,6 +2,8 @@ import Link from "next/link";
 
 import { Container } from "@/components/ui";
 import { AFFILIATE_DISCLOSURE } from "@/config/affiliate-partners";
+
+import "./curated.css";
 import type { CuratedTool } from "@/config/store-curated";
 
 /**
@@ -38,13 +40,13 @@ export function CuratedToolDetail({ tool }: { tool: CuratedTool }) {
   };
 
   return (
-    <div className="store-market min-w-0 bg-white pb-28 sm:pb-16">
+    <div className="store-market curated-detail min-w-0 bg-white pb-28 sm:pb-16">
       <script
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll("<", "\\u003c") }}
         type="application/ld+json"
       />
       {/* ① 첫 문장 — 무엇을 바꾸는 도구인지 한 줄로 */}
-      <section className="border-b border-[#eef1f7] bg-[linear-gradient(180deg,#f7f9fd_0%,#ffffff_82%)]">
+      <section className="curated-hero border-b border-[#eef1f7] bg-[linear-gradient(180deg,#f7f9fd_0%,#ffffff_82%)]">
         <Container className="pt-5 pb-7 sm:pt-7 sm:pb-10">
           <nav aria-label="위치" className="flex flex-wrap items-center gap-1.5 text-[12px] text-[#7b8798]">
             <Link className="underline underline-offset-2 hover:text-[#0F172A]" href="/store">
@@ -193,7 +195,7 @@ export function CuratedToolDetail({ tool }: { tool: CuratedTool }) {
             누구에게 맞고, 누구에게는 아직일까요
           </h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-[18px] border border-[#d9f0e3] bg-[#f5fdf8] p-5">
+            <div className="curated-good rounded-[18px] border border-[#d9f0e3] bg-[#f5fdf8] p-5">
               <p className="text-[11px] font-black tracking-[0.1em] text-[#15803d]">이런 분께 맞습니다</p>
               <ul className="mt-2.5 grid gap-2">
                 {tool.audience.forWhom.map((item) => (
@@ -206,7 +208,7 @@ export function CuratedToolDetail({ tool }: { tool: CuratedTool }) {
                 ))}
               </ul>
             </div>
-            <div className="rounded-[18px] border border-[#f0e2d9] bg-[#fffaf6] p-5">
+            <div className="curated-warn rounded-[18px] border border-[#f0e2d9] bg-[#fffaf6] p-5">
               <p className="text-[11px] font-black tracking-[0.1em] text-[#b45309]">이런 경우에는 아직입니다</p>
               <ul className="mt-2.5 grid gap-2">
                 {tool.audience.notForWhom.map((item) => (
@@ -317,7 +319,7 @@ export function CuratedToolDetail({ tool }: { tool: CuratedTool }) {
       </section>
 
       {/* 모바일 하단 고정 CTA */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e3e9f2] bg-white/95 px-4 pb-[calc(0.6rem+env(safe-area-inset-bottom))] pt-2.5 backdrop-blur sm:hidden">
+      <div className="curated-bottom-bar fixed inset-x-0 bottom-0 z-40 border-t border-[#e3e9f2] bg-white/95 px-4 pb-[calc(0.6rem+env(safe-area-inset-bottom))] pt-2.5 backdrop-blur sm:hidden">
         <div className="flex items-center gap-3">
           <div className="min-w-0">
             <p className="truncate text-[11px] font-bold text-[#8b98ab]">{tool.name}</p>
