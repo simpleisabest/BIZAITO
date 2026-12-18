@@ -83,7 +83,7 @@ test("로테이션 순번은 한국 시간 하루 단위로만 바뀐다", () =>
 test("기본 로테이션은 대표님 주력 서비스 5곳을 모두 담는다", () => {
   const hrefs = defaultRotation.map((item) => item.href);
   for (const expected of [
-    "https://www.bizaito.com/neora",
+    "https://autoaction.site",
     "https://sajumaster.club",
     "https://play.bizaito.com",
     "https://fund.bizaito.com",
@@ -172,10 +172,10 @@ test("명암 대비를 계산한다", () => {
   assert.equal(contrastRatio("navy", "#FFFFFF"), null);
 });
 
-test("기본 슬롯은 켜져 있고 니오라 전용몰을 가리킨다", () => {
+test("기본 슬롯은 켜져 있고 오토액션(autoaction.site)을 가리킨다", () => {
   assert.equal(defaultSlot.enabled, true);
   assert.equal(defaultSlot.rotationEnabled, true);
-  assert.equal(defaultSlot.banner.href, "https://www.bizaito.com/neora");
+  assert.equal(defaultSlot.banner.href, "https://autoaction.site");
 });
 
 test("기본 슬롯도 영어 화면에서는 영어 문구로 내려간다", () => {
