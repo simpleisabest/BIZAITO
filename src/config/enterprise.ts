@@ -177,7 +177,7 @@ export const enterpriseProofSites: readonly EnterpriseProofSite[] = [
 export const enterprisePortfolioFacts = [
   { value: "34", unit: "곳", label: "지금 서버에서 돌아가는 사이트", note: "독립 도메인 18 + 서브도메인 16" },
   { value: "25", unit: "곳", label: "무료 진단 100점 사이트", note: "2026-12-11 직접 측정" },
-  { value: "30", unit: "개", label: "자동 번역 언어", note: "같은 내용을 각 나라 말로" },
+  { value: "전 세계", unit: "언어", label: "자동 번역 지원", note: "같은 내용을 각 나라 말로" },
   { value: "365", unit: "일", label: "매일 새 글 발행", note: "사람이 쓰지 않아도" },
 ] as const;
 

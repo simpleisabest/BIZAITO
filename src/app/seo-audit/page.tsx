@@ -277,7 +277,7 @@ const networkSites = [
     host: "flower.bizaito.com",
     icon: "/family-icons/kkotbaro.png",
     tone: "#e11d48",
-    summary: "16개 언어로 주문하는 꽃배달 전문몰. 비회원 주문 가능",
+    summary: "전 세계 언어로 주문하는 꽃배달 전문몰. 비회원 주문 가능",
     tag: "꽃배달",
     href: "https://flower.bizaito.com",
     external: true,

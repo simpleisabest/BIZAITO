@@ -170,7 +170,7 @@ function Home() {
 
             <ul className="grid grid-cols-2 gap-2.5">
               {[
-                { value: "30", unit: "개 언어", note: "자동 번역·각 언어 주소" },
+                { value: "전 세계", unit: "언어", note: "자동 번역·각 언어 주소" },
                 { value: "365", unit: "일", note: "매일 자동 발행" },
                 { value: "20", unit: "종", note: "CPC TOP 무인 플랫폼" },
                 { value: "16", unit: "곳", note: "지금 라이브 운영" },
