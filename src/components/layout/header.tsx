@@ -64,13 +64,13 @@ export function Header({ initialIsAuthenticated }: HeaderProps) {
           ) : null}
           {actions ?? <GuestAuthActions />}
         </div>
-        <div className="shrink-0">
+        <div className={isGuest ? "ml-auto shrink-0 xl:ml-0" : "shrink-0"}>
           <ThemeToggle />
         </div>
         <div className="shrink-0">
           <ShareButton />
         </div>
-        <div className={isGuest ? "ml-auto xl:ml-0" : "xl:hidden"}>
+        <div className={isGuest ? "xl:ml-0" : "xl:hidden"}>
           <MobileNavigation actions={isGuest ? <GuestAuthActions mobile /> : undefined} />
         </div>
       </Container>
