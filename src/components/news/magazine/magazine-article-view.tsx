@@ -18,6 +18,7 @@ import { MagazineCtaBlock } from "./magazine-cta";
 import { PostFeedback } from "./post-feedback";
 import { SiteNetworkList } from "./site-network";
 import { articleMidSectionIndex } from "@/lib/news/article-cta";
+import { BlogInteractiveDock, type DockNextTool } from "./BlogInteractiveDock";
 
 function TableOfContents({
   article,
@@ -43,11 +44,75 @@ function TableOfContents({
   );
 }
 
+const DOCK_SKIP = /자주 묻는 질문|이어서 읽|함께|관련 글|목차|핵심 요약/i;
+const DOCK_FALLBACK = [
+  "이 글에서 설명한 첫 번째 기준을 내 상황에 대입해 봤다",
+  "기준 금액·기간을 내 숫자로 바꿔서 확인했다",
+  "공식 안내에서 최신 조건을 확인했다",
+  "예외·주의 항목을 따로 메모했다",
+  "아래 도구로 내 상황을 직접 확인해 봤다",
+];
+
+/** 글 내용(체크리스트 블록 → 소제목 → 목록)에서 자가진단 5~8문항을 뽑는다(2026-12-19). */
+function checklistItems(article: MagazineArticle): string[] {
+  const out: string[] = [];
+  const add = (raw: string, max = 46) => {
+    const t = raw.replace(/^\d+[.)]\s*/, "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim().replace(/[.。]+$/, "");
+    if (t.length < 4 || t.length > max || DOCK_SKIP.test(t)) return;
+    if (out.some((x) => x === t || x.includes(t) || t.includes(x))) return;
+    out.push(t);
+  };
+  const blocks = article.sections.flatMap((section) => section.body);
+  const list = blocks.find((block) => block.type === "checklist");
+  if (list && list.type === "checklist") {
+    for (const item of list.items) add(item, 50);
+  }
+  if (out.length < 5) {
+    for (const section of article.sections) add(section.heading, 46);
+  }
+  if (out.length < 5) {
+    for (const block of blocks) {
+      if (block.type !== "list") continue;
+      for (const item of block.items) if (out.length < 8) add(item, 38);
+    }
+  }
+  for (const f of DOCK_FALLBACK) {
+    if (out.length >= 5) break;
+    out.push(f);
+  }
+  return out.slice(0, 8);
+}
+
+/** 본문 60% 지점에서 가장 가까운 섹션 뒤에 위젯을 끼워 넣는다(중간 CTA 섹션은 피한다). */
+function dockSectionIndex(count: number, avoid: number): number {
+  if (count <= 2) return 0;
+  const target = Math.floor(count * 0.6);
+  let best = 0;
+  let bestDist = Infinity;
+  for (let i = 0; i < count; i++) {
+    if (i === avoid) continue;
+    const d = Math.abs(i - target);
+    if (d < bestDist) {
+      bestDist = d;
+      best = i;
+    }
+  }
+  return best;
+}
+
+const DOCK_NEXT: DockNextTool[] = [
+  { href: "/seo-audit", label: "내 홈페이지 무료 진단", note: "주소만 넣으면 10초 점수", badge: "무료" },
+  { href: "/tools", label: "AI 도구 모음", note: "업무에 바로 쓰는 무료 도구" },
+  { href: "/store", label: "BIZAITO 스토어", note: "SaaS·전자책·템플릿을 한곳에서" },
+];
+
 export function MagazineArticleView({ article }: { article: MagazineArticle }) {
   const category = findMagazineCategory(article.category);
   const related = relatedMagazineArticles(article, 3);
   // 중간 CTA는 본문 분량의 45% 지점(섹션 수가 아니라 읽은 양 기준).
   const midIndex = articleMidSectionIndex(article);
+  const dockAt = dockSectionIndex(article.sections.length, midIndex);
+  const dockItems = checklistItems(article);
 
   return (
     <main className="bg-[#fbf9f5] text-slate-900">
@@ -161,6 +226,16 @@ export function MagazineArticleView({ article }: { article: MagazineArticle }) {
                     {midIndex === index && (
                       <div className="mt-8">
                         <ArticleCtaCard article={article} variant="mid" />
+                      </div>
+                    )}
+                    {dockAt === index && (
+                      <div className="mt-8">
+                        <BlogInteractiveDock
+                          slug={article.slug}
+                          accent="#ea580c"
+                          checklist={{ title: `${category.label} 자가진단 — 이 글 핵심만 체크`, items: dockItems }}
+                          nextTools={DOCK_NEXT}
+                        />
                       </div>
                     )}
                   </section>
