@@ -148,7 +148,7 @@ function Home() {
                 </span>
               </h2>
               <p className="mt-3 max-w-[38rem] text-[14.5px] leading-7 text-white/75">
-                30개 언어로 전 세계에 사업을 홍보하는 자동 블로그·도구 시스템을 통째로 구축해 드립니다.
+                전 세계 언어 지원 · 엔진 탑재로 전 세계에 사업을 홍보하는 자동 블로그·도구 시스템을 통째로 구축해 드립니다.
                 매일 새 글이 올라가고, 구글·네이버 검색과 AI가 잘 찾고 추천하기 좋은 구조로 만듭니다.
               </p>
               <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">

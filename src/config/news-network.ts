@@ -34,7 +34,7 @@ export const newsNetworkSites: readonly NewsNetworkSite[] = [
     name: "온라인 세일즈맨 365",
     domain: "bizaito.com/salesman365",
     url: "https://www.bizaito.com/salesman365",
-    summary: "Gmail 하나로 30개 언어 자동 블로그·도구 시스템 구축",
+    summary: "Gmail 하나로 전 세계 언어 자동 블로그·도구 시스템 구축",
     monogram: "365",
     accent: "#7a42e8",
   },

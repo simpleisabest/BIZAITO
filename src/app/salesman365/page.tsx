@@ -52,7 +52,7 @@ export const metadata: Metadata = {
 
 const facts = [
   { value: "365일", note: "알아서 일합니다" },
-  { value: "30개 언어", note: "외국 손님도 찾아옵니다" },
+  { value: "전 세계 언어", note: "외국 손님도 찾아옵니다" },
   { value: "16곳", note: "지금 돌아가는 중" },
 ] as const;
 

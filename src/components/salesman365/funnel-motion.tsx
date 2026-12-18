@@ -11,7 +11,7 @@ const languages = ["KO", "EN", "JA", "ZH", "ES", "FR", "DE", "AR", "PT", "VI", "
 
 const stages = [
   { no: "01", title: "매일 자동 발행", note: "블로그 · 숏폼" },
-  { no: "02", title: "내 사이트 · 30개 언어", note: "검색·AI가 찾는 구조" },
+  { no: "02", title: "내 사이트 · 전 세계 언어", note: "검색·AI가 찾는 구조" },
   { no: "03", title: "문의 · DB", note: "문자·메일로 바로" },
 ] as const;
 

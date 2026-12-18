@@ -80,7 +80,7 @@ export function shareMessage(target: { path: string }, lang: string): string {
     return "우리 홈페이지가 구글·네이버·AI 검색에 왜 안 뜨는지, 주소만 넣으면 무료로 5초 만에 점수와 진단표를 보여 줍니다.";
   }
   if (target.path === "/enterprise") {
-    return "본사 1곳과 지점 100곳을 검색에 세우는 B2B AI 영업 패키지입니다. 지점 전용 페이지·자동 블로그·30개 언어·상담 DB까지 한 번에.";
+    return "본사 1곳과 지점 100곳을 검색에 세우는 B2B AI 영업 패키지입니다. 지점 전용 페이지·자동 블로그·전 세계 언어·상담 DB까지 한 번에.";
   }
   if (target.path === "/apply-1218") {
     return "업종에 맞는 홈페이지를 3개월 동안 0원으로 써 보실 수 있습니다. 제작비·서버비 0원, 3개월 뒤 원치 않으시면 위약금 없이 종료됩니다. 12월 18일 모임 참석자 중 업종별 선착순 10명.";

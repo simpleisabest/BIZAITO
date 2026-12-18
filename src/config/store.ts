@@ -852,20 +852,20 @@ export const storeProducts: readonly StoreProduct[] = [
     slug: "prime-coding-lab-ai",
     title: "프라임 코딩 랩 · 확장형 (맞춤 AI·결제형)",
     shortTitle: "프라임 확장형",
-    subtitle: "회원·예약·결제·AI 자동화 + 30개국어 글로벌 다국어",
+    subtitle: "회원·예약·결제·AI 자동화 + 전 세계 언어 글로벌 다국어",
     kind: "service",
     category: "saas",
     badge: "AI·결제형",
     highlight: false,
     priceKrw: 2970000,
     summary:
-      "비즈니스 구성을 모두 포함하고 회원 DB·로그인, 예약·주문·결제 연동, AI 자동화(상담·콘텐츠), 30개국어 글로벌 다국어 지원을 기본으로 넣습니다. 범위 협의 후 일정을 확정합니다.",
+      "비즈니스 구성을 모두 포함하고 회원 DB·로그인, 예약·주문·결제 연동, AI 자동화(상담·콘텐츠), 전 세계 언어 글로벌 다국어 지원을 기본으로 넣습니다. 범위 협의 후 일정을 확정합니다.",
     includes: [
       "비즈니스 구성 전체",
       "회원 DB·로그인",
       "예약·주문·결제 연동",
       "AI 자동화 (상담 응대 · 콘텐츠 생성)",
-      "30개국어 글로벌 다국어 지원 기본 포함",
+      "전 세계 언어 글로벌 다국어 지원 기본 포함",
       "범위 협의 후 일정 확정",
       "월 관리비 별도",
       revisionPolicy,
@@ -880,7 +880,7 @@ export const storeProducts: readonly StoreProduct[] = [
           "1. 결제 · 요구사항 협의 (기능·범위 확정)",
           "2. 구조 설계 · 일정 확정",
           "3. 제작 (회원 · 예약 · 결제 · AI)",
-          "4. 30개국어 다국어 세팅 · 검수 · 수정 3회",
+          "4. 전 세계 언어 다국어 세팅 · 검수 · 수정 3회",
           "5. 오픈 · 운영 인수인계",
         ],
       },
@@ -905,7 +905,7 @@ export const storeProducts: readonly StoreProduct[] = [
       en: {
         title: "Prime Coding Lab — AI & Payments Platform",
         summary:
-          "Business plus member accounts, booking and payments through PortOne, AI automation for support and content, and 30-language global support as standard.",
+          "Business plus member accounts, booking and payments through PortOne, AI automation for support and content, and global multi-language support as standard.",
       },
       ja: {
         title: "プライムコーディングラボ 拡張型（AI・決済）",
@@ -931,7 +931,7 @@ export const storeProducts: readonly StoreProduct[] = [
     highlight: true,
     priceKrw: 11000000,
     summary:
-      "네트워크 본사가 그룹 전용 홈페이지 1개와 수익형 사이트 4개를 함께 받는 결합 상품입니다. 본사 홈페이지에서 소속 사업자를 받고, 수익형 사이트 4개는 자동으로 글을 발행해 광고·제휴 수익을 만듭니다. 사업자별 분양 ID·개인 도메인, 사업자별 카드 결제, 관리비 알림 웹푸시까지 그룹 단위로 세팅하고, 30개 언어 자동 번역·현지화로 해외 고객 응대·마케팅을 지원합니다. 초기 그룹 구축비 + 사업자별 분양비 + 월 관리비의 3단계 수익 구조로 설계합니다.",
+      "네트워크 본사가 그룹 전용 홈페이지 1개와 수익형 사이트 4개를 함께 받는 결합 상품입니다. 본사 홈페이지에서 소속 사업자를 받고, 수익형 사이트 4개는 자동으로 글을 발행해 광고·제휴 수익을 만듭니다. 사업자별 분양 ID·개인 도메인, 사업자별 카드 결제, 관리비 알림 웹푸시까지 그룹 단위로 세팅하고, 전 세계 언어 자동 번역·현지화로 해외 고객 응대·마케팅을 지원합니다. 초기 그룹 구축비 + 사업자별 분양비 + 월 관리비의 3단계 수익 구조로 설계합니다.",
     includes: [
       "네트워크 전용 홈페이지 1개 (본사 대표 사이트 · 사업자 분양 구조)",
       "수익형 사이트 4개 (자동 발행 · 광고·제휴 수익 구조)",
@@ -940,7 +940,7 @@ export const storeProducts: readonly StoreProduct[] = [
       "사업자별 카드 결제 & 택배 주소 관리자 전달",
       "자체 블로그 자동 발행 + 비공개 티스토리·네이버 홍보 도우미 (사진 3장·순수 텍스트·추천 링크·해시태그)",
       "관리비 알림 웹푸시 (D-3 · D-1 · D-0 · 연체 · 14일 일시중지)",
-      "30개 언어 자동 번역·현지화로 글로벌 마케팅 지원",
+      "전 세계 언어 자동 번역·현지화로 글로벌 마케팅 지원",
       "초기 그룹 구축비 + 사업자별 분양비 + 월 관리비의 3단계 수익 구조",
       revisionPolicy,
     ],
@@ -956,7 +956,7 @@ export const storeProducts: readonly StoreProduct[] = [
           "소속 사업자당 월 관리비 500,000원 (VAT 별도) 후불",
           "이 상품 결제 금액 11,000,000원 (구축비 1,000만 원 + 부가세 1,000,000원)",
           "3단계 수익 구조 — ① 초기 그룹 구축비 ② 사업자별 분양비(제작비) ③ 월 관리비",
-          "30개 언어 자동 번역·현지화로 해외 고객 응대·마케팅 지원",
+          "전 세계 언어 자동 번역·현지화로 해외 고객 응대·마케팅 지원",
         ],
       },
       {
@@ -997,7 +997,7 @@ export const storeProducts: readonly StoreProduct[] = [
       en: {
         title: "Network & Franchise Revenue Blog (10+ operators)",
         summary:
-          "A package combining one network-only homepage with four revenue blog sites, per-operator storefronts on their own domains, per-operator checkout and billing alerts, plus 30-language automatic translation and localization.",
+          "A package combining one network-only homepage with four revenue blog sites, per-operator storefronts on their own domains, per-operator checkout and billing alerts, plus global multi-language automatic translation and localization.",
       },
       ja: {
         title: "ネットワーク・フランチャイズ専用収益ブログ（10事業者以上）",

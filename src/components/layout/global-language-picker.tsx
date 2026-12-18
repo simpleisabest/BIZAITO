@@ -27,7 +27,7 @@ import { directionOf, getLocale } from "@/lib/i18n/universal";
 const pickerLabels = {
   trigger: "언어 선택",
   title: "언어를 선택하세요",
-  search: "30개 언어 검색",
+  search: "언어 검색",
   popular: "인기 언어",
   all: "전체 언어",
   empty: "검색 결과가 없습니다",
@@ -82,13 +82,13 @@ export function GlobalLanguagePicker({ variant = "menu", pathname, onChoose }: G
           {current?.nativeName ?? "한국어"}
         </bdi>
         <span className="shrink-0 rounded-full bg-surface-subtle px-2 py-0.5 text-[11px] font-bold text-text-muted">
-          30개 언어
+          전 세계 언어
         </span>
       </span>
     ) : (
       <span className="inline-flex min-w-0 flex-1 items-center gap-2 text-start">
         <GlobeIcon className="size-3.5" />
-        <span className="min-w-0 flex-1 truncate">30개 언어 전체 보기</span>
+        <span className="min-w-0 flex-1 truncate">전체 언어 보기</span>
         <bdi lang={current?.code ?? currentLocale} className="shrink-0 text-[10px] font-medium text-text-muted">
           {current?.nativeName ?? "한국어"}
         </bdi>
@@ -107,7 +107,7 @@ export function GlobalLanguagePicker({ variant = "menu", pathname, onChoose }: G
         onSelect={choose}
         labels={pickerLabels}
         trigger={trigger}
-        triggerLabel={`언어 선택: ${current?.nativeName ?? currentLocale} (30개 언어)`}
+        triggerLabel={`언어 선택: ${current?.nativeName ?? currentLocale} (전 세계 언어)`}
         persistKey="bizaito.language"
         className={triggerClassName}
       />

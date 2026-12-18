@@ -342,7 +342,7 @@ export const storeDetails: Readonly<Record<string, StoreDetail>> = {
       { title: "회원·로그인", body: "회원별 예약·구매 이력을 쌓습니다." },
       { title: "예약·주문·결제", body: "카드 결제를 붙여 예약과 결제를 한 흐름으로 만듭니다." },
       { title: "AI 자동화", body: "반복 문의·안내 문안을 자동으로 처리합니다." },
-      { title: "30개국어 확장", body: "해외 고객을 받을 준비까지 포함합니다." },
+      { title: "전 세계 언어 확장", body: "해외 고객을 받을 준비까지 포함합니다." },
     ],
     revenue: {
       headline: "예약·결제·안내가 자동으로 돌면, 인건비 없이 매출이 늘어납니다.",

@@ -197,7 +197,7 @@ const networkSites = [
     host: "bizaito.com/salesman365",
     icon: "/family-icons/bizaito.png",
     tone: "#315dff",
-    summary: "Gmail 하나로 30개 언어 자동 블로그·무인 플랫폼을 까는 구축 서비스",
+    summary: "Gmail 하나로 전 세계 언어 자동 블로그·무인 플랫폼을 까는 구축 서비스",
     tag: "대표 사업",
     href: "/salesman365",
     external: false,

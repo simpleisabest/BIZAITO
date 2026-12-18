@@ -221,7 +221,7 @@ export default async function StorePage({ searchParams }: StorePageProps) {
               <div className="min-w-0">
                 <p className="text-[11px] font-black tracking-[0.18em] text-[#9ec1ff]">FLAGSHIP · BIZAITO</p>
                 <p className="mt-1.5 break-keep text-[1.05rem] font-black leading-6 sm:text-[1.2rem]">
-                  온라인 세일즈맨 365 — Gmail 하나로 30개 언어 자동 영업
+                  온라인 세일즈맨 365 — Gmail 하나로 전 세계 언어 자동 영업
                 </p>
                 <p className="mt-1.5 max-w-[42rem] break-keep text-[12.5px] leading-6 text-white/75">
                   아무것도 안 하셔도 됩니다. 구축 550,000원부터, 하루 1~10편 자동 발행·20종 라인업까지 한 번에

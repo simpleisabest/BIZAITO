@@ -80,7 +80,7 @@ export const agencyComparisonExtra: readonly AgencyComparisonRow[] = [
     id: "language",
     label: "언어",
     bad: "한국어 한 가지",
-    good: "30개국어 자동 번역",
+    good: "전 세계 언어 자동 번역",
   },
   {
     id: "asset",
@@ -115,7 +115,7 @@ export const revenueBlogVolumeRow: AgencyComparisonRow = {
 /** 그 수치를 화면에 크게 적을 때 쓰는 문구. */
 export const revenueBlogVolumeHeadline = "1년에 평균 7,000편 이상";
 export const revenueBlogVolumeNote =
-  "시중 대행사가 월 15~30편(연 180~360편)에서 끝날 때, 같은 기간에 20배가 넘는 글이 검색 안에 쌓입니다. 여러 사이트와 30개국어판을 합친 발행 편수입니다.";
+  "시중 대행사가 월 15~30편(연 180~360편)에서 끝날 때, 같은 기간에 20배가 넘는 글이 검색 안에 쌓입니다. 여러 사이트와 전 세계 언어판을 합친 발행 편수입니다.";
 
 /** 게재·홍보하지 않는 업종 — 대표님 확정 원칙(#90383). */
 export const prohibitedIndustryNotice =

@@ -68,7 +68,7 @@ const steps: readonly Step[] = [
     helper: "목표에 따라 사이트 수와 언어 범위를 정합니다.",
     options: [
       { id: "adsense", label: "무인 애드센스 수익", hint: "정보·도구 사이트 여러 개", icon: "📈" },
-      { id: "global", label: "내 사업 글로벌 홍보", hint: "30개 언어로 검색 노출", icon: "🌍" },
+      { id: "global", label: "내 사업 글로벌 홍보", hint: "전 세계 언어로 검색 노출", icon: "🌍" },
       { id: "db", label: "문의·DB 자동 수집", hint: "폼·문자·상담 동선", icon: "🗂️" },
       { id: "brand", label: "브랜드 사이트 완성", hint: "내 이름의 깔끔한 사이트", icon: "🏷️" },
     ],

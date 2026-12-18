@@ -399,12 +399,12 @@ export function EnterpriseLeadForm() {
           아래 문장을 복사해 결재·공유용으로 쓰세요. 마크다운 기호 없이 그대로 붙습니다.
         </p>
         <p className="mt-2 whitespace-pre-wrap rounded-xl border border-[#e3e8f2] bg-white px-3 py-2.5 text-[12.5px] font-medium leading-5 text-[#3f4a5a]">
-          {`비자이토 기업 영업 패키지 검토 요청\n· 본사 1 + 지점별 페이지(지점 수에 맞춰 구성)\n· 자동 블로그·30개 언어·숏폼·상담 DB 포함\n· 지점 1곳 3개월 무료 시범 운영 후 확장 검토\n· 비용은 상담에서 범위와 함께 확정\n· 상담: ${enterpriseContact.phone}`}
+          {`비자이토 기업 영업 패키지 검토 요청\n· 본사 1 + 지점별 페이지(지점 수에 맞춰 구성)\n· 자동 블로그·전 세계 언어·숏폼·상담 DB 포함\n· 지점 1곳 3개월 무료 시범 운영 후 확장 검토\n· 비용은 상담에서 범위와 함께 확정\n· 상담: ${enterpriseContact.phone}`}
         </p>
         <div className="mt-2">
           <CopyButton
             label="요약 복사"
-            text={`비자이토 기업 영업 패키지 검토 요청\n· 본사 1 + 지점별 페이지(지점 수에 맞춰 구성)\n· 자동 블로그·30개 언어·숏폼·상담 DB 포함\n· 지점 1곳 3개월 무료 시범 운영 후 확장 검토\n· 비용은 상담에서 범위와 함께 확정\n· 상담: ${enterpriseContact.phone}`}
+            text={`비자이토 기업 영업 패키지 검토 요청\n· 본사 1 + 지점별 페이지(지점 수에 맞춰 구성)\n· 자동 블로그·전 세계 언어·숏폼·상담 DB 포함\n· 지점 1곳 3개월 무료 시범 운영 후 확장 검토\n· 비용은 상담에서 범위와 함께 확정\n· 상담: ${enterpriseContact.phone}`}
           />
         </div>
       </div>

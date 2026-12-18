@@ -30,7 +30,7 @@ export function Funnel3DVisual({
         }
       `}</style>
       <Image
-        alt="블로그·숏폼·SNS·검색에서 흘러온 관심이 30개 언어 사이트를 지나 하나의 문의로 모이는 3D 깔때기"
+        alt="블로그·숏폼·SNS·검색에서 흘러온 관심이 전 세계 언어 사이트를 지나 하나의 문의로 모이는 3D 깔때기"
         className="sm365-funnel-3d h-auto w-full mix-blend-multiply"
         height={1536}
         priority={priority}
