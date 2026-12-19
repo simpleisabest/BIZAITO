@@ -109,7 +109,7 @@ export function ArticleCtaActions({
           onClick={share}
           type="button"
         >
-          카톡 보내기
+          공유하기
         </button>
         <button
           className="article-cta-actions-btn"
@@ -121,7 +121,7 @@ export function ArticleCtaActions({
         </button>
       </div>
       <p aria-live="polite" className="article-cta-actions-status" role="status">
-        {status === "copied" && "복사했습니다. 카톡·문자에 붙여넣으세요."}
+        {status === "copied" && "복사했습니다. 문자·메모에 붙여넣으세요."}
         {status === "share" && "공유 창을 열 수 없어 문장을 복사했습니다."}
         {status === "failed" && "복사가 막혔습니다. 위 문장을 길게 눌러 직접 복사해 주세요."}
       </p>

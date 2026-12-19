@@ -53,7 +53,6 @@ export const metadata: Metadata = {
 const DEMO_URL = "https://neora.bizaito.com";
 /** 샘플 모드 — 패밀리 아이콘·분양 버튼 없이 순수 샘플 블로그만 보이도록 NEORA-PARTNER와 맞춘다. */
 const BLOG_SAMPLE_URL = "https://neora.bizaito.com/blog?sample=1";
-const KAKAO_URL = "https://pf.kakao.com/_TxhpeX";
 const SHORTS_SAMPLE_URL = "/media/neora-shorts-v3-sample.mp4";
 const SHOP_ADDRESS = "neora.bizaito.com/p/yourname";
 
@@ -124,7 +123,7 @@ const studioSteps = [
   {
     no: "01",
     title: "아이디가 곧 주소",
-    body: "아이디만 정하면 내 이름의 쇼핑몰 주소가 바로 열립니다. 카톡에 보내는 링크가 내 가게가 됩니다.",
+    body: "아이디만 정하면 내 이름의 쇼핑몰 주소가 바로 열립니다. 메신저에 보내는 링크가 내 가게가 됩니다.",
   },
   {
     no: "02",
@@ -763,7 +762,7 @@ export default function NeoraLandingPage() {
                   </p>
                   <ul className="mt-4 break-keep text-[14px] leading-6 text-[#6B7280]">
                     <li className="border-b border-[#F3F0EB] py-2">
-                      자동 업로드 아님 — 카톡 프로필·인스타·유튜브 쇼츠·틱톡·릴스·네이버 클립·스레드에 직접
+                      자동 업로드 아님 — 프로필·인스타·유튜브 쇼츠·틱톡·릴스·네이버 클립·스레드에 직접
                     </li>
                     <li className="py-2">날마다 다른 구성 — 유사 영상 없음</li>
                   </ul>
@@ -1051,14 +1050,6 @@ export default function NeoraLandingPage() {
               </a>
             </p>
           </div>
-          <a
-            href={KAKAO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#FEE500] px-4 text-[13px] font-bold text-[#191919] shadow-[0_6px_0_#e0c800,0_10px_20px_rgba(254,229,0,.28)] transition active:translate-y-[2px] active:shadow-[0_3px_0_#e0c800]"
-          >
-            카카오톡 채널 바로 문의
-          </a>
           <p className="mt-3 break-keep text-[13px] leading-6 text-[#9A9E9F]">
             니오라코리아 본사 공식몰(neorakr.com)과 별개로 운영되는 쇼핑몰입니다. 표시 가격은 본사
             소비자가 기준입니다.

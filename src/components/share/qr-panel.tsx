@@ -107,9 +107,6 @@ function socialTargets(url: string, message: string): SocialTarget[] {
   const u = encodeURIComponent(url);
   const t = encodeURIComponent(message);
   return [
-    // 카카오톡은 앱 키(JavaScript 키)가 있어야 SDK 공유가 열린다. 키 없이 되는 척하지 않고,
-    // 문구를 복사해 카카오톡에 붙여넣는 길을 안내한다(아래 clickSocial).
-    { id: "kakao", label: "카카오톡", glyph: "💬", tone: "bg-[#FEE500] text-[#3c1e1e]" },
     { id: "x", label: "X", glyph: "𝕏", href: `https://twitter.com/intent/tweet?text=${t}&url=${u}`, tone: "bg-[#0f1419] text-white" },
     {
       id: "facebook",
@@ -315,7 +312,7 @@ function ShareDialogBody({
         </div>
 
         <p aria-live="polite" className="mt-2 min-h-[18px] text-center text-[11.5px] leading-5 text-[#8290a8]">
-          {kakaoHint ? "복사했습니다. 카카오톡 채팅창에 붙여넣으면 됩니다." : "누르면 바로 공유 창이 열립니다."}
+          {kakaoHint ? "복사했습니다. 대화창에 붙여넣으면 됩니다." : "누르면 바로 공유 창이 열립니다."}
         </p>
 
         {/* 아래: QR — 데스크톱에서만, 접힌 채로 */}

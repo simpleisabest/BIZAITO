@@ -135,16 +135,8 @@ export function Footer() {
             </p>
           </div>
           <div className="mt-3">
-            <a
-              href={company.kakaoChannelUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#FEE500] px-4 text-[13px] font-bold text-[#191919] shadow-[0_6px_0_#e0c800,0_10px_20px_rgba(254,229,0,.28)] transition active:translate-y-[2px] active:shadow-[0_3px_0_#e0c800]"
-            >
-              카카오톡 채널 바로 문의
-            </a>
             <p className="mt-2 text-[11px] leading-5 text-text-muted">
-              고객 문의는 이메일 · 카카오톡 채널 ‘비자이토’ · 상품의 1:1 채팅으로만 받습니다. 전화 상담은
+              고객 문의는 이메일 · 상품의 1:1 채팅으로만 받습니다. 전화 상담은
               운영하지 않으며, 법적 고지용 전화번호는 {company.phone}입니다.
             </p>
             <p className="mt-2 text-[11px] leading-5 text-text-muted">

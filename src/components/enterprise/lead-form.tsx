@@ -136,14 +136,14 @@ export function EnterpriseLeadForm() {
         lead?: { id: string };
       } | null;
       if (!response.ok || !payload?.ok || !payload.lead) {
-        setError(payload?.message ?? "신청을 저장하지 못했습니다. 아래 문자·카톡으로 보내 주시면 바로 접수합니다.");
+        setError(payload?.message ?? "신청을 저장하지 못했습니다. 아래 문자·이메일로 보내 주시면 바로 접수합니다.");
         setStatus("idle");
         return;
       }
       setReceipt(payload.lead.id.slice(0, 8).toUpperCase());
       setStatus("done");
     } catch {
-      setError("네트워크가 끊겼습니다. 아래 문자·카톡으로 보내 주시면 바로 접수합니다.");
+      setError("네트워크가 끊겼습니다. 아래 문자·이메일로 보내 주시면 바로 접수합니다.");
       setStatus("idle");
     }
   }
@@ -174,21 +174,13 @@ export function EnterpriseLeadForm() {
           <div className="rounded-2xl border border-[#ffe0c2] bg-[#fff7ef] p-4">
             <p className="text-[12px] font-black tracking-[0.08em] text-[#b64b00]">지금 바로 보내고 싶으시면</p>
             <p className="mt-1.5 text-[13.5px] leading-6 text-[#5b4a3a]">
-              아래 내용을 복사해 문자나 카카오톡으로 보내 주세요. 접수번호를 함께 보내면 더 빠릅니다.
+              아래 내용을 복사해 문자나 이메일로 보내 주세요. 접수번호를 함께 보내면 더 빠릅니다.
             </p>
             <pre className="mt-3 whitespace-pre-wrap break-words rounded-xl border border-[#f3ddc6] bg-white p-3 text-[13px] font-medium leading-6 text-[#3f4a5a]">
               {`${requestText}\n접수번호 ${receipt}`}
             </pre>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               <CopyButton label="신청 내용 복사" text={`${requestText}\n접수번호 ${receipt}`} />
-              <a
-                className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#FEE500] px-4 text-[13.5px] font-black text-[#3c1e1e]"
-                href={enterpriseContact.kakao}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                카카오톡 채널 열기
-              </a>
             </div>
           </div>
 

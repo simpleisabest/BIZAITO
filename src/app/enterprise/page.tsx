@@ -546,14 +546,6 @@ export default function EnterprisePage() {
             >
               1분 신청서 쓰기
             </a>
-            <a
-              className="flex min-h-[60px] items-center justify-center gap-2 rounded-2xl bg-[#FEE500] px-6 py-3.5 text-[15.5px] font-black text-[#3c1e1e]"
-              href={enterpriseContact.kakao}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              카카오톡으로 문의
-            </a>
             <Link
               className="flex min-h-[60px] items-center justify-center rounded-2xl border border-[#d5dce7] bg-white px-6 py-3.5 text-[15.5px] font-bold text-[#123a8c] hover:bg-[#f4f7ff]"
               href="/salesman365"

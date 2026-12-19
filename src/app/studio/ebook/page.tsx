@@ -72,7 +72,7 @@ export default function EbookStudioPage() {
               <p className="text-base font-bold text-foreground">만드는 순서와 판매 기준이 궁금하신가요?</p>
               <p className="mt-1 text-sm leading-6 text-text-secondary">
                 전자책 제작·PDF 저장·크몽 등록에 대한 안내는 FAQ와 이용 가이드에 정리되어
-                있습니다. 전화·카카오톡 상담 없이 바로 확인하세요.
+                있습니다. 전화 상담 없이 바로 확인하세요.
               </p>
             </div>
             <Link

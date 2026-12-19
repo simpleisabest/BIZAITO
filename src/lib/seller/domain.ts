@@ -112,7 +112,7 @@ const SAFETY_RULES: readonly SafetyRule[] = [
   {
     signal: "kakao_open_chat",
     pattern: /(open\.kakao\.com|오픈\s*채팅|카카오\s*오픈|카톡\s*(?:id|아이디)|kakao\s*(?:id|talk\s*id))/i,
-    label: "카카오톡 오픈채팅·카톡 ID",
+    label: "오픈채팅·메신저 ID",
   },
   { signal: "telegram", pattern: /(t\.me\/|텔레그램|telegram)/i, label: "텔레그램" },
   {
@@ -278,7 +278,7 @@ const errorMessages: Record<SellerRegistrationError, string> = {
   invalid_url: "서비스 URL은 https://로 시작하는 주소를 입력해 주세요.",
   short_url: "단축 URL은 등록할 수 없습니다. 실제 서비스 주소를 입력해 주세요.",
   missing_asset: "무료라도 실제 파일(다운로드)이나 작동하는 서비스 URL이 있어야 등록할 수 있습니다. 홍보 링크만으로는 등록되지 않습니다.",
-  external_contact: "카카오톡 오픈채팅·텔레그램·전화번호·계좌번호 같은 외부 연락 수단이 감지되었습니다. 비자이토 안에서만 거래되도록 문구를 고쳐 주세요.",
+  external_contact: "오픈채팅·텔레그램·전화번호·계좌번호 같은 외부 연락 수단이 감지되었습니다. 비자이토 안에서만 거래되도록 문구를 고쳐 주세요.",
   banned_word: "등록할 수 없는 금칙어가 포함되어 있습니다. 문구를 확인해 주세요.",
   free_limit: `무료 상품은 판매자당 ${FREE_PRODUCT_LIMIT_PER_SELLER}개까지 등록할 수 있습니다.`,
 };

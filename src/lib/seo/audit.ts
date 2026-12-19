@@ -226,7 +226,7 @@ export const AUDIT_CATEGORY_META: Record<AuditCategoryKey, { title: string; hint
     icon: "📱",
   },
   trust: {
-    title: "카톡·문자 공유와 신뢰",
+    title: "공유 미리보기와 신뢰",
     hint: "주소를 보냈을 때 제목·소개 글·대표 사진이 제대로 뜨는지, 사업자 정보가 밝혀져 있는지 봅니다.",
     icon: "🤝",
   },
@@ -821,17 +821,17 @@ export function scoreAudit(input: ScoreInput): SeoAuditResult {
   push({
     id: "og-description",
     category: "crawl",
-    label: "카톡·문자 공유 소개글",
+    label: "공유 소개글",
     status: ogDescription.length >= 20 ? "pass" : ogDescription.length > 0 ? "warn" : "fail",
     earned: ogDescription.length >= 20 ? 5 : ogDescription.length > 0 ? 2 : 0,
     max: 5,
     detail:
       ogDescription.length >= 20
-        ? `카톡·문자로 주소를 보냈을 때 소개 글이 함께 뜹니다: ${clip(ogDescription, 80)}`
+        ? `공유·문자로 주소를 보냈을 때 소개 글이 함께 뜹니다: ${clip(ogDescription, 80)}`
         : ogDescription.length > 0
-          ? "소개 글이 너무 짧아 카톡·문자에서 반쯤 빈칸처럼 보입니다."
-          : "카톡이나 문자로 홈페이지 주소를 보냈을 때 소개 글이 안 떠서, 주소만 달랑 보이고 클릭률이 떨어집니다.",
-    fix: "카톡·문자로 주소를 받은 사람에게 보일 한두 문장 소개를 넣어야 합니다.",
+          ? "소개 글이 너무 짧아 공유·문자에서 반쯤 빈칸처럼 보입니다."
+          : "공유나 문자로 홈페이지 주소를 보냈을 때 소개 글이 안 떠서, 주소만 달랑 보이고 클릭률이 떨어집니다.",
+    fix: "공유·문자로 주소를 받은 사람에게 보일 한두 문장 소개를 넣어야 합니다.",
   });
 
   push({
@@ -901,8 +901,8 @@ export function scoreAudit(input: ScoreInput): SeoAuditResult {
     earned: signals.ogTitle.trim() ? 5 : 0,
     max: 5,
     detail: signals.ogTitle.trim()
-      ? `카톡·문자로 주소를 보냈을 때 제목이 함께 뜹니다: ${clip(signals.ogTitle, 70)}`
-      : "카톡이나 문자로 주소를 보냈을 때 제목 없이 주소만 덩그러니 보입니다.",
+      ? `공유·문자로 주소를 보냈을 때 제목이 함께 뜹니다: ${clip(signals.ogTitle, 70)}`
+      : "공유나 문자로 주소를 보냈을 때 제목 없이 주소만 덩그러니 보입니다.",
     fix: "주소를 받은 사람이 한눈에 알 수 있는 제목을 넣어야 합니다.",
   });
 
@@ -914,8 +914,8 @@ export function scoreAudit(input: ScoreInput): SeoAuditResult {
     earned: signals.ogImage.trim() ? 5 : 0,
     max: 5,
     detail: signals.ogImage.trim()
-      ? "카톡·문자로 주소를 보냈을 때 대표 사진이 함께 떠서 클릭률이 올라갑니다."
-      : "카톡이나 문자로 홈페이지 주소를 보냈을 때 예쁜 사진과 소개 글이 안 떠서 클릭률이 떨어집니다.",
+      ? "공유·문자로 주소를 보냈을 때 대표 사진이 함께 떠서 클릭률이 올라갑니다."
+      : "공유나 문자로 홈페이지 주소를 보냈을 때 예쁜 사진과 소개 글이 안 떠서 클릭률이 떨어집니다.",
     fix: "가게를 잘 보여 주는 대표 사진을 공유용으로 한 장 준비해야 합니다.",
   });
 

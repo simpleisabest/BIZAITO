@@ -4,7 +4,7 @@
  * 2026-12-10 대표님 지시: 얇은 평면 2D 보라색 삼각형 대신 `images` CLI로 만든
  * **입체 3D 유리 깔때기**로 교체. 흰 배경 이미지를 `mix-blend-multiply`로 얹어
  * 밝은 화면에 자연스럽게 붙는다. 구슬(관심)이 블로그·숏폼·SNS·검색에서 흘러들어
- * 30초 진단 → 내 전용몰 → 카톡 상담·주문으로 모이는 흐름은 그대로 유지한다.
+ * 30초 진단 → 내 전용몰 → 상담·주문으로 모이는 흐름은 그대로 유지한다.
  */
 import { Funnel3DVisual } from "@/components/shared/funnel-3d";
 
@@ -13,7 +13,7 @@ const sources = ["블로그 글", "숏폼", "SNS", "검색"] as const;
 const stages = [
   { no: "01", title: "30초 맞춤 진단", note: "세 가지만 고르면 끝" },
   { no: "02", title: "내 전용몰", note: "내 이름의 주소에서" },
-  { no: "03", title: "카톡 상담 · 주문", note: "손님이 바로 이어지는 곳" },
+  { no: "03", title: "상담 · 주문", note: "손님이 바로 이어지는 곳" },
 ] as const;
 
 export function NeoraFunnelMotion() {

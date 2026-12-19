@@ -85,7 +85,7 @@ export default function PrivacyPage() {
               </a>
             </p>
             <p className="mt-1 text-[12px] leading-5 text-text-muted">
-              개인정보 열람·정정·삭제·처리정지·동의 철회 요청은 위 연락처 또는 카카오톡 채널 ‘비자이토’로
+              개인정보 열람·정정·삭제·처리정지·동의 철회 요청은 위 연락처로
               보내 주시면 본인 확인 후 늦어도 10일 이내에 처리합니다.
             </p>
           </div>

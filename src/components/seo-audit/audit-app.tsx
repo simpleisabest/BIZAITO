@@ -87,7 +87,7 @@ const valueStack = [
   {
     no: "01",
     title: "검색·AI 노출 100점 기술 정비",
-    body: "진단에서 지적된 항목을 그대로 고칩니다. 한글 표시, 검색 로봇 안내판, 가게 지도, 카톡 미리보기, 휴대폰 화면까지 — 지금 새고 있는 곳을 하나도 남기지 않고 정리합니다.",
+    body: "진단에서 지적된 항목을 그대로 고칩니다. 한글 표시, 검색 로봇 안내판, 가게 지도, 공유 미리보기, 휴대폰 화면까지 — 지금 새고 있는 곳을 하나도 남기지 않고 정리합니다.",
     gap: "이걸 안 하면: 아무리 예쁜 홈페이지도 검색 결과에 뜨지 않습니다.",
   },
   {
@@ -99,7 +99,7 @@ const valueStack = [
   {
     no: "03",
     title: "휴대폰 앱 같은 화면 · 공유 카드 · 상담 알림",
-    body: "휴대폰에서 앱처럼 설치되고, 카톡으로 보내면 제목·소개 글·대표 사진이 뜨고, 새 문의가 들어오면 바로 알림이 옵니다. 업종에 맞춰 손님이 문의까지 가는 길을 한 줄로 만듭니다.",
+    body: "휴대폰에서 앱처럼 설치되고, 공유하면 제목·소개 글·대표 사진이 뜨고, 새 문의가 들어오면 바로 알림이 옵니다. 업종에 맞춰 손님이 문의까지 가는 길을 한 줄로 만듭니다.",
     gap: "이걸 안 하면: 링크를 받은 손님이 설명 없이 지나갑니다.",
   },
   {
@@ -445,7 +445,7 @@ export function SeoAuditApp() {
       id: "large",
       title: "대규모 사이트 정비",
       price: null as string | null,
-      note: "31페이지 이상 대규모 사이트 · 카톡 채널/이메일 자동 견적 신청",
+      note: "31페이지 이상 대규모 사이트 · 이메일 자동 견적 신청",
       tier: "대형",
     };
   }, [result]);
@@ -921,7 +921,7 @@ export function SeoAuditApp() {
                   {copied === "blocked-request" ? "복사됨 — 붙여넣기만 하세요" : "이 문장 복사하기"}
                 </button>
                 <p className="mt-1.5 text-center text-[11.5px] leading-5 text-[#8290a8]">
-                  복사한 문장을 카톡·메일로 그대로 보내시면 됩니다.
+                  복사한 문장을 메일로 그대로 보내시면 됩니다.
                 </p>
               </div>
             </div>
@@ -935,14 +935,6 @@ export function SeoAuditApp() {
                 다른 주소 진단하기
                 <span aria-hidden="true">↑</span>
               </button>
-              <a
-                className="flex min-h-[56px] w-full items-center justify-center gap-1.5 rounded-2xl bg-[#FEE500] px-4 py-3 text-[15px] font-black text-[#3c1e1e]"
-                href="https://pf.kakao.com/_TxhpeX"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                카카오톡으로 도움 받기
-              </a>
             </div>
             <p className="mt-3 text-center text-[12px] leading-5 text-[#8a7a63]">
               서버 설정을 고친 뒤 다시 진단하시면 점수가 바로 나옵니다. 진단은 공개된 첫 화면만 열어 봅니다.
@@ -1277,7 +1269,7 @@ export function SeoAuditApp() {
               </p>
               <p className="break-keep text-[14.5px] leading-7 text-[#3f4a5a]">
                 솔직히 말씀드리면 <strong className="font-black text-[#18243a]">처음엔 제 사이트도 점수가 낮았습니다.</strong> 한글이
-                깨지고, 검색엔진이 들어오지 못하고, 카톡으로 보내면 아무 설명이 없었습니다. 그때마다 이 도구로 재고, 하나씩
+                깨지고, 검색엔진이 들어오지 못하고, 공유하면 아무 설명이 없었습니다. 그때마다 이 도구로 재고, 하나씩
                 고쳤습니다.
               </p>
               <p className="break-keep text-[14.5px] leading-7 text-[#3f4a5a]">
@@ -1304,7 +1296,7 @@ export function SeoAuditApp() {
                 { label: "한글 표시", before: "한글이 물음표로 깨짐", after: "주소창·검색에 한글 그대로" },
                 { label: "검색 로봇", before: "검색엔진이 못 들어옴", after: "매일 찾아와 새 글을 읽음" },
                 { label: "가게 지도", before: "새 글 주소를 몰라 헤맴", after: "새 글을 바로 발견" },
-                { label: "카톡 공유", before: "주소만 덩그러니", after: "제목·소개 글·대표 사진" },
+                { label: "공유 미리보기", before: "주소만 덩그러니", after: "제목·소개 글·대표 사진" },
                 { label: "휴대폰 화면", before: "작게 보이고 확대 막힘", after: "손가락으로 키우고 앱처럼 설치" },
               ].map((row) => (
                 <li
@@ -1481,16 +1473,7 @@ export function SeoAuditApp() {
                 <p className="mt-0.5 break-all text-[11.5px] font-bold text-[#8290a8]">{VALUE_LADDER_NEXT.url}</p>
               </a>
               <p className="text-center text-[11.5px] leading-5 text-[#8290a8]">
-                아직 페이지가 열리지 않으면{" "}
-                <a
-                  className="font-black text-[#b45309] underline underline-offset-2"
-                  href="https://pf.kakao.com/_TxhpeX"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  카카오톡 채널
-                </a>
-                에 ‘오토액션’이라고 남겨 주세요. 순서대로 안내드립니다.
+                아직 페이지가 열리지 않으면 support@bizaito.com으로 ‘오토액션’이라고 남겨 주세요. 순서대로 안내드립니다.
               </p>
             </div>
 
@@ -1601,11 +1584,11 @@ export function SeoAuditApp() {
               <p className="mt-2 text-[17px] font-black leading-6 text-[#121a2e]">{pagePlan.title}</p>
               <p className="mt-1 text-[13.5px] leading-6 text-[#4b5563]">
                 {result.scale.grade === "large"
-                  ? "31페이지가 넘는 사이트는 한 번에 정리해야 범위가 줄어듭니다. 카카오톡 채널이나 신청서로 규모를 보내 주시면 그에 맞춰 견적을 드립니다."
+                  ? "31페이지가 넘는 사이트는 한 번에 정리해야 범위가 줄어듭니다. 신청서로 규모를 보내 주시면 그에 맞춰 견적을 드립니다."
                   : "진단으로 확인된 페이지 수와 고칠 항목을 기준으로 계산했습니다. 필요한 만큼만 하셔도 됩니다."}
               </p>
               <p className="mt-2 text-[22px] font-black text-[#123a8c]">
-                {pagePlan.price ?? "카톡·이메일 자동 견적 신청"}
+                {pagePlan.price ?? "이메일 자동 견적 신청"}
               </p>
               {pagePlan.price ? (
                 <p className="mt-0.5 text-[11.5px] font-bold text-[#8290a8]">{pagePlan.note}</p>
@@ -1654,17 +1637,9 @@ export function SeoAuditApp() {
               <p className="text-[15px] font-black text-[#18243a]">31페이지 이상·여러 사이트는 자동 견적 신청</p>
               <p className="mt-1 text-[13px] leading-6 text-[#5b6779]">
                 페이지가 많거나 쇼핑몰·예약 시스템처럼 손이 많이 가는 일은 가격을 지어내지 않습니다. 아래 신청서에 규모를
-                적어 보내 주시면, 확인한 뒤 견적을 카카오톡·이메일로 보내 드립니다(전화 없이).
+                적어 보내 주시면, 확인한 뒤 견적을 이메일로 보내 드립니다(전화 없이).
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <a
-                  className="inline-flex min-h-[52px] items-center justify-center gap-1.5 rounded-xl bg-[#FEE500] px-4 py-3 text-[14.5px] font-black text-[#3c1e1e]"
-                  href="https://pf.kakao.com/_TxhpeX"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  카카오톡 채널로 견적 신청
-                </a>
               </div>
             </div>
 
@@ -1686,7 +1661,7 @@ export function SeoAuditApp() {
             </h2>
             <p className="mt-2 text-[14.5px] leading-7 text-[#4b5563]">
               신청 → 입금 → <strong className="font-black text-[#18243a]">3일 작업</strong> 순서입니다.
-              작업이 시작되면 시작·중간 점검·완료 소식을 카카오톡과 문자로 알려 드립니다.
+              작업이 시작되면 시작·중간 점검·완료 소식을 문자로 알려 드립니다.
             </p>
 
             <ol className="mt-3 grid gap-2">
@@ -1770,18 +1745,10 @@ export function SeoAuditApp() {
             <div className="mt-3 rounded-2xl border border-[#e3e8f2] bg-[#f8faff] p-4">
               <p className="text-[12px] font-black tracking-[0.08em] text-[#123a8c]">진행 상황 알림</p>
               <p className="mt-1 text-[13px] leading-6 text-[#4b5563]">
-                작업 시작·중간 점검·완료 소식을 <strong className="font-bold text-[#18243a]">카카오톡 채널과 문자</strong>로
+                작업 시작·중간 점검·완료 소식을 <strong className="font-bold text-[#18243a]">문자</strong>로
                 보내 드립니다. 접수번호를 함께 남겨 주시면 바로 이어서 답드립니다.
               </p>
               <div className="mt-2.5 flex flex-wrap gap-2">
-                <a
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#FEE500] px-4 py-2.5 text-[13.5px] font-black text-[#3c1e1e]"
-                  href="https://pf.kakao.com/_TxhpeX"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  카카오톡 채널로 받기
-                </a>
                 <ProgressAlertButton />
               </div>
             </div>

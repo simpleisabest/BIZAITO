@@ -264,7 +264,7 @@ export function SellerRegistrationForm() {
                   value={description}
                 />
                 <span className="text-[11.5px] text-[#8290a8]">
-                  마크다운 문단으로 적으면 상세페이지에 그대로 나옵니다. 카톡 오픈채팅·텔레그램·전화번호·계좌번호는 자동 숨김 사유입니다.
+                  마크다운 문단으로 적으면 상세페이지에 그대로 나옵니다. 오픈채팅·텔레그램·전화번호·계좌번호는 자동 숨김 사유입니다.
                 </span>
               </label>
             </div>

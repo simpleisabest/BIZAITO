@@ -60,7 +60,7 @@ export function StoreBusinessInfo({ compact = false }: { compact?: boolean }) {
           법령 위반이나 소비자 피해가 확인되면 상품 노출 중지·판매 중지 조치를 합니다.
         </p>
         <p>
-          문의는 이메일 · 카카오톡 채널 ‘비자이토’ · 상품의 1:1 채팅으로 받습니다(전화 상담 미운영).
+          문의는 이메일 · 상품의 1:1 채팅으로 받습니다(전화 상담 미운영).
         </p>
       </div>
     </section>
