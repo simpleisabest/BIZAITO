@@ -79,12 +79,13 @@ test("비교표 핵심 4줄이 대표님 지시 항목을 담는다", () => {
   }
 });
 
-test("수익형 블로그는 연 7,000편 이상을 앞세운다(#91038)", () => {
-  assert.equal(revenueBlogVolumeRow.good, "연 평균 7,000편 이상 자동 발행");
+test("수익형 블로그는 '저품질 예방 · 하루 1~20편 유동 발행'을 앞세운다(#132933·#132936)", () => {
+  assert.equal(revenueBlogVolumeRow.good, "저품질 예방 · 하루 1~20편 유동 발행");
   assert.ok(revenueBlogVolumeRow.bad.includes("연 180~360편"));
   const page = read("src/app/autorevenue/page.tsx");
-  assert.ok(page.includes("revenueBlogVolumeRow"), "비교표에 7,000편 행이 없다");
-  assert.ok(page.includes("ar-stat-num") && page.includes("7,000편+"), "수치 밴드가 없다");
+  assert.ok(page.includes("revenueBlogVolumeRow"), "비교표에 유동 발행 행이 없다");
+  assert.ok(page.includes("ar-stat-num") && page.includes("1~20편"), "수치 밴드가 없다");
+  assert.equal(page.includes("7,000편 이상"), false, "고정 대량 발행 문구가 남아 있다");
 });
 
 test("불법·편법·허위과대광고 고지가 두 랜딩에 들어간다", () => {

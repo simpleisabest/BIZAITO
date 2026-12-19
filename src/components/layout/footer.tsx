@@ -8,6 +8,8 @@ import { trustPrinciple } from "@/config/trust";
 
 import { GlobalLanguagePicker } from "./global-language-picker";
 import { Logo } from "./logo";
+import { B2bPromo } from "@/components/b2b-promo";
+import { SupportMail } from "@/components/support-mail";
 
 export function Footer() {
   return (
@@ -118,6 +120,12 @@ export function Footer() {
           </ul>
         </section>
 
+        {/* 2026-12-20 대표님 최종 확정(`[#133112]`) — 푸터 법적 고지 바로 위, 운영사 안내 박스 1장.
+            NEORA-PARTNER 확정 `b2b-promo` 4줄 포스터 박스를 그대로 복제(대표님 직할 사이트 전용). */}
+        <div className="mt-8">
+          <B2bPromo />
+        </div>
+
         <div className="mt-6 rounded-xl border border-border bg-surface-subtle px-4 py-4">
           <h2 className="text-xs font-bold tracking-[0.14em] text-text-muted">사업자 정보</h2>
           <div className="mt-3 space-y-0.5 text-[13px] leading-6 text-text-secondary">
@@ -129,9 +137,7 @@ export function Footer() {
             </p>
             <p className="break-keep">{company.address}</p>
             <p>
-              <a className="break-all hover:text-primary" href={`mailto:${company.email}`}>
-                {company.email}
-              </a>
+              <SupportMail email={company.email} className="hover:text-primary" />
             </p>
           </div>
           <div className="mt-3">
