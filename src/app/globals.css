@@ -1492,6 +1492,14 @@ button.store-sheet-backdrop {
    · 오토액션 4색 팔레트 (다크 #8AB8F8·#60A5FA·#F8FAFC·무인 #A78BFA·자동화 #FB923C /
      라이트 #1D4ED8·#2563EB·#0F172A·무인 #6D28D9·자동화 #C2410C)
    ───────────────────────────────────────────────────────────── */
+/* 4줄 포스터는 NEORA-PARTNER 확정 실측값(Pretendard 기준 cqw)을 그대로 쓰므로 800 굵기 Pretendard만 불러온다. */
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://fastly.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-ExtraBold.woff") format("woff");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
 .b2b-promo {
   border: 1px solid rgba(109, 40, 217, 0.14);
   background: #f5f3fb;
@@ -1522,7 +1530,7 @@ button.store-sheet-backdrop {
 .b2b-poster-line {
   display: block;
   width: 100%;
-  font-family: var(--font-sans), "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", sans-serif;
+  font-family: "Pretendard", var(--font-sans), -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", sans-serif;
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 0.96;
