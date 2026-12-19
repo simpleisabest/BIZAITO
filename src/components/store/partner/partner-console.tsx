@@ -599,7 +599,7 @@ export function PartnerConsole({ products, supportEmail }: { products: readonly 
                     </Field>
                   </div>
                   <p className="mt-2 text-[11.5px] leading-5 text-[#8290a8]">
-                    본인 명의 계좌만 등록할 수 있습니다. 계좌가 바뀌면 카카오톡 채널로 먼저 알려 주세요.
+                    본인 명의 계좌만 등록할 수 있습니다. 계좌가 바뀌면 {supportEmail}로 먼저 알려 주세요.
                   </p>
                 </fieldset>
 
@@ -980,7 +980,7 @@ export function PartnerConsole({ products, supportEmail }: { products: readonly 
             ) : null}
 
             <p className="mt-4 text-[11.5px] leading-5 text-[#8290a8]">
-              계좌·세금 정보를 바꾸려면 {supportEmail} 또는 카카오톡 채널 ‘비자이토’로 알려 주세요.
+              계좌·세금 정보를 바꾸려면 {supportEmail}로 알려 주세요.
             </p>
           </section>
         </div>

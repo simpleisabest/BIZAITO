@@ -125,7 +125,7 @@ const symptoms = [
   },
   {
     tag: "공유 미리보기 없음",
-    title: "카톡으로 보내면 깡통 링크",
+    title: "공유하면 깡통 링크",
     body: "제목도 소개 글도 사진도 없이 주소만 덩그러니 뜹니다. 받은 사람이 누를 이유가 없습니다. 광고비를 써도 여기서 끊깁니다.",
   },
 ] as const;
@@ -446,7 +446,7 @@ export default function SeoAuditPage() {
               </p>
               <p className="break-keep">
                 솔직히 말씀드리면 <strong className="font-black text-[#18243a]">제 사이트도 처음엔 엉망이었습니다.</strong> 한글이
-                깨지고, 검색엔진이 들어오지 못하고, 카톡으로 보내면 설명 한 줄 없이 주소만 떴습니다. 그때마다 이 도구로 재고,
+                깨지고, 검색엔진이 들어오지 못하고, 공유하면 설명 한 줄 없이 주소만 떴습니다. 그때마다 이 도구로 재고,
                 하나씩 고쳤습니다.
               </p>
               <p className="break-keep">
@@ -752,14 +752,6 @@ export default function SeoAuditPage() {
             <Link className="hover:text-[#0369a1]" href="/faq">
               자주 묻는 질문
             </Link>
-            <a
-              className="font-black text-[#b45309] hover:text-[#92400e]"
-              href="https://pf.kakao.com/_TxhpeX"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              카카오톡 채널 ‘비자이토’
-            </a>
             <a className="font-black text-[#123a8c] hover:text-[#315dff]" href={`mailto:${company.email}`}>
               {company.email}
             </a>

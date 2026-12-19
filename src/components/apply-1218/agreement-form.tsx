@@ -92,7 +92,7 @@ export function Apply1218Form() {
       `- 성명 / 직함: ${name.trim() || "(미입력)"}${title.trim() ? ` / ${title.trim()}` : ""}`,
       `- 상호명(활동명) / 업종: ${companyName.trim() || "(미입력)"} / ${resolvedIndustry || "(미입력)"}`,
       `- 연락처(휴대폰): ${phone.trim() || "(미입력)"}`,
-      `- 상담 수신 이메일 / 카카오톡 채널: ${email.trim() || "(미입력)"}${kakao.trim() ? ` / ${kakao.trim()}` : ""}`,
+      `- 상담 수신 이메일 / 오픈채팅: ${email.trim() || "(미입력)"}${kakao.trim() ? ` / ${kakao.trim()}` : ""}`,
       `- 사업장 주소 / 사업자등록번호: ${address.trim() || "(미입력)"}${businessNumber.trim() ? ` / ${businessNumber.trim()}` : ""}`,
       `- 희망 서브도메인 아이디 또는 보유 도메인: ${domain.trim() || "(미입력)"}`,
       `- 전문직·보험설계사 등록번호 및 심의필 번호: ${license.trim() || "(미입력)"}`,
@@ -158,7 +158,7 @@ export function Apply1218Form() {
             `상호 ${thin(companyName)}`,
             `직함 ${thin(title, 16)}`,
             `희망도메인 ${thin(domain)}`,
-            `카톡 ${thin(kakao, 40)}`,
+            `오픈채팅 ${thin(kakao, 40)}`,
             `주소 ${thin(address, 30)}`,
             `사업자 ${thin(businessNumber, 16)}`,
             `등록·심의필 ${thin(license, 24)}`,
@@ -193,7 +193,7 @@ export function Apply1218Form() {
       if (!response.ok || !payload?.ok || !payload.lead) {
         setError(
           payload?.message ??
-            "접수를 저장하지 못했습니다. 아래 내용을 복사해 카카오톡 채널이나 문자로 보내 주시면 바로 접수합니다.",
+            "접수를 저장하지 못했습니다. 아래 내용을 복사해 support@bizaito.com이나 문자로 보내 주시면 바로 접수합니다.",
         );
         setStatus("idle");
         return;
@@ -203,7 +203,7 @@ export function Apply1218Form() {
       setStatus("done");
     } catch {
       setError(
-        "네트워크가 끊겼습니다. 아래 내용을 복사해 카카오톡 채널이나 문자로 보내 주시면 바로 접수합니다.",
+        "네트워크가 끊겼습니다. 아래 내용을 복사해 support@bizaito.com이나 문자로 보내 주시면 바로 접수합니다.",
       );
       setStatus("idle");
     }
@@ -249,7 +249,7 @@ export function Apply1218Form() {
         <div className="mt-4 rounded-2xl border border-[#e3e8f2] bg-white p-4">
           <p className="text-[12.5px] font-black tracking-[0.04em] text-[#123a8c]">약정서 사본</p>
           <p className="mt-1 text-[12px] leading-5 text-[#7b879b]">
-            아래 내용이 접수된 약정서입니다. 복사해서 카카오톡·문자로 보내 두시면 확인용으로 쓰실 수 있습니다.
+            아래 내용이 접수된 약정서입니다. 복사해서 문자·메일에 보관해 두시면 확인용으로 쓰실 수 있습니다.
           </p>
           <pre className="mt-2 max-h-[240px] overflow-y-auto whitespace-pre-wrap break-words rounded-xl bg-[#f8fafc] p-3 text-[12px] font-medium leading-5 text-[#3f4a5a]">
             {text}
@@ -269,14 +269,6 @@ export function Apply1218Form() {
 
         <div className="mt-4 grid gap-2 text-[13px] leading-6 text-[#4b5563]">
           <p>담당자가 접수 내용을 확인한 뒤 적어 주신 연락처로 연락드립니다.</p>
-          <a
-            className="flex min-h-[52px] items-center justify-center rounded-xl bg-[#FEE500] px-4 text-[14.5px] font-black text-[#3c1e1e]"
-            href={company.kakaoChannelUrl}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            카카오톡 채널로 바로 문의하기
-          </a>
         </div>
 
         <button
@@ -406,11 +398,11 @@ export function Apply1218Form() {
       </div>
 
       <label className="grid gap-1.5">
-        <span className={LABEL}>카카오톡 채널(오픈채팅) 링크</span>
+        <span className={LABEL}>오픈채팅 링크</span>
         <input
           className={INPUT}
           onChange={(event) => setKakao(event.target.value)}
-          placeholder="https://open.kakao.com/o/… 또는 카톡 채널 주소"
+          placeholder="https://open.kakao.com/o/…"
           value={kakao}
         />
       </label>
@@ -538,7 +530,7 @@ export function Apply1218Form() {
           />
           <span>
             <strong className="font-bold text-[#18243a]">[선택]</strong> 앞으로 업종별 추가
-            기능·프로모션 안내를 문자·카카오톡으로 받겠습니다. 동의하지 않아도 접수와 무료 체험에는
+            기능·프로모션 안내를 문자·이메일로 받겠습니다. 동의하지 않아도 접수와 무료 체험에는
             영향이 없습니다.
           </span>
         </label>

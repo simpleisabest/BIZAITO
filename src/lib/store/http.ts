@@ -58,7 +58,7 @@ export function errorMessage(code: string) {
     case "already_paid":
       return "이미 결제가 완료된 주문입니다.";
     case "payment_not_configured":
-      return "결제 연동 준비 중입니다. 카카오톡 채널로 문의해 주세요.";
+      return "결제 연동 준비 중입니다. 문의는 support@bizaito.com으로 보내 주세요.";
     case "payment_mode_changed":
       return "결제 환경이 바뀌었습니다. 새로 주문해 주세요.";
     case "payment_id_missing":

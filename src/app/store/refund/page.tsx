@@ -86,7 +86,7 @@ export default function StoreRefundPage() {
               {storeMeta.supportEmail}
             </a>
             <br />
-            카카오톡 채널 ‘비자이토’ · 상품 상세의 1:1 채팅에서도 접수합니다.
+            상품 상세의 1:1 채팅에서도 접수합니다.
             <br />
             전화 {company.phone} (법적 고지용 표시 · 전화 상담 미운영)
           </p>

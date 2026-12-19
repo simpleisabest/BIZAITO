@@ -60,7 +60,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         code: "save_failed",
-        message: "신청서를 저장하지 못했습니다. 잠시 후 다시 시도하시거나 카카오톡 채널로 알려 주세요.",
+        message: "신청서를 저장하지 못했습니다. 잠시 후 다시 시도하시거나 support@bizaito.com으로 알려 주세요.",
         ok: false,
       },
       { status: 500 },

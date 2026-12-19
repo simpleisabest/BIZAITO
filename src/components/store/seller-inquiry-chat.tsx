@@ -133,7 +133,7 @@ export function SellerInquiryChat({ productSlug, productTitle }: { productSlug: 
               판매자에게 문의하기
             </h2>
             <p className="mt-1 text-[12.5px] leading-5 text-[#697386]">
-              1:1 내부 채팅입니다. 전화번호·카톡 ID·텔레그램·계좌번호는 자동으로 가려집니다. 답변은 이메일로도 알려 드립니다.
+              1:1 내부 채팅입니다. 전화번호·오픈채팅 ID·텔레그램·계좌번호는 자동으로 가려집니다. 답변은 이메일로도 알려 드립니다.
             </p>
           </div>
           <span className="rounded-full bg-[#f4f8ff] px-3 py-1 text-[11px] font-bold text-[#1d4ed8]">비자이토 안에서 해결</span>

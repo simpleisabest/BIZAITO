@@ -299,7 +299,7 @@ export function SellerReportButton({ slug }: { slug: string }) {
         className="min-h-10 rounded-lg border border-[#e6d5c4] bg-white px-3 text-[12.5px]"
         maxLength={200}
         onChange={(event) => setReason(event.target.value)}
-        placeholder="예: 카톡 오픈채팅으로 직거래를 유도합니다"
+        placeholder="예: 오픈채팅으로 직거래를 유도합니다"
         required
         value={reason}
       />

@@ -6,7 +6,7 @@ import { Container } from "@/components/ui";
 import { businessInfoRows, company } from "@/config/company";
 
 const pageDescription =
-  "BIZAITO는 100% 셀프 자동화로 운영됩니다. 문의는 이메일·카카오톡 채널 ‘비자이토’·상품 1:1 채팅으로만 받고, 전화 상담은 운영하지 않습니다. 이용 방법은 자주 묻는 질문과 셀프 가이드에서 확인하세요.";
+  "BIZAITO는 100% 셀프 자동화로 운영됩니다. 문의는 이메일·상품 1:1 채팅으로만 받고, 전화 상담은 운영하지 않습니다. 이용 방법은 자주 묻는 질문과 셀프 가이드에서 확인하세요.";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
@@ -53,8 +53,7 @@ export default function ContactPage() {
             </h1>
             <p className="mt-5 text-base leading-7 text-text-secondary sm:text-lg sm:leading-8">
               비자이토는 <strong className="font-bold text-foreground">100% 셀프 자동화</strong>로
-              운영됩니다. 고객 문의는 <strong className="font-bold text-foreground">이메일 · 카카오톡 채널
-              ‘비자이토’ · 상품의 1:1 채팅</strong>으로만 받습니다. 전화 상담은 운영하지 않으며(번호는
+              운영됩니다. 고객 문의는 <strong className="font-bold text-foreground">이메일 · 상품의 1:1 채팅</strong>으로만 받습니다. 전화 상담은 운영하지 않으며(번호는
               법적 고지용 표시), 이용 방법은 자주 묻는 질문과 각 서비스 페이지의 가이드에서 바로 확인할 수 있습니다.
             </p>
             <div className="mt-7">
@@ -101,7 +100,7 @@ export default function ContactPage() {
           <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div className="min-w-0">
               <h2 id="channel-title" className="text-xl font-bold tracking-tight sm:text-2xl">
-                이메일 · 카카오톡 채널 · 1:1 채팅
+                이메일 · 1:1 채팅
               </h2>
               <p className="mt-3 text-sm leading-6 text-text-secondary">
                 화면 오류, 개인정보 열람·정정·삭제 요청, 권리 침해 신고처럼 글로 남겨야 하는
@@ -124,13 +123,9 @@ export default function ContactPage() {
 
               <div className="mt-3 grid gap-2 rounded-xl border border-border bg-background p-4 text-sm leading-6 text-text-secondary">
                 <p>
-                  <strong className="font-bold text-foreground">카카오톡 채널 ‘비자이토’</strong> — 채널 1:1
-                  채팅으로도 문의할 수 있습니다.
-                </p>
-                <p>
                   <strong className="font-bold text-foreground">상품 1:1 채팅</strong> — 상품 상세페이지의
                   ‘판매자에게 문의하기’에서 구매 전 질문과 환불 문의를 남길 수 있습니다. 대화는 비자이토 안에
-                  남고, 전화번호·카톡 ID·계좌번호는 자동으로 가려집니다.
+                  남고, 전화번호·계좌번호는 자동으로 가려집니다.
                 </p>
               </div>
 

@@ -322,7 +322,7 @@ export default function BankPage() {
           <a className="font-bold text-[#123a8c] underline underline-offset-4" href={bankConfig.url.replace("/bank", "") + "/contact"}>
             고객 문의
           </a>
-          또는 카카오톡 채널로 받습니다. 프롬프트 내용은 구매 전에 무료 맛보기로 먼저 확인하세요.
+          에서 받습니다. 프롬프트 내용은 구매 전에 무료 맛보기로 먼저 확인하세요.
         </p>
       </section>
     </div>

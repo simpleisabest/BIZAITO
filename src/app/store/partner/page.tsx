@@ -177,19 +177,11 @@ export default function StorePartnerPage() {
             <div className="min-w-0">
               <p className="text-[13.5px] font-black text-[#0F172A]">결제·정산·세금계산서 문의</p>
               <p className="mt-0.5 text-[12.5px] leading-6 text-[#5b6779]">
-                이메일 {partnerProgram.supportEmail} · 카카오톡 채널 ‘비자이토’로 접수해 주세요. 영업일 3일 안에
+                이메일 {partnerProgram.supportEmail}로 접수해 주세요. 영업일 3일 안에
                 답변합니다.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <a
-                className="interactive-button inline-flex min-h-10 items-center rounded-xl bg-[#FEE500] px-4 text-[13px] font-bold text-[#191919] hover:brightness-95"
-                href={partnerProgram.kakaoChannelUrl}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                카카오톡 채널 문의
-              </a>
               <Link
                 className="interactive-button inline-flex min-h-10 items-center rounded-xl border border-[#cbd5e1] bg-white px-4 text-[13px] font-bold text-[#0F172A] hover:bg-[#f1f5f9]"
                 href="/store"

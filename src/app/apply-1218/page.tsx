@@ -227,15 +227,6 @@ export default function Apply1218Page() {
                 <a className="underline underline-offset-2" href={`mailto:${company.email}`}>
                   {company.email}
                 </a>
-                {" · "}
-                <a
-                  className="underline underline-offset-2"
-                  href={company.kakaoChannelUrl}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  카카오톡 채널
-                </a>
               </dd>
             </div>
             <div className="flex gap-2">

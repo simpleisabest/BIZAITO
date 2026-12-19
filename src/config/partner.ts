@@ -39,7 +39,6 @@ export const partnerProgram = {
   payoutSchedule: "구매 확정 후 7~14일 환불 대기 → 매월 10일 지급",
   /** 문의 창구. */
   supportEmail: "support@bizaito.com",
-  kakaoChannelUrl: "https://pf.kakao.com/_TxhpeX",
 } as const;
 
 /** 파트너 유형 — 개인 마케터 / 사업자 판매자. */

@@ -126,7 +126,7 @@ export default function LegalCenterPage() {
           </section>
 
           <p className="mt-6 text-[12px] leading-6 text-text-muted">
-            문서에 대한 문의는 이메일 support@bizaito.com 또는 카카오톡 채널 ‘비자이토’로 보내 주세요. 상품별
+            문서에 대한 문의는 이메일 support@bizaito.com으로 보내 주세요. 상품별
             환불 기준은{" "}
             <Link className="font-semibold underline underline-offset-2" href="/store/refund">
               환불·청약철회 규정

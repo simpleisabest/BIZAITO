@@ -39,23 +39,10 @@ export function LegalOperatorCard({ title = "사업자 정보" }: { title?: stri
             </a>
           </dd>
         </div>
-        <div className="flex min-w-0 gap-3">
-          <dt className="w-32 shrink-0 font-semibold text-text-muted">카카오톡 채널</dt>
-          <dd className="min-w-0 break-keep text-text-secondary">
-            <a
-              className="font-semibold text-primary underline underline-offset-2"
-              href={company.kakaoChannelUrl}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              비자이토 상담 채널
-            </a>
-          </dd>
-        </div>
       </dl>
       <p className="mt-3 border-t border-border pt-3 text-[11px] leading-5 text-text-muted">
         전화 상담은 운영하지 않습니다. 표시된 전화번호는 전자상거래법상 법적 고지와 개인정보 보호책임자
-        연락처입니다. 문의는 이메일({company.email}) · 카카오톡 채널 ‘비자이토’ · 상품의 1:1 채팅으로
+        연락처입니다. 문의는 이메일({company.email}) · 상품의 1:1 채팅으로
         받습니다. 이 문서의 최신 버전과 시행일은{" "}
         <a className="underline underline-offset-2" href="/privacy">
           {privacyDocument.shortTitle}

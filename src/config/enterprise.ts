@@ -286,6 +286,4 @@ export const enterpriseContact = {
   phone: "010-8040-7997",
   emailKo: "support@bizaito.com",
   emailEn: "support@bizaito.com",
-  kakao: "https://pf.kakao.com/_TxhpeX",
-  kakaoLabel: "카카오톡 채널 ‘비자이토’",
 } as const;

@@ -201,7 +201,7 @@ export function Salesman365LeadForm() {
           </ol>
 
           <div className="rounded-2xl bg-[#F2F4F6] p-4">
-            <p className="text-[14px] font-bold text-[#4E5968]">문자·카톡으로 바로 문의</p>
+            <p className="text-[14px] font-bold text-[#4E5968]">문자·이메일로 바로 문의</p>
             <p className="mt-2 text-[15.5px] leading-[1.7] text-[#4E5968]">
               <a
                 className="font-bold text-[#1B64DA] underline underline-offset-4"
@@ -209,7 +209,7 @@ export function Salesman365LeadForm() {
               >
                 {salesman365Payment.phone}
               </a>
-              {" "}로 문자 주시거나, 카카오톡 채널 ‘비자이토’에 남겨 주세요. 접수번호를 함께 보내 주시면 더
+              {" "}로 문자 주시거나, 아래 이메일로 남겨 주세요. 접수번호를 함께 보내 주시면 더
               빠릅니다.
             </p>
             <p className="mt-2 text-[15px] leading-[1.7] text-[#4E5968]">
@@ -229,14 +229,6 @@ export function Salesman365LeadForm() {
               </a>
               {" "}(외국어)
             </p>
-            <a
-              className="mt-3 flex min-h-[52px] items-center justify-center rounded-2xl bg-[#FEE500] px-4 py-3 text-[15.5px] font-bold text-[#3C1E1E]"
-              href="https://pf.kakao.com/_TxhpeX"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              카카오톡 채널 열기
-            </a>
           </div>
 
           <ShareQrTrigger
@@ -509,7 +501,7 @@ export function Salesman365LeadForm() {
           <p className="text-[16px] font-bold text-[#191F28]">이렇게 진행됩니다</p>
           <ol className="mt-3 grid gap-2 text-[15px] leading-[1.65] text-[#4E5968]">
             <li>1. 신청서 접수 → 구성 초안 정리</li>
-            <li>2. 문자·카톡 한 번으로 범위 확인</li>
+            <li>2. 문자·이메일 한 번으로 범위 확인</li>
             <li>3. 전자서명으로 계약 → 세팅 시작</li>
             <li>4. 매일 자동 발행, 매달 리포트</li>
           </ol>

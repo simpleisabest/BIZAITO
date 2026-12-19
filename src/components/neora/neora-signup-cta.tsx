@@ -28,7 +28,6 @@ import {
  * 화면 기준: 50대 이상 사업자 — 큰 글씨(16~18px), 큰 버튼(56px), 짧은 안내, 순백 + 민트/티얼.
  */
 
-const KAKAO_URL = "https://pf.kakao.com/_TxhpeX";
 const PHONE_DISPLAY = "010-8040-7997";
 const ACCOUNT_TEXT = "토스뱅크 1002-2933-0860 예금주 유광호(비자이토)";
 
@@ -298,7 +297,7 @@ export function NeoraSignupCta() {
                 입금자명을 아이디({result.id})와 같게 적어 주세요. 입금 확인 후 쇼핑몰이 바로 열립니다.
               </p>
               <p className="mt-2 break-keep rounded-xl bg-white p-3 text-[16px] font-bold leading-6 text-[#B42318] ring-1 ring-[#FBD5D0]">
-                송금 후 꼭 문자({PHONE_DISPLAY})나 카카오톡으로 연락 주세요.
+                송금 후 꼭 문자({PHONE_DISPLAY})로 연락 주세요.
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <button type="button" onClick={copyAccount} className={`${whiteButton} min-h-[52px] px-4 text-[16px]`}>
@@ -306,9 +305,6 @@ export function NeoraSignupCta() {
                 </button>
                 <a href="sms:01080407997" className={`${whiteButton} min-h-[52px] px-4 text-[16px]`}>
                   문자 보내기
-                </a>
-                <a href={KAKAO_URL} target="_blank" rel="noopener noreferrer" className={`${kakaoButton} min-h-[52px] px-4 text-[16px]`}>
-                  카카오톡으로 입금·세금계산서 연락
                 </a>
               </div>
               {!CARD_CHECKOUT_ENABLED ? (
@@ -334,7 +330,7 @@ export function NeoraSignupCta() {
                     <a className="font-bold text-[#4B2FD6] underline underline-offset-2" href={STUDIO_URL}>
                       neora.bizaito.com/studio
                     </a>
-                    )에 로그인하시면 <strong className="font-black">본인 니오라 추천 ID·카카오톡 오픈채팅 링크·프로필
+                     )에 로그인하시면 <strong className="font-black">본인 니오라 추천 ID·오픈채팅 링크·프로필
                     사진·인사말</strong>을 직접 입력하실 수 있습니다.
                   </p>
                 </li>
@@ -525,7 +521,7 @@ export function NeoraSignupCta() {
                 자동 업로드 아님 · 완성 영상을 직접 올리는 유입 도구
               </span>
               <span className="rounded-full bg-[#F6F3FF] px-2.5 py-1 text-[13.5px] font-semibold text-[#4a5b60] ring-1 ring-[#E4DFF7]">
-                카톡 프로필·인스타 릴스·유튜브 쇼츠·틱톡·페이스북 릴스·네이버 클립·스레드
+                프로필·인스타 릴스·유튜브 쇼츠·틱톡·페이스북 릴스·네이버 클립·스레드
               </span>
               <span className="rounded-full bg-[#F6F3FF] px-2.5 py-1 text-[13.5px] font-semibold text-[#4a5b60] ring-1 ring-[#E4DFF7]">
                 사업자·날마다 다른 구성 → 유사 영상 걱정 없음
@@ -587,9 +583,6 @@ export function NeoraSignupCta() {
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
                 <a href={STUDIO_URL} target="_blank" rel="noopener noreferrer" className={`${bigButton} mx-auto min-h-[52px] w-2/3 text-[16px] sm:w-full`}>
                   스튜디오에서 가입
-                </a>
-                <a href={KAKAO_URL} target="_blank" rel="noopener noreferrer" className={`${kakaoButton} mx-auto min-h-[52px] w-2/3 text-[16px] sm:w-full`}>
-                  카카오톡 채널 바로 문의
                 </a>
               </div>
             </div>

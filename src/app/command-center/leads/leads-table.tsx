@@ -28,7 +28,7 @@ const DETAIL_LABELS: Record<string, string> = {
   title: "직함",
   companyName: "상호명",
   industry: "업종",
-  kakao: "카카오톡",
+  kakao: "오픈채팅",
   address: "사업장 주소",
   businessNumber: "사업자등록번호",
   domain: "희망 도메인",

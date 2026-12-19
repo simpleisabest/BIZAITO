@@ -80,7 +80,7 @@ const faqs = [
   {
     question: "신청하면 전화가 오나요?",
     answer:
-      "아니요. 비자이토는 100% 셀프 자동화로 운영하며 전화·카카오톡 상담을 하지 않습니다. 신청 내용은 자동 접수되고, 다음 안내는 적어 주신 이메일로 보냅니다.",
+      "아니요. 비자이토는 100% 셀프 자동화로 운영하며 전화 상담을 하지 않습니다. 신청 내용은 자동 접수되고, 다음 안내는 적어 주신 이메일로 보냅니다.",
   },
   {
     question: "쇼핑몰이 없어도 시작할 수 있나요?",
@@ -338,7 +338,7 @@ export default function CloudtemPage() {
               <div className="mt-6 rounded-xl border border-[#bae6fd] bg-[#f0f9ff] p-4">
                 <p className="text-sm font-bold text-[#0b2540]">100% 셀프 자동화로 운영합니다</p>
                 <p className="mt-1 text-sm leading-6 text-[#475569]">
-                  전화·카카오톡 상담은 하지 않습니다. 신청 내용은 자동 접수되며, 다음 안내는 적어
+                  전화 상담은 하지 않습니다. 신청 내용은 자동 접수되며, 다음 안내는 적어
                   주신 이메일로 보냅니다. 세팅 순서와 자주 묻는 질문은{" "}
                   <Link className="font-semibold text-[#0369a1] hover:underline" href="/faq#cloudtem">
                     FAQ

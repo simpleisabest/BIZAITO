@@ -173,10 +173,10 @@ const ebookToc: StoreTocGroup[] = [
     ],
   },
   {
-    label: "3부 · 카카오 채널에서 스토어까지, 무인 판매 (7장)",
+    label: "3부 · 메시지 채널에서 스토어까지, 무인 판매 (7장)",
     items: [
       "12장 판매 동선 전체 그림",
-      "13장 카카오톡 채널 세팅 — 메뉴·자동응답",
+      "13장 메시지 채널 세팅 — 메뉴·자동응답",
       "14장 bizaito.com/store 무인 판매 세팅",
       "15장 알림톡·문자 — 단가와 템플릿",
       "16장 이메일 스텝 1·3·7·30·180일",
@@ -216,11 +216,11 @@ export const storeProducts: readonly StoreProduct[] = [
     highlight: true,
     priceKrw: 39000,
     summary:
-      "인스타·메타 광고로 사람을 모으고, 중앙 DB에 남기고, 카카오 채널과 스토어로 결제·전달까지 자동으로 잇는 전 과정을 A4 60쪽으로 정리했습니다.",
+      "인스타·메타 광고로 사람을 모으고, 중앙 DB에 남기고, 메시지 채널과 스토어로 결제·전달까지 자동으로 잇는 전 과정을 A4 60쪽으로 정리했습니다.",
     includes: [
       "전자책 PDF 60쪽 (4부 20장 · 표지·목차 포함)",
       "실전 세팅 키트: 런칭 전 체크리스트 42항",
-      "그대로 쓰는 문안 템플릿(폼·카톡·문자·이메일)",
+      "그대로 쓰는 문안 템플릿(폼·문자·이메일)",
       "2026 겨울판 · 평생 소장, 같은 판 업데이트 무료",
     ],
     delivery: "결제 즉시 다운로드 (24시간 · 3회 서명 링크)",
@@ -253,7 +253,7 @@ export const storeProducts: readonly StoreProduct[] = [
       en: {
         title: "AutoDB Master — Complete Ebook Set",
         summary:
-          "A four-part, 20-chapter field guide for solo operators who run ads but lose the leads: gather people with Meta ads, keep them in one central database, then let your Kakao channel and store take payment and delivery automatically.",
+          "A four-part, 20-chapter field guide for solo operators who run ads but lose the leads: gather people with Meta ads, keep them in one central database, then let your message channel and store take payment and delivery automatically.",
       },
       ja: {
         title: "オートDBマスター — 電子書籍セット",
@@ -277,7 +277,7 @@ export const storeProducts: readonly StoreProduct[] = [
       "전자책 세트에 30분 1:1 화면 점검을 더했습니다. 광고 계정·폼·DB·채널 중 어디가 끊겼는지 먼저 확인하고, 다음 2주에 할 일 두 개를 정합니다.",
     includes: [
       "오토디비 마스터 세트 전체 (PDF 60쪽 + 세팅 키트)",
-      "30분 1:1 화면 점검 (줌 또는 카카오톡 영상통화)",
+      "30분 1:1 화면 점검 (줌 또는 화상통화)",
       "진단 메모 1장: 끊긴 구간 · 우선순위 · 다음 2주 할 일",
       "점검 후 7일 이내 1회 재질문(메일)",
     ],
@@ -368,7 +368,7 @@ export const storeProducts: readonly StoreProduct[] = [
     },
     refundPolicy: serviceRefund,
     purchaseNote:
-      "고가 상품은 상담 후 계약·분납도 가능합니다. 결제 전에 카카오톡 상담을 권합니다.",
+      "고가 상품은 상담 후 계약·분납도 가능합니다. 결제 전에 상담을 권합니다.",
     consultationRecommended: true,
     publishedAt: "2026-12-05",
     popularity: 64,
@@ -434,7 +434,7 @@ export const storeProducts: readonly StoreProduct[] = [
     },
     refundPolicy: academyRefund,
     purchaseNote:
-      "1,900,000원은 상담·계약·분납으로 진행할 수 있습니다. 결제 전 카카오톡 상담을 먼저 권합니다.",
+      "1,900,000원은 상담·계약·분납으로 진행할 수 있습니다. 결제 전 상담을 먼저 권합니다.",
     consultationRecommended: true,
     publishedAt: "2026-12-05",
     popularity: 58,
@@ -723,10 +723,10 @@ export const storeProducts: readonly StoreProduct[] = [
     highlight: false,
     priceKrw: 770000,
     summary:
-      "회사·매장을 소개하는 홈페이지를 모바일·PC 반응형으로 제작합니다. 전화·카카오톡 상담 연결과 월 서버 유지비 0원 세팅을 기본으로 넣고, 자료 준비가 끝나면 3~5일 안에 완성합니다.",
+      "회사·매장을 소개하는 홈페이지를 모바일·PC 반응형으로 제작합니다. 전화·문의 연결과 월 서버 유지비 0원 세팅을 기본으로 넣고, 자료 준비가 끝나면 3~5일 안에 완성합니다.",
     includes: [
       "회사·매장 소개 페이지 구성 (메인·소개·오시는 길)",
-      "전화·카카오톡 상담 연결",
+      "전화·문의 연결",
       "휴대폰·PC 반응형 최적화",
       "월 서버 유지비 0원 세팅",
       "자료 준비 시 3~5일 완성",
@@ -752,7 +752,7 @@ export const storeProducts: readonly StoreProduct[] = [
     audience: {
       forWhom: [
         "회사·매장 소개 홈페이지가 없는 사업자",
-        "전화·카카오톡 상담으로 이어지는 페이지가 필요한 분",
+        "전화·문의로 이어지는 페이지가 필요한 분",
         "빠르게 3~5일 안에 오픈하고 싶은 분",
       ],
       notForWhom: [
@@ -768,12 +768,12 @@ export const storeProducts: readonly StoreProduct[] = [
       en: {
         title: "Prime Coding Lab — Starter Website",
         summary:
-          "A company or store introduction site with phone and KakaoTalk contact, mobile and PC responsive, zero monthly server cost, delivered in 3-5 days once materials are ready.",
+          "A company or store introduction site with phone and inquiry contact, mobile and PC responsive, zero monthly server cost, delivered in 3-5 days once materials are ready.",
       },
       ja: {
         title: "プライムコーディングラボ 基本型（スターター）",
         summary:
-          "会社・店舗紹介ページに電話・カカオトーク相談を接続。スマホ・PC対応、月サーバー費0円、資料が揃ってから3〜5日で完成。",
+          "会社・店舗紹介ページに電話・問い合わせを接続。スマホ・PC対応、月サーバー費0円、資料が揃ってから3〜5日で完成。",
       },
     },
     publishedAt: "2026-12-08",

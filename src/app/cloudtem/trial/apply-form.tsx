@@ -159,7 +159,7 @@ export function CloudtemApplyForm() {
         <h3 className="mt-2 text-xl font-bold text-[#0b2540] sm:text-2xl">무료 체험 신청서</h3>
         <p className="mt-2 text-sm leading-6 text-[#475569]">
           이름·연락처·이메일만 있으면 됩니다. 제출하면 <strong className="font-bold text-[#0b2540]">0원 체험
-          시작 링크</strong>가 바로 나옵니다. 전화·카카오톡 상담은 하지 않습니다.
+          시작 링크</strong>가 바로 나옵니다. 전화 상담은 하지 않습니다.
         </p>
       </div>
 
