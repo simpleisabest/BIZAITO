@@ -101,21 +101,21 @@ export const agencyComparisonNote =
   "왼쪽은 일반 블로그 대행에서 흔한 조건이고, 업체와 작업 범위에 따라 다를 수 있습니다.";
 
 /**
- * 수익형 블로그(`/autorevenue`) 전용 발행량 수치 — 2026-12-15 대표님 지시(#91038).
- * 여러 사이트·30개국어판을 합친 1년 발행 편수다(하루 평균 19편 이상).
+ * 수익형 블로그(`/autorevenue`) 전용 발행량 문구 — 2026-12-20 대표님 지시(`[#132933]`·`[#132936]`).
+ * "무조건 20편"·"하루 20편"·"월 600편" 같은 고정 대량 발행 약속 대신,
+ * "저품질 예방과 검색 환경에 맞춰 하루 1편에서 20편까지 유동적으로 발행"으로 통일한다.
  */
-export const revenueBlogAnnualPosts = 7000;
 export const revenueBlogVolumeRow: AgencyComparisonRow = {
   id: "volume",
   label: "발행량",
   bad: "월 15~30편 = 연 180~360편, 손으로 씀",
-  good: "연 평균 7,000편 이상 자동 발행",
+  good: "저품질 예방 · 하루 1~20편 유동 발행",
 };
 
 /** 그 수치를 화면에 크게 적을 때 쓰는 문구. */
-export const revenueBlogVolumeHeadline = "1년에 평균 7,000편 이상";
+export const revenueBlogVolumeHeadline = "저품질 예방 · 하루 1~20편 유동 발행";
 export const revenueBlogVolumeNote =
-  "시중 대행사가 월 15~30편(연 180~360편)에서 끝날 때, 같은 기간에 20배가 넘는 글이 검색 안에 쌓입니다. 여러 사이트와 전 세계 언어판을 합친 발행 편수입니다.";
+  "저품질 예방과 검색 환경에 맞춰 하루 1편에서 20편까지 유동적으로 발행합니다. 시중 대행사가 월 15~30편(연 180~360편)에서 끝날 때, 여러 사이트와 전 세계 언어판을 합쳐 쌓아 갑니다.";
 
 /** 게재·홍보하지 않는 업종 — 대표님 확정 원칙(#90383). */
 export const prohibitedIndustryNotice =
