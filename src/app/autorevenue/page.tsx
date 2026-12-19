@@ -18,6 +18,8 @@ import {
 } from "@/config/sales-policy";
 
 import { LiveBoard } from "./live-board";
+import { B2bPromo } from "@/components/b2b-promo";
+import { SupportMail } from "@/components/support-mail";
 import "./autorevenue.css";
 
 /**
@@ -796,6 +798,13 @@ export default async function AutorevenuePage({
         </div>
       </section>
 
+      {/* 2026-12-20 대표님 최종 확정(`[#133112]`) — 푸터 법적 고지 바로 위, 운영사 안내 박스 1장. */}
+      <section className="px-4 pb-4">
+        <div className="mx-auto w-full max-w-[46rem]">
+          <B2bPromo />
+        </div>
+      </section>
+
       {/* ── 바닥글: 사업자 정보 · 약관 · 고지 ─────────────────────── */}
       <footer className="ar-foot px-4 py-9">
         <div className="mx-auto w-full max-w-[46rem]">
@@ -823,7 +832,7 @@ export default async function AutorevenuePage({
             <div className="flex gap-1.5">
               <dt className="font-bold">이메일</dt>
               <dd>
-                <a href={`mailto:${company.email}`}>{company.email}</a>
+                <SupportMail email={company.email} />
               </dd>
             </div>
             <div className="flex gap-1.5">
