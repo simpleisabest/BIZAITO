@@ -21,7 +21,7 @@ export const company = {
   mailOrderNumber: "제2026-서울강서-3410호",
   address: "서울특별시 강서구 금낭화로23길 25, 604동 403호",
   email: "support@bizaito.com",
-  phone: "010-8040-7997",
+  phone: "0507-0179-3889",
   groupDescription: "AI 기반 종합 홍보·마케팅 · 웹서비스 그룹 비자이토",
   copyrightYear: 2026,
 } as const;

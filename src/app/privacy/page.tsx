@@ -9,7 +9,7 @@ import { legalMeta, privacyDocument } from "@/content/legal";
 export const metadata: Metadata = {
   title: "개인정보처리방침",
   description:
-    "BIZAITO(비자이토) 개인정보처리방침입니다. 처리 항목과 목적, 보유기간, 처리위탁과 국외 이전, 개인정보 보호책임자(유광호 · 010-8040-7997)를 안내합니다.",
+    "BIZAITO(비자이토) 개인정보처리방침입니다. 처리 항목과 목적, 보유기간, 처리위탁과 국외 이전, 개인정보 보호책임자(유광호 · 0507-0179-3889)를 안내합니다.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -38,7 +38,7 @@ export default function PrivacyPage() {
             </p>
             <p className="mt-3 max-w-3xl text-[14px] leading-7 text-text-secondary">
               비자이토(BIZAITO)는 이용자의 개인정보를 필요한 범위에서만 처리하고, 안전하게 보관하며, 목적이
-              끝나면 지체 없이 파기합니다. 개인정보 보호책임자는 유광호(010-8040-7997)입니다.
+              끝나면 지체 없이 파기합니다. 개인정보 보호책임자는 유광호(0507-0179-3889)입니다.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Link
@@ -76,8 +76,8 @@ export default function PrivacyPage() {
             <h2 className="text-[14px] font-bold text-foreground">개인정보 보호책임자</h2>
             <p className="mt-2 text-[13px] leading-6 text-text-secondary">
               유광호 (대표) ·{" "}
-              <a className="font-semibold text-primary underline underline-offset-2" href="tel:010-8040-7997">
-                010-8040-7997
+              <a className="font-semibold text-primary underline underline-offset-2" href="tel:050701793889">
+                0507-0179-3889
               </a>{" "}
               ·{" "}
               <a className="font-semibold text-primary underline underline-offset-2" href="mailto:support@bizaito.com">

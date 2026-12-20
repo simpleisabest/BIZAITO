@@ -623,7 +623,7 @@ export const salesman365Payment = {
   bank: "토스뱅크",
   accountNumber: "1002-2933-0860",
   accountHolder: "유광호(비자이토)",
-  phone: "010-8040-7997",
+  phone: "0507-0179-3889",
   emailKo: "support@bizaito.com",
   emailEn: "support@bizaito.com",
 } as const;
