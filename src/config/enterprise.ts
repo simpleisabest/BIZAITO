@@ -283,7 +283,7 @@ export const enterpriseMeta = {
 export const enterpriseWon = (value: number) => `${new Intl.NumberFormat("ko-KR").format(value)}원`;
 
 export const enterpriseContact = {
-  phone: "010-8040-7997",
+  phone: "0507-0179-3889",
   emailKo: "support@bizaito.com",
   emailEn: "support@bizaito.com",
 } as const;

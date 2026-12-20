@@ -132,8 +132,8 @@ export default function LegalCenterPage() {
               환불·청약철회 규정
             </Link>
             에 있습니다. 개인정보 보호책임자는 유광호(
-            <a className="font-semibold underline underline-offset-2" href="tel:010-8040-7997">
-              010-8040-7997
+            <a className="font-semibold underline underline-offset-2" href="tel:050701793889">
+              0507-0179-3889
             </a>
             )입니다.
           </p>

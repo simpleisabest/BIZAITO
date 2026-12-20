@@ -19,6 +19,12 @@ import { company } from "@/config/company";
 
 import "./globals.css";
 
+/**
+ * 2026-12-20 대표님 긴급 지시 — 2027-01-01 00:00 공개 전까지 돌피니 위젯 스크립트 비노출.
+ * 2027-01-01 00:00 정시에 이 값만 true로 바꾸면 위젯이 그대로 다시 켜진다.
+ */
+const SHOW_DOLPHINY_SCRIPT = false;
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -202,7 +208,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         </RouteAwareShell>
         {/* 첫 진입 홈 화면 앱 설치 안내 — 앙증맞은 하단 미니 카드 */}
         <PwaInstallPrompt />
-      <script src="https://autoaction.site/dolphiny.js" data-site="bizaito.com" data-theme="auto" defer /></body>
+      {SHOW_DOLPHINY_SCRIPT && (<script src="https://autoaction.site/dolphiny.js" data-site="bizaito.com" data-theme="auto" defer />)}</body>
     </html>
   );
 }

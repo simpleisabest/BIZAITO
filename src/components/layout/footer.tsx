@@ -10,6 +10,7 @@ import { GlobalLanguagePicker } from "./global-language-picker";
 import { Logo } from "./logo";
 import { B2bPromo } from "@/components/b2b-promo";
 import { SupportMail } from "@/components/support-mail";
+import { DolpinyCallButton } from "@/components/dolphiny-call-button";
 
 export function Footer() {
   return (
@@ -145,6 +146,9 @@ export function Footer() {
               고객 문의는 이메일 · 상품의 1:1 채팅으로만 받습니다. 전화 상담은
               운영하지 않으며, 법적 고지용 전화번호는 {company.phone}입니다.
             </p>
+            <div className="mt-2">
+              <DolpinyCallButton siteName="비자이토" />
+            </div>
             <p className="mt-2 text-[11px] leading-5 text-text-muted">
               ‘셀러 셀프 입점’으로 표시된 상품은 판매자가 직접 등록·관리하며, 상품 정보·광고·환불 책임은
               판매자에게 있습니다. 비자이토는 그 거래의 결제·정산을 중개하고, 분쟁이 접수되면 중재에

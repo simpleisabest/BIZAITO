@@ -1,13 +1,14 @@
 import { Card } from "@/components/ui";
 import { businessInfoRows, company } from "@/config/company";
 import { privacyDocument } from "@/content/legal";
+import { DolpinyCallButton } from "@/components/dolphiny-call-button";
 
 /**
  * 법적 문서 상단의 운영 사업자 정보.
  *
  * 전자상거래법 제13조(사업자 정보 표시)와 PG 심사 요건을 함께 만족하도록
  * 상호·대표·사업자등록번호·통신판매업 신고번호·주소·연락처를 모두 표시한다.
- * 개인정보 보호책임자(유광호 · 010-8040-7997)는 대표님 지시로 전화번호를
+ * 개인정보 보호책임자(유광호 · 0507-0179-3889)는 대표님 지시로 전화번호를
  * 클릭하면 바로 걸리는 tel: 링크로 표시한다(이 화면에서만).
  */
 export function LegalOperatorCard({ title = "사업자 정보" }: { title?: string }) {
@@ -34,9 +35,10 @@ export function LegalOperatorCard({ title = "사업자 정보" }: { title?: stri
           <dt className="w-32 shrink-0 font-semibold text-text-muted">개인정보 보호책임자</dt>
           <dd className="min-w-0 break-keep text-text-secondary">
             유광호 ·{" "}
-            <a className="font-semibold text-primary underline underline-offset-2" href="tel:010-8040-7997">
-              010-8040-7997
-            </a>
+            <a className="font-semibold text-primary underline underline-offset-2" href="tel:050701793889">
+              0507-0179-3889
+            </a>{" "}
+            <DolpinyCallButton siteName="비자이토" />
           </dd>
         </div>
       </dl>
