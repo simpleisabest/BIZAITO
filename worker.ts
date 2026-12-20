@@ -69,6 +69,39 @@ const PRIVATE_COOKIE = /(?:^|;\s*)(?:sb-|bank_|cc_session)/;
 
 type Ctx = { waitUntil: (promise: Promise<unknown>) => void };
 type Worker = { fetch: (request: Request, env: unknown, ctx: Ctx) => Promise<Response> };
+type Assets = { fetch: (request: Request) => Promise<Response> };
+type Env = { ASSETS?: Assets };
+
+/**
+ * 정적 글로벌 파트너 페이지 (`/partner/` · `/partner/en/`, 2026-12-21).
+ *
+ * Workers Assets를 `html_handling: "none"`으로 쓰는 탓에 Cloudflare 정적 자산은
+ * 폴더 경로(`/partner/`)를 `index.html`로 자동 연결하지 않는다(404 → 워커로 넘어옴).
+ * Next도 이 경로를 모르므로, 여기서 두 폴더 경로만 각 `index.html`을 직접 내려준다.
+ * PDF(`/partner/agreement/*.pdf`)와 `index.html` 직접 주소는 정적 자산이 그대로 서빙한다.
+ */
+const PARTNER_INDEX: Record<string, string> = {
+  "/partner": "/partner/index.html",
+  "/partner/": "/partner/index.html",
+  "/partner/en": "/partner/en/index.html",
+  "/partner/en/": "/partner/en/index.html",
+};
+
+async function partnerIndexResponse(request: Request, env: Env): Promise<Response | null> {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const url = new URL(request.url);
+  const assetPath = PARTNER_INDEX[url.pathname];
+  if (!assetPath || !env.ASSETS) return null;
+  const assetUrl = new URL(url);
+  assetUrl.pathname = assetPath;
+  assetUrl.search = "";
+  const assetRequest = new Request(assetUrl.toString(), {
+    method: request.method,
+    headers: request.headers,
+  });
+  const response = await env.ASSETS.fetch(assetRequest);
+  return response.status === 404 ? null : response;
+}
 
 function hostOf(request: Request): string {
   return (request.headers.get("host") ?? "").split(":")[0]?.toLowerCase() ?? "";
@@ -93,7 +126,8 @@ function publicHtmlCacheFor(request: Request, host: string): string | null {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: Ctx): Promise<Response> {
-    const response = await (openNextWorker as Worker).fetch(request, env, ctx);
+    const partnerResponse = await partnerIndexResponse(request, env as Env);
+    const response = partnerResponse ?? (await (openNextWorker as Worker).fetch(request, env, ctx));
 
     const host = hostOf(request);
     if (host !== SEO_HOST && !PUBLIC_HOSTS.has(host)) return response;
