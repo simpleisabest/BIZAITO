@@ -16,6 +16,7 @@ import { magazineArticles2026O } from "./magazine-articles-2026o";
 import { magazineArticles2026P } from "./magazine-articles-2026p";
 import { magazineArticles2026Q } from "./magazine-articles-2026q";
 import { magazineArticles2026T } from "./magazine-articles-2026t";
+import { magazineArticles2026U } from "./magazine-articles-2026u";
 import { magazineArticles2026M } from "./magazine-articles-2026m";
 
 /**
@@ -1456,4 +1457,5 @@ export const magazineArticles: readonly MagazineArticle[] = [
   ...magazineArticles2026P,
   ...magazineArticles2026Q,
   ...magazineArticles2026T,
+  ...magazineArticles2026U,
 ];
