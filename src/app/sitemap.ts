@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { headers } from "next/headers";
 
 import { magazineDirectorySitemapEntries, magazineSitemapEntries } from "../lib/news/magazine-seo";
 
@@ -57,6 +58,23 @@ async function sellerSitemapEntries(siteUrl: string): Promise<MetadataRoute.Site
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  /**
+   * 2026-12-20: `seo.bizaito.com`(무료 홈페이지 진단)의 사이트맵은 자기 주소만 밝힌다.
+   * 예전에는 www.bizaito.com 사이트맵을 그대로 돌려 주어 이 호스트의 사이트맵이
+   * 다른 도메인 주소 200여 개를 가리켰다. 이 호스트의 정본 화면은 루트 하나다.
+   */
+  const headerList = await headers();
+  const host = (headerList.get("x-bizaito-host") ?? "").toLowerCase();
+  if (host === "seo.bizaito.com") {
+    return [
+      {
+        url: "https://seo.bizaito.com/",
+        changeFrequency: "weekly" as const,
+        priority: 1,
+      },
+    ];
+  }
+
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://bizaito.com";
   const pages: MetadataRoute.Sitemap = publicPaths.map((path) => ({
     url: `${siteUrl}${path}`,
