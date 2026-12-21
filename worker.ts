@@ -37,6 +37,9 @@ const SEO_HOST = "seo.bizaito.com";
 const SEO_HTML_CACHE = "public, max-age=0, s-maxage=60, stale-while-revalidate=300";
 
 const PUBLIC_HOSTS = new Set(["www.bizaito.com", "bizaito.com"]);
+/** 2026-12-22: 어깨(apex) 주소는 정본 www로 항상 301 이동한다(GSC '중복 페이지' 정리). */
+const APEX_HOST = "bizaito.com";
+const WWW_HOST = "www.bizaito.com";
 /** 홈·매거진·스토어는 10분에 한 번만 새로 그리면 충분하다. */
 const PUBLIC_HTML_CACHE = "public, max-age=0, s-maxage=600, stale-while-revalidate=600";
 
@@ -124,12 +127,21 @@ function publicHtmlCacheFor(request: Request, host: string): string | null {
   return PUBLIC_HTML_CACHE;
 }
 
+function apexToWwwRedirect(request: Request): Response {
+  const target = new URL(request.url);
+  target.protocol = "https:";
+  target.host = WWW_HOST;
+  return new Response(null, { status: 301, headers: { location: target.toString() } });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: Ctx): Promise<Response> {
+    const host = hostOf(request);
+    if (host === APEX_HOST) return apexToWwwRedirect(request);
+
     const partnerResponse = await partnerIndexResponse(request, env as Env);
     const response = partnerResponse ?? (await (openNextWorker as Worker).fetch(request, env, ctx));
 
-    const host = hostOf(request);
     if (host !== SEO_HOST && !PUBLIC_HOSTS.has(host)) return response;
 
     const headers = new Headers(response.headers);

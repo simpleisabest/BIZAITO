@@ -28,6 +28,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // 2026-12-22: /ko는 한국어 홈(/)과 같은 내용이라 중복 색인을 막기 위해 홈으로 영구 이동한다.
+      {
+        source: "/ko",
+        destination: "/",
+        permanent: true,
+      },
       // 2026-12-05: /market과 /store를 /store 하나로 통합했다. 예전 주소는 영구 이동(308)한다.
       {
         source: "/market",
