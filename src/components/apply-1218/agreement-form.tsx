@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { ConsentBox } from "@/components/consent-box";
 import {
   CUSTOM_INDUSTRY,
   afterTrialLines,
@@ -73,7 +74,6 @@ export function Apply1218Form() {
   const [privacy, setPrivacy] = useState(false);
   const [marketing, setMarketing] = useState(false);
   const [agreement, setAgreement] = useState(false);
-  const [openPrivacy, setOpenPrivacy] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [receipt, setReceipt] = useState<Receipt | null>(null);
@@ -459,55 +459,23 @@ export function Apply1218Form() {
       </label>
 
       <div className="mt-1 grid gap-2.5 rounded-2xl bg-[#f7f9fd] p-3.5">
-        <label className="flex items-start gap-2.5 text-[13px] leading-5 text-[#3f4a5a]">
-          <input
-            checked={privacy}
-            className="mt-0.5 size-[18px] shrink-0 accent-[#315dff]"
-            onChange={(event) => {
-              setPrivacy(event.target.checked);
-              if (event.target.checked) setError("");
-            }}
-            type="checkbox"
-          />
-          <span>
-            <strong className="font-bold text-[#18243a]">[필수]</strong> 개인정보 수집·이용에
-            동의합니다.
-            <button
-              className="ml-1 font-bold text-[#123a8c] underline underline-offset-2"
-              onClick={() => setOpenPrivacy((value) => !value)}
-              type="button"
-            >
-              {openPrivacy ? "내용 접기" : "내용 보기"}
-            </button>
-          </span>
-        </label>
-
-        {/* 거부 권리는 접히지 않게 항상 보이게 둔다(2026-12-12 대표님 추가 지시). */}
-        <p className="pl-[28px] text-[12px] leading-5 text-[#8290a8]">
-          동의를 거부하실 수 있습니다. 다만 위 항목은 사전 약정 접수에 반드시 필요한 정보라 거부하시면
-          신청이 불가합니다.
-        </p>
-
-        {openPrivacy ? (
-          <div className="grid gap-1.5 rounded-xl border border-[#e3e8f2] bg-white p-3 text-[12.5px] leading-5 text-[#5b6779]">
-            <p>
-              <strong className="font-bold text-[#18243a]">수집 항목</strong>{" "}
-              {privacyConsentDetail.items.join(", ")}
-            </p>
-            <p>
-              <strong className="font-bold text-[#18243a]">이용 목적</strong>{" "}
-              {privacyConsentDetail.purpose}
-            </p>
-            <p>
-              <strong className="font-bold text-[#18243a]">보유·파기</strong>{" "}
-              {privacyConsentDetail.retention}
-            </p>
-            <p>
-              <strong className="font-bold text-[#18243a]">동의 거부 권리</strong>{" "}
-              {privacyConsentDetail.refusal}
-            </p>
-            <p>
-              자세한 내용은{" "}
+        <ConsentBox
+          idPrefix="apply1218-consent"
+          required={privacy}
+          marketing={marketing}
+          onRequiredChange={(checked) => {
+            setPrivacy(checked);
+            if (checked) setError("");
+          }}
+          onMarketingChange={setMarketing}
+          requiredText="사전 약정 접수·안내를 위한 이메일 수집·이용 동의"
+          marketingText="마케팅 · 소식 수신 동의"
+          requiredDetail={
+            <>
+              <strong className="font-black text-[#3f4a5a]">[필수]</strong> 수집 항목 {
+                privacyConsentDetail.items.join(", ")
+              }{" "}
+              / 이용 목적 {privacyConsentDetail.purpose} / {privacyConsentDetail.retention}.{" "}
               <a
                 className="font-bold text-[#123a8c] underline underline-offset-2"
                 href="/privacy"
@@ -517,41 +485,30 @@ export function Apply1218Form() {
                 개인정보처리방침
               </a>
               에서 확인하실 수 있습니다.
-            </p>
-          </div>
-        ) : null}
+            </>
+          }
+          optionalDetail={
+            <>
+              <strong className="font-black text-[#3f4a5a]">[선택]</strong> 앞으로 업종별 추가 기능·프로모션
+              안내를 문자·이메일로 받겠습니다. 동의하지 않아도 접수와 무료 체험에는 영향이 없습니다.
+              동의하신 뒤에도 [수신거부] 한 번으로 언제든 수신을 거부하실 수 있습니다.
+            </>
+          }
+          extraRequired={{
+            checked: agreement,
+            onChange: (checked) => {
+              setAgreement(checked);
+              if (checked) setError("");
+            },
+            text: "3개월 무료 체험 후 연장하지 않으면 별도 위약금 없이 사이트·서브도메인이 조건 없이 종료·회수되며, 업종별 광고 심의필·표시 문구·상담과 계약의 최종 법적 책임이 신청자 본인에게 있음을 확인했습니다",
+          }}
+        />
 
-        <label className="flex items-start gap-2.5 text-[13px] leading-5 text-[#3f4a5a]">
-          <input
-            checked={marketing}
-            className="mt-0.5 size-[18px] shrink-0 accent-[#315dff]"
-            onChange={(event) => setMarketing(event.target.checked)}
-            type="checkbox"
-          />
-          <span>
-            <strong className="font-bold text-[#18243a]">[선택]</strong> 앞으로 업종별 추가
-            기능·프로모션 안내를 문자·이메일로 받겠습니다. 동의하지 않아도 접수와 무료 체험에는
-            영향이 없습니다.
-          </span>
-        </label>
-
-        <label className="flex items-start gap-2.5 text-[13px] leading-5 text-[#3f4a5a]">
-          <input
-            checked={agreement}
-            className="mt-0.5 size-[18px] shrink-0 accent-[#315dff]"
-            onChange={(event) => {
-              setAgreement(event.target.checked);
-              if (event.target.checked) setError("");
-            }}
-            type="checkbox"
-          />
-          <span>
-            <strong className="font-bold text-[#18243a]">[필수]</strong> 3개월 무료 체험 후 연장하지
-            않으면 별도 위약금 없이 사이트와 서브도메인이 조건 없이 종료·회수되는 것에 동의하고,
-            업종별 광고 심의필·표시 문구·상담과 계약의 최종 법적 책임이 신청자 본인에게 있음을
-            확인했습니다.
-          </span>
-        </label>
+        {/* 거부 권리는 접히지 않게 항상 보이게 둔다(2026-12-12 대표님 추가 지시). */}
+        <p className="text-[12px] leading-5 text-[#8290a8]">
+          동의를 거부하실 수 있습니다. 다만 위 항목은 사전 약정 접수에 반드시 필요한 정보라 거부하시면 신청이
+          불가합니다.
+        </p>
       </div>
 
       {error ? (
@@ -587,8 +544,8 @@ export function Apply1218Form() {
       </div>
 
       <button
-        className="flex min-h-[60px] w-full items-center justify-center gap-1.5 rounded-2xl bg-[#1b56d6] px-6 py-4 text-[17px] font-black text-white shadow-[0_10px_24px_rgba(27,86,214,0.28)] transition hover:bg-[#1748b8] disabled:opacity-60"
-        disabled={status === "submitting"}
+        className="flex min-h-[60px] w-full items-center justify-center gap-1.5 rounded-2xl bg-[#1b56d6] px-6 py-4 text-[17px] font-black text-white shadow-[0_10px_24px_rgba(27,86,214,0.28)] transition hover:bg-[#1748b8] disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none disabled:saturate-[.35] disabled:hover:bg-[#1b56d6]"
+        disabled={status === "submitting" || !privacy || !agreement}
         type="submit"
       >
         {status === "submitting" ? "접수 중…" : "사전 약정 접수하기"}

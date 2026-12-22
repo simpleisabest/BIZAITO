@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { company } from "@/config/company";
+import { ConsentBox } from "@/components/consent-box";
 
 const storeStatusOptions = [
   { value: "none", label: "아직 쇼핑몰이 없어요" },
@@ -30,6 +31,8 @@ type FormState = {
   interest: Interest;
   note: string;
   consent: boolean;
+  /** `[선택]` 마케팅 · 소식 수신 동의(기본 미체크). */
+  marketing: boolean;
   website: string;
 };
 
@@ -41,6 +44,7 @@ const initialState: FormState = {
   interest: "all",
   note: "",
   consent: false,
+  marketing: false,
   website: "",
 };
 
@@ -124,6 +128,7 @@ export function CloudtemApplyForm() {
           interest: form.interest,
           note: form.note,
           consent: form.consent,
+          marketing: form.marketing,
           website: form.website,
         }),
         headers: { "Content-Type": "application/json" },
@@ -257,22 +262,32 @@ export function CloudtemApplyForm() {
         />
       </label>
 
-      <label className="flex items-start gap-2 rounded-xl border border-[#e2e8f0] bg-[#f8fbff] p-3">
-        <input
-          checked={form.consent}
-          className="mt-0.5 size-4 shrink-0"
-          onChange={(event) => update("consent", event.target.checked)}
-          type="checkbox"
-        />
-        <span className="text-xs leading-5 text-[#475569]">
-          신청 접수를 위해 이름·연락처·이메일을 수집·이용하는 데 동의합니다. 수집한 정보는 무료 체험
-          안내 목적으로만 사용하며, 목적이 끝나면 지체 없이 파기합니다. 자세한 내용은{" "}
-          <Link className="font-semibold text-[#0284c7] hover:underline" href="/privacy">
-            개인정보처리방침
-          </Link>
-          을 확인해 주세요.
-        </span>
-      </label>
+      <ConsentBox
+        idPrefix="cloudtem-consent"
+        required={form.consent}
+        marketing={form.marketing}
+        onRequiredChange={(checked) => update("consent", checked)}
+        onMarketingChange={(checked) => update("marketing", checked)}
+        requiredText="무료 체험 접수·안내를 위한 이메일 수집·이용 동의"
+        marketingText="마케팅 · 소식 수신 동의"
+        requiredDetail={
+          <>
+            <strong className="font-black text-[#3f4a5a]">[필수]</strong> 이름·연락처·이메일은 무료 체험 안내
+            목적으로만 사용하며, 목적이 끝나면 지체 없이 파기합니다.{" "}
+            <Link className="font-bold text-[#123a8c] underline underline-offset-2" href="/privacy">
+              개인정보처리방침
+            </Link>
+            을 따릅니다.
+          </>
+        }
+        optionalDetail={
+          <>
+            <strong className="font-black text-[#3f4a5a]">[선택]</strong> 동의하지 않아도 무료 체험 신청은
+            그대로 접수됩니다. 동의하신 뒤에도 받으실 메일 맨 아래 [수신거부] 한 번으로 언제든 수신을 거부하실 수
+            있습니다.
+          </>
+        }
+      />
       {errors.consent ? (
         <span className="text-xs font-semibold text-[#dc2626]">{errors.consent}</span>
       ) : null}
@@ -322,8 +337,8 @@ export function CloudtemApplyForm() {
       ) : null}
 
       <button
-        className="interactive-button inline-flex min-h-14 items-center justify-center rounded-[var(--radius-button)] border border-[#0284c7] bg-[#0284c7] px-6 py-4 text-base font-black text-white shadow-lg shadow-sky-600/20 hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-70"
-        disabled={submitting}
+        className="interactive-button inline-flex min-h-14 items-center justify-center rounded-[var(--radius-button)] border border-[#0284c7] bg-[#0284c7] px-6 py-4 text-base font-black text-white shadow-lg shadow-sky-600/20 hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-45 disabled:saturate-[.35] disabled:hover:brightness-100"
+        disabled={submitting || !form.consent}
         type="submit"
       >
         {submitting ? "신청 접수 중…" : "무료 체험 신청하고 0원 링크 받기"}

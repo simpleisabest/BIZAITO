@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { FamilyProofGrid } from "@/components/seo-audit/family-proof-grid";
+import { ConsentBox } from "@/components/consent-box";
 import { ShareQrTrigger } from "@/components/share/qr-panel";
 import { salesman365BlogPlans, salesman365Payment, salesman365Won } from "@/config/salesman365";
 import type { SeoAuditBlockedGuide, SeoAuditResult } from "@/lib/seo/audit";
@@ -1863,32 +1864,40 @@ export function SeoAuditApp() {
                   />
                 </label>
 
-                <div className="grid gap-2 rounded-2xl bg-white p-4">
-                  <label className="flex items-start gap-2.5 text-[13px] leading-5 text-[#3f4a5a]">
-                    <input
-                      checked={privacy}
-                      className="mt-0.5 size-4.5 shrink-0 accent-[#315dff]"
-                      onChange={(event) => setPrivacy(event.target.checked)}
-                      type="checkbox"
-                    />
-                    <span>
-                      <strong className="font-bold text-[#18243a]">[필수]</strong> 개인정보 수집·이용에 동의합니다.
-                      (항목: 성함·연락처·이메일·홈페이지 주소 / 목적: 진단 리포트 발송과 상담 / 보유: 목적 달성 후 3년)
-                    </span>
-                  </label>
-                  <label className="flex items-start gap-2.5 text-[13px] leading-5 text-[#3f4a5a]">
-                    <input
-                      checked={marketing}
-                      className="mt-0.5 size-4.5 shrink-0 accent-[#315dff]"
-                      onChange={(event) => setMarketing(event.target.checked)}
-                      type="checkbox"
-                    />
-                    <span>
-                      <strong className="font-bold text-[#18243a]">[선택]</strong> 광고성 정보(새 소식·이벤트)를
-                      문자·이메일로 받겠습니다. 동의하지 않아도 신청은 그대로 접수됩니다.
-                    </span>
-                  </label>
-                </div>
+                <ConsentBox
+                  idPrefix="seo-audit-consent"
+                  required={privacy}
+                  marketing={marketing}
+                  onRequiredChange={(checked) => {
+                    setPrivacy(checked);
+                    if (checked) setLeadError("");
+                  }}
+                  onMarketingChange={setMarketing}
+                  requiredText="진단 리포트 발송·상담을 위한 이메일 수집·이용 동의"
+                  marketingText="마케팅 · 소식 수신 동의"
+                  requiredDetail={
+                    <>
+                      <strong className="font-black text-[#3f4a5a]">[필수]</strong> 성함·연락처·이메일·홈페이지
+                      주소는 진단 리포트 발송과 상담에 사용하며, 목적 달성 후 3년 보관합니다.{" "}
+                      <a
+                        className="font-bold text-[#123a8c] underline underline-offset-2"
+                        href="/privacy"
+                        rel="noopener"
+                        target="_blank"
+                      >
+                        개인정보처리방침
+                      </a>
+                      을 따릅니다.
+                    </>
+                  }
+                  optionalDetail={
+                    <>
+                      <strong className="font-black text-[#3f4a5a]">[선택]</strong> 동의하지 않아도 진단 리포트와
+                      신청은 그대로 접수됩니다. 동의하신 뒤에도 받으실 메일 맨 아래 [수신거부] 한 번으로 언제든
+                      수신을 거부하실 수 있습니다.
+                    </>
+                  }
+                />
 
                 {leadError ? (
                   <p className="rounded-xl border border-[#fecaca] bg-[#fef2f2] px-4 py-3 text-[13px] font-semibold leading-5 text-[#b91c1c]">
@@ -1897,8 +1906,8 @@ export function SeoAuditApp() {
                 ) : null}
 
                 <button
-                  className="flex min-h-[64px] w-full items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_55%,#db2777_100%)] px-6 py-4 text-[18px] font-black text-white shadow-[0_14px_34px_rgba(49,93,255,0.32)] transition hover:brightness-105 disabled:opacity-60"
-                  disabled={submitting}
+                  className="flex min-h-[64px] w-full items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(120deg,#315dff_0%,#7a42e8_55%,#db2777_100%)] px-6 py-4 text-[18px] font-black text-white shadow-[0_14px_34px_rgba(49,93,255,0.32)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none disabled:saturate-[.35] disabled:hover:brightness-100"
+                  disabled={submitting || !privacy}
                   type="submit"
                 >
                   {submitting ? "접수 중…" : "이 플랜으로 신청하기"}

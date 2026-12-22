@@ -10,6 +10,7 @@ import {
 } from "@/config/salesman365";
 
 import { ShareQrTrigger } from "@/components/share/qr-panel";
+import { ConsentBox } from "@/components/consent-box";
 
 import { useSalesman365Funnel } from "./funnel-state";
 
@@ -423,35 +424,35 @@ export function Salesman365LeadForm() {
           />
         </label>
 
-        <div className="grid gap-3 rounded-2xl bg-[#F2F4F6] p-4">
-          <label className="flex items-start gap-2.5 text-[14.5px] leading-[1.6] text-[#4E5968]">
-            <input
-              checked={privacy}
-              className="mt-1 size-4.5 shrink-0 accent-[#3182F6]"
-              onChange={(event) => {
-                setPrivacy(event.target.checked);
-                if (event.target.checked) setError("");
-              }}
-              type="checkbox"
-            />
-            <span>
-              <strong className="font-bold text-[#191F28]">[필수]</strong> 개인정보 수집·이용에 동의합니다.
-              (항목: 성명·전화번호·이메일·업종·하루 포스팅 수 / 목적: 구성 안내와 상담 / 보유: 목적 달성 후 3년)
-            </span>
-          </label>
-          <label className="flex items-start gap-2.5 text-[14.5px] leading-[1.6] text-[#4E5968]">
-            <input
-              checked={marketing}
-              className="mt-1 size-4.5 shrink-0 accent-[#3182F6]"
-              onChange={(event) => setMarketing(event.target.checked)}
-              type="checkbox"
-            />
-            <span>
-              <strong className="font-bold text-[#191F28]">[선택]</strong> 광고성 정보(신규 소식·이벤트)를
-              문자·이메일로 받겠습니다. 동의하지 않아도 신청은 그대로 접수됩니다.
-            </span>
-          </label>
-        </div>
+        <ConsentBox
+          idPrefix="salesman365-consent"
+          required={privacy}
+          marketing={marketing}
+          onRequiredChange={(checked) => {
+            setPrivacy(checked);
+            if (checked) setError("");
+          }}
+          onMarketingChange={setMarketing}
+          requiredText="도입 상담 접수를 위한 이메일 수집·이용 동의"
+          marketingText="마케팅 · 소식 수신 동의"
+          requiredDetail={
+            <>
+              <strong className="font-black text-[#3f4a5a]">[필수]</strong> 성명·전화번호·이메일·업종·하루 포스팅
+              수는 구성 안내와 상담에 사용하며, 목적 달성 후 3년 보관합니다.{" "}
+              <a className="font-bold text-[#123a8c] underline underline-offset-2" href="/privacy">
+                개인정보처리방침
+              </a>
+              을 따릅니다.
+            </>
+          }
+          optionalDetail={
+            <>
+              <strong className="font-black text-[#3f4a5a]">[선택]</strong> 동의하지 않아도 신청은 그대로
+              접수됩니다. 동의하신 뒤에도 받으실 메일 맨 아래 [수신거부] 한 번으로 언제든 수신을 거부하실 수
+              있습니다.
+            </>
+          }
+        />
 
         {error ? (
           <p
@@ -463,8 +464,8 @@ export function Salesman365LeadForm() {
         ) : null}
 
           <button
-            className="flex min-h-[64px] w-full items-center justify-center gap-1.5 rounded-2xl bg-[#3182F6] px-6 py-4 text-[18px] font-bold text-white shadow-[0_12px_28px_rgba(49,130,246,0.3)] transition hover:bg-[#1B64DA] active:translate-y-px disabled:opacity-60"
-            disabled={status === "submitting"}
+            className="flex min-h-[64px] w-full items-center justify-center gap-1.5 rounded-2xl bg-[#3182F6] px-6 py-4 text-[18px] font-bold text-white shadow-[0_12px_28px_rgba(49,130,246,0.3)] transition hover:bg-[#1B64DA] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none disabled:saturate-[.35] disabled:hover:bg-[#3182F6]"
+            disabled={status === "submitting" || !privacy}
             type="submit"
           >
             {status === "submitting" ? "접수 중…" : "도입 상담 신청하기"}
