@@ -208,7 +208,11 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         </RouteAwareShell>
         {/* 첫 진입 홈 화면 앱 설치 안내 — 앙증맞은 하단 미니 카드 */}
         <PwaInstallPrompt />
-      {SHOW_DOLPHINY_SCRIPT && (<script src="https://autoaction.site/dolphiny.js" data-site="bizaito.com" data-theme="auto" defer />)}</body>
+      {SHOW_DOLPHINY_SCRIPT && (<script src="https://autoaction.site/dolphiny.js" data-site="bizaito.com" data-theme="auto" defer />)}
+        {/* 2026-12-24 — 우측 하단 엠바고 배지 v2(세로 2단: 원형 고래 로고 단독 + 10px 날짜 · 이름 숨김). 2027-01-01 00:00 KST 자동 해제.
+            회원·파트너 전용 개인 페이지(전화번호 추천코드 경로·관리/계정 경로)는 스크립트가 스스로 숨긴다. */}
+        <script src="/embargo-badge.js" data-embargo="2027-01-01" defer />
+      </body>
     </html>
   );
 }

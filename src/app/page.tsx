@@ -8,6 +8,7 @@ import { SponsorBanner } from "@/components/sponsor/sponsor-banner";
 import { FirstAdRewardBanner } from "@/components/sponsor/first-ad-reward-banner";
 import { Card, Container } from "@/components/ui";
 import { company } from "@/config/company";
+import { BIZAITO_FAQS, BIZAITO_HOWTO, BIZAITO_PLATFORM_TABLE } from "@/config/home-faq";
 import { featuredProducts, marketplaceProducts } from "@/config/marketplace";
 import { storeCategories } from "@/config/store-categories";
 import { trustPrinciple } from "@/config/trust";
@@ -53,6 +54,51 @@ const trustPoints = [
   "권한과 데이터 접근은 서버 검증과 RLS 정책으로 통제합니다.",
   "결제는 검증된 주문·결제·정산 구조를 갖춘 뒤 단계적으로 연다.",
 ] as const;
+
+
+/** 홈 구조화 데이터 — 서비스 · 질문-답 · 단계별 안내 (검색·AI가 그대로 읽는다). */
+const homeFaqJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      name: "BIZAITO AI 전문 채널 · 디지털 스토어",
+      serviceType: "AI 뉴스·SaaS 소개·비교, 디지털 스토어, 100% 셀프 판매자 입점",
+      provider: { "@type": "Organization", name: company.legalName, url: "https://www.bizaito.com" },
+      areaServed: { "@type": "Country", name: "대한민국" },
+      url: "https://www.bizaito.com/",
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: BIZAITO_FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    },
+    {
+      "@type": "HowTo",
+      name: BIZAITO_HOWTO.name,
+      description: BIZAITO_HOWTO.description,
+      step: BIZAITO_HOWTO.steps.map((step, index) => ({
+        "@type": "HowToStep",
+        position: index + 1,
+        name: step.name,
+        text: step.text,
+      })),
+    },
+  ],
+};
+
+const homeServiceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "BIZAITO AI 전문 채널 · 디지털 스토어",
+  serviceType: "AI 뉴스·SaaS 소개·비교, 디지털 스토어, 100% 셀프 판매자 입점",
+  provider: { "@type": "Organization", name: "비자이토(BIZAITO)", url: "https://www.bizaito.com" },
+  areaServed: { "@type": "Country", name: "대한민국" },
+  url: "https://www.bizaito.com/",
+};
 
 function Home() {
   const utilityProducts = marketplaceProducts.filter(
@@ -590,6 +636,61 @@ function Home() {
           </div>
         </Container>
       </section>
+      {/* 2026-12-23 — 자주 묻는 질문 + 한눈에 보는 안내 표 (질문-답 문단 · 비교표 · FAQPage/HowTo 구조화 데이터) */}
+      <script
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqJsonLd).replaceAll("<", "\\u003c") }}
+        type="application/ld+json"
+      />
+      <section aria-labelledby="home-faq-title" className="border-t border-border bg-background py-12 sm:py-14">
+        <Container>
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold tracking-[0.18em] text-primary">FAQ</p>
+            <h2 id="home-faq-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+              자주 묻는 질문
+            </h2>
+          </div>
+
+          <div className="mt-6 grid min-w-0 gap-3">
+            {BIZAITO_FAQS.map((item) => (
+              <div className="rounded-2xl border border-border bg-surface p-5" key={item.q}>
+                <h3 className="text-lg font-bold leading-snug text-foreground">{item.q}</h3>
+                <p className="mt-2 text-sm leading-7 text-text-secondary sm:text-[15px]">{item.a}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 overflow-x-auto">
+            <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+              <thead>
+                <tr>
+                  <th className="border-b border-border-strong px-3 py-2.5 text-xs font-bold tracking-[0.08em] text-text-muted" scope="col">
+                    구분
+                  </th>
+                  <th className="border-b border-border-strong px-3 py-2.5 text-xs font-bold tracking-[0.08em] text-text-muted" scope="col">
+                    무엇을 하나요
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {BIZAITO_PLATFORM_TABLE.map((row) => (
+                  <tr key={row.area}>
+                    <th className="whitespace-nowrap border-b border-border px-3 py-3 font-bold text-foreground" scope="row">
+                      <Link className="text-primary hover:text-primary-hover" href={row.href}>
+                        {row.area}
+                      </Link>
+                    </th>
+                    <td className="border-b border-border px-3 py-3 text-text-secondary">{row.what}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Container>
+      </section>
+      <script
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeServiceJsonLd).replaceAll("<", "\\u003c") }}
+        type="application/ld+json"
+      />
     </div>
   );
 }

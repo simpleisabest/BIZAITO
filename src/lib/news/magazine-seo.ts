@@ -197,8 +197,14 @@ export function magazineDirectoryMetadata(id: MagazineCategoryId): Metadata {
       url: canonical,
       siteName: "BIZAITO",
       locale: "ko_KR",
+      images: [{ url: "/brand/og-bizaito.png", width: 1200, height: 630, alt: `${category.label} — 비자이토 매거진` }],
     },
-    twitter: { card: "summary", title, description },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/brand/og-bizaito.png"],
+    },
   };
 }
 
