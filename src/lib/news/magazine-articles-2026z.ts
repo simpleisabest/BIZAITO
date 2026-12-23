@@ -125,7 +125,7 @@ export const magazineArticles2026Z: readonly MagazineArticle[] = [
           },
           {
             "type": "callout",
-            "tone": "info",
+            "tone": "note",
             "title": "1인 사업자라면",
             "text": "쇼핑몰 관리자, 광고 계정, 도메인·서버 계정은 잠깐 새는 것만으로도 비용과 고객 정보가 걸립니다. 자동화에 맡길 계정과 사람이 직접 들어가야 할 계정을 먼저 나눠 두세요."
           }
@@ -412,7 +412,7 @@ export const magazineArticles2026Z: readonly MagazineArticle[] = [
           },
           {
             "type": "callout",
-            "tone": "info",
+            "tone": "note",
             "title": "1인 사업자에게 무슨 뜻인가",
             "text": "AI 서버·클라우드 비용은 메모리 공급과 직결됩니다. 메모리가 고객 맞춤형으로 재편되면 범용 D램 공급은 줄고, AI 서비스의 원가 변동성도 커질 수 있습니다. 내년 예산을 세울 때 AI 구독료 인상 가능성을 함께 넣어 두는 편이 안전합니다."
           }
@@ -668,7 +668,7 @@ export const magazineArticles2026Z: readonly MagazineArticle[] = [
           },
           {
             "type": "callout",
-            "tone": "info",
+            "tone": "note",
             "title": "예산은 '비용'이 아니라 '채널'로 나누세요",
             "text": "홈페이지, 지도·플레이스, 검색 광고, 블로그 콘텐츠는 각각 역할이 다릅니다. 세일 기간에 무엇을 보고 손님이 오는지 먼저 정하고, 그 채널에만 예산을 붙여야 줄이고도 문의가 남습니다."
           }
@@ -881,7 +881,7 @@ export const magazineArticles2026Z: readonly MagazineArticle[] = [
           },
           {
             "type": "callout",
-            "tone": "info",
+            "tone": "note",
             "title": "시점 확인",
             "text": "관련 개정 법 시행이 2027년 7월이라 상반기 출생아는 1~6월에 기존 지원을 받고 하반기에 차액을 정산받습니다. 신청 없이 자동 지급되는 항목도 있지만, 하반기 출시되는 '우리아이자립펀드'는 별도 확인이 필요합니다."
           }
@@ -1152,7 +1152,7 @@ export const magazineArticles2026Z: readonly MagazineArticle[] = [
           },
           {
             "type": "callout",
-            "tone": "info",
+            "tone": "note",
             "title": "신청은 대부분 자동이 아니었습니다",
             "text": "연금·수당은 제도가 바뀌어도 신청을 놓치면 받지 못하는 경우가 있습니다. 4월과 7월 전에 지자체 주민센터나 복지로에서 대상 여부를 확인해 두는 것이 좋습니다."
           }
