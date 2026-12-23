@@ -27,3 +27,11 @@
 | 파일 | 원본 | 라이선스 | 저작자 |
 | --- | --- | --- | --- |
 | `electricity-meter.jpg` | Electricity meter at the author's house in Segamat, Johor | 퍼블릭 도메인(저작자 공개) | Hezery99 (Wikimedia Commons) |
+
+2026-12-23 추가분입니다 (「세상의 모든 지식」 6편 — 전자레인지 과학).
+
+| 파일 | 원본 | 라이선스 | 저작자 |
+| --- | --- | --- | --- |
+| `microwave-oven.jpg` | Microwave oven "Erisson" (Wikimedia Commons) | CC0 1.0 | Karamanskaya |
+| `glass-of-water-light.jpg` | Glass of water refracting light (Wikimedia Commons) | CC0 1.0 | MarshyBoardwalk |
+| `water-droplets.jpg` | Water droplets on blue glass surface (Wikimedia Commons) | Public domain (저작자 공개) | Photos-public-domain.com |
