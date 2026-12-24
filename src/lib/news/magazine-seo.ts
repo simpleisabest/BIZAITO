@@ -112,6 +112,54 @@ export function magazineFaqSchema(article: MagazineArticle): JsonLdValue {
   };
 }
 
+/** 글을 오늘 하나로 바꾸는 3단계 — 화면 블록과 HowTo 구조화 데이터가 같은 문장을 쓴다. */
+export const MAGAZINE_ACTION_STEPS = [
+  {
+    name: "내 사업에 해당하는지 확인",
+    text: "글 맨 위 '이 글의 결론 3줄'과 자주 묻는 질문을 먼저 읽고, 지금 내 업무에 해당하는지 확인합니다.",
+  },
+  {
+    name: "오늘 바꿀 한 가지 고르기",
+    text: "본문에서 오늘 바로 바꿀 수 있는 한 가지를 고릅니다. 여러 개를 한꺼번에 바꾸지 않습니다.",
+  },
+  {
+    name: "적용하고 결과 확인",
+    text: "바꾼 뒤 손님의 문의·검색 노출·걸리는 시간이 달라졌는지 확인하고, 다음 글에서 이어 갑니다.",
+  },
+] as const;
+
+/** 글 하단 '오늘 하나로 바꾸는 3단계' 블록과 같은 문장의 HowTo. */
+export function magazineHowToSchema(article: MagazineArticle, siteUrl = magazineSiteUrl): JsonLdValue {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: `${article.title} — 오늘 하나로 바꾸는 3단계`,
+    description: article.excerpt,
+    inLanguage: "ko-KR",
+    step: MAGAZINE_ACTION_STEPS.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+    })),
+  };
+}
+
+/** 비자이토 서비스 구조화 데이터 — 1인 사업자용 수익형 블로그·홈페이지 제작과 자동 발행. */
+export function magazineServiceSchema(siteUrl = magazineSiteUrl): JsonLdValue {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "비자이토(BIZAITO) 수익형 블로그 제작·자동 발행",
+    serviceType: "수익형 블로그·홈페이지 제작과 매일 자동 발행",
+    description:
+      "비자이토는 1인 사업자·소상공인을 위한 수익형 블로그와 홈페이지를 제작하고, 매일 자동으로 글을 발행하는 서비스입니다.",
+    url: siteUrl,
+    provider: { "@type": "Organization", name: "비자이토(BIZAITO)", url: siteUrl },
+    areaServed: "KR",
+  };
+}
+
 /** 목록 화면용. 지금 보이는 글 목록 그대로 ItemList를 만든다. */
 export function magazineCollectionSchema(
   articles: readonly MagazineArticle[],

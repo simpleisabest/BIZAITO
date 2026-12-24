@@ -16,6 +16,8 @@ import {
   magazineArticleUrl,
   magazineBreadcrumbSchema,
   magazineFaqSchema,
+  magazineHowToSchema,
+  magazineServiceSchema,
 } from "@/lib/news/magazine-seo";
 import { jsonLd } from "@/lib/seo/structured-data";
 import { findSellerProductSafe } from "@/lib/seller/service";
@@ -102,6 +104,14 @@ export default async function MagazineArticlePage({ params }: ArticlePageProps) 
       />
       <script
         dangerouslySetInnerHTML={{ __html: jsonLd(magazineFaqSchema(article)) }}
+        type="application/ld+json"
+      />
+      <script
+        dangerouslySetInnerHTML={{ __html: jsonLd(magazineHowToSchema(article)) }}
+        type="application/ld+json"
+      />
+      <script
+        dangerouslySetInnerHTML={{ __html: jsonLd(magazineServiceSchema()) }}
         type="application/ld+json"
       />
       <MagazineArticleView article={article} />
