@@ -18,6 +18,7 @@ import {
 } from "@/lib/news/magazine";
 
 import { MagazineConversionBand } from "./magazine-cta";
+import { MagazineDirectoryGuide } from "./magazine-directory-guide";
 
 const readingPath = ["ad-300k-3step-funnel", "landing-form-5-fields", "ebook-first-30-days"] as const;
 
@@ -371,6 +372,10 @@ export function MagazineIndex({
             </ol>
           </section>
         )}
+
+        {activeCategoryInfo ? (
+          <MagazineDirectoryGuide category={activeCategoryInfo} articles={articles} />
+        ) : null}
 
         <div className="mt-14">
           <MagazineConversionBand />

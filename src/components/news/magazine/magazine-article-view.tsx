@@ -18,6 +18,7 @@ import { MagazineCtaBlock } from "./magazine-cta";
 import { PostFeedback } from "./post-feedback";
 import { SiteNetworkList } from "./site-network";
 import { articleMidSectionIndex } from "@/lib/news/article-cta";
+import { MAGAZINE_ACTION_STEPS } from "@/lib/news/magazine-seo";
 import { BlogInteractiveDock, type DockNextTool } from "./BlogInteractiveDock";
 
 function TableOfContents({
@@ -251,7 +252,7 @@ export function MagazineArticleView({ article }: { article: MagazineArticle }) {
                   {article.faq.map((item) => (
                     <details className="group rounded-2xl border border-slate-200 bg-white p-5" key={item.question}>
                       <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-left">
-                        <span className="text-[15px] font-black leading-6 text-slate-900">Q. {item.question}</span>
+                        <h3 className="text-[15px] font-black leading-6 text-slate-900">Q. {item.question}</h3>
                         <span aria-hidden="true" className="mt-0.5 shrink-0 text-lg font-black text-orange-500 transition group-open:rotate-45">
                           +
                         </span>
@@ -336,6 +337,26 @@ export function MagazineArticleView({ article }: { article: MagazineArticle }) {
                   </ul>
                 </section>
               )}
+
+              <section aria-labelledby="magazine-action-steps" className="mt-12 rounded-3xl border border-slate-200 bg-white p-6">
+                <p className="text-[10px] font-black tracking-[0.2em] text-orange-600">ACTION</p>
+                <h2 className="mt-2 text-xl font-black tracking-tight text-slate-950" id="magazine-action-steps">
+                  이 글을 오늘 하나로 바꾸는 3단계
+                </h2>
+                <ol className="mt-4 grid gap-4">
+                  {MAGAZINE_ACTION_STEPS.map((step, index) => (
+                    <li key={step.name} className="flex gap-3">
+                      <span className="mt-0.5 text-sm font-black text-orange-600">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <div>
+                        <h3 className="text-[15px] font-black leading-6 text-slate-900">{step.name}</h3>
+                        <p className="mt-1 text-sm leading-7 text-slate-600">{step.text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
             </div>
 
             <aside className="hidden lg:block">
