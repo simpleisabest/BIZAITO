@@ -310,6 +310,13 @@ const faq = [
   },
 ] as const;
 
+const compareRows = [
+  { label: "비용", free: "0원 · 진단과 상담 모두 무료", paid: "범위 확정 후 안내 · 상담은 무료" },
+  { label: "걸리는 시간", free: "주소 입력 후 5초", paid: "3일 작업 기준 · 상담 때 안내" },
+  { label: "결과물", free: "100점 만점 점수와 5개 영역 O/X, 먼저 고칠 순서", paid: "고친 사이트와 매일 쌓이는 글·상품 구조" },
+  { label: "대상", free: "주소만 있으면 누구나, 가입 없이", paid: "검색 유입과 문의를 늘리려는 사업장" },
+] as const;
+
 export default function SeoAuditPage() {
   /** 숫자는 그리드 타일 수 하나에서만 나온다 — 문구와 실제 타일이 어긋나지 않게. */
   const proofCount = perfectProofSites.length;
@@ -342,6 +349,21 @@ export default function SeoAuditPage() {
     })),
   };
 
+  const howToJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: "홈페이지 무료 진단부터 정리·발행까지",
+    description:
+      "주소만 넣으면 5초 만에 100점 만점 진단표를 받고, 상담으로 범위를 정한 뒤 정리와 매일 발행까지 진행하는 네 단계입니다.",
+    inLanguage: "ko-KR",
+    step: steps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.title.replace(/^\d+\.\s*/, ""),
+      text: step.body,
+    })),
+  };
+
   return (
     <div className="seo-audit-page bg-white">
       <script
@@ -350,6 +372,10 @@ export default function SeoAuditPage() {
       />
       <script
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replaceAll("<", "\\u003c") }}
+        type="application/ld+json"
+      />
+      <script
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd).replaceAll("<", "\\u003c") }}
         type="application/ld+json"
       />
 
@@ -609,6 +635,77 @@ export default function SeoAuditPage() {
           <p className="mt-3 text-[12px] leading-5 text-[#8290a8]">
             검색 순위와 매출을 보장하지 않습니다. 검색엔진과 AI가 읽기 좋은 구조를 만들고, 글이 쌓이게 하는 일을 합니다.
           </p>
+        </Container>
+      </section>
+
+      {/* ── 무료 진단 vs 정리·발행 ──────────────────────────── */}
+      <section className="border-b border-[#eef1f7] bg-white py-12 sm:py-16">
+        <Container>
+          <p className="text-[12px] font-black tracking-[0.16em] text-[#7a42e8]">FREE vs UPGRADE</p>
+          <h2 className="mt-2 text-[1.6rem] font-black leading-tight tracking-tight break-keep text-[#121a2e] sm:text-[2.1rem]">
+            무료 진단과 유료 정리는 무엇이 다른가요?
+          </h2>
+          <p className="mt-3 max-w-[44rem] text-[15px] leading-7 break-keep text-[#4b5563]">
+            무료 진단은 지금 상태를 숫자로 보여 드리는 데서 끝나고, 유료 정리는 검색엔진과 AI가 읽기 좋게 사이트를 고치고 매일
+            글이 쌓이는 구조까지 붙이는 작업입니다. 진단과 상담은 무료이고, 정리는 범위를 확정한 뒤에만 비용이 발생합니다.
+          </p>
+
+          <div className="mt-6 overflow-hidden rounded-2xl border border-[#e6ebf5] bg-white shadow-[0_10px_26px_rgba(15,27,62,0.05)]">
+            <table className="w-full border-collapse text-left">
+              <caption className="sr-only">무료 진단과 유료 정리·발행 비교표</caption>
+              <thead>
+                <tr className="border-b border-[#eef1f7] bg-[#f8faff] text-[12px] font-black tracking-[0.06em] text-[#4b5563]">
+                  <th className="px-4 py-3 sm:px-5" scope="col">
+                    구분
+                  </th>
+                  <th className="px-4 py-3 sm:px-5" scope="col">
+                    무료 진단
+                  </th>
+                  <th className="hidden px-4 py-3 sm:table-cell sm:px-5" scope="col">
+                    정리·발행 (업그레이드)
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="text-[13.5px] leading-6 text-[#4b5563]">
+                {compareRows.map((row) => (
+                  <tr className="border-b border-[#f1f4fa] last:border-b-0" key={row.label}>
+                    <th className="px-4 py-3 align-top text-[13px] font-black text-[#121a2e] sm:px-5" scope="row">
+                      {row.label}
+                    </th>
+                    <td className="px-4 py-3 align-top break-keep sm:px-5">{row.free}</td>
+                    <td className="hidden px-4 py-3 align-top break-keep sm:table-cell sm:px-5">{row.paid}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-[12px] leading-5 break-keep text-[#4b5563]">
+            정리·발행 비용은 상담으로 범위를 확정한 뒤 안내드립니다. 검색 순위와 매출을 보장하지 않습니다.
+          </p>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            <div>
+              <h3 className="text-[16.5px] font-black leading-6 text-[#121a2e]">진단은 무엇을 확인하나요?</h3>
+              <p className="mt-1.5 text-[13.5px] leading-6 break-keep text-[#4b5563]">
+                한글 표시와 화면 속도, 검색에 잘 잡히는가, 휴대폰에서 보기 편한가, 공유 미리보기와 신뢰, 안전한 사이트로 보이는가 — 이
+                다섯 가지를 실제 공개 페이지로 확인해 100점 만점 점수로 보여 드립니다.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-[16.5px] font-black leading-6 text-[#121a2e]">어떤 홈페이지에 먼저 도움이 되나요?</h3>
+              <p className="mt-1.5 text-[13.5px] leading-6 break-keep text-[#4b5563]">
+                숙박·인테리어·세무·자동차·병원·스튜디오처럼 손님이 검색해서 찾는 업종입니다. 홈페이지와 글이 얼마나 잘 읽히는지가
+                문의 수를 가르기 때문에, 작은 문제부터 순서대로 고치면 효과가 빠릅니다.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-[16.5px] font-black leading-6 text-[#121a2e]">진단 결과는 어디로 남나요?</h3>
+              <p className="mt-1.5 text-[13.5px] leading-6 break-keep text-[#4b5563]">
+                진단표는 점수와 다섯 개 영역의 O/X, 먼저 고칠 순서를 바로 보여 드리고, 상담을 신청하면 그 결과가 함께 접수됩니다.
+                따로 가입하거나 프로그램을 설치할 필요가 없습니다.
+              </p>
+            </div>
+          </div>
         </Container>
       </section>
 
