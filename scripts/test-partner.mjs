@@ -77,8 +77,8 @@ test("3자 분배 계산 — 39,000원 · 보상 40%", () => {
   assert.equal(settlement.platformFeeKrw, 3900);
   assert.equal(settlement.distributableKrw, 35100);
   assert.equal(settlement.rewardGrossKrw, 14040);
-  assert.equal(settlement.withholdingKrw, 463);
-  assert.equal(settlement.rewardNetKrw, 13577);
+  assert.equal(settlement.withholdingKrw, 308);
+  assert.equal(settlement.rewardNetKrw, 13732);
   assert.equal(settlement.sellerNetKrw, 21060);
   // 판매자 + 마케터 + 플랫폼 = 결제액
   assert.equal(settlement.sellerNetKrw + settlement.rewardGrossKrw + settlement.platformFeeKrw, 39000);

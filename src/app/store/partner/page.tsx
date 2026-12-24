@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "비자이토 스토어 상품을 소개하고 판매가 일어나면 상품별 20~50%를 받는 1단계 제휴 프로그램. 제휴 링크 만들기, 개인 마케터·사업자 판매자 신청, 월별 정산·세무 요약을 한 화면에서 처리합니다.",
   openGraph: {
-    description: "링크 하나로 판매의 20~50%. 1단계 단일 보상 · 개인 3.3% 원천징수 · 월별 정산·세무 요약.",
+    description: "링크 하나로 판매의 20~50%. 1단계 단일 보상 · 개인 2.2% 원천징수 · 월별 정산·세무 요약.",
     images: [{ alt: "링크 하나로, 판매의 20~50% — BIZAITO 파트너 포털", height: 630, url: "/brand/og-store-partner.png", width: 1200 }],
     locale: "ko_KR",
     siteName: "BIZAITO",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    description: "1단계 단일 보상 · 개인 3.3% 원천징수 · 월별 세무 요약",
+    description: "1단계 단일 보상 · 개인 2.2% 원천징수 · 월별 세무 요약",
     images: ["/brand/og-store-partner.png"],
     title: "링크 하나로, 판매의 20~50%",
   },
@@ -69,7 +69,7 @@ export default function StorePartnerPage() {
             {[
               { label: "상품별 보상", value: `${formatPartnerRate(partnerProgram.rateMin)}~${formatPartnerRate(partnerProgram.rateMax)}` },
               { label: "보상 단계", value: "1단계 단일" },
-              { label: "개인 원천징수", value: "3.3%" },
+              { label: "개인 원천징수", value: "2.2%" },
               { label: "정산", value: "매월 10일" },
             ].map((item) => (
               <div className="rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3" key={item.label}>

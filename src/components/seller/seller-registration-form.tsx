@@ -497,7 +497,7 @@ export function SellerRegistrationForm() {
                 <dd className="font-bold">{won(settlement.affiliateGross)}</dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt>원천징수 3.3%</dt>
+                <dt>원천징수 2.2%</dt>
                 <dd className="font-bold">−{won(settlement.affiliateWithholding)}</dd>
               </div>
               <div className="flex justify-between gap-2">

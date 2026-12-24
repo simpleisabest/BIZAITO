@@ -125,8 +125,8 @@ test("정산 비교표: 직접 판매 vs 제휴 판매 실수령과 원천징수
   const row = settlementComparison(10_000, 0.3);
   assert.equal(row.platformFee, 1_000);
   assert.equal(row.affiliateGross, 2_700);
-  assert.equal(row.affiliateWithholding, 89);
-  assert.equal(row.affiliateNet, 2_611);
+  assert.equal(row.affiliateWithholding, 59);
+  assert.equal(row.affiliateNet, 2_641);
   assert.equal(row.sellerNetDirect, 9_000);
   assert.equal(row.sellerNetAffiliate, 6_300);
 

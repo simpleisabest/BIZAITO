@@ -6,7 +6,9 @@
  * - 제휴 보상은 **1단계 단일 보상만** 인정한다. 내가 소개한 구매에만 보상하고,
  *   파트너가 데려온 파트너의 실적을 다시 나누지 않는다(방문판매법·다단계 리스크 0).
  * - 상품별 보상률은 **20%~50%** 안에서만 정한다. 이 범위를 벗어난 요율은 화면·정산 모두 거부한다.
- * - 개인 마케터 지급액에는 3.3% 원천징수를 적용하고, 사업자 판매자는 세금계산서로 정산한다.
+ * - 개인 마케터 지급액에는 원천징수를 적용한다. 2027-01-01 지급분부터 소득세법 개정(법률 제22151호)으로
+ *   3.3% → 2.2%, 의료보건·보험모집인·방문판매원·음료배달 등 예외 업종은 3.3% 유지.
+ *   사업자 판매자는 세금계산서로 정산한다.
  *
  * 이 파일은 파트너 포털·정산 요약·테스트가 함께 참조하는 단일 출처다.
  * 화면에 숫자를 직접 쓰지 않고 항상 여기의 값과 함수를 쓴다.
@@ -30,8 +32,15 @@ export const partnerProgram = {
   rateStep: 0.05,
   /** 플랫폼 수수료(결제 수수료 포함). 분배 재원을 만들 때만 내부에서 쓴다. */
   platformFeeRate: 0.1,
-  /** 개인 마케터 지급액 원천징수. */
-  withholdingTaxRate: 0.033,
+  /**
+   * 개인 마케터 지급액 원천징수 — 2027-01-01 지급분부터 2.2%.
+   * (소득세법 개정 · 법률 제22151호) 2026-12-31 이전 지급분은 종전 3.3%.
+   */
+  withholdingTaxRate: 0.022,
+  /** 의료보건·보험모집인·방문판매원·음료배달 등 예외 업종은 3.3% 유지. */
+  withholdingTaxRateException: 0.033,
+  /** 2026-12-31 이전 지급분의 종전 원천징수율(3.3%). */
+  withholdingTaxRateBeforeChange: 0.033,
   /** 환불 대기 기간. 이 기간이 지나야 정산 대상이 된다. */
   refundHoldDaysMin: 7,
   refundHoldDaysMax: 14,
@@ -125,7 +134,26 @@ function safeInt(value: number) {
 }
 
 /** 1건 판매 기준 3자 분배. 모든 금액은 VAT 포함 결제액에서 계산한다. */
-export function partnerSettlement(amountKrw: number, rate: number): PartnerSettlement {
+/**
+ * 지급일(payoutDate) 기준 개인 마케터 원천징수율.
+ * 2027-01-01 지급분부터 2.2%(법률 제22151호), 그 전 3.3%, 예외 업종은 3.3% 유지.
+ */
+export function partnerWithholdingRateFor(payoutDate?: string | Date | null, isException = false): number {
+  if (isException) return partnerProgram.withholdingTaxRateException;
+  if (payoutDate === undefined || payoutDate === null) return partnerProgram.withholdingTaxRate;
+  const ms = typeof payoutDate === "string" ? Date.parse(payoutDate) : payoutDate.getTime();
+  if (!Number.isFinite(ms)) return partnerProgram.withholdingTaxRate;
+  return ms >= Date.parse("2027-01-01T00:00:00+09:00")
+    ? partnerProgram.withholdingTaxRate
+    : partnerProgram.withholdingTaxRateBeforeChange;
+}
+
+export function partnerSettlement(
+  amountKrw: number,
+  rate: number,
+  payoutDate?: string | Date | null,
+  isException = false,
+): PartnerSettlement {
   const amount = safeInt(amountKrw);
   const rewardRate = isPartnerRate(rate) ? rate : 0;
   const supplyKrw = Math.round(amount / 1.1);
@@ -133,7 +161,7 @@ export function partnerSettlement(amountKrw: number, rate: number): PartnerSettl
   const platformFeeKrw = Math.round(amount * partnerProgram.platformFeeRate);
   const distributableKrw = amount - platformFeeKrw;
   const rewardGrossKrw = Math.round(distributableKrw * rewardRate);
-  const withholdingKrw = Math.floor(rewardGrossKrw * partnerProgram.withholdingTaxRate);
+  const withholdingKrw = Math.floor(rewardGrossKrw * partnerWithholdingRateFor(payoutDate, isException));
   return {
     amountKrw: amount,
     supplyKrw,

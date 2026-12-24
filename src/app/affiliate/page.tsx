@@ -57,8 +57,8 @@ const integrity = [
     line: `구매 확정 후 ${affiliatePolicy.refundHoldDaysMin}~${affiliatePolicy.refundHoldDaysMax}일의 환불 대기 기간을 두고, 취소·환불이 없는 건만 에스크로에서 정산합니다.`,
   },
   {
-    title: "원천징수 3.3% 안내",
-    line: "개인 파트너에게 지급하는 수수료는 소득세·지방소득세를 합한 3.3%를 원천징수한 뒤 지급하고, 지급 내역을 제공합니다.",
+    title: "원천징수 2.2% 안내",
+    line: "개인 파트너에게 지급하는 수수료는 소득세·지방소득세를 합한 2.2%를 원천징수한 뒤 지급하고, 지급 내역을 제공합니다. 2027-01-01 지급분부터 적용되며 의료보건·보험모집인·방문판매원·음료배달 등 예외 업종은 3.3%를 유지합니다.",
   },
   {
     title: "통신판매중개업 고지",
@@ -82,7 +82,7 @@ const faqs = [
   },
   {
     question: "정산은 언제 되나요?",
-    answer: `구매 확정 후 ${affiliatePolicy.refundHoldDaysMin}~${affiliatePolicy.refundHoldDaysMax}일의 환불 대기 기간이 지나고 취소·환불이 없으면 에스크로에서 정산합니다. 개인 파트너 지급액은 3.3% 원천징수 후 지급됩니다.`,
+    answer: `구매 확정 후 ${affiliatePolicy.refundHoldDaysMin}~${affiliatePolicy.refundHoldDaysMax}일의 환불 대기 기간이 지나고 취소·환불이 없으면 에스크로에서 정산합니다. 개인 파트너 지급액은 2.2% 원천징수 후 지급됩니다(2027-01-01 지급분부터, 의료보건·보험모집인·방문판매원·음료배달 등 예외 업종 3.3% 유지).`,
   },
   {
     question: "다단계처럼 하위 파트너 수수료도 받을 수 있나요?",
@@ -146,7 +146,7 @@ export default function AffiliatePage() {
                   환불 대기 후 에스크로 정산
                 </span>
                 <span className="rounded-full border border-[#047857]/20 bg-white px-3 py-1 text-xs font-bold text-[#047857]">
-                  원천징수 3.3% 안내
+                  원천징수 2.2% 안내
                 </span>
               </div>
 
@@ -346,7 +346,7 @@ export default function AffiliatePage() {
                     { label: "구매자 결제액", values: rows.map((row) => row.gross) },
                     { label: `플랫폼 수수료 ${formatRate(affiliatePolicy.platformFeeRate)}`, values: rows.map((row) => row.platformFee) },
                     { label: "제휴 수수료", values: rows.map((row) => row.affiliateGross) },
-                    { label: "원천징수 3.3%", values: rows.map((row) => row.withholding) },
+                    { label: "원천징수 2.2%", values: rows.map((row) => row.withholding) },
                     { label: "제휴 마케터 실수령", values: rows.map((row) => row.affiliateNet) },
                     { label: "판매자 정산액", values: rows.map((row) => row.sellerNet) },
                   ].map((row) => (

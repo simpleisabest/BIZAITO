@@ -395,7 +395,7 @@ export function PartnerConsole({ products, supportEmail }: { products: readonly 
                       <dd className="font-bold text-[#0F172A]">{formatWon(linkSettlement.rewardGrossKrw)}</dd>
                     </div>
                     <div className="flex items-center justify-between gap-2">
-                      <dt className="text-[#64748b]">원천징수 3.3%</dt>
+                      <dt className="text-[#64748b]">원천징수 2.2%</dt>
                       <dd className="font-bold text-[#b91c1c]">-{formatWon(linkSettlement.withholdingKrw)}</dd>
                     </div>
                     <div className="flex items-center justify-between gap-2 border-t border-[#e2e8f0] pt-1.5">
@@ -468,7 +468,7 @@ export function PartnerConsole({ products, supportEmail }: { products: readonly 
                       <dd className="font-bold">{formatWon(calcTotal.rewardGrossKrw)}</dd>
                     </div>
                     <div className="flex items-center justify-between gap-2">
-                      <dt className="text-[#9fb3d1]">원천징수 3.3%</dt>
+                      <dt className="text-[#9fb3d1]">원천징수 2.2%</dt>
                       <dd className="font-bold text-[#fca5a5]">-{formatWon(calcTotal.withholdingKrw)}</dd>
                     </div>
                     <div className="flex items-center justify-between gap-2 border-t border-white/15 pt-2">
@@ -491,7 +491,7 @@ export function PartnerConsole({ products, supportEmail }: { products: readonly 
               개인 마케터로 참여하기
             </h2>
             <p className="mt-1.5 text-[12.5px] leading-6 text-[#5b6779]">
-              성명·연락처·이메일·정산 계좌만 있으면 됩니다. 지급액에는 소득세·지방소득세 3.3%가 원천징수됩니다.
+              성명·연락처·이메일·정산 계좌만 있으면 됩니다. 지급액에는 소득세·지방소득세 2.2%가 원천징수됩니다(2027-01-01 지급분부터, 의료보건·보험모집인·방문판매원·음료배달 등 예외 업종 3.3% 유지).
             </p>
             {application.phase === "done" && application.kind === "marketer" ? (
               <div className="mt-4 rounded-2xl border border-[#bbf7d0] bg-[#f0fdf4] p-5">
@@ -613,7 +613,7 @@ export function PartnerConsole({ products, supportEmail }: { products: readonly 
                   />
                   <span>
                     파트너 프로그램 안내(보상 {formatPartnerRate(partnerProgram.rateMin)}~
-                    {formatPartnerRate(partnerProgram.rateMax)}, 1단계 단일, 3.3% 원천징수, 환불 대기 후 정산)를
+                    {formatPartnerRate(partnerProgram.rateMax)}, 1단계 단일, 2.2% 원천징수, 환불 대기 후 정산)를
                     확인했고, 신청서에 적은 개인정보를 정산·세무 처리 목적으로 수집·이용하는 데 동의합니다.
                   </span>
                 </label>
@@ -929,7 +929,7 @@ export function PartnerConsole({ products, supportEmail }: { products: readonly 
                             { label: "플랫폼 수수료(10%)", value: `-${formatWon(summary.summary.platformFeeKrw)}` },
                             { label: "분배 재원", value: formatWon(summary.summary.distributableKrw) },
                             { label: "마케터 보상(세전)", value: formatWon(summary.summary.rewardGrossKrw) },
-                            { label: "원천징수 3.3%", value: `-${formatWon(summary.summary.withholdingKrw)}` },
+                            { label: "원천징수 2.2%", value: `-${formatWon(summary.summary.withholdingKrw)}` },
                             { label: "마케터 실수령", value: formatWon(summary.summary.rewardNetKrw) },
                             { label: "판매자 정산액", value: formatWon(summary.summary.sellerNetKrw) },
                           ].map((row) => (
@@ -974,7 +974,7 @@ export function PartnerConsole({ products, supportEmail }: { products: readonly 
                 <p className="mt-3 text-[11.5px] leading-5 text-[#8290a8]">
                   {summary.kind === "seller"
                     ? "사업자 판매자는 공급가액·부가세 기준으로 세금계산서를 발행합니다. 정산 내역은 담당자가 이메일로도 보내 드립니다."
-                    : "개인 마케터 지급액은 3.3% 원천징수 후 지급되며, 원천징수 영수증은 다음 달에 이메일로 보내 드립니다."}
+                    : "개인 마케터 지급액은 2.2% 원천징수 후 지급되며, 원천징수 영수증은 다음 달에 이메일로 보내 드립니다."}
                 </p>
               </div>
             ) : null}

@@ -278,4 +278,4 @@ export const singleTierNotice =
   `보상은 내가 소개한 구매 1건에 대해서만 지급합니다(1단계). 내 링크로 들어온 사람이 다시 다른 파트너를 데려와도 그 실적은 나에게 오지 않습니다. 다단계·방문판매 구조는 운영하지 않습니다.`;
 
 export const withholdingNotice =
-  `개인 마케터 지급액에는 소득세·지방소득세 ${Math.round(partnerProgram.withholdingTaxRate * 1000) / 10}%가 원천징수됩니다. 사업자 판매자는 사업자등록증 기준으로 세금계산서를 발행·수취합니다.`;
+  `개인 마케터 지급액에는 소득세·지방소득세 ${Math.round(partnerProgram.withholdingTaxRate * 1000) / 10}%가 원천징수됩니다(2027-01-01 지급분부터, 의료보건·보험모집인·방문판매원·음료배달 등 예외 업종 3.3% 유지). 사업자 판매자는 사업자등록증 기준으로 세금계산서를 발행·수취합니다.`;
