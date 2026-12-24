@@ -5,6 +5,7 @@ import { cookies, headers } from "next/headers";
 import {
   authorizeCommandCenter,
   commandCenterConfig,
+  DEFAULT_ALLOWED_EMAIL_LABEL,
   isCommandCenterConfigured,
   isLoginConfigured,
   type CommandCenterActor,
@@ -56,7 +57,7 @@ export function commandCenterStatus() {
   return {
     configured: isCommandCenterConfigured(config),
     loginConfigured: isLoginConfigured(config),
-    allowedEmail: config.allowedEmail,
+    allowedEmail: config.allowedEmail || DEFAULT_ALLOWED_EMAIL_LABEL,
     accessConfigured: Boolean(config.accessTeamDomain && config.accessAud),
   };
 }

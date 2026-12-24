@@ -28,7 +28,7 @@ import {
  * 화면 기준: 50대 이상 사업자 — 큰 글씨(16~18px), 큰 버튼(56px), 짧은 안내, 순백 + 민트/티얼.
  */
 
-const PHONE_DISPLAY = "010-8040-7997";
+const CONTACT_EMAIL = "support@bizaito.com";
 const ACCOUNT_TEXT = "토스뱅크 1002-2933-0860 예금주 유광호(비자이토)";
 
 const REGISTER_ENDPOINT = "https://neora.bizaito.com/api/auth/register";
@@ -297,14 +297,14 @@ export function NeoraSignupCta() {
                 입금자명을 아이디({result.id})와 같게 적어 주세요. 입금 확인 후 쇼핑몰이 바로 열립니다.
               </p>
               <p className="mt-2 break-keep rounded-xl bg-white p-3 text-[16px] font-bold leading-6 text-[#B42318] ring-1 ring-[#FBD5D0]">
-                송금 후 꼭 문자({PHONE_DISPLAY})로 연락 주세요.
+                송금 후 꼭 이메일({CONTACT_EMAIL})로 연락 주세요.
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <button type="button" onClick={copyAccount} className={`${whiteButton} min-h-[52px] px-4 text-[16px]`}>
                   {accountCopied ? "복사했습니다" : "계좌 복사"}
                 </button>
-                <a href="sms:01080407997" className={`${whiteButton} min-h-[52px] px-4 text-[16px]`}>
-                  문자 보내기
+                <a href={`mailto:${CONTACT_EMAIL}`} className={`${whiteButton} min-h-[52px] px-4 text-[16px]`}>
+                  메일 보내기
                 </a>
               </div>
               {!CARD_CHECKOUT_ENABLED ? (
@@ -372,7 +372,7 @@ export function NeoraSignupCta() {
               </a>
             </div>
             <p className="mt-3 break-keep text-[15px] leading-7 text-[#6b7a7f]">
-              비밀번호는 이 화면에 저장되지 않습니다. 따로 적어 두세요. 문의 {PHONE_DISPLAY}
+              비밀번호는 이 화면에 저장되지 않습니다. 따로 적어 두세요. 문의 {CONTACT_EMAIL}
             </p>
           </div>
         </div>

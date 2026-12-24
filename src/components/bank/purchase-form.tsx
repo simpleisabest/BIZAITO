@@ -24,7 +24,7 @@ type OrderResponse = {
   message?: string;
   order?: { orderNo: string; name: string; packTitle: string; amountKrw: number };
   transfer?: { bank: string; accountNumber: string; holder: string };
-  smsPhone?: string;
+  contactEmail?: string;
   memo?: string;
 };
 
@@ -32,18 +32,16 @@ type OrderResponse = {
  * 유료 팩 구매 신청(무통장 입금).
  *
  * 신청이 저장되면 주문번호와 금액, 계좌를 보여 준다. 입금 후 그 내용을
- * 문자로 보내면 운영자가 확인하고 전용 코드를 발급한다.
+ * 이메일로 보내면 운영자가 확인하고 전용 코드를 발급한다.
  */
 export function BankPurchaseForm({
   options,
   defaultPackId,
-  smsPhone,
-  smsHref,
+  contactEmail,
 }: {
   options: PurchaseOption[];
   defaultPackId: string;
-  smsPhone: string;
-  smsHref: string;
+  contactEmail: string;
 }) {
   const [packId, setPackId] = useState(defaultPackId);
   const [name, setName] = useState("");
@@ -56,7 +54,7 @@ export function BankPurchaseForm({
   const [error, setError] = useState("");
   const [order, setOrder] = useState<OrderResponse["order"] | null>(null);
   const [transfer, setTransfer] = useState<OrderResponse["transfer"] | null>(null);
-  const [smsText, setSmsText] = useState("");
+  const [mailText, setMailText] = useState("");
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -87,7 +85,7 @@ export function BankPurchaseForm({
       }
       setOrder(data.order);
       setTransfer(data.transfer ?? null);
-      setSmsText(
+      setMailText(
         data.memo
           ? `${data.memo} ${won(data.order.amountKrw)} 입금했습니다`
           : `${data.order.orderNo} 입금했습니다`,
@@ -100,12 +98,13 @@ export function BankPurchaseForm({
   }
 
   if (order && transfer) {
-    const smsBody = encodeURIComponent(smsText);
+    const mailSubject = encodeURIComponent(`[비자이토] 입금 확인 ${order.orderNo}`);
+    const mailBody = encodeURIComponent(mailText);
     return (
       <div aria-live="polite" className="rounded-3xl border border-[#c7d7ff] bg-[#f5f8ff] p-6 sm:p-7">
         <p className="text-[13px] font-black tracking-[0.16em] text-[#315dff]">신청 접수 완료</p>
         <h3 className="mt-2 break-keep text-[22px] font-black leading-8 text-[#123a8c]">
-          아래 계좌로 입금하고 문자 한 통만 보내 주세요
+          아래 계좌로 입금하고 확인 메일 한 통만 보내 주세요
         </h3>
 
         <dl className="mt-4 grid gap-2 rounded-2xl bg-white p-4 text-[15px] sm:grid-cols-[auto_1fr] sm:gap-x-4">
@@ -130,18 +129,18 @@ export function BankPurchaseForm({
         </div>
 
         <div className="mt-3 rounded-2xl bg-white p-4">
-          <p className="text-[15px] font-bold text-[#18243a]">입금 후 문자</p>
+          <p className="text-[15px] font-bold text-[#18243a]">입금 후 이메일</p>
           <p className="mt-1 break-keep text-[15px] leading-7 text-[#334155]">
-            {smsPhone} 으로 주문번호와 입금자명을 보내 주세요. 확인되는 대로 전용 Access Key를 문자로 보내 드립니다.
+            {contactEmail} 으로 주문번호와 입금자명을 보내 주세요. 확인되는 대로 전용 Access Key를 이메일로 보내 드립니다.
           </p>
           <a
             className="mt-3 inline-flex min-h-12 items-center justify-center rounded-full bg-[#123a8c] px-5 text-[15px] font-black text-white hover:bg-[#0e2f73]"
-            href={`sms:${smsHref}?body=${smsBody}`}
+            href={`mailto:${contactEmail}?subject=${mailSubject}&body=${mailBody}`}
           >
-            문자 앱으로 보내기
+            메일 앱으로 보내기
           </a>
           <div className="mt-3">
-            <CopyButton label="문자 내용 복사" text={smsText} />
+            <CopyButton label="메일 내용 복사" text={mailText} />
           </div>
         </div>
 

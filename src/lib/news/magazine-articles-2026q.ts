@@ -304,7 +304,7 @@ export const magazineArticles2026Q: readonly MagazineArticle[] = [
               "CSV·엑셀 정리와 PDF 도구 — 네오스툴즈 (https://neostools.com/ko)",
               "내 사이트 무료 진단 — 주소만 넣으면 100점 (https://seo100point.com)",
               "오토액션 — 내 홈페이지에 매일 검색 유입 글이 자동 발행되는 시스템 (https://autoaction.site)",
-              "상담·문의: asizio@naver.com"
+              "상담·문의: support@bizaito.com"
             ]
           }
         ]

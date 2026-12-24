@@ -132,7 +132,7 @@ export default async function BankAccountPage() {
                   </div>
                   {order.status === "pending" ? (
                     <p className="mt-3 break-keep rounded-xl bg-[#f7f9fc] p-3 text-[14px] leading-6 text-[#475569]">
-                      입금 후 주문번호와 입금자명을 문자로 보내 주세요. 확인되는 대로 전용 코드를 보내 드립니다.
+                      입금 후 주문번호와 입금자명을 support@bizaito.com 으로 보내 주세요. 확인되는 대로 전용 코드를 보내 드립니다.
                     </p>
                   ) : null}
                 </li>

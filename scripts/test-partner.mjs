@@ -151,7 +151,7 @@ test("사업자 판매자 신청서 검증 — 사업자번호·통신판매업�
     kind: "seller",
     mailOrderNumber: "제2026-서울강서-3410호",
     name: "주식회사 비자이토",
-    phone: "010-8040-7997",
+    phone: "010-1234-5678",
     taxEmail: "tax@example.com",
   };
   const result = validatePartnerApplication(seller);
@@ -166,8 +166,8 @@ test("사업자 판매자 신청서 검증 — 사업자번호·통신판매업�
 test("형식 검사 도우미", () => {
   assert.equal(isValidEmail("a@b.co"), true);
   assert.equal(isValidEmail("a@b"), false);
-  assert.equal(isValidKoreanPhone("01080407997"), true);
-  assert.equal(formatPhone("01080407997"), "010-8040-7997");
+  assert.equal(isValidKoreanPhone("01012345678"), true);
+  assert.equal(formatPhone("01012345678"), "010-1234-5678");
   assert.equal(isValidBusinessNumber("4961103655"), true);
   assert.equal(formatBusinessNumber("4961103655"), "496-11-03655");
 });

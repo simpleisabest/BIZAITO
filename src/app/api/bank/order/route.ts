@@ -10,7 +10,7 @@ import { findPack } from "@/lib/bank/packs";
  * 유료 팩 구매 신청(무통장 입금).
  *
  * - 금액은 절대 클라이언트 값이 아니라 이 파일이 표에서 다시 계산한다.
- * - 주문을 D1에 남기고, 입금 계좌·금액·문자 안내를 돌려준다.
+ * - 주문을 D1에 남기고, 입금 계좌·금액·이메일 안내를 돌려준다.
  * - 포트원 PG 웹훅을 붙일 때는 결제 완료 시 `confirmOrder()`를 호출하면 된다.
  */
 export const runtime = "nodejs";
@@ -64,7 +64,7 @@ export async function POST(request: Request) {
       invalid_email: "이메일 주소를 확인해 주세요.",
       invalid_phone: "연락처를 숫자로 정확히 입력해 주세요.",
       invalid_pack: "구매할 팩을 다시 선택해 주세요.",
-      storage_failed: "신청을 저장하지 못했습니다. 잠시 뒤 다시 시도하거나 문자로 보내 주세요.",
+      storage_failed: "신청을 저장하지 못했습니다. 잠시 뒤 다시 시도하거나 support@bizaito.com 으로 보내 주세요.",
     };
     return fail(400, result.error, map[result.error]);
   }
@@ -81,7 +81,7 @@ export async function POST(request: Request) {
       status: result.order.status,
     },
     transfer: bankConfig.transfer,
-    smsPhone: bankConfig.smsPhone,
+    contactEmail: bankConfig.contactEmail,
     memo: depositMemo(result.order.orderNo, result.order.name),
   });
 }

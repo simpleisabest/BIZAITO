@@ -353,7 +353,7 @@ export const magazineArticles2026U: readonly MagazineArticle[] = [
           },
           {
             "type": "paragraph",
-            "text": "상담·문의: asizio@naver.com"
+            "text": "상담·문의: support@bizaito.com"
           },
           {
             "type": "paragraph",
@@ -702,7 +702,7 @@ export const magazineArticles2026U: readonly MagazineArticle[] = [
           },
           {
             "type": "paragraph",
-            "text": "상담·문의: asizio@naver.com"
+            "text": "상담·문의: support@bizaito.com"
           },
           {
             "type": "paragraph",
@@ -1056,7 +1056,7 @@ export const magazineArticles2026U: readonly MagazineArticle[] = [
           },
           {
             "type": "paragraph",
-            "text": "상담·문의: asizio@naver.com"
+            "text": "상담·문의: support@bizaito.com"
           },
           {
             "type": "paragraph",
@@ -1504,7 +1504,7 @@ export const magazineArticles2026U: readonly MagazineArticle[] = [
           },
           {
             "type": "paragraph",
-            "text": "상담·문의: asizio@naver.com"
+            "text": "상담·문의: support@bizaito.com"
           },
           {
             "type": "paragraph",
@@ -1888,7 +1888,7 @@ export const magazineArticles2026U: readonly MagazineArticle[] = [
           },
           {
             "type": "paragraph",
-            "text": "상담·문의: asizio@naver.com"
+            "text": "상담·문의: support@bizaito.com"
           },
           {
             "type": "paragraph",

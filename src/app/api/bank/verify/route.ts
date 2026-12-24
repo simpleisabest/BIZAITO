@@ -29,7 +29,7 @@ export async function POST(request: Request) {
 
   if (!result.ok) {
     if (result.reason === "revoked") {
-      return fail(403, "revoked", "사용이 중지된 코드입니다. 입금 확인 문자로 문의해 주세요.");
+      return fail(403, "revoked", "사용이 중지된 코드입니다. support@bizaito.com 으로 문의해 주세요.");
     }
     if (result.reason === "storage") {
       return fail(503, "storage", "지금은 코드를 확인할 수 없습니다. 잠시 뒤 다시 시도해 주세요.");

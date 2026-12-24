@@ -53,7 +53,7 @@ export default async function BankAdminPage() {
 
         <section className="mt-8">
           <h2 className="text-[20px] font-black text-[#18243a]">입금 대기 {pending.length}건</h2>
-          <p className="mt-1 text-[13px] text-[#697386]">문자로 받은 주문번호와 입금 내역을 대조한 뒤 한 번만 눌러 주세요.</p>
+          <p className="mt-1 text-[13px] text-[#697386]">이메일·전화로 받은 주문번호와 입금 내역을 대조한 뒤 한 번만 눌러 주세요.</p>
           {pending.length === 0 ? (
             <p className="mt-3 rounded-2xl bg-white p-4 text-[15px] text-[#697386] ring-1 ring-[#e6eaf0]">
               대기 중인 주문이 없습니다.
@@ -87,7 +87,7 @@ export default async function BankAdminPage() {
 
         <section className="mt-8 rounded-2xl border border-[#e6eaf0] bg-white p-5">
           <h2 className="text-[18px] font-black text-[#18243a]">주문 없이 직접 발급</h2>
-          <p className="mt-1 text-[13px] text-[#697386]">전화·현장에서 입금받은 건에 코드를 만들어 문자로 보내세요.</p>
+          <p className="mt-1 text-[13px] text-[#697386]">전화·현장에서 입금받은 건에 코드를 만들어 이메일로 보내세요.</p>
           <div className="mt-3">
             <ManualIssueForm
               offers={paidOffers.map((offer) => ({

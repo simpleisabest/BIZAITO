@@ -40,7 +40,7 @@ BIZAITO 운영자 콘솔은 **대표님 Google 계정 한 개**로만 열립니�
 | --- | --- | --- |
 | `COMMAND_CENTER_GOOGLE_CLIENT_ID` | Google 로그인 사용 시 | `….apps.googleusercontent.com` 형식의 OAuth 웹 클라이언트 ID |
 | `COMMAND_CENTER_SESSION_SECRET` | Google 로그인 사용 시 | 32자 이상 임의 문자열(세션 HMAC 키). `openssl rand -base64 48` 권장 |
-| `COMMAND_CENTER_ALLOWED_EMAIL` | 선택 | 기본 `simpleisabest@gmail.com` |
+| `COMMAND_CENTER_ALLOWED_EMAIL` | 선택 | 미설정 시 코드에 저장된 대표님 Google 계정의 SHA-256 지문과 대조(평문 이메일 없음) |
 | `CF_ACCESS_TEAM_DOMAIN` | Cloudflare Access 사용 시 | 예: `simpleisabest.cloudflareaccess.com` |
 | `CF_ACCESS_AUD` | Cloudflare Access 사용 시 | Access 애플리케이션 Audience(AUD) 태그 |
 
@@ -52,7 +52,7 @@ BIZAITO 운영자 콘솔은 **대표님 Google 계정 한 개**로만 열립니�
 1. <https://console.cloud.google.com/apis/credentials> → **OAuth 클라이언트 ID 만들기** → 애플리케이션 유형 **웹 애플리케이션**.
 2. **승인된 JavaScript 원본**에 실제 도메인만 등록합니다(예: `https://bizaito.kr`, `https://<worker>.workers.dev`, 운영 도메인).
    - 리디렉션 URI는 필요하지 않습니다(ID 토큰 방식).
-3. **OAuth 동의 화면** → 게시 상태가 “테스트”라면 테스트 사용자에 `simpleisabest@gmail.com` 만 등록합니다.
+3. **OAuth 동의 화면** → 게시 상태가 “테스트”라면 테스트 사용자에 대표님 Google 계정만 등록합니다.
 4. 발급된 클라이언트 ID를 `COMMAND_CENTER_GOOGLE_CLIENT_ID` 로 등록합니다. (클라이언트 보안 비밀은 쓰지 않습니다.)
 
 ## 5. Cloudflare Zero Trust(Access) 설정 절차
@@ -60,7 +60,7 @@ BIZAITO 운영자 콘솔은 **대표님 Google 계정 한 개**로만 열립니�
 1. Zero Trust → **Access → Applications → Add an application → Self-hosted**.
 2. 도메인에 사이트 도메인을, 경로에 `/admin`, `/sponsor-admin`, `/api/admin`, `/command-center` 를 각각 추가합니다.
 3. **Identity provider**: Google 추가(대표님 Google 계정으로 로그인).
-4. **Policy**: Action `Allow`, Include `Emails` = `simpleisabest@gmail.com` (그 외 정책 없음).
+4. **Policy**: Action `Allow`, Include `Emails` = 대표님 Google 계정 (그 외 정책 없음).
 5. 애플리케이션의 **Audience (AUD) Tag** 를 `CF_ACCESS_AUD`, 팀 도메인을 `CF_ACCESS_TEAM_DOMAIN` 으로 등록합니다.
 
 ## 6. 남용 방지

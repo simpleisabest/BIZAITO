@@ -230,7 +230,7 @@ export default function BankPage() {
             <p className="text-[12px] font-black tracking-[0.16em] text-[#315dff]">ORDER</p>
             <h2 className="mt-2 text-[28px] font-black tracking-tight text-[#18243a] sm:text-[32px]">유료 팩 신청</h2>
             <p className="mt-3 break-keep text-[15px] leading-7 text-[#334155]">
-              지금은 무통장 입금으로 받습니다. 신청하면 주문번호와 계좌가 나오고, 입금 후 문자 한 통이면 확인 뒤 전용 코드를
+              지금은 무통장 입금으로 받습니다. 신청하면 주문번호와 계좌가 나오고, 입금 후 확인 메일 한 통이면 확인 뒤 전용 코드를
               보내 드립니다.
             </p>
 
@@ -270,8 +270,7 @@ export default function BankPage() {
                 anchor: offer.anchor,
                 featured: offer.featured,
               }))}
-              smsHref={bankConfig.smsPhoneHref}
-              smsPhone={bankConfig.smsPhone}
+              contactEmail={bankConfig.contactEmail}
             />
           </div>
         </div>

@@ -3,7 +3,8 @@
  *
  * Rules enforced here (all fail-closed):
  *  1. Only one verified Google account may enter: COMMAND_CENTER_ALLOWED_EMAIL
- *     (default simpleisabest@gmail.com). Every other identity is denied.
+ *     (when unset, the built-in SHA-256 fingerprint of the owner's Google account).
+ *     Every other identity is denied.
  *  2. There is no password, passcode, demo login or localStorage bypass.
  *  3. A request is allowed only when it carries either
  *     (a) a valid signed session cookie issued after Google ID token verification, or
@@ -15,7 +16,15 @@
  * Next.js proxy/middleware, route handlers, server components and Pages Functions.
  */
 
-export const DEFAULT_ALLOWED_EMAIL = "simpleisabest@gmail.com";
+/**
+ * 기본 허용 계정(대표님 Google 계정)의 SHA-256 지문(소문자 16진수).
+ * 공개 저장소에 개인 이메일을 평문으로 두지 않기 위해 평문 대신 이 지문과 대조한다.
+ * FIX-WORLD embargo-badge.js 의 번호 해시 비교와 같은 원칙이며, 동작은 종전과 같다.
+ */
+const DEFAULT_ALLOWED_EMAIL_SHA256 = "12093e35284ce6a97ce3cc128df4f7304c6009d1605bc674e0e102b61406a6e2";
+
+/** 로그인 화면에 표시할 기본 허용 계정 이름(평문 이메일 대신). */
+export const DEFAULT_ALLOWED_EMAIL_LABEL = "대표님 Google 계정";
 
 export const SESSION_COOKIE = "cc_session";
 export const SESSION_TTL_SECONDS = 12 * 60 * 60;
@@ -57,7 +66,7 @@ export function commandCenterConfig(env?: EnvLike): CommandCenterConfig {
   const teamDomain = (source.CF_ACCESS_TEAM_DOMAIN?.trim() ?? "").replace(/^https?:\/\//, "").replace(/\/+$/, "");
   const aud = source.CF_ACCESS_AUD?.trim() ?? "";
   return {
-    allowedEmail: (source.COMMAND_CENTER_ALLOWED_EMAIL?.trim() || DEFAULT_ALLOWED_EMAIL).toLowerCase(),
+    allowedEmail: (source.COMMAND_CENTER_ALLOWED_EMAIL?.trim() || "").toLowerCase(),
     cookieName: SESSION_COOKIE,
     sessionSecret: secret.length >= 32 ? secret : null,
     googleClientId: /\.apps\.googleusercontent\.com$/.test(clientId) ? clientId : null,
@@ -109,6 +118,21 @@ function constantTimeEqual(left: string, right: string): boolean {
   return difference === 0;
 }
 
+async function sha256Hex(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", encoder.encode(value));
+  let hex = "";
+  for (const byte of new Uint8Array(digest)) hex += byte.toString(16).padStart(2, "0");
+  return hex;
+}
+
+/** 이메일이 허용된 단일 계정인지 비교한다(환경변수가 있으면 평문, 없으면 SHA-256 지문). */
+export async function isAllowedEmail(email: string, config: CommandCenterConfig): Promise<boolean> {
+  const candidate = email.trim().toLowerCase();
+  if (!candidate) return false;
+  if (config.allowedEmail) return constantTimeEqual(candidate, config.allowedEmail);
+  return constantTimeEqual(await sha256Hex(candidate), DEFAULT_ALLOWED_EMAIL_SHA256);
+}
+
 /* ------------------------------------------------------------------ */
 /* Session cookie                                                       */
 /* ------------------------------------------------------------------ */
@@ -149,8 +173,8 @@ export async function verifySessionToken(
   if (typeof payload.email !== "string" || typeof payload.exp !== "number") return null;
   if (payload.exp * 1000 <= now) return null;
   if (payload.iat * 1000 > now + CLOCK_SKEW_SECONDS * 1000) return null;
-  if (payload.email.toLowerCase() !== config.allowedEmail) return null;
-  return { email: config.allowedEmail };
+  if (!(await isAllowedEmail(payload.email, config))) return null;
+  return { email: payload.email.trim().toLowerCase() };
 }
 
 export function sessionCookie(token: string, maxAge = SESSION_TTL_SECONDS): string {
@@ -295,7 +319,7 @@ export async function verifyGoogleIdToken(
   if (payload.email_verified !== true && payload.email_verified !== "true") return null;
   if (typeof payload.email !== "string") return null;
   const email = payload.email.trim().toLowerCase();
-  if (email !== config.allowedEmail) return null;
+  if (!(await isAllowedEmail(email, config))) return null;
   if (typeof payload.sub !== "string" || !payload.sub) return null;
   return { email };
 }
@@ -327,8 +351,9 @@ export async function verifyCloudflareAccess(
   });
   if (!payload) return null;
   if (typeof payload.email !== "string") return null;
-  if (payload.email.trim().toLowerCase() !== config.allowedEmail) return null;
-  return { email: config.allowedEmail };
+  const email = payload.email.trim().toLowerCase();
+  if (!(await isAllowedEmail(email, config))) return null;
+  return { email };
 }
 
 /* ------------------------------------------------------------------ */

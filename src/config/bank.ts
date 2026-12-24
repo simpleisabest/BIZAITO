@@ -19,9 +19,8 @@ export const bankConfig = {
     accountNumber: "1002-2933-0860",
     holder: "유광호",
   },
-  /** 입금 확인 문자를 받는 번호. 화면에는 하이픈 포함으로 보여 준다. */
-  smsPhone: "010-8040-7997",
-  smsPhoneHref: "01080407997",
+  /** 입금 확인 연락을 받는 대표 문의 메일. 개인 번호 대신 이 주소로만 안내한다. */
+  contactEmail: "support@bizaito.com",
   /** 무료 체험 Access Key 유효 기간(일). 0이면 무기한. */
   freeKeyDays: 0,
   loginHints: [
@@ -68,7 +67,7 @@ export function won(amount: number): string {
   return `${amount.toLocaleString("ko-KR")}원`;
 }
 
-/** 입금 문자에 그대로 붙여 넣을 순수 텍스트. */
+/** 입금 확인 메일에 그대로 붙여 넣을 순수 텍스트. */
 export function depositMemo(orderNo: string, orderName: string): string {
   return `${orderNo} ${orderName}`;
 }
@@ -82,12 +81,12 @@ export const bankFaqs = [
   {
     question: "유료 팩은 어떻게 사나요?",
     answer:
-      "지금은 무통장 입금으로 받습니다. 신청하면 주문번호와 입금 금액, 계좌가 화면에 나옵니다. 입금하고 그 내용을 문자로 보내 주시면 확인 후 전용 Access Key를 발급합니다. 카드 결제(포트원)는 준비 중입니다.",
+      "지금은 무통장 입금으로 받습니다. 신청하면 주문번호와 입금 금액, 계좌가 화면에 나옵니다. 입금하고 그 내용을 support@bizaito.com 으로 보내 주시면 확인 후 전용 Access Key를 이메일로 발급합니다. 카드 결제(포트원)는 준비 중입니다.",
   },
   {
     question: "코드를 잃어버렸어요.",
     answer:
-      "가입한 이메일로 다시 로그인하면 내 코드 화면에서 언제든 확인할 수 있습니다. 문자로 받은 코드는 스팸함·프로모션함도 확인해 주세요.",
+      "가입한 이메일로 다시 로그인하면 내 코드 화면에서 언제든 확인할 수 있습니다. 이메일로 받은 코드는 스팸함·프로모션함도 확인해 주세요.",
   },
   {
     question: "환불은 되나요?",
@@ -109,6 +108,6 @@ export const bankFaqs = [
 export const bankSteps = [
   { step: "1", title: "무료로 먼저 확인", line: "가입하면 무료 맛보기 5종 코드가 바로 나옵니다." },
   { step: "2", title: "필요한 팩 고르기", line: "6개 팩 또는 전체 올인원. 19,000원부터." },
-  { step: "3", title: "입금하고 코드 받기", line: "주문번호와 금액을 문자로 보내면 확인 후 전용 코드 발급." },
+  { step: "3", title: "입금하고 코드 받기", line: "주문번호와 금액을 support@bizaito.com 으로 보내면 확인 후 전용 코드 발급." },
   { step: "4", title: "코드 한 칸으로 입장", line: "복사해서 붙여넣고, 카테고리별 프롬프트를 원클릭 복사." },
 ];

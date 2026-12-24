@@ -49,5 +49,5 @@ pnpm check        # 위 세 가지 + git diff --check
 - 상호 비자이토(BIZAITO) · 대표 유광호
 - 사업자등록번호 496-11-03655 · 통신판매업 신고 제2026-서울강서-3402호
 - 사업장 주소 서울특별시 강서구 금낭화로23길 25, 604-403
-- 상담 010-8040-7997 · simpleisabest@gmail.com · http://pf.kakao.com/_TxhpeX
+- 상담 0507-0179-3889 · support@bizaito.com
 - 값은 `src/config/company.ts`에서 한 번만 관리합니다.

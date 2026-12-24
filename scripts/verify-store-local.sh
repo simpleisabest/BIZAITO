@@ -27,7 +27,7 @@ grep -o '미리보기\|목차 · 분량\|이런 분께 맞습니다\|가격 · �
 echo "== POST /api/store/orders"
 ORDER_JSON=$(curl -s -X POST http://localhost:3000/api/store/orders \
   -H 'Content-Type: application/json' \
-  -d '{"items":[{"sku":"AUTODB-2026-SET","quantity":1}],"name":"유광호","email":"test@example.com","phone":"010-8040-7997","consentWithdrawalLimited":true,"consentPrivacy":true,"consentMarketing":true}')
+  -d '{"items":[{"sku":"AUTODB-2026-SET","quantity":1}],"name":"유광호","email":"test@example.com","phone":"010-1234-5678","consentWithdrawalLimited":true,"consentPrivacy":true,"consentMarketing":true}')
 echo "$ORDER_JSON"
 ORDER_NO=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["order"]["orderNo"])' "$ORDER_JSON")
 echo "ORDER_NO=$ORDER_NO"

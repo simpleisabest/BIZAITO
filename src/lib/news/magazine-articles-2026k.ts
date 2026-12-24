@@ -255,7 +255,7 @@ export const magazineArticles2026K: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "반복 업무를 시스템으로 넘기는 상담은 asizio@naver.com 으로 주세요. 현재 쓰는 도구, 매주 반복되는 일, 사람이 꼭 확인해야 하는 지점을 함께 적어 주시면 순서부터 정리해 드립니다.",
+            text: "반복 업무를 시스템으로 넘기는 상담은 support@bizaito.com 으로 주세요. 현재 쓰는 도구, 매주 반복되는 일, 사람이 꼭 확인해야 하는 지점을 함께 적어 주시면 순서부터 정리해 드립니다.",
           },
           {
             type: "list",
@@ -269,7 +269,7 @@ export const magazineArticles2026K: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
         ],
       },
@@ -517,7 +517,7 @@ export const magazineArticles2026K: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "상세페이지·블로그 구조를 함께 정리해야 한다면 asizio@naver.com 으로 문의해 주세요.",
+            text: "상세페이지·블로그 구조를 함께 정리해야 한다면 support@bizaito.com 으로 문의해 주세요.",
           },
           {
             type: "list",
@@ -531,7 +531,7 @@ export const magazineArticles2026K: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
         ],
       },
@@ -792,7 +792,7 @@ export const magazineArticles2026K: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "지역 매장의 발행·문의 구조를 시스템으로 돌리는 상담은 asizio@naver.com 으로 주세요.",
+            text: "지역 매장의 발행·문의 구조를 시스템으로 돌리는 상담은 support@bizaito.com 으로 주세요.",
           },
           {
             type: "list",
@@ -806,7 +806,7 @@ export const magazineArticles2026K: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
         ],
       },
@@ -1075,7 +1075,7 @@ export const magazineArticles2026K: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "제작·제휴 문의는 asizio@naver.com 으로 주세요. 지역, 지점·세무사 수, 지금 쓰는 홈페이지, 문의가 들어오는 경로를 함께 적어 주시면 필요한 구성부터 정리해 드립니다.",
+            text: "제작·제휴 문의는 support@bizaito.com 으로 주세요. 지역, 지점·세무사 수, 지금 쓰는 홈페이지, 문의가 들어오는 경로를 함께 적어 주시면 필요한 구성부터 정리해 드립니다.",
           },
           {
             type: "list",
@@ -1089,7 +1089,7 @@ export const magazineArticles2026K: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
         ],
       },
@@ -1371,7 +1371,7 @@ export const magazineArticles2026K: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "생활비·지원금 관련 문의는 asizio@naver.com 으로 주세요.",
+            text: "생활비·지원금 관련 문의는 support@bizaito.com 으로 주세요.",
           },
           {
             type: "list",
@@ -1386,7 +1386,7 @@ export const magazineArticles2026K: readonly MagazineArticle[] = [
           },
           {
             type: "paragraph",
-            text: "문의: asizio@naver.com",
+            text: "문의: support@bizaito.com",
           },
         ],
       },
