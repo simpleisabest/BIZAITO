@@ -148,7 +148,7 @@ export default function SellerPage() {
                 </div>
               </dl>
               <p className="mt-3 text-[11px] leading-5 text-[#8290a8]">
-                마케터 실수령 {example.affiliateNet.toLocaleString("ko-KR")}원(원천징수 3.3% 반영). 아래 등록 폼에서 내 가격·요율로 바로 계산됩니다.
+                마케터 실수령 {example.affiliateNet.toLocaleString("ko-KR")}원(원천징수 2.2% 반영). 아래 등록 폼에서 내 가격·요율로 바로 계산됩니다.
               </p>
             </div>
           </div>
@@ -292,7 +292,7 @@ export default function SellerPage() {
                 </table>
               </div>
               <p className="mt-3 text-[11px] leading-5 text-text-muted">
-                제휴 20%는 계산 예시입니다. 실제 요율은 등록할 때 직접 고릅니다. 마케터 지급액에는 3.3% 원천징수가 적용됩니다.
+                제휴 20%는 계산 예시입니다. 실제 요율은 등록할 때 직접 고릅니다. 마케터 지급액에는 2.2% 원천징수가 적용됩니다(2027-01-01 지급분부터, 의료보건·보험모집인·방문판매원·음료배달 등 예외 업종 3.3% 유지).
                 자세한 계산은{" "}
                 <Link className="font-semibold text-primary hover:text-primary-hover" href="/affiliate">
                   제휴 마켓

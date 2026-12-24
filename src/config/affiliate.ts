@@ -7,7 +7,8 @@
  *   제휴 마케터가 상품별 제휴율로 나눈다.
  * - 제휴는 **단층(1단계)** 만 인정한다. 다단계·방문판매 구조는 운영하지 않는다.
  * - 제휴 수수료는 환불 대기(7~14일) 후 에스크로에서 정산하고, 개인 파트너 지급액에는
- *   3.3% 원천징수를 적용한다.
+ *   원천징수를 적용한다. 2027-01-01 지급분부터 소득세법 개정(법률 제22151호)으로 3.3% → 2.2%.
+ *   단, 의료보건·보험모집인·방문판매원·음료배달 등 예외 업종은 3.3%를 유지한다.
  *
  * 화면 계산은 모두 이 파일의 값을 참조한다. 숫자를 화면에 직접 쓰지 않는다.
  */
@@ -35,11 +36,37 @@ export const affiliatePolicy = {
   /** 환불 대기 기간. */
   refundHoldDaysMin: 7,
   refundHoldDaysMax: 14,
-  /** 개인 파트너 지급액 원천징수. */
-  withholdingTaxRate: 0.033,
+  /**
+   * 개인 파트너 지급액 원천징수 — 2027-01-01 지급분부터 2.2%.
+   * (소득세법 개정 · 법률 제22151호: 2027-01-01 지급분부터 소득세 2% + 지방소득세 0.2%)
+   * 2026-12-31 이전 지급분은 종전 3.3%를 적용한다.
+   */
+  withholdingTaxRate: 0.022,
+  /** 의료보건·보험모집인·방문판매원·음료배달 등 예외 업종은 3.3% 유지. */
+  withholdingTaxRateException: 0.033,
+  /** 2026-12-31 이전 지급분의 종전 원천징수율(3.3%). */
+  withholdingTaxRateBeforeChange: 0.033,
+  /** 지급일 기준 개정 세율 적용 시작일. */
+  withholdingTaxRateChangeDate: "2027-01-01",
   /** 단층 제휴만 허용. */
   maxTier: 1,
 } as const;
+
+/**
+ * 지급일(payoutDate) 기준 개인 파트너 원천징수율.
+ * - 2027-01-01 지급분부터 2.2% (소득세법 개정 · 법률 제22151호)
+ * - 그 전 지급분은 3.3%
+ * - 의료보건·보험모집인·방문판매원·음료배달 등 예외 업종(isException=true)은 3.3% 유지
+ */
+export function withholdingRateFor(payoutDate?: string | Date | null, isException = false): number {
+  if (isException) return affiliatePolicy.withholdingTaxRateException;
+  if (payoutDate === undefined || payoutDate === null) return affiliatePolicy.withholdingTaxRate;
+  const ms = typeof payoutDate === "string" ? Date.parse(payoutDate) : payoutDate.getTime();
+  if (!Number.isFinite(ms)) return affiliatePolicy.withholdingTaxRate;
+  return ms >= Date.parse("2027-01-01T00:00:00+09:00")
+    ? affiliatePolicy.withholdingTaxRate
+    : affiliatePolicy.withholdingTaxRateBeforeChange;
+}
 
 /** 셀러가 고를 수 있는 제휴 요율(0, 0.10, 0.15, … 0.80). */
 export const affiliateRateOptions: readonly number[] = [
@@ -126,7 +153,7 @@ export type EarningsBreakdown = {
   distributable: number;
   /** 제휴 마케터 지급액 (세전) */
   affiliateGross: number;
-  /** 원천징수 3.3% */
+  /** 원천징수(2027-01-01 지급분부터 2.2%, 예외 업종 3.3%) */
   withholding: number;
   /** 제휴 마케터 실수령 */
   affiliateNet: number;
@@ -144,7 +171,13 @@ function safeInt(value: number) {
  * platformFee = price * 10% → distributable = price - platformFee
  * affiliateGross = distributable * 제휴율 → sellerNet = distributable - affiliateGross
  */
-export function calculateEarnings(priceKrw: number, affiliateRate: number, quantity = 1): EarningsBreakdown {
+export function calculateEarnings(
+  priceKrw: number,
+  affiliateRate: number,
+  quantity = 1,
+  payoutDate?: string | Date | null,
+  isException = false,
+): EarningsBreakdown {
   const unitPrice = safeInt(priceKrw);
   const rate = Math.min(Math.max(affiliateRate, 0), 1);
   const count = Math.max(1, Math.floor(quantity));
@@ -152,7 +185,7 @@ export function calculateEarnings(priceKrw: number, affiliateRate: number, quant
   const platformFee = Math.round(unitPrice * affiliatePolicy.platformFeeRate) * count;
   const distributable = gross - platformFee;
   const affiliateGross = Math.round((unitPrice - Math.round(unitPrice * affiliatePolicy.platformFeeRate)) * rate) * count;
-  const withholding = Math.floor(affiliateGross * affiliatePolicy.withholdingTaxRate);
+  const withholding = Math.floor(affiliateGross * withholdingRateFor(payoutDate, isException));
   return {
     gross,
     platformFee,
@@ -172,7 +205,7 @@ export function formatKrw(value: number) {
  * 셀러 화면의 실시간 정산 비교표.
  *
  * 판매가(VAT 포함) → 입점 수수료 10%(PG 포함) → 제휴 마케팅 수수료(선택 %).
- * 직접 판매 시 실수령과 제휴 판매 시 실수령, 마케터 실수령(원천징수 3.3% 반영)을 함께 계산한다.
+ * 직접 판매 시 실수령과 제휴 판매 시 실수령, 마케터 실수령(원천징수 2.2% · 2027-01-01 지급분부터, 예외 업종 3.3% 반영)을 함께 계산한다.
  */
 export type SettlementComparison = {
   priceKrw: number;
@@ -187,13 +220,18 @@ export type SettlementComparison = {
   vatIncluded: boolean;
 };
 
-export function settlementComparison(priceKrw: number, affiliateRate: number): SettlementComparison {
+export function settlementComparison(
+  priceKrw: number,
+  affiliateRate: number,
+  payoutDate?: string | Date | null,
+  isException = false,
+): SettlementComparison {
   const price = safeInt(priceKrw);
   const rate = isValidAffiliateRate(affiliateRate) ? affiliateRate : 0;
   const platformFee = Math.round(price * affiliatePolicy.platformFeeRate);
   const distributable = price - platformFee;
   const affiliateGross = Math.round(distributable * rate);
-  const affiliateWithholding = Math.floor(affiliateGross * affiliatePolicy.withholdingTaxRate);
+  const affiliateWithholding = Math.floor(affiliateGross * withholdingRateFor(payoutDate, isException));
   return {
     priceKrw: price,
     platformFee,
