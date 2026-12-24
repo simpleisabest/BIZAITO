@@ -669,7 +669,7 @@ export default function SeoAuditPage() {
               <tbody className="text-[13.5px] leading-6 text-[#4b5563]">
                 {compareRows.map((row) => (
                   <tr className="border-b border-[#f1f4fa] last:border-b-0" key={row.label}>
-                    <th className="px-4 py-3 align-top text-[13px] font-black text-[#121a2e] sm:px-5" scope="row">
+                    <th className="whitespace-nowrap px-4 py-3 align-top text-[13px] font-black text-[#121a2e] sm:px-5" scope="row">
                       {row.label}
                     </th>
                     <td className="px-4 py-3 align-top break-keep sm:px-5">{row.free}</td>
