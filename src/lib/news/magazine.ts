@@ -405,7 +405,8 @@ export type MagazineCtaId =
   | "site-dbtalk"
   | "site-neostools"
   | "site-backlink"
-  | "site-fixworld";
+  | "site-fixworld"
+  | "site-autoaction";
 
 export type MagazineCta = Readonly<{
   label: string;
@@ -516,6 +517,13 @@ export const magazineCtas: Readonly<Record<MagazineCtaId, MagazineCta>> = {
     sponsored: false,
     external: true,
   },
+  "site-autoaction": {
+    label: "오토액션에서 자동 블로그·홈페이지 보기",
+    href: "https://autoaction.site",
+    description: "내 홈페이지에 매일 검색 유입 글이 자동 발행되는 시스템",
+    sponsored: false,
+    external: true,
+  },
 } as const;
 
 /**
@@ -523,23 +531,23 @@ export const magazineCtas: Readonly<Record<MagazineCtaId, MagazineCta>> = {
  * 목록 안에서 골라야 한다(주제와 무관한 판매 링크가 붙는 것을 막는 검사 기준).
  */
 export const magazineDirectoryCtas: Readonly<Record<MagazineCategoryId, readonly MagazineCtaId[]>> = {
-  ai: ["store-all", "store-ebook", "store-funnel", "store-coach", "cloudtem", "site-dbtalk", "site-neostools"],
+  ai: ["store-all", "store-ebook", "store-funnel", "store-coach", "cloudtem", "site-dbtalk", "site-neostools", "site-autoaction"],
   "ai-prompt": ["store-all", "store-ebook", "store-coach", "store-funnel", "site-dbtalk"],
   "ai-image": ["store-all", "store-ebook", "cloudtem", "site-neostools"],
   "ai-agent": ["store-all", "store-ebook", "store-coach", "store-funnel", "site-dbtalk"],
-  it: ["store-all", "site-neostools", "site-backlink", "site-fixworld", "cloudtem"],
+  it: ["store-all", "site-neostools", "site-backlink", "site-fixworld", "cloudtem", "site-autoaction"],
   "it-tools": ["site-neostools", "store-all", "site-fixworld", "cloudtem"],
   "it-cost": ["store-all", "site-neostools", "cloudtem", "site-backlink"],
   "it-docs": ["site-neostools", "store-all", "site-fixworld"],
-  marketing: ["store-all", "store-funnel", "store-ebook", "store-coach", "site-backlink", "site-dbtalk"],
+  marketing: ["store-all", "store-funnel", "store-ebook", "store-coach", "site-backlink", "site-dbtalk", "site-autoaction"],
   "marketing-search": ["store-all", "store-funnel", "store-ebook", "site-backlink", "site-dbtalk"],
   "marketing-ad": ["store-all", "store-funnel", "store-ebook", "store-coach"],
   "marketing-crm": ["store-all", "store-funnel", "store-ebook", "site-dbtalk", "site-neostools"],
-  business: ["store-all", "store-ebook", "store-coach", "store-funnel", "store-franchise", "store-neora", "cloudtem", "site-neora"],
+  business: ["store-all", "store-ebook", "store-coach", "store-funnel", "store-franchise", "store-neora", "cloudtem", "site-neora", "site-autoaction"],
   "business-ebook": ["store-ebook", "store-coach", "store-all", "cloudtem"],
   "business-shop": ["store-franchise", "store-neora", "store-all", "cloudtem", "site-neora"],
   "business-legal": ["store-all", "store-ebook", "store-coach", "site-neostools"],
-  life: ["site-fixworld", "site-fund365", "site-rental", "site-neostools", "store-all"],
+  life: ["site-fixworld", "site-fund365", "site-rental", "site-neostools", "store-all", "site-autoaction"],
   "life-grant": ["site-fund365", "site-rental", "store-all", "site-fixworld"],
   "life-cost": ["site-fund365", "site-rental", "store-all", "site-fixworld", "site-neostools"],
   "life-rental": ["site-rental", "site-fund365", "store-all", "site-fixworld"],
