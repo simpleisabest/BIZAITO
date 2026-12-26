@@ -1891,13 +1891,13 @@
     }
   ],
   "failures": [],
-  "generatedAt": "2026-12-26T01:27:05.190Z",
+  "generatedAt": "2026-12-26T15:48:08.184Z",
   "schema": "bizaito-data-radar/1",
   "sources": [
     {
       "entries": 60,
       "feedUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do?cpage={page}",
-      "fetchedAt": "2026-12-26T01:27:05.190Z",
+      "fetchedAt": "2026-12-26T15:48:08.184Z",
       "id": "bizinfo-grant",
       "licence": "정부·지자체 공개 공고(사실 정보). 본문·첨부는 복제하지 않음",
       "name": "기업마당 지원사업 공고",
@@ -1910,7 +1910,7 @@
     {
       "entries": 20,
       "feedUrl": "https://mss.go.kr/rss/smba/board/310.do",
-      "fetchedAt": "2026-12-26T01:27:14.484Z",
+      "fetchedAt": "2026-12-26T15:48:15.206Z",
       "id": "mss-biz",
       "licence": "중소벤처기업부 공개 RSS. 제목·링크·발행일만 사용",
       "name": "중소벤처기업부 사업공고",
@@ -1923,7 +1923,7 @@
     {
       "entries": 20,
       "feedUrl": "https://mss.go.kr/rss/smba/board/86.do",
-      "fetchedAt": "2026-12-26T01:27:15.564Z",
+      "fetchedAt": "2026-12-26T15:48:16.165Z",
       "id": "mss-press",
       "licence": "중소벤처기업부 공개 RSS. 제목·링크·발행일만 사용",
       "name": "중소벤처기업부 보도자료",
