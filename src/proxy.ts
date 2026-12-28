@@ -33,6 +33,9 @@ function isHtmlNavigation(request: NextRequest): boolean {
 function applyCommonHeaders(request: NextRequest, response: NextResponse): NextResponse {
   response.headers.set("Strict-Transport-Security", HSTS_HEADER);
   response.headers.set("X-Content-Type-Options", "nosniff");
+  response.headers.set("X-Frame-Options", "SAMEORIGIN");
+  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  response.headers.set("Permissions-Policy", "geolocation=(), camera=(), microphone=()");
   if (isHtmlNavigation(request)) {
     response.headers.set(
       "Cache-Control",
