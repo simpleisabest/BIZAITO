@@ -157,7 +157,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-2 border-t border-border pt-4 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
+        {/* 2026-12-29 — 모바일에서도 © 저작권 줄이 푸터 맨 마지막 줄로 오도록(© 아래에 문구를 두지 않는다). */}
+        <div className="mt-6 flex flex-col-reverse gap-2 border-t border-border pt-4 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {company.copyrightYear} {company.serviceName}. All rights reserved.
           </p>
