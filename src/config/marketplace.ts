@@ -106,7 +106,7 @@ const allMarketplaceProducts: readonly MarketplaceProduct[] = [
     category: "marketing",
     tagline: "상품에서 상담으로, 상담에서 고객으로",
     description:
-      "상품별 페이지로 관심을 모으고 상담·예약·견적을 고객 기록으로 연결하는 사업자용 AI 모객 관리 서비스입니다. 첫 캠페인은 14일 무료로 시작하며 자동 유료 전환은 없고, 캠페인 1건은 월 29,700원(부가세 포함)입니다.",
+      "상품별 페이지로 관심을 모으고 상담·예약·견적을 고객 기록으로 연결하는 사업자용 AI 모객 관리 서비스입니다. 첫 캠페인은 14일 무료로 시작하며 자동 유료 전환은 없고, 캠페인 1건은 월 29,700원입니다.",
     highlights: ["14일 무료 체험", "캠페인 1건 월 29,700원", "상담·예약·계약 기록"],
     url: "https://www.dbtalk.biz",
     status: "live",
