@@ -964,6 +964,26 @@
     },
     {
       "agency": "중소벤처기업부",
+      "category": "hiring",
+      "endDate": null,
+      "id": "mss-biz:310",
+      "kind": "grant",
+      "operator": "",
+      "periodText": "",
+      "publishedAt": "2026-12-30T09:51:08+09:00",
+      "region": "전국",
+      "sourceId": "mss-biz",
+      "sourceName": "중소벤처기업부 사업공고",
+      "startDate": null,
+      "summary": "",
+      "tags": [
+        "소상공인·1인"
+      ],
+      "title": "｢2027년 소상공인 고용보험료 지원사업｣ 공고",
+      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073854"
+    },
+    {
+      "agency": "중소벤처기업부",
       "category": "tech",
       "endDate": null,
       "id": "mss-biz:310",
@@ -1836,36 +1856,16 @@
       "tags": [],
       "title": "2027년도 로봇활용 제조혁신 지원사업 공고",
       "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073236"
-    },
-    {
-      "agency": "중소벤처기업부",
-      "category": "export",
-      "endDate": null,
-      "id": "mss-biz:310",
-      "kind": "grant",
-      "operator": "",
-      "periodText": "",
-      "publishedAt": "2026-12-10T18:01:08+09:00",
-      "region": "전국",
-      "sourceId": "mss-biz",
-      "sourceName": "중소벤처기업부 사업공고",
-      "startDate": null,
-      "summary": "",
-      "tags": [
-        "수출·해외"
-      ],
-      "title": "2027년 중소기업 수출지원사업 통합공고",
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073228"
     }
   ],
   "failures": [],
-  "generatedAt": "2026-12-29T17:27:01.768Z",
+  "generatedAt": "2026-12-30T02:00:06.557Z",
   "schema": "bizaito-data-radar/1",
   "sources": [
     {
       "entries": 60,
       "feedUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do?cpage={page}",
-      "fetchedAt": "2026-12-29T17:27:01.768Z",
+      "fetchedAt": "2026-12-30T02:00:06.557Z",
       "id": "bizinfo-grant",
       "licence": "정부·지자체 공개 공고(사실 정보). 본문·첨부는 복제하지 않음",
       "name": "기업마당 지원사업 공고",
@@ -1878,7 +1878,7 @@
     {
       "entries": 20,
       "feedUrl": "https://mss.go.kr/rss/smba/board/310.do",
-      "fetchedAt": "2026-12-29T17:27:10.755Z",
+      "fetchedAt": "2026-12-30T02:00:13.768Z",
       "id": "mss-biz",
       "licence": "중소벤처기업부 공개 RSS. 제목·링크·발행일만 사용",
       "name": "중소벤처기업부 사업공고",
@@ -1891,7 +1891,7 @@
     {
       "entries": 20,
       "feedUrl": "https://mss.go.kr/rss/smba/board/86.do",
-      "fetchedAt": "2026-12-29T17:27:11.785Z",
+      "fetchedAt": "2026-12-30T02:00:14.399Z",
       "id": "mss-press",
       "licence": "중소벤처기업부 공개 RSS. 제목·링크·발행일만 사용",
       "name": "중소벤처기업부 보도자료",
