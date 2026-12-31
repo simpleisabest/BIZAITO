@@ -10,7 +10,7 @@ export const magazineArticles2026AC: readonly MagazineArticle[] = [
     "slug": "modu-ai-three-services-sovereign-ai-1227",
     "category": "ai",
     "title": "모두의 AI(모두아이)란 — SKT·KT·카카오 3종 무료, 소상공인 활용과 '주권 AI'",
-    "subtitle": "12월 15일 출시된 전 국민 AI '모두의 AI'는 SK텔레콤 '에이닷올', KT '이음큐브', 카카오 '톡톡박사' 세 서비스입니다. 이재명 대통령은 12월 26일 다시 '주권 AI'와 국민 AI 학습비 구상을 꺼냈습니다.",
+    "subtitle": "12월 15일 출시된 전 국민 AI 모두의 AI는 SK텔레콤 에이닷올, KT 이음큐브, 카카오 톡톡박사 세 서비스입니다. 이재명 대통령은 12월 26일 다시 주권 AI와 국민 AI 학습비 구상을 꺼냈습니다.",
     "excerpt": "공짜로 쓰는 세 가지 국민 AI — 무엇을 잘하는지, 어떻게 시작하는지, 소상공인이 어디에 쓸 수 있는지와 무료 범위·한계를 정리했습니다.",
     "audience": "무료 AI를 업무에 붙여 보려는 소상공인·1인 사업자, 해외 AI 구독료를 줄이려는 자영업자",
     "author": "비자이토 편집부",
