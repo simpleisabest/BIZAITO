@@ -8,7 +8,9 @@ import {
   CM_SERIES_PATH,
   CM_SITE_URL,
   PRICING_FAQ,
+  PRICING_HOWTO,
   PRICING_PLANS,
+  PRICING_TABLE,
   SETUP_OPTION,
 } from "@/components/chongmunim/content";
 import { DolpiniCta } from "@/components/chongmunim/dolpini-cta";
@@ -74,6 +76,20 @@ const jsonLd = [
       "@type": "Question",
       name: item.q,
       acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: PRICING_HOWTO.name,
+    description: PRICING_HOWTO.description,
+    totalTime: "PT2M",
+    step: PRICING_HOWTO.steps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+      url: `${PAGE_URL}#cm-pricing-howto-title`,
     })),
   },
   {
@@ -144,6 +160,63 @@ export default function ChongmunimPricingPage() {
             </p>
             <p className="cm-setup__note">{SETUP_OPTION.note}</p>
           </div>
+        </section>
+
+        <section aria-labelledby="cm-price-table-title" className="cm-section">
+          <h2 className="cm-section__title" id="cm-price-table-title">
+            요금제 한눈에 비교
+          </h2>
+          <p className="cm-lead">
+            무료 모임에 포함되는 기능과 본사·지회 플랜에서 열리는 기능을 같은 기준으로 정리했습니다.
+          </p>
+          <div className="cm-compare-wrap">
+            <table className="cm-compare">
+              <caption className="cm-sr">
+                요금제 한눈에 비교 — 단일 소모임·동호회, 본사 플랜, 지회·지사 1곳당
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">{PRICING_TABLE.columns[0]}</th>
+                  <th data-us="true" scope="col">
+                    {PRICING_TABLE.columns[1]}
+                  </th>
+                  <th scope="col">{PRICING_TABLE.columns[2]}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PRICING_TABLE.rows.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row">{row.label}</th>
+                    <td data-label={PRICING_TABLE.columns[0]}>{row.free}</td>
+                    <td data-label={PRICING_TABLE.columns[1]} data-us="true">
+                      {row.head}
+                    </td>
+                    <td data-label={PRICING_TABLE.columns[2].replace(" 1곳당", "")}>{row.branch}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="cm-pricing-howto-title" className="cm-section">
+          <p className="cm-eyebrow">사용 방법</p>
+          <h2 className="cm-section__title" id="cm-pricing-howto-title">
+            {PRICING_HOWTO.name}
+          </h2>
+          <p className="cm-lead">{PRICING_HOWTO.description}</p>
+          <ol className="cm-howto">
+            {PRICING_HOWTO.steps.map((step, index) => (
+              <li className="cm-howto__step" key={step.name}>
+                <span aria-hidden="true" className="cm-howto__no">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="cm-howto__name">{step.name}</h3>
+                <p className="cm-howto__text">{step.text}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section aria-labelledby="cm-pricing-faq-title" className="cm-section">
