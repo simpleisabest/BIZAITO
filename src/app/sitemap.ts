@@ -30,6 +30,9 @@ const publicPaths = [
   "/enterprise",
   "/seo-audit",
   "/timer",
+  "/chongmunim",
+  "/chongmunim/series",
+  "/chongmunim/pricing",
 ] as const;
 
 const highPriorityPaths: ReadonlySet<string> = new Set(["/", "/store", "/seller", "/cloudtem/trial", "/studio/ebook", "/salesman365", "/autorevenue", "/seo-audit"]);

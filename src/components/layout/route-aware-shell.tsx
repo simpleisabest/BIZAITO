@@ -63,6 +63,11 @@ export function RouteAwareShell({
     pathname === "/autorevenue" ||
     pathname.startsWith("/autorevenue/");
 
+  // 2027-01-01 「최고예요 총무님」(/chongmunim)은 자기 머리말·꼬리말([로고][언어][공유], 🌙/☀️)을
+  // 스스로 그린다. 사이트 공통 배너·메뉴·검색·푸터·챗 런처를 걷어 내고 페이지만 그린다.
+  // (돌피니 오브는 루트 레이아웃 스크립트라 그대로 살아 있다.)
+  const isChongmunimRoute = pathname === "/chongmunim" || pathname.startsWith("/chongmunim/");
+
   // 외부 링크 브리지(/cloudtem, /daangn)는 짧은 화면 하나로 끝난다.
   // 메뉴·푸터·챗봇 없이 큰 카피와 CTA만 보여 주고 곧바로 이동한다.
   const isBridgeRoute = pathname === "/cloudtem" || pathname === "/daangn" || pathname === "/neora";
@@ -86,6 +91,10 @@ export function RouteAwareShell({
   }
 
   if (isBridgeRoute) {
+    return <>{children}</>;
+  }
+
+  if (isChongmunimRoute) {
     return <>{children}</>;
   }
 
