@@ -18,7 +18,7 @@ const socialProviders: ReadonlyArray<{
     id: "google",
     label: "Google로 계속하기",
     className:
-      "border-[#d2d5da] bg-white text-[#1F1F1F] hover:border-[#b7c8ee] hover:bg-[#F8FAFF] hover:shadow-[0_8px_20px_rgba(66,133,244,0.14)] focus-visible:ring-[#0B57D0]",
+      "auth-google-btn border-[#DADCE0] bg-white text-[#1F1F1F] hover:border-[#C4C7C5] hover:bg-[#F8F9FA] focus-visible:ring-[#0B57D0]",
   },
   {
     id: "kakao",
@@ -148,7 +148,7 @@ export function SocialAuthButtons({ nextPath = "/", title = "간편 회원가입
               disabled={isPreparing || pendingProvider !== undefined}
               onClick={() => handleProvider(provider.id)}
               title={isPreparing ? "Apple 로그인은 준비 중입니다. Google 또는 이메일로 계속해 주세요." : undefined}
-              className={`relative flex min-h-11 w-full touch-manipulation items-center justify-center border px-12 py-2 text-sm font-semibold rounded-[var(--radius-button)] shadow-sm transition-[transform,box-shadow,background-color,border-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${provider.className} ${
+              className={`relative flex min-h-[54px] w-full touch-manipulation items-center justify-center gap-2.5 border px-12 py-2 text-sm font-semibold rounded-[var(--radius-button)] shadow-sm transition-[transform,box-shadow,background-color,border-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${provider.className} ${
                 isPreparing ? "cursor-not-allowed opacity-60 hover:translate-y-0" : ""
               }`}
             >
@@ -188,11 +188,11 @@ export function SocialAuthButtons({ nextPath = "/", title = "간편 회원가입
 function SocialBrandIcon({ provider }: { provider: SocialProvider }) {
   if (provider === "google") {
     return (
-      <svg viewBox="0 0 24 24" className="size-5" role="img" aria-label="Google">
-        <path fill="#4285F4" d="M21.6 12.23c0-.71-.06-1.4-.18-2.07H12v3.92h5.38a4.6 4.6 0 0 1-2 3.02v2.54h3.24c1.9-1.75 2.98-4.33 2.98-7.41Z" />
-        <path fill="#34A853" d="M12 22c2.7 0 4.98-.9 6.63-2.36l-3.25-2.54c-.9.6-2.05.96-3.38.96-2.61 0-4.82-1.76-5.61-4.13H3.04v2.62A10 10 0 0 0 12 22Z" />
-        <path fill="#FBBC05" d="M6.39 13.93A6.02 6.02 0 0 1 6.08 12c0-.67.12-1.32.31-1.93V7.45H3.04A10 10 0 0 0 2 12c0 1.64.39 3.19 1.04 4.55l3.35-2.62Z" />
-        <path fill="#EA4335" d="M12 5.94c1.47 0 2.79.5 3.83 1.5l2.87-2.87A9.62 9.62 0 0 0 12 2a10 10 0 0 0-8.96 5.45l3.35 2.62C7.18 7.7 9.39 5.94 12 5.94Z" />
+      <svg viewBox="0 0 48 48" className="size-5" role="img" aria-label="Google">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
       </svg>
     );
   }

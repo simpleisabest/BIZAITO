@@ -1562,3 +1562,20 @@ button.store-sheet-backdrop {
   color: #ede9fe;
 }
 [data-theme="dark"] .b2b-btn-ghost:hover { background-color: rgba(167, 139, 250, 0.22); }
+
+/* 2027-01-01 4색 Google G 로그인 버튼 규격 (다른 슬롯 배포분 보존 — 소셜 로그인 버튼 1곳) */
+.auth-google-btn {
+  background-color: #ffffff !important;
+  border-color: #dadce0 !important;
+  color: #1f1f1f !important;
+}
+.auth-google-btn:hover {
+  background-color: #f8f9fa !important;
+  border-color: #c4c7c5 !important;
+  color: #1f1f1f !important;
+}
+[data-theme="dark"] .auth-google-btn {
+  background-color: #ffffff !important;
+  border-color: #dadce0 !important;
+  color: #1f1f1f !important;
+}
