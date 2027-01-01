@@ -311,7 +311,7 @@ export const magazineArticles2026AF: readonly MagazineArticle[] = [
   {
     "slug": "nia-2027-ai-trends-agent-control-0101",
     "category": "ai",
-    "title": "NIA가 꼽은 2027년 12대 AI 트렌드 — '검색에서 위임으로', AI 에이전트 시대의 과제는 권한 통제",
+    "title": "NIA가 꼽은 2027년 12대 AI 트렌드 — '검색에서 위임으로' 시대의 과제는 권한 통제",
     "subtitle": "한국지능정보사회진흥원(NIA)이 12월 31일 '2027년 12대 AI·디지털 트렌드'를 발표했습니다. AI 에이전트가 12개 트렌드 가운데 6개를 관통하고, 핵심 과제로 사람의 검토·승인과 실행 권한 통제가 꼽혔습니다.",
     "excerpt": "검색 대신 AI에 맡긴다 — NIA가 고른 2027년 12대 트렌드와 맥킨지·IBM·가트너 조사 숫자, 1인 사업자가 이번 달에 정리해야 할 세 가지를 풀었습니다.",
     "audience": "AI 도구를 업무에 쓰는 1인 사업자, 새해 AI 투자·도입 계획을 세우는 소상공인",
