@@ -35,3 +35,19 @@
 | `microwave-oven.jpg` | Microwave oven "Erisson" (Wikimedia Commons) | CC0 1.0 | Karamanskaya |
 | `glass-of-water-light.jpg` | Glass of water refracting light (Wikimedia Commons) | CC0 1.0 | MarshyBoardwalk |
 | `water-droplets.jpg` | Water droplets on blue glass surface (Wikimedia Commons) | Public domain (저작자 공개) | Photos-public-domain.com |
+
+2027-01-01 추가분입니다 (비자이토 뉴스 2차 3편 — Pexels 무료 라이선스).
+
+| 파일 | 원본 | 라이선스 | 저작자 |
+| --- | --- | --- | --- |
+| `store-phone-owner.jpg` | Merchant Using Smartphone | Pexels License | Eyüp Can Çağlar |
+| `store-tablet-counter.jpg` | Man in Retail Setting with Tablet at Shop Counter | Pexels License | Inês Pavão |
+| `florist-phone.jpg` | Happy woman talking on smartphone while working | Pexels License | Amina Filkins |
+| `store-phone-aisle.jpg` | Man Using Phone Inside a Store | Pexels License | marco cerrato |
+| `robot-head-ai.jpg` | High-Angle Photo of Robot | Pexels License | Alex Knight |
+| `man-chatgpt-laptop.jpg` | Man Working with ChatGPT AI System | Pexels License | Matheus Bertelli |
+| `robots-exhibition.jpg` | Robots at Technology Exhibition | Pexels License | Tori D |
+| `seoul-apartments.jpg` | Aerial Photography of Apartment Buildings in Korea | Pexels License | Jakob Jin |
+| `apartment-highrise.jpg` | Modern High-Rise Apartment Buildings Under Clear Sky | Pexels License | MuHa Space |
+| `keys-buyer.jpg` | Giving Keys to a Buyer | Pexels License | Alena Darmel |
+| `signing-contract.jpg` | Woman Signing a Contract | Pexels License | Anastasia Shuraeva |
