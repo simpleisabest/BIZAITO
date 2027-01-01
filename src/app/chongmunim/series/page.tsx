@@ -8,6 +8,7 @@ import {
   CM_SERIES_PATH,
   CM_SITE_URL,
   SERIES_FAQ,
+  SERIES_HOWTO,
   SERIES_ITEMS,
 } from "@/components/chongmunim/content";
 import { DolpiniCta } from "@/components/chongmunim/dolpini-cta";
@@ -53,12 +54,46 @@ export const metadata: Metadata = {
 const jsonLd = [
   {
     "@context": "https://schema.org",
+    "@type": "Service",
+    name: "최고예요 시리즈",
+    url: PAGE_URL,
+    serviceType: "홈페이지·안내봇·전자계약·모임 장부·블로그 자동 발행 올인원 세트",
+    description: PAGE_DESCRIPTION,
+    areaServed: "KR",
+    inLanguage: "ko-KR",
+    provider: { "@type": "Organization", name: "비자이토(BIZAITO)", url: CM_SITE_URL },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "최고예요 시리즈 5종",
+      itemListElement: SERIES_ITEMS.map((item, index) => ({
+        "@type": "Offer",
+        position: index + 1,
+        itemOffered: { "@type": "Service", name: item.name, description: `${item.line} — ${item.detail}` },
+      })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
     "@type": "ItemList",
     name: "최고예요 시리즈 5종",
     itemListElement: SERIES_ITEMS.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: `${item.name} — ${item.line}`,
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: SERIES_HOWTO.name,
+    description: SERIES_HOWTO.description,
+    totalTime: "PT5M",
+    step: SERIES_HOWTO.steps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+      url: `${PAGE_URL}#cm-series-howto-title`,
     })),
   },
   {
@@ -133,6 +168,25 @@ export default function ChongmunimSeriesPage() {
             A사·B사·C사는 유형별 대표 사례를 익명으로 비교한 것입니다. 위 표의 ‘일부’는 그 영역
             안에서만 해당 기능을 다룬다는 뜻이며, 경쟁사 실명은 쓰지 않습니다.
           </p>
+        </section>
+
+        <section aria-labelledby="cm-series-howto-title" className="cm-section">
+          <p className="cm-eyebrow">사용 방법</p>
+          <h2 className="cm-section__title" id="cm-series-howto-title">
+            {SERIES_HOWTO.name}
+          </h2>
+          <p className="cm-lead">{SERIES_HOWTO.description}</p>
+          <ol className="cm-howto">
+            {SERIES_HOWTO.steps.map((step, index) => (
+              <li className="cm-howto__step" key={step.name}>
+                <span aria-hidden="true" className="cm-howto__no">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="cm-howto__name">{step.name}</h3>
+                <p className="cm-howto__text">{step.text}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section aria-labelledby="cm-series-faq-title" className="cm-section">

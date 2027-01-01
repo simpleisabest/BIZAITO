@@ -11,6 +11,7 @@ import {
   HONEST_COMPARE_ROWS,
   HONEST_COMPARE_SECTION,
   HOME_FAQ,
+  HOME_HOWTO,
   SERIES_GLANCE_SECTION,
   WHY_TOGETHER_SECTION,
 } from "@/components/chongmunim/content";
@@ -100,6 +101,20 @@ const jsonLd = [
       "@type": "Question",
       name: item.q,
       acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: HOME_HOWTO.name,
+    description: HOME_HOWTO.description,
+    totalTime: "PT3M",
+    step: HOME_HOWTO.steps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+      url: `${PAGE_URL}#cm-howto-title`,
     })),
   },
   {
@@ -239,6 +254,25 @@ export default function ChongmunimHomePage() {
               요금 안내 보기
             </Link>
           </div>
+        </section>
+
+        <section aria-labelledby="cm-howto-title" className="cm-section" id="howto">
+          <p className="cm-eyebrow">사용 방법</p>
+          <h2 className="cm-section__title" id="cm-howto-title">
+            {HOME_HOWTO.name}
+          </h2>
+          <p className="cm-lead">{HOME_HOWTO.description}</p>
+          <ol className="cm-howto">
+            {HOME_HOWTO.steps.map((step, index) => (
+              <li className="cm-howto__step" key={step.name}>
+                <span aria-hidden="true" className="cm-howto__no">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="cm-howto__name">{step.name}</h3>
+                <p className="cm-howto__text">{step.text}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section aria-labelledby="cm-faq-title" className="cm-section">
