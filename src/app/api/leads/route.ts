@@ -146,9 +146,24 @@ export async function POST(request: Request) {
       .join(" · "),
   });
 
+  /* 2027-01-01 대표님 확정 (#265393·#265674) — 접수 즉시 0초 알림:
+   *  ① 오토액션 공통 퍼널(검증된 도메인 메일러) → 대표님 알림 메일 정본
+   *  ② NEORA 관리센터 허브 → 대표님 폰 웹푸시($0). 실패해도 접수에는 영향 0. */
+  const notify = await notifyOwnerLead({
+    id: result.lead.id,
+    name: result.lead.name,
+    email: result.lead.email,
+    phone: result.lead.phone,
+    source: result.lead.source ?? "leads",
+    inquiryType: result.lead.inquiryType,
+    siteUrl: result.lead.siteUrl,
+    memo: result.lead.memo,
+  });
+
   return NextResponse.json(
     {
       ok: true,
+      notify,
       lead: {
         id: result.lead.id,
         name: result.lead.name,
@@ -158,4 +173,81 @@ export async function POST(request: Request) {
     },
     { status: 201, headers: { "Cache-Control": "no-store" } },
   );
+}
+
+const SOURCE_LABEL: Record<string, string> = {
+  enterprise: "기업 상담 신청",
+  "seo-audit": "무료 SEO·GEO·AEO 진단 신청",
+  "seo-audit-brochure": "브로슈어 신청",
+  salesman365: "온라인 세일즈맨 365 도입 상담",
+  "apply-1218": "사전 약정·접수서",
+  "salesman365-lead": "온라인 세일즈맨 365 도입 상담",
+};
+
+async function notifyOwnerLead(input: {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string | null;
+  source: string;
+  inquiryType?: string | null;
+  siteUrl?: string | null;
+  memo?: string | null;
+}): Promise<{ mail: string; push: { ok: boolean; sent?: number; skipped?: string } }> {
+  const key = String(process.env.LEADS_ADMIN_KEY ?? "").trim();
+  if (!key) return { mail: "not-configured", push: { ok: false, skipped: "no-key" } };
+  const label = SOURCE_LABEL[input.source] ?? input.inquiryType ?? input.source;
+  const ticket = `BZ-${String(input.id).slice(0, 10).toUpperCase()}`;
+  const summary = [input.inquiryType, input.siteUrl].filter(Boolean).join(" · ");
+
+  const pushTask = (async () => {
+    try {
+      const res = await fetch("https://neora.ceoportal.net/api/push/admin/alert", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-key": key },
+        body: JSON.stringify({
+          source: "bizaito",
+          title: `📋 새 신청 — ${input.name} · ${label}`.slice(0, 90),
+          body: [input.phone || input.email, summary].filter(Boolean).join(" · ").slice(0, 240),
+          url: "https://neora.ceoportal.net/admin/?from=bizaito",
+          tag: `bizaito-${ticket}`,
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as { ok?: boolean; sent?: number; skipped?: string } | null;
+      return { ok: Boolean(data?.ok), sent: data?.sent, skipped: data?.skipped };
+    } catch {
+      return { ok: false, skipped: "network" };
+    }
+  })();
+
+  const mailTask = (async () => {
+    try {
+      const res = await fetch("https://autoaction.site/api/funnel/ingest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-key": key },
+        body: JSON.stringify({
+          site: "bizaito",
+          name: input.name,
+          email: input.email,
+          phone: input.phone ?? "",
+          service: label,
+          businessName: "",
+          message: `[접수 번호 ${ticket}] ${summary ? summary + " · " : ""}${input.memo ?? ""}`.slice(0, 500),
+          refCode: "",
+          page: `/${input.source}`,
+          locale: "ko",
+          marketingConsent: false,
+          privacyConsent: true,
+          skipD0: true,
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+      return res.ok && data?.ok ? "sent" : "failed";
+    } catch {
+      return "failed";
+    }
+  })();
+
+  const [mail, push] = await Promise.all([mailTask, pushTask]);
+  return { mail, push };
 }

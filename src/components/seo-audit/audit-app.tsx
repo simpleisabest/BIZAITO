@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { postLeadWithRetry } from "@/lib/lead-post";
 
 import { FamilyProofGrid } from "@/components/seo-audit/family-proof-grid";
 import { ConsentBox } from "@/components/consent-box";
@@ -643,11 +644,7 @@ export function SeoAuditApp() {
       .map((priority) => `${priority.label}(-${priority.gain}점)`)
       .join(", ");
 
-    try {
-      const response = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+    const { ok, status: httpStatus, payload } = await postLeadWithRetry({
           name: name.trim(),
           phone: phone.trim(),
           email: email.trim(),
@@ -670,26 +667,22 @@ export function SeoAuditApp() {
           marketingConsent: marketing,
           privacyConsent: privacy,
           referrer: document.referrer || undefined,
-        }),
-      });
-      const payload = (await response.json().catch(() => null)) as
-        | { ok?: boolean; message?: string; lead?: { id: string; name: string; email: string } }
-        | null;
-      if (!response.ok || !payload?.ok || !payload.lead) {
-        setLeadError(payload?.message ?? "신청을 저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
-        setSubmitting(false);
-        return;
-      }
-      setSubmitted(payload.lead);
-      track("apply_submit", "apply", { score: result?.score ?? -1, plan: selected?.id ?? "" });
+        });
+    if (!ok || !payload?.ok || !payload.lead) {
+      setLeadError(
+        httpStatus === 0
+          ? "네트워크가 끊겼습니다. 잠시 뒤 다시 시도해 주세요."
+          : payload?.message ?? "신청을 저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.",
+      );
       setSubmitting(false);
-      window.setTimeout(() => {
-        formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 60);
-    } catch {
-      setLeadError("네트워크가 끊겼습니다. 잠시 뒤 다시 시도해 주세요.");
-      setSubmitting(false);
+      return;
     }
+    setSubmitted(payload.lead);
+    track("apply_submit", "apply", { score: result?.score ?? -1, plan: selected?.id ?? "" });
+    setSubmitting(false);
+    window.setTimeout(() => {
+      formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
   }
 
   const tone = result ? scoreTone(result.score) : scoreTone(0);
@@ -1760,7 +1753,8 @@ export function SeoAuditApp() {
                   <p aria-hidden="true" className="mx-auto grid size-12 place-items-center rounded-full bg-white/15 text-xl">
                     ✓
                   </p>
-                  <h3 className="mt-2 text-[22px] font-black">신청이 접수되었습니다</h3>
+                  <h3 className="mt-2 text-[22px] font-black">✅ 신청이 정상 접수되었습니다!</h3>
+                  <p className="mt-1 text-[15px] font-extrabold text-white">곧 연락드리겠습니다.</p>
                   <p className="mt-1.5 text-[13.5px] leading-6 text-white/85">
                     {submitted.name}님, 남겨 주신 {submitted.email} 로 진단 리포트와 일정을 보내 드립니다.
                   </p>
