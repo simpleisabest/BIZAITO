@@ -50,6 +50,8 @@ export function PwaInstallPrompt() {
     try {
       // 클라우드템 전환 퍼널은 클라우드템 전용 매니페스트(/cloudtem-manifest.webmanifest)를 쓴다.
       if (window.location.pathname.startsWith("/cloudtem")) return;
+      // 「최고예요 총무님」(/chongmunim)은 자기 머리말·안내를 쓰는 화면이라 비자이토 설치 안내를 띄우지 않는다.
+      if (window.location.pathname.startsWith("/chongmunim")) return;
       const standalone =
         window.matchMedia?.("(display-mode: standalone)").matches ||
         window.matchMedia?.("(display-mode: fullscreen)").matches ||
