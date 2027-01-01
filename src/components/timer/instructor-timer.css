@@ -18,7 +18,7 @@
   --itm-brand-soft: #eef3ff;
   --itm-glow: rgba(18, 58, 140, 0.1);
   --itm-shadow: 0 18px 40px -24px rgba(15, 27, 51, 0.45);
-  --itm-ring: clamp(280px, min(48vh, 82vw), 470px);
+  --itm-ring: clamp(280px, min(44vh, 82vw), 470px);
   background: var(--itm-bg);
   color: var(--itm-ink);
   font-family: inherit;
@@ -108,7 +108,7 @@
   flex-direction: column;
   min-height: calc(100dvh - 60px);
   padding-top: 18px;
-  padding-bottom: 26px;
+  padding-bottom: 22px;
 }
 
 /* 상단: 왼쪽 제목 · 오른쪽 도구(소리·전체 화면) */
@@ -238,7 +238,7 @@
   justify-content: center;
   /* 시선이 화면 위에서 2/3 지점에 오도록 위쪽에 숨을 준다
      (사이트 머리말 높이에 맞춰 브랜드별 값은 아래 .itm-b-* 에서 덮어쓴다) */
-  padding: clamp(8px, 3vh, 24px) 0 clamp(8px, 2vh, 24px);
+  padding: clamp(0px, 1vh, 8px) 0 clamp(4px, 1vh, 10px);
 }
 
 .itm-dial {
