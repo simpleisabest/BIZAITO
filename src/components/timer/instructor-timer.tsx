@@ -1,6 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+
+import { TIMER_FAQ, TIMER_HOWTO, TIMER_RELATED, TIMER_TABLE } from "./timer-content";
 
 export type InstructorTimerBrand = "bizaito" | "momoslide";
 
@@ -749,38 +752,66 @@ export function InstructorTimer({ brand }: { brand: InstructorTimerBrand }) {
           </div>
 
           <ol className="itm-steps">
-            <li className="itm-step">
-              <span className="itm-step-no">01</span>
-              <h3>시간을 고릅니다</h3>
-              <p>강의 50분, 휴식 10분, Q&amp;A 15분, 스피치 3분 중 하나를 누르거나 분·초를 직접 넣습니다.</p>
-            </li>
-            <li className="itm-step">
-              <span className="itm-step-no">02</span>
-              <h3>시작을 누릅니다</h3>
-              <p>남은 시간이 5분이 되면 앰버, 1분이 되면 로즈로 바뀝니다. 00:00에는 차임과 진동이 울립니다.</p>
-            </li>
-            <li className="itm-step">
-              <span className="itm-step-no">03</span>
-              <h3>화면 가득 띄웁니다</h3>
-              <p>전체 화면을 켜면 강당 스크린에 그대로 나옵니다. 진행 중에는 화면이 꺼지지 않도록 붙잡아 둡니다.</p>
-            </li>
+            {TIMER_HOWTO.steps.map((step, index) => (
+              <li className="itm-step" key={step.name}>
+                <span className="itm-step-no">0{index + 1}</span>
+                <h3>{step.name}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
           </ol>
+
+          <section className="itm-table-section" aria-labelledby="itm-table-title">
+            <h2 className="itm-sub-title" id="itm-table-title">
+              {TIMER_TABLE.title}
+            </h2>
+            <div className="itm-table-wrap">
+              <table className="itm-table">
+                <thead>
+                  <tr>
+                    {TIMER_TABLE.columns.map((column) => (
+                      <th key={column} scope="col">
+                        {column}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {TIMER_TABLE.rows.map((row) => (
+                    <tr key={row[0]}>
+                      <th scope="row">{row[0]}</th>
+                      <td className="itm-td-time">{row[1]}</td>
+                      <td>{row[2]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
 
           <div className="itm-faq">
             <h2 className="itm-faq-title">자주 묻는 질문</h2>
-            <div className="itm-faq-item">
-              <h3>설치해야 하나요?</h3>
-              <p>아니요. 주소만 열면 브라우저 안에서 바로 동작합니다. 앱 설치나 회원가입이 없습니다.</p>
-            </div>
-            <div className="itm-faq-item">
-              <h3>인터넷이 끊겨도 괜찮을까요?</h3>
-              <p>한 번 열어 둔 화면은 인터넷 연결 없이도 그대로 동작합니다. 시간은 이 기기 안에서만 셉니다.</p>
-            </div>
-            <div className="itm-faq-item">
-              <h3>강당 뒷줄까지 보이나요?</h3>
-              <p>숫자와 안내문을 크게 띄우는 전체 화면을 제공합니다. 화면 켜짐 유지가 켜지면 강의 중 화면이 꺼지지 않습니다.</p>
-            </div>
+            {TIMER_FAQ.map((item) => (
+              <div className="itm-faq-item" key={item.q}>
+                <h3>{item.q}</h3>
+                <p>{item.a}</p>
+              </div>
+            ))}
           </div>
+
+          <nav className="itm-related" aria-labelledby="itm-related-title">
+            <h2 className="itm-sub-title" id="itm-related-title">
+              이어 보기
+            </h2>
+            <div className="itm-related-grid">
+              {TIMER_RELATED[brand].map((link) => (
+                <Link className="itm-related-link" href={link.href} key={link.href}>
+                  <span className="itm-related-label">{link.label}</span>
+                  <span className="itm-related-note">{link.note}</span>
+                </Link>
+              ))}
+            </div>
+          </nav>
         </div>
       </section>
     </>

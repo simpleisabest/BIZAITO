@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { InstructorTimer } from "@/components/timer/instructor-timer";
+import { TIMER_FAQ, TIMER_HOWTO } from "@/components/timer/timer-content";
 import "@/components/timer/instructor-timer.css";
 
 /**
@@ -39,21 +40,6 @@ export const metadata: Metadata = {
   },
 };
 
-const FAQ_ITEMS = [
-  {
-    q: "설치해야 하나요?",
-    a: "아니요. 주소만 열면 브라우저 안에서 바로 동작합니다. 앱 설치나 회원가입이 없습니다.",
-  },
-  {
-    q: "인터넷이 끊겨도 괜찮을까요?",
-    a: "한 번 열어 둔 화면은 인터넷 연결 없이도 그대로 동작합니다. 시간은 이 기기 안에서만 셉니다.",
-  },
-  {
-    q: "강당 뒷줄까지 보이나요?",
-    a: "숫자와 안내문을 크게 띄우는 전체 화면을 제공합니다. 화면 켜짐 유지가 켜지면 강의 중 화면이 꺼지지 않습니다.",
-  },
-] as const;
-
 const jsonLd = [
   {
     "@context": "https://schema.org",
@@ -73,8 +59,22 @@ const jsonLd = [
   },
   {
     "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: TIMER_HOWTO.name,
+    description: TIMER_HOWTO.description,
+    totalTime: "PT1M",
+    step: TIMER_HOWTO.steps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+      url: `${PAGE_URL}#itm-guide-title`,
+    })),
+  },
+  {
+    "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: FAQ_ITEMS.map((item) => ({
+    mainEntity: TIMER_FAQ.map((item) => ({
       "@type": "Question",
       name: item.q,
       acceptedAnswer: { "@type": "Answer", text: item.a },
