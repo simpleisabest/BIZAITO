@@ -311,9 +311,16 @@ export function magazineDirectoryCollectionSchema(
 
 /** sitemap.xml에 넣을 20개 디렉토리 URL. */
 export function magazineDirectorySitemapEntries(siteUrl = magazineSiteUrl) {
-  return magazineCategories.map((category) => ({
-    url: magazineDirectoryUrl(category.id, siteUrl),
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
-  }));
+  return magazineCategories.map((category) => {
+    /* 2027-01-01 네이버 서치어드바이저 점검 — 디렉토리의 마지막 실제 수정일 = 그 주제 최신 글의 updatedAt. */
+    const latest = allMagazineArticles
+      .filter((article) => article.category === category.id)
+      .reduce((latest, article) => (article.updatedAt > latest ? article.updatedAt : latest), "");
+    return {
+      url: magazineDirectoryUrl(category.id, siteUrl),
+      ...(latest ? { lastModified: latest } : {}),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    };
+  });
 }
