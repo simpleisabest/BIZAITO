@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { postLeadWithRetry } from "@/lib/lead-post";
 
 import { ConsentBox } from "@/components/consent-box";
 import {
@@ -103,11 +104,9 @@ export function EnterpriseLeadForm() {
     setStatus("submitting");
     setError("");
 
-    try {
-      const response = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+    /* 2027-01-01 대표님 확정 (#265393·#265667) — 실패하면 800ms 뒤 1회 자동 재시도,
+     * 그래도 실패하면 정확한 사유를 보여 준다(무음 잠금 0건). */
+    const { ok, status: httpStatus, payload } = await postLeadWithRetry({
           name: name.trim(),
           // 이메일은 문의 답변용이라 비워도 접수한다(대표님 연락처·문자를 우선).
           email: email.trim() || "enterprise-no-email@bizaito.com",
@@ -129,24 +128,18 @@ export function EnterpriseLeadForm() {
           privacyConsent: true,
           marketingConsent: marketing,
           referrer: typeof window !== "undefined" ? document.referrer || undefined : undefined,
-        }),
-      });
-      const payload = (await response.json().catch(() => null)) as {
-        ok?: boolean;
-        message?: string;
-        lead?: { id: string };
-      } | null;
-      if (!response.ok || !payload?.ok || !payload.lead) {
-        setError(payload?.message ?? "신청을 저장하지 못했습니다. 아래 문자·이메일로 보내 주시면 바로 접수합니다.");
-        setStatus("idle");
-        return;
-      }
-      setReceipt(payload.lead.id.slice(0, 8).toUpperCase());
-      setStatus("done");
-    } catch {
-      setError("네트워크가 끊겼습니다. 아래 문자·이메일로 보내 주시면 바로 접수합니다.");
+        });
+    if (!ok || !payload?.ok || !payload.lead) {
+      setError(
+        httpStatus === 0
+          ? "네트워크가 끊겼습니다. 아래 문자·카톡으로 보내 주시면 바로 접수합니다."
+          : payload?.message ?? "신청을 저장하지 못했습니다. 아래 문자·카톡으로 보내 주시면 바로 접수합니다.",
+      );
       setStatus("idle");
+      return;
     }
+    setReceipt(payload.lead.id.slice(0, 8).toUpperCase());
+    setStatus("done");
   }
 
   if (status === "done") {
@@ -156,7 +149,8 @@ export function EnterpriseLeadForm() {
           <p aria-hidden="true" className="mx-auto grid size-14 place-items-center rounded-full bg-white/15 text-2xl">
             ✓
           </p>
-          <h3 className="mt-3 text-2xl font-black tracking-tight">상담 신청이 접수되었습니다</h3>
+          <h3 className="mt-3 text-2xl font-black tracking-tight">✅ 신청이 정상 접수되었습니다!</h3>
+          <p className="mt-1 text-[15px] font-extrabold text-white">곧 연락드리겠습니다.</p>
           <p className="mt-2 text-[14px] leading-6 text-white/85">
             {companyName} 담당자님, 1영업일 안에 {phone} 로 연락드립니다.
           </p>

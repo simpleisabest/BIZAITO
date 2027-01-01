@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { postLeadWithRetry } from "@/lib/lead-post";
 
 import { ConsentBox } from "@/components/consent-box";
 import {
@@ -139,11 +140,7 @@ export function Apply1218Form() {
     const submittedAt = new Date();
     const thin = (value: string, max = 24) => value.trim().slice(0, max) || "-";
 
-    try {
-      const response = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+    const { ok, status: httpStatus, payload } = await postLeadWithRetry({
           name: name.trim(),
           email: email.trim(),
           phone: phone.trim(),
@@ -182,31 +179,18 @@ export function Apply1218Form() {
             page: apply1218.path,
           },
           referrer: typeof window !== "undefined" ? document.referrer || undefined : undefined,
-        }),
-      });
-      const payload = (await response.json().catch(() => null)) as {
-        ok?: boolean;
-        message?: string;
-        lead?: { id: string; createdAt?: string };
-      } | null;
-
-      if (!response.ok || !payload?.ok || !payload.lead) {
-        setError(
-          payload?.message ??
-            "접수를 저장하지 못했습니다. 아래 내용을 복사해 support@bizaito.com이나 문자로 보내 주시면 바로 접수합니다.",
-        );
-        setStatus("idle");
-        return;
-      }
-
-      setReceipt({ id: payload.lead.id.slice(0, 8).toUpperCase(), at: koreanDate(submittedAt) });
-      setStatus("done");
-    } catch {
+        });
+    if (!ok || !payload?.ok || !payload.lead) {
       setError(
-        "네트워크가 끊겼습니다. 아래 내용을 복사해 support@bizaito.com이나 문자로 보내 주시면 바로 접수합니다.",
+        httpStatus === 0
+          ? "네트워크가 끊겼습니다. 아래 내용을 복사해 카카오톡 채널이나 문자로 보내 주시면 바로 접수합니다."
+          : payload?.message ?? "접수를 저장하지 못했습니다. 아래 내용을 복사해 카카오톡 채널이나 문자로 보내 주시면 바로 접수합니다.",
       );
       setStatus("idle");
+      return;
     }
+    setReceipt({ id: payload.lead.id.slice(0, 8).toUpperCase(), at: koreanDate(submittedAt) });
+    setStatus("done");
   }
 
   if (status === "done" && receipt) {
@@ -222,8 +206,9 @@ export function Apply1218Form() {
           </span>
           <div className="min-w-0">
             <h3 className="text-[20px] font-black tracking-tight text-[#101828]">
-              사전 약정이 접수되었습니다
+              ✅ 신청이 정상 접수되었습니다!
             </h3>
+            <p className="mt-0.5 text-[15px] font-extrabold text-[#101828]">곧 연락드리겠습니다.</p>
             <p className="mt-0.5 text-[13px] leading-5 text-[#5b6779]">
               {name.trim()} 님 · {resolvedIndustry}
             </p>

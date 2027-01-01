@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { postLeadWithRetry } from "@/lib/lead-post";
 
 import {
   salesman365BlogPlans,
@@ -104,11 +105,7 @@ export function Salesman365LeadForm() {
     setStatus("submitting");
     setError("");
 
-    try {
-      const response = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+    const { ok, status: httpStatus, payload } = await postLeadWithRetry({
           name: name.trim(),
           email: email.trim(),
           phone: phone.trim(),
@@ -127,25 +124,19 @@ export function Salesman365LeadForm() {
             대표님통화희망: wantsDirectCall ? "희망함" : "희망하지 않음",
             요청: memo.trim() || "없음",
           },
-        }),
-      });
-      const payload = (await response.json().catch(() => null)) as {
-        ok?: boolean;
-        message?: string;
-        lead?: SubmittedLead;
-      } | null;
-      if (!response.ok || !payload?.ok || !payload.lead) {
-        setError(payload?.message ?? "신청을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.");
-        setStatus("idle");
-        return;
-      }
-      setLead(payload.lead);
-      setStatus("done");
-      formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    } catch {
-      setError("네트워크가 끊겼습니다. 잠시 후 다시 시도해 주세요.");
+        });
+    if (!ok || !payload?.ok || !payload.lead) {
+      setError(
+        httpStatus === 0
+          ? "네트워크가 끊겼습니다. 잠시 후 다시 시도해 주세요."
+          : payload?.message ?? "신청을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+      );
       setStatus("idle");
+      return;
     }
+    setLead(payload.lead);
+    setStatus("done");
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   if (status === "done" && lead) {
@@ -159,8 +150,9 @@ export function Salesman365LeadForm() {
             ✓
           </p>
           <h3 className="mt-4 text-[1.6rem] font-bold tracking-[-0.02em] text-[#191F28]">
-            신청이 접수되었습니다
+            ✅ 신청이 정상 접수되었습니다!
           </h3>
+          <p className="mt-1 text-[17px] font-extrabold text-[#191F28]">곧 연락드리겠습니다.</p>
           <p className="mt-2 text-[16.5px] leading-[1.7] text-[#4E5968]">
             {lead.name}님, {callWindow === "text"
               ? `접수 즉시 안내드립니다. 남겨 주신 ${salesman365Payment.emailKo} 또는 휴대폰으로 안내 문자가 갑니다.`
