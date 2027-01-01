@@ -23,7 +23,7 @@ import "./globals.css";
  * 2026-12-20 대표님 긴급 지시 — 2027-01-01 00:00 공개 전까지 돌피니 위젯 스크립트 비노출.
  * 2027-01-01 00:00 정시에 이 값만 true로 바꾸면 위젯이 그대로 다시 켜진다.
  */
-const SHOW_DOLPHINY_SCRIPT = false;
+const SHOW_DOLPHINY_SCRIPT = true;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
